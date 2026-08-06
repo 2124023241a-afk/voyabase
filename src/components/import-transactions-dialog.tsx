@@ -1,0 +1,234 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { FileUp, Upload } from "lucide-react";
+
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  filterNewImports,
+  parseTransactionsCsv,
+  transactionImportKey,
+  type CsvTransactionRow,
+} from "@/lib/csv-import";
+import { formatDate, formatMoney } from "@/lib/format";
+import { categoryLabel, messages } from "@/lib/i18n";
+import { createId } from "@/lib/utils";
+import { cn } from "@/lib/utils";
+import type {
+  Language,
+  Stay,
+  Transaction,
+} from "@/lib/types";
+
+interface ImportTransactionsDialogProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  stays: Stay[];
+  existing: Transaction[];
+  defaultStayId: string | null;
+  language: Language;
+  onImport: (transactions: Transaction[]) => void;
+}
+
+function readFile(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result ?? ""));
+    reader.onerror = () => reject(reader.error);
+    reader.readAsText(file);
+  });
+}
+
+export function ImportTransactionsDialog({
+  open,
+  onOpenChange,
+  stays,
+  existing,
+  defaultStayId,
+  language,
+  onImport,
+}: ImportTransactionsDialogProps) {
+  const ui = messages(language);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [fileName, setFileName] = useState("");
+  const [rows, setRows] = useState<CsvTransactionRow[]>([]);
+  const [errors, setErrors] = useState<string[]>([]);
+  const [stayId, setStayId] = useState(defaultStayId ?? stays[0]?.id ?? "");
+  const [importedCount, setImportedCount] = useState<number | null>(null);
+
+  async function handleFile(file: File | undefined) {
+    if (!file) return;
+    const text = await readFile(file);
+    const result = parseTransactionsCsv(text);
+    setFileName(file.name);
+    setRows(result.transactions);
+    setErrors(result.errors);
+    setImportedCount(null);
+  }
+
+  const freshRows = filterNewImports(rows, existing);
+  const preview = freshRows.slice(0, 8);
+
+  function handleImport() {
+    if (!stayId || freshRows.length === 0) return;
+    const transactions: Transaction[] = freshRows.map((row) => ({
+      id: createId("tx"),
+      stayId,
+      type: row.type,
+      amount: row.amount,
+      currency: row.currency,
+      category: row.category,
+      date: row.date,
+      note: row.note,
+      description: row.description,
+      source: "csv",
+      importKey: transactionImportKey(row),
+    }));
+    onImport(transactions);
+    setImportedCount(transactions.length);
+    setRows([]);
+    setFileName("");
+    if (inputRef.current) inputRef.current.value = "";
+  }
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>{ui.importTransactions}</DialogTitle>
+          <DialogDescription>{ui.importCsvHint}</DialogDescription>
+        </DialogHeader>
+
+        <div className="space-y-4">
+          <input
+            ref={inputRef}
+            type="file"
+            accept=".csv,text/csv"
+            className="hidden"
+            onChange={(event) => void handleFile(event.target.files?.[0])}
+          />
+          <Button
+            variant="outline"
+            className="w-full"
+            onClick={() => inputRef.current?.click()}
+          >
+            <FileUp className="size-4" />
+            {fileName || ui.chooseFile}
+          </Button>
+
+          {rows.length > 0 && (
+            <div className="grid gap-2">
+              <Label htmlFor="import-stay">{ui.importTargetStay}</Label>
+              <Select value={stayId} onValueChange={setStayId}>
+                <SelectTrigger id="import-stay">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {stays.map((stay) => (
+                    <SelectItem key={stay.id} value={stay.id}>
+                      {stay.city}, {stay.country}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          )}
+
+          {errors.length > 0 && (
+            <div className="rounded-md border border-amber-200 bg-amber-50/60 px-3 py-2">
+              <p className="text-xs font-medium text-amber-800">
+                {ui.importErrors} ({errors.length})
+              </p>
+              <p className="mt-1 line-clamp-2 text-xs text-amber-700">
+                {errors.slice(0, 3).join(" · ")}
+              </p>
+            </div>
+          )}
+
+          {freshRows.length > 0 && (
+            <div>
+              <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+                <span>
+                  {ui.importRows}: {freshRows.length}
+                </span>
+                <span>{ui.importDuplicateHint}</span>
+              </div>
+              <div className="mt-2 divide-y divide-border rounded-md border border-border">
+                {preview.map((row, index) => (
+                  <div
+                    key={`${row.date}-${index}`}
+                    className="flex items-center justify-between gap-3 px-3 py-2 text-sm"
+                  >
+                    <div className="min-w-0">
+                      <p className="truncate">{row.description || "—"}</p>
+                      <p className="mt-0.5 text-xs text-muted-foreground">
+                        {formatDate(row.date, language)} ·{" "}
+                        {categoryLabel(language, row.category)}
+                      </p>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-2">
+                      <Badge
+                        variant={row.type === "income" ? "active" : "ended"}
+                      >
+                        {row.type === "income" ? ui.income : ui.expense}
+                      </Badge>
+                      <span
+                        className={cn(
+                          "font-medium tabular-nums",
+                          row.type === "income" && "text-emerald-700",
+                        )}
+                      >
+                        {formatMoney(row.amount, row.currency, language)}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+                {freshRows.length > preview.length && (
+                  <p className="px-3 py-2 text-xs text-muted-foreground">
+                    +{freshRows.length - preview.length}
+                  </p>
+                )}
+              </div>
+            </div>
+          )}
+
+          {importedCount != null && (
+            <p className="text-sm font-medium text-emerald-700">
+              {ui.importSuccess}: {importedCount}
+            </p>
+          )}
+        </div>
+
+        <DialogFooter>
+          <Button variant="outline" onClick={() => onOpenChange(false)}>
+            {ui.cancel}
+          </Button>
+          <Button
+            disabled={!stayId || freshRows.length === 0}
+            onClick={handleImport}
+          >
+            <Upload className="size-4" />
+            {ui.importNow} ({freshRows.length})
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
