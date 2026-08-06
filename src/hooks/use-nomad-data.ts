@@ -1,0 +1,110 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+
+import {
+  createDataStore,
+  type NomadState,
+  type StoreWithSync,
+} from "@/lib/data-store";
+import { getUsdRates, type UsdRateTable } from "@/lib/finance";
+import { messages } from "@/lib/i18n";
+import { readPlan, writePlan, type Plan } from "@/lib/plan";
+import { todayInTimezone } from "@/lib/stay-utils";
+import { createSupabaseClient } from "@/lib/supabase";
+import type { Language } from "@/lib/types";
+
+export function useNomadData() {
+  const [store] = useState<StoreWithSync>(() => createDataStore());
+  const supabase = useState(() => createSupabaseClient())[0];
+  const [state, setState] = useState<NomadState | null>(null);
+  const [usdRates, setUsdRates] = useState<UsdRateTable | null>(null);
+  const [plan, setPlan] = useState<Plan>("free");
+  const [clock, setClock] = useState(() => new Date());
+
+  const reload = useCallback(async () => {
+    const next = await store.getState();
+    setState(next);
+  }, [store]);
+
+  useEffect(() => {
+    let cancelled = false;
+    void store.getState().then((next) => {
+      if (!cancelled) {
+        setState(next);
+        setPlan(readPlan());
+      }
+    });
+    const unsubscribe = store.subscribe(reload);
+    const interval = window.setInterval(() => setClock(new Date()), 60_000);
+    return () => {
+      cancelled = true;
+      unsubscribe();
+      window.clearInterval(interval);
+    };
+  }, [store, reload]);
+
+  useEffect(() => {
+    if (!supabase) return;
+    const { data: subscription } = supabase.auth.onAuthStateChange(
+      async (_event, session) => {
+        if (session) {
+          if (store.syncRemote) await store.syncRemote();
+          const { data: profile } = await supabase
+            .from("profiles")
+            .select("plan")
+            .eq("id", session.user.id)
+            .maybeSingle();
+          if (profile?.plan === "pro") {
+            writePlan("pro");
+            setPlan("pro");
+          }
+        }
+      },
+    );
+    return () => subscription.subscription.unsubscribe();
+  }, [store, supabase]);
+
+  useEffect(() => {
+    let cancelled = false;
+    void getUsdRates().then((rates) => {
+      if (!cancelled) setUsdRates(rates);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const language: Language = state?.settings.language ?? "zh";
+  const ui = messages(language);
+  const today = state
+    ? todayInTimezone(state.settings.displayTimezone, clock)
+    : "";
+
+  const toggleLanguage = useCallback(async () => {
+    if (!state) return;
+    const next: Language =
+      language === "zh" ? "en" : language === "en" ? "ja" : "zh";
+    await store.saveSettings({ ...state.settings, language: next });
+    await reload();
+  }, [language, reload, state, store]);
+
+  const upgrade = useCallback(() => {
+    writePlan("pro");
+    setPlan("pro");
+  }, []);
+
+  return {
+    store,
+    state,
+    reload,
+    usdRates,
+    plan,
+    upgrade,
+    clock,
+    language,
+    ui,
+    today,
+    toggleLanguage,
+  };
+}

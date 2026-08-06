@@ -1,0 +1,180 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import {
+  Clock,
+  Compass,
+  Languages,
+  Map,
+  Plus,
+  Search,
+  Settings,
+  Wallet,
+} from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { formatTimezoneOffset } from "@/lib/format";
+import { messages } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
+import type { Language, Stay, Transaction } from "@/lib/types";
+import { AccountControl } from "@/components/account-control";
+import { CommandMenu } from "@/components/command-menu";
+
+interface AppHeaderProps {
+  language: Language;
+  displayTimezone: string;
+  onToggleLanguage: () => void;
+  onNewStay?: () => void;
+  onOpenSettings?: () => void;
+  stays?: Stay[];
+  transactions?: Transaction[];
+}
+
+export function AppHeader({
+  language,
+  displayTimezone,
+  onToggleLanguage,
+  onNewStay,
+  onOpenSettings,
+  stays = [],
+  transactions = [],
+}: AppHeaderProps) {
+  const ui = messages(language);
+  const pathname = usePathname();
+  const nextLanguageLabel =
+    language === "zh" ? "EN" : language === "en" ? "日本語" : "中文";
+  const nextLanguageTitle =
+    language === "zh"
+      ? ui.switchToEnglish
+      : language === "en"
+        ? ui.switchToJapanese
+        : ui.switchToChinese;
+  const links = [
+    { href: "/", label: ui.navOverview, icon: Compass },
+    { href: "/finance", label: ui.navFinance, icon: Wallet },
+    { href: "/itinerary", label: ui.navItinerary, icon: Map },
+  ];
+  const [commandOpen, setCommandOpen] = useState(false);
+
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setCommandOpen((open) => !open);
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-border bg-card/95 backdrop-blur">
+      <div className="mx-auto flex h-14 w-full max-w-7xl items-center justify-between gap-3 px-4">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <Link href="/" className="flex min-w-0 items-center gap-2.5">
+            <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-foreground text-background shadow-sm">
+              <Compass className="size-4" />
+            </div>
+            <div className="min-w-0">
+              <p className="truncate text-sm font-semibold leading-tight">
+                Nomad OS
+              </p>
+              <p className="truncate text-xs text-muted-foreground">
+                {ui.appSubtitle}
+              </p>
+            </div>
+          </Link>
+          <nav className="ml-3 hidden items-center gap-1 sm:flex">
+            {links.map((link) => {
+              const active =
+                link.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={cn(
+                    "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
+                    active &&
+                      "bg-accent text-accent-foreground shadow-sm",
+                  )}
+                >
+                  <link.icon className="size-3.5" />
+                  {link.label}
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setCommandOpen(true)}
+              title={`${ui.commandHint} (⌘K)`}
+              className="hidden gap-2 sm:inline-flex"
+            >
+              <Search className="size-4" />
+              <span className="text-xs">{ui.commandHint}</span>
+              <kbd className="rounded border border-border bg-muted px-1 text-[10px] text-muted-foreground">
+                ⌘K
+              </kbd>
+            </Button>
+            <AccountControl language={language} />
+            <div className="hidden items-center gap-1.5 rounded-md border border-border bg-muted px-2.5 py-1.5 text-xs text-muted-foreground sm:flex">
+            <Clock className="size-3.5" />
+            <span className="hidden md:inline">
+              {formatTimezoneOffset(displayTimezone)}
+            </span>
+            <span className="md:hidden">{displayTimezone}</span>
+          </div>
+          {onNewStay && (
+            <Button
+              variant="outline"
+              size="icon"
+              onClick={onNewStay}
+              title={ui.newStay}
+              className="sm:w-auto sm:px-3"
+            >
+              <Plus className="size-4" />
+              <span className="hidden sm:inline">{ui.newStay}</span>
+            </Button>
+          )}
+          {onOpenSettings && (
+            <Button
+              variant="outline"
+              size="icon"
+              onClick={onOpenSettings}
+              title={ui.settings}
+              aria-label={ui.settings}
+            >
+              <Settings className="size-4" />
+            </Button>
+          )}
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={onToggleLanguage}
+            className="min-w-16"
+            title={nextLanguageTitle}
+          >
+            <Languages className="size-4" />
+            <span>{nextLanguageLabel}</span>
+          </Button>
+        </div>
+      </div>
+      {commandOpen && (
+        <CommandMenu
+          stays={stays}
+          transactions={transactions}
+          language={language}
+          onOpenChange={setCommandOpen}
+        />
+      )}
+    </header>
+  );
+}

@@ -1,0 +1,273 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { Download, Upload } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { CURRENCIES } from "@/lib/finance";
+import { messages } from "@/lib/i18n";
+import { REGIONS, REGION_PRESETS } from "@/lib/regional";
+import { parseBackup } from "@/lib/backup";
+import type { NomadState } from "@/lib/data-store";
+import type {
+  CurrencyCode,
+  Language,
+  Region,
+  Settings,
+} from "@/lib/types";
+
+interface SettingsDialogProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  settings: Settings;
+  onSave: (settings: Settings) => void;
+  onExportBackup: () => void;
+  onRestoreBackup: (state: NomadState) => Promise<void>;
+  language: Language;
+}
+
+export function SettingsDialog({
+  open,
+  onOpenChange,
+  settings,
+  onSave,
+  onExportBackup,
+  onRestoreBackup,
+  language,
+}: SettingsDialogProps) {
+  const ui = messages(language);
+  const [form, setForm] = useState<Settings>(() => ({ ...settings }));
+  const [error, setError] = useState("");
+  const [backupStatus, setBackupStatus] = useState<
+    "idle" | "restored" | "error"
+  >("idle");
+  const restoreInputRef = useRef<HTMLInputElement>(null);
+
+  function update<K extends keyof Settings>(key: K, value: Settings[K]) {
+    setForm((current) => ({ ...current, [key]: value }));
+  }
+
+  function applyRegionTemplate(region: Region) {
+    const preset = REGION_PRESETS[region];
+    setForm((current) => ({
+      ...current,
+      region,
+      defaultCurrency: preset.defaultCurrency,
+      displayTimezone: preset.displayTimezone,
+      language: preset.defaultLanguage,
+    }));
+  }
+
+  function handleSave() {
+    if (!form.displayTimezone.trim()) {
+      setError(ui.required);
+      return;
+    }
+    onSave({ ...form, displayTimezone: form.displayTimezone.trim() });
+  }
+
+  async function handleRestoreFile(file: File | undefined) {
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const state = parseBackup(text);
+      await onRestoreBackup(state);
+      setBackupStatus("restored");
+    } catch {
+      setBackupStatus("error");
+    } finally {
+      if (restoreInputRef.current) restoreInputRef.current.value = "";
+    }
+  }
+
+  const regionLabels: Record<Region, string> = {
+    global: ui.regionGlobal,
+    us: ui.regionUS,
+    eu: ui.regionEU,
+    jp: ui.regionJP,
+  };
+
+  const languageLabels: Record<Language, string> = {
+    en: "English",
+    zh: "中文",
+    ja: "日本語",
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>{ui.settings}</DialogTitle>
+          <DialogDescription>{ui.region}</DialogDescription>
+        </DialogHeader>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-2">
+            <Label htmlFor="settings-region">{ui.region}</Label>
+            <Select
+              value={form.region}
+              onValueChange={(value) => update("region", value as Region)}
+            >
+              <SelectTrigger id="settings-region">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {REGIONS.map((region) => (
+                  <SelectItem key={region} value={region}>
+                    {regionLabels[region]}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="grid gap-2">
+            <Label htmlFor="settings-language">{ui.language}</Label>
+            <Select
+              value={form.language}
+              onValueChange={(value) => update("language", value as Language)}
+            >
+              <SelectTrigger id="settings-language">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {(["en", "ja", "zh"] as Language[]).map((item) => (
+                  <SelectItem key={item} value={item}>
+                    {languageLabels[item]}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="grid gap-2">
+            <Label htmlFor="settings-currency">{ui.budgetCurrency}</Label>
+            <Select
+              value={form.defaultCurrency}
+              onValueChange={(value) =>
+                update("defaultCurrency", value as CurrencyCode)
+              }
+            >
+              <SelectTrigger id="settings-currency">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {CURRENCIES.map((currency) => (
+                  <SelectItem key={currency} value={currency}>
+                    {currency}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="grid gap-2">
+            <Label htmlFor="settings-timezone">{ui.timezone}</Label>
+            <Input
+              id="settings-timezone"
+              value={form.displayTimezone}
+              onChange={(event) =>
+                update("displayTimezone", event.target.value)
+              }
+              list="timezone-options"
+              placeholder="UTC"
+            />
+            <datalist id="timezone-options">
+              <option value="UTC" />
+              <option value="America/New_York" />
+              <option value="Europe/Brussels" />
+              <option value="Asia/Tokyo" />
+            </datalist>
+            <div className="min-h-4 text-xs">
+              {error && <p className="text-destructive">{error}</p>}
+            </div>
+          </div>
+
+          <div className="grid gap-2 sm:col-span-2">
+            <Label htmlFor="settings-reminder-email">{ui.reminderEmail}</Label>
+            <Input
+              id="settings-reminder-email"
+              type="email"
+              value={form.reminderEmail ?? ""}
+              onChange={(event) =>
+                update("reminderEmail", event.target.value.trim())
+              }
+              placeholder="you@example.com"
+            />
+          </div>
+
+          <div className="sm:col-span-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => applyRegionTemplate(form.region)}
+            >
+              {ui.applyTemplate}
+            </Button>
+          </div>
+        </div>
+
+        <div className="rounded-md border border-border bg-muted/40 p-3">
+          <p className="text-xs font-medium text-muted-foreground">
+            {ui.backup}
+          </p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <input
+              ref={restoreInputRef}
+              type="file"
+              accept=".json,application/json"
+              className="hidden"
+              onChange={(event) => void handleRestoreFile(event.target.files?.[0])}
+            />
+            <Button variant="outline" size="sm" onClick={onExportBackup}>
+              <Download className="size-4" />
+              {ui.exportBackup}
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => restoreInputRef.current?.click()}
+            >
+              <Upload className="size-4" />
+              {ui.restoreBackup}
+            </Button>
+          </div>
+          <div className="mt-2 min-h-4 text-xs">
+            {backupStatus === "restored" && (
+              <p className="font-medium text-emerald-700">
+                {ui.backupRestored}
+              </p>
+            )}
+            {backupStatus === "error" && (
+              <p className="text-destructive">{ui.backupRestoredError}</p>
+            )}
+          </div>
+        </div>
+
+        <DialogFooter>
+          <Button variant="outline" onClick={() => onOpenChange(false)}>
+            {ui.cancel}
+          </Button>
+          <Button onClick={handleSave}>{ui.save}</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
