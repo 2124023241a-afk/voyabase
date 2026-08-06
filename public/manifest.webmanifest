@@ -1,0 +1,16 @@
+{
+  "name": "Nomad OS",
+  "short_name": "Nomad OS",
+  "description": "Stays, visa compliance, multi-currency finance and reports for digital nomads.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f6f4",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

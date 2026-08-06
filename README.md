@@ -1,0 +1,89 @@
+# Nomad OS
+
+Nomad OS is a local-first workbench for digital nomads. A stay is the single
+source of truth: city, country, dates, visa type, budget, and linked
+transactions. Visa compliance, multi-currency finance, timezone-aware
+collaboration, and reminders are derived from stays instead of being entered
+twice.
+
+## Features
+
+- **Stay timeline:** active, upcoming, and ended stays with remaining days,
+  visa countdowns, and budget remaining.
+- **Visa rules:** Schengen 90/180 calculation, visa-free days, digital nomad
+  visas, and warning thresholds for expiring stays.
+- **Multi-currency finance:** income and expense per stay, Frankfurter exchange
+  rates with a static fallback, monthly reports, invoice CSV export, and bank
+  CSV import with duplicate detection.
+- **Regional compliance:** tax deadline templates, regional alerts, and a
+  compliance disclaimer rendered in English, Japanese, and Chinese.
+- **Timezone awareness:** stays map to IANA timezones; reminders and reports
+  render in the selected display timezone.
+- **Itinerary and print:** trip planning plus a printable monthly report.
+- **Data backup:** export and restore the full state as a dated JSON file.
+- **Localization:** English, Chinese, and Japanese UI.
+- **PWA shell:** installable web app metadata and an offline-friendly static
+  shell.
+- **Pro plan:** demo upgrade flow works today; Supabase and Stripe integration
+  points are already in place.
+
+## Architecture
+
+All data lives behind the `DataStore` interface in
+[`src/lib/data-store.ts`](src/lib/data-store.ts). UI components and hooks only
+call `getState()`, the save/delete methods, and `subscribe()`. The default
+implementation persists to `localStorage`; a `SupabaseDataStore` with the same
+interface is ready to be enabled by setting `NEXT_PUBLIC_SUPABASE_URL` and
+`NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+
+Detailed design notes, schema, compliance guardrails, and cost notes live in
+[`docs/architecture.md`](docs/architecture.md). The Supabase schema is in
+[`supabase/schema.sql`](supabase/schema.sql).
+
+## Quick start
+
+Requirements: Node.js 20+ and npm.
+
+```bash
+npm ci
+npm run dev
+```
+
+Open http://localhost:3000. With no services configured, the app runs fully
+offline and seeds sample stays and transactions on first launch.
+
+## Checks
+
+```bash
+npm test          # 46 unit tests for domain logic
+npm run lint
+npm run typecheck
+npm run build
+npm run test:e2e  # Playwright suite (starts a dev server on port 3010)
+```
+
+## Services
+
+Copy `.env.example` to `.env.local` and fill in only the services you want to
+enable:
+
+- **Supabase:** email magic link login and `user_state` cloud sync.
+- **Stripe:** real Pro subscriptions, webhook handling, and Customer Portal.
+- **Resend:** visa, tax, and budget reminder emails.
+
+Without these keys the app remains fully functional in local mode.
+
+## Deploy on Vercel
+
+1. Push this repository to GitHub.
+2. Import it into Vercel; Next.js is detected automatically.
+3. Set `NEXT_PUBLIC_APP_URL` to the production URL.
+4. Add Supabase, Stripe, and Resend keys when accounts and payments go live.
+5. For Stripe, configure the webhook `POST https://<your-app>/api/stripe/webhook`
+   with the `checkout.session.completed` event.
+
+## Compliance disclaimer
+
+Visa and tax information shown by Nomad OS is for research and planning only
+and does not constitute legal, tax, or immigration advice. Always verify
+current rules with official government sources before travel or filing.

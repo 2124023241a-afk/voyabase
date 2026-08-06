@@ -1,0 +1,165 @@
+# Nomad OS · Architecture, Compliance & Cost Notes
+
+## Current shape
+
+- Next.js 16 + React 19 + TypeScript + Tailwind CSS, client-side app under `src/app`.
+- All data lives in `localStorage` behind `DataStore` (`src/lib/data-store.ts`).
+- Core domain logic is pure functions with unit tests:
+  - visa rules, stays, alerts
+  - currency conversion and budget
+  - monthly reports, invoices, CSV export
+  - tax deadlines and regional templates
+  - timezone mapping
+  - bank CSV parsing and auto-categorization
+- One Playwright E2E suite covers the main revenue flows.
+
+## Why the `DataStore` abstraction matters
+
+Components never read `localStorage` directly. They call `getState()`, `saveStay()`,
+`saveTransaction()`, `deleteStay()`, `deleteTransaction()`, `saveSettings()` and
+`subscribe()`.
+
+To move to Supabase later:
+
+1. Create `SupabaseDataStore implements DataStore` with the same method signatures.
+2. Keep the current hook/UI layer unchanged.
+3. Mirror the state shape in Postgres:
+
+```sql
+create table stays (
+  id uuid primary key,
+  user_id uuid references auth.users,
+  city text not null,
+  country text not null,
+  country_code text not null,
+  start_date date not null,
+  end_date date not null,
+  visa_type text not null,
+  visa_days_left integer,
+  budget_currency text not null,
+  budget_amount numeric not null,
+  notes text default ''
+);
+
+create table transactions (
+  id uuid primary key,
+  user_id uuid references auth.users,
+  stay_id uuid references stays on delete cascade,
+  type text not null check (type in ('income','expense')),
+  amount numeric not null,
+  currency text not null,
+  category text not null default '',
+  date date not null,
+  note text default '',
+  source text default 'manual',
+  import_key text
+);
+```
+
+The local state is always the source of truth during development. A one-time
+import/export utility can migrate a user's `localStorage` blob into Supabase
+when accounts ship.
+
+## Schema versioning and upgrades
+
+`NomadState` carries a `version` number and `migrateState()` runs before every
+read. Add a migration as a numbered step instead of mutating old data in place:
+
+```ts
+if (version < 4) {
+  // apply migration, then version = 4
+}
+```
+
+Bump `SCHEMA_VERSION` after each model change. Never delete fields without a
+migration step; keep reading old values until the next upgrade.
+
+## Compliance guardrails
+
+- Visa and tax numbers are derived from maintained rule tables and are labeled
+  as informational, not legal/tax advice. The disclaimer is rendered in
+  English, Japanese and Chinese on every module.
+- Dates are stored as `YYYY-MM-DD` and converted to the display timezone only
+  at render time.
+- Every amount is rendered with its currency code; reports always show the
+  conversion base and date.
+- CSV imports mark `source: "csv"` and store an `importKey` so re-imports skip
+  duplicates instead of creating false revenue/expense rows.
+- Core calculations (visa days, conversion, budget, reports, tax deadlines,
+  CSV parsing) are covered by unit tests so behavior changes are visible in CI.
+
+## Keeping operating costs low
+
+| Layer | Current cost | Notes |
+| --- | --- | --- |
+| Hosting | $0 | Vercel Hobby is enough for this app |
+| Database | $0 | `localStorage`; no server needed |
+| Exchange rates | $0 | Frankfurter public API + static fallback |
+| PDF / CSV | $0 | Browser print and generated files |
+| E2E | $0 | Playwright with local Edge/Chrome channel |
+| Email later | $0 start | `mailto:` today; Resend free tier when real alerts ship |
+| Payments later | Stripe standard fees | 2.9% + $0.30 per successful charge |
+
+Do not add a database, auth provider or email service until accounts are
+actually needed. The app is currently fully usable and deployable for $0.
+
+## Backup and email reminders
+
+- Users can export the full state as a dated JSON file and restore it from
+  `Settings > Data backup`. The backup round-trip is covered by unit tests.
+- Real email reminders use the Resend API through `/api/email/reminder`.
+  Copy `.env.example` to `.env.local` and set `RESEND_API_KEY` and `EMAIL_FROM`.
+  Resend's free tier covers 100 emails/day, enough for a paid beta.
+- When `RESEND_API_KEY` is missing, the UI stays fully functional and shows
+  "Email service not configured" instead of failing.
+- The reminder digest includes the display timezone, next tax deadline and all
+  active visa/budget/stay alerts, so one email is enough to act on.
+
+## Launch configuration
+
+The app runs in local mode with zero services until you configure them. To go
+live with accounts, sync and payments:
+
+### Supabase (accounts + cloud sync)
+
+1. Create a Supabase project.
+2. Run `supabase/schema.sql` in the SQL editor. It creates `profiles`,
+   `user_state`, enables RLS and grants the authenticated role access.
+3. Copy `.env.example` to `.env.local` and set:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `SUPABASE_SERVICE_ROLE_KEY` (server-only, used by the Stripe webhook)
+4. Sign-in uses email magic links. Users sign in from the header, their state
+   is loaded from `user_state`, and every local write is mirrored to Supabase.
+
+### Stripe (Pro subscriptions)
+
+1. Create a subscription Price in Stripe and copy its ID.
+2. Set `STRIPE_SECRET_KEY`, `NEXT_PUBLIC_STRIPE_PRO_PRICE_ID` and
+   `STRIPE_WEBHOOK_SECRET`.
+3. Deploy once, then configure the webhook endpoint:
+   `POST /api/stripe/webhook` with event `checkout.session.completed`.
+4. On successful checkout, the webhook writes `plan = 'pro'` to `profiles`.
+   The client reads that row after sign-in and unlocks Pro features.
+5. Until configured, the app keeps the local demo upgrade so the flow stays
+   testable.
+
+### PWA and legal pages
+
+- `public/manifest.webmanifest` and `public/icon.svg` provide installable-app
+  metadata.
+- `/privacy` and `/terms` ship with launch-grade copy; keep them updated as
+  features and data processing change.
+
+## Upgrade and maintenance workflow
+
+```bash
+npm test        # unit tests (pure logic)
+npm run lint    # eslint
+npx tsc --noEmit
+npm run test:e2e
+```
+
+Keep new logic in `src/lib` as pure functions with tests. Keep UI components
+thin and reading from the same `DataStore` interface so the Supabase swap stays
+mechanical.
