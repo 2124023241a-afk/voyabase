@@ -6,13 +6,13 @@ export default defineConfig({
   fullyParallel: false,
   retries: 0,
   use: {
-    baseURL: "http://localhost:3010",
+    baseURL: "http://localhost:3012",
     channel: "msedge",
     headless: true,
   },
   webServer: {
-    command: "npm run dev -- -p 3010",
-    url: "http://localhost:3010",
+    command: "npm run dev -- -p 3012",
+    url: "http://localhost:3012",
     reuseExistingServer: true,
     timeout: 120_000,
   },

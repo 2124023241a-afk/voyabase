@@ -14,13 +14,13 @@ import {
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
 import type { ComplianceScoreResult } from "@/lib/compliance";
 import { formatDate } from "@/lib/format";
 import { messages } from "@/lib/i18n";
 import { daysUntilEnd } from "@/lib/stay-utils";
 import { formatTimeInTimezone, timezoneForStay } from "@/lib/timezone";
 import { calculateVisaDaysLeft } from "@/lib/visa";
-import { cn } from "@/lib/utils";
 import type { Language, Stay } from "@/lib/types";
 
 interface TodayOverviewProps {
@@ -55,7 +55,7 @@ export function TodayOverview({
         : ui.complianceRisk;
 
   return (
-    <section className="rounded-md border border-border bg-card p-5 shadow-sm">
+    <section className="mb-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <div className="flex size-9 items-center justify-center rounded-md border border-border bg-muted text-muted-foreground">
@@ -82,7 +82,7 @@ export function TodayOverview({
       </div>
 
       <div className="mt-4 grid gap-4 md:grid-cols-3">
-        <div className="rounded-md border border-border bg-muted/40 p-4">
+        <div className="rounded-md border border-border bg-card p-4 shadow-sm">
           <p className="text-xs font-medium text-muted-foreground">
             {ui.activeNow}
           </p>
@@ -123,7 +123,7 @@ export function TodayOverview({
           )}
         </div>
 
-        <div className="rounded-md border border-border bg-muted/40 p-4">
+        <div className="rounded-md border border-border bg-card p-4 shadow-sm">
           <div className="flex items-center gap-2">
             {compliance.level === "good" ? (
               <ShieldCheck className="size-4 text-emerald-600" />
@@ -139,19 +139,17 @@ export function TodayOverview({
           <p className="mt-2 text-2xl font-semibold tabular-nums">
             {compliance.score}
           </p>
-          <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted">
-            <div
-              className={cn(
-                "h-full rounded-full",
-                compliance.level === "good"
-                  ? "bg-emerald-600"
-                  : compliance.level === "watch"
-                    ? "bg-amber-500"
-                    : "bg-red-500",
-              )}
-              style={{ width: `${compliance.score}%` }}
-            />
-          </div>
+          <Progress
+            value={compliance.score}
+            tone={
+              compliance.level === "good"
+                ? "positive"
+                : compliance.level === "watch"
+                  ? "warning"
+                  : "critical"
+            }
+            className="mt-2 h-1.5"
+          />
           <p className="mt-2 text-xs text-muted-foreground">
             {nextStay
               ? `${ui.nextStay}: ${nextStay.city}, ${nextStay.country}`
@@ -159,7 +157,7 @@ export function TodayOverview({
           </p>
         </div>
 
-        <div className="rounded-md border border-border bg-muted/40 p-4">
+        <div className="rounded-md border border-border bg-card p-4 shadow-sm">
           <p className="text-xs font-medium text-muted-foreground">
             {ui.quickActions}
           </p>

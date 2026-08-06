@@ -2,6 +2,7 @@
 
 import { ShieldAlert, ShieldCheck, TriangleAlert } from "lucide-react";
 
+import { Progress } from "@/components/ui/progress";
 import type { ComplianceScoreResult } from "@/lib/compliance";
 import { messages } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -58,19 +59,17 @@ export function ComplianceScoreCard({
         </p>
       </div>
 
-      <div className="mt-3 h-2 overflow-hidden rounded-full bg-muted">
-        <div
-          className={cn(
-            "h-full rounded-full",
-            result.level === "good"
-              ? "bg-emerald-600"
-              : result.level === "watch"
-                ? "bg-amber-500"
-                : "bg-red-500",
-          )}
-          style={{ width: `${result.score}%` }}
-        />
-      </div>
+      <Progress
+        value={result.score}
+        tone={
+          result.level === "good"
+            ? "positive"
+            : result.level === "watch"
+              ? "warning"
+              : "critical"
+        }
+        className="mt-3 h-2"
+      />
 
       <p
         className={cn(

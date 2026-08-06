@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import { Pencil, Plus, ReceiptText, Trash2, Wallet } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
@@ -29,8 +30,16 @@ export function TransactionsSection({
   resultCount,
 }: TransactionsSectionProps) {
   const ui = messages(language);
-  const sorted = [...transactions].sort((a, b) =>
-    b.date.localeCompare(a.date),
+  const staysById = useMemo(
+    () => new Map(stays.map((stay) => [stay.id, stay])),
+    [stays],
+  );
+  const sorted = useMemo(
+    () =>
+      [...transactions].sort((a, b) =>
+        b.date.localeCompare(a.date),
+      ),
+    [transactions],
   );
 
   return (
@@ -69,7 +78,7 @@ export function TransactionsSection({
       ) : (
         <ul className="divide-y divide-border">
           {sorted.map((transaction) => {
-            const stay = stays.find((item) => item.id === transaction.stayId);
+            const stay = staysById.get(transaction.stayId);
             return (
               <li
                 key={transaction.id}

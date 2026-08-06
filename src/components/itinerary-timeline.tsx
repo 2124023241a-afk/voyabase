@@ -1,7 +1,9 @@
 "use client";
 
+import { useMemo } from "react";
 import { Clock, Plus } from "lucide-react";
 
+import { Progress } from "@/components/ui/progress";
 import type { BudgetSummary } from "@/lib/budget";
 import { formatDate, formatMoney } from "@/lib/format";
 import { messages, statusLabel } from "@/lib/i18n";
@@ -35,8 +37,23 @@ export function ItineraryTimeline({
   onAddTransaction,
 }: ItineraryTimelineProps) {
   const ui = messages(language);
-  const sorted = [...stays].sort((a, b) =>
-    a.startDate.localeCompare(b.startDate),
+  const sorted = useMemo(
+    () =>
+      [...stays].sort((a, b) =>
+        a.startDate.localeCompare(b.startDate),
+      ),
+    [stays],
+  );
+  const transactionCounts = useMemo(
+    () =>
+      transactions.reduce((counts, transaction) => {
+        counts.set(
+          transaction.stayId,
+          (counts.get(transaction.stayId) ?? 0) + 1,
+        );
+        return counts;
+      }, new Map<string, number>()),
+    [transactions],
   );
 
   return (
@@ -60,9 +77,7 @@ export function ItineraryTimeline({
             const visaDaysLeft =
               calculateVisaDaysLeft(stay, today) ?? stay.visaDaysLeft;
             const budgetSummary = budgetSummaries.get(stay.id);
-            const transactionCount = transactions.filter(
-              (transaction) => transaction.stayId === stay.id,
-            ).length;
+            const transactionCount = transactionCounts.get(stay.id) ?? 0;
             const isLast = index === sorted.length - 1;
 
             return (
@@ -104,7 +119,8 @@ export function ItineraryTimeline({
                     {status === "active" && (
                       <Badge variant="outline" className="gap-1">
                         <Clock className="size-3" />
-                        {ui.localTime} {formatTimeInTimezone(timeZone, clock, language)}
+                        {ui.localTime}{" "}
+                        {formatTimeInTimezone(timeZone, clock, language)}
                       </Badge>
                     )}
                   </div>
@@ -134,22 +150,13 @@ export function ItineraryTimeline({
                   </div>
 
                   {budgetSummary && budgetSummary.spent > 0 && (
-                    <div className="mt-2 h-1 max-w-56 overflow-hidden rounded-full bg-muted">
-                      <div
-                        className={cn(
-                          "h-full",
-                          budgetSummary.ratio >= 1
-                            ? "bg-red-500"
-                            : "bg-emerald-600",
-                        )}
-                        style={{
-                          width: `${Math.min(
-                            100,
-                            budgetSummary.ratio * 100,
-                          )}%`,
-                        }}
-                      />
-                    </div>
+                    <Progress
+                      value={budgetSummary.ratio * 100}
+                      tone={
+                        budgetSummary.ratio >= 1 ? "critical" : "positive"
+                      }
+                      className="mt-2 h-1 max-w-56"
+                    />
                   )}
 
                   <Button

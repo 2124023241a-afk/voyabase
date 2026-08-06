@@ -28,20 +28,16 @@ import { ComplianceScoreCard } from "@/components/compliance-score-card";
 import { TodayOverview } from "@/components/today-overview";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
+import { useNomadData } from "@/hooks/use-nomad-data";
 import { calculateBudgetSummary } from "@/lib/budget";
 import { backupFileName, serializeBackup } from "@/lib/backup";
-import {
-  createDataStore,
-  type NomadState,
-} from "@/lib/data-store";
-import { getUsdRates, type UsdRateTable } from "@/lib/finance";
+import type { NomadState } from "@/lib/data-store";
 import { formatDate, formatMoney } from "@/lib/format";
 import {
-  messages,
   statusLabel,
   visaTypeLabel,
 } from "@/lib/i18n";
-import { readPlan, writePlan, type Plan } from "@/lib/plan";
 import { calculateVisaDaysLeft } from "@/lib/visa";
 import { complianceScore } from "@/lib/compliance";
 import { nextTaxDeadline } from "@/lib/regional";
@@ -52,12 +48,10 @@ import {
   deriveAlerts,
   stayDurationDays,
   stayStatus,
-  todayInTimezone,
 } from "@/lib/stay-utils";
 import { cn } from "@/lib/utils";
 import type {
   DerivedAlert,
-  Language,
   Settings,
   Stay,
   Transaction,
@@ -78,15 +72,19 @@ function StatCard({
   hint?: string;
   tone?: "default" | "active" | "warning" | "critical";
 }) {
+  const toneClasses = {
+    active: "border-emerald-200 bg-emerald-50 text-emerald-700",
+    warning: "border-amber-200 bg-amber-50 text-amber-700",
+    critical: "border-red-200 bg-red-50 text-red-700",
+    default: "border-border bg-muted text-muted-foreground",
+  } as const;
+
   return (
     <div className="flex items-start gap-3 rounded-md border border-border bg-card p-4 shadow-sm transition-shadow hover:shadow-md">
       <div
         className={cn(
           "flex size-9 shrink-0 items-center justify-center rounded-md border",
-          tone === "active" && "border-emerald-200 bg-emerald-50 text-emerald-700",
-          tone === "warning" && "border-amber-200 bg-amber-50 text-amber-700",
-          tone === "critical" && "border-red-200 bg-red-50 text-red-700",
-          tone === "default" && "border-border bg-muted text-muted-foreground",
+          toneClasses[tone],
         )}
       >
         {icon}
@@ -112,9 +110,19 @@ function statusVariant(stay: Stay, today: string) {
 }
 
 export function StayDashboard() {
-  const [store] = useState(() => createDataStore());
-
-  const [state, setState] = useState<NomadState | null>(null);
+  const {
+    store,
+    state,
+    reload,
+    usdRates,
+    plan,
+    upgrade,
+    clock,
+    language,
+    ui,
+    today,
+    toggleLanguage,
+  } = useNomadData();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingStay, setEditingStay] = useState<Stay | null>(null);
   const [transactionDialogOpen, setTransactionDialogOpen] = useState(false);
@@ -129,48 +137,13 @@ export function StayDashboard() {
     | { kind: "transaction"; transaction: Transaction }
     | null
   >(null);
-  const [usdRates, setUsdRates] = useState<UsdRateTable | null>(null);
   const [onboardingDismissed, setOnboardingDismissed] = useState(true);
-  const [plan, setPlan] = useState<Plan>("free");
-  const [clock, setClock] = useState(() => new Date());
-
-  const reload = useCallback(async () => {
-    const next = await store.getState();
-    setState(next);
-  }, [store]);
-
-  useEffect(() => {
-    let cancelled = false;
-    void store.getState().then((next) => {
-      if (!cancelled) {
-        setState(next);
-        setOnboardingDismissed(
-          window.localStorage.getItem(ONBOARDING_KEY) === "1",
-        );
-        setPlan(readPlan());
-      }
-    });
-    const unsubscribe = store.subscribe(reload);
-    const interval = window.setInterval(() => setClock(new Date()), 60_000);
-    return () => {
-      cancelled = true;
-      unsubscribe();
-      window.clearInterval(interval);
-    };
-  }, [reload, store]);
-
-  useEffect(() => {
-    let cancelled = false;
-    void getUsdRates().then((rates) => {
-      if (!cancelled) setUsdRates(rates);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
+      setOnboardingDismissed(
+        window.localStorage.getItem(ONBOARDING_KEY) === "1",
+      );
       const params = new URLSearchParams(window.location.search);
       if (params.get("new") === "1") {
         setEditingStay(null);
@@ -187,11 +160,6 @@ export function StayDashboard() {
     return () => window.clearTimeout(timer);
   }, []);
 
-  const language: Language = state?.settings.language ?? "zh";
-  const ui = messages(language);
-  const today = state
-    ? todayInTimezone(state.settings.displayTimezone, clock)
-    : "";
   const visaDaysLeftOf = useCallback(
     (stay: Stay) => calculateVisaDaysLeft(stay, today) ?? stay.visaDaysLeft,
     [today],
@@ -207,6 +175,14 @@ export function StayDashboard() {
       return a.startDate.localeCompare(b.startDate);
     });
   }, [state, today]);
+
+  const stayById = useMemo(
+    () =>
+      state
+        ? new Map(state.stays.map((stay) => [stay.id, stay]))
+        : new Map<string, Stay>(),
+    [state],
+  );
 
   const alerts = useMemo(
     () => (state ? deriveAlerts(state.stays, today, visaDaysLeftOf) : []),
@@ -284,6 +260,19 @@ export function StayDashboard() {
   const activeBudgetSummary = summary?.activeStay
     ? budgetSummaries.get(summary.activeStay.id)
     : undefined;
+
+  const alertTone: "default" | "warning" | "critical" =
+    allAlerts.some((alert) => alert.severity === "critical")
+      ? "critical"
+      : allAlerts.length > 0
+        ? "warning"
+        : "default";
+  const alertHint =
+    allAlerts[0]?.severity === "critical"
+      ? ui.stayEnding
+      : allAlerts[0]?.severity === "warning"
+        ? ui.visaExpiring
+        : ui.noAlerts;
 
   async function handleSave(stay: Stay) {
     await store.saveStay(stay);
@@ -363,14 +352,6 @@ export function StayDashboard() {
     return { ok: response.ok, code: data.code };
   }
 
-  async function toggleLanguage() {
-    if (!state) return;
-    const next: Language =
-      language === "zh" ? "en" : language === "en" ? "ja" : "zh";
-    await store.saveSettings({ ...state.settings, language: next });
-    await reload();
-  }
-
   function openNewStay() {
     setEditingStay(null);
     setDialogOpen(true);
@@ -396,11 +377,6 @@ export function StayDashboard() {
   function dismissOnboarding() {
     window.localStorage.setItem(ONBOARDING_KEY, "1");
     setOnboardingDismissed(true);
-  }
-
-  function handleUpgrade() {
-    writePlan("pro");
-    setPlan("pro");
   }
 
   if (!state || !summary) {
@@ -560,14 +536,8 @@ export function StayDashboard() {
             icon={<BellRing className="size-4" />}
             label={ui.alerts}
             value={`${allAlerts.length}`}
-            hint={
-              allAlerts[0]?.severity === "critical"
-                ? ui.stayEnding
-                : allAlerts[0]?.severity === "warning"
-                  ? ui.visaExpiring
-                  : ui.noAlerts
-            }
-            tone={allAlerts.some((alert) => alert.severity === "critical") ? "critical" : allAlerts.length > 0 ? "warning" : "default"}
+            hint={alertHint}
+            tone={alertTone}
           />
         </section>
 
@@ -692,19 +662,15 @@ export function StayDashboard() {
                             )}
                           </p>
                           {budgetSummary && budgetSummary.spent > 0 && (
-                            <div className="mt-1 h-1 w-24 overflow-hidden rounded-full bg-muted">
-                              <div
-                                className={cn(
-                                  "h-full",
-                                  budgetSummary.ratio >= 1
-                                    ? "bg-red-500"
-                                    : "bg-emerald-600",
-                                )}
-                                style={{
-                                  width: `${Math.min(100, budgetSummary.ratio * 100)}%`,
-                                }}
-                              />
-                            </div>
+                            <Progress
+                              value={budgetSummary.ratio * 100}
+                              tone={
+                                budgetSummary.ratio >= 1
+                                  ? "critical"
+                                  : "positive"
+                              }
+                              className="mt-1 h-1 w-24"
+                            />
                           )}
                         </div>
 
@@ -768,9 +734,7 @@ export function StayDashboard() {
               ) : (
                 <ul className="divide-y divide-border">
                   {sortedTransactions.map((transaction) => {
-                    const stay = state.stays.find(
-                      (item) => item.id === transaction.stayId,
-                    );
+                    const stay = stayById.get(transaction.stayId);
                     return (
                       <li
                         key={transaction.id}
@@ -867,7 +831,7 @@ export function StayDashboard() {
                 rates={usdRates}
               plan={plan}
               language={language}
-              onUpgrade={handleUpgrade}
+              onUpgrade={upgrade}
               customerEmail={state.settings.reminderEmail}
             />
             )}
@@ -908,22 +872,15 @@ export function StayDashboard() {
                       {Math.round(activeBudgetSummary.ratio * 100)}%
                     </span>
                   </div>
-                  <div className="h-2 overflow-hidden rounded-full bg-muted">
-                    <div
-                      className={cn(
-                        "h-full",
-                        activeBudgetSummary.ratio >= 1
-                          ? "bg-red-500"
-                          : "bg-emerald-600",
-                      )}
-                      style={{
-                        width: `${Math.min(
-                          100,
-                          activeBudgetSummary.ratio * 100,
-                        )}%`,
-                      }}
-                    />
-                  </div>
+                  <Progress
+                    value={activeBudgetSummary.ratio * 100}
+                    tone={
+                      activeBudgetSummary.ratio >= 1
+                        ? "critical"
+                        : "positive"
+                    }
+                    className="h-2"
+                  />
                 </div>
 
                 <dl className="mt-3 space-y-1.5 text-sm">
@@ -983,9 +940,7 @@ export function StayDashboard() {
                   </p>
                 ) : (
                   allAlerts.map((alert) => {
-                    const stay = state.stays.find(
-                      (item) => item.id === alert.stayId,
-                    );
+                    const stay = stayById.get(alert.stayId);
                     if (!stay) return null;
                     return (
                       <div

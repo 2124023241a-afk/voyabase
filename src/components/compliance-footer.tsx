@@ -1,10 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { ShieldAlert } from "lucide-react";
 
 import { messages } from "@/lib/i18n";
 import type { Language } from "@/lib/types";
-import Link from "next/link";
 
 export function ComplianceFooter({ language }: { language: Language }) {
   const ui = messages(language);

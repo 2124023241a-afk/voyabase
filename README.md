@@ -59,7 +59,7 @@ npm test          # 46 unit tests for domain logic
 npm run lint
 npm run typecheck
 npm run build
-npm run test:e2e  # Playwright suite (starts a dev server on port 3010)
+npm run test:e2e  # Playwright suite (starts a dev server on port 3012)
 ```
 
 ## Services

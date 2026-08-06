@@ -24,7 +24,9 @@ test("exports a backup and gracefully handles unconfigured email", async ({
   await expect(page.getByText("Stays Workbench")).toBeVisible();
 
   await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await expect(page.getByText("Data backup")).toBeVisible();
+  await expect(
+    page.getByText("Data backup", { exact: true }),
+  ).toBeVisible();
 
   const downloadPromise = page.waitForEvent("download");
   await page.getByRole("button", { name: "Export backup" }).click();

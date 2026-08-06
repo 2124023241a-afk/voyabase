@@ -14,13 +14,13 @@ import {
   Wallet,
 } from "lucide-react";
 
+import { AccountControl } from "@/components/account-control";
+import { CommandMenu } from "@/components/command-menu";
 import { Button } from "@/components/ui/button";
 import { formatTimezoneOffset } from "@/lib/format";
 import { messages } from "@/lib/i18n";
-import { cn } from "@/lib/utils";
 import type { Language, Stay, Transaction } from "@/lib/types";
-import { AccountControl } from "@/components/account-control";
-import { CommandMenu } from "@/components/command-menu";
+import { cn } from "@/lib/utils";
 
 interface AppHeaderProps {
   language: Language;
@@ -110,22 +110,22 @@ export function AppHeader({
           </nav>
         </div>
 
-          <div className="flex items-center gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setCommandOpen(true)}
-              title={`${ui.commandHint} (⌘K)`}
-              className="hidden gap-2 sm:inline-flex"
-            >
-              <Search className="size-4" />
-              <span className="text-xs">{ui.commandHint}</span>
-              <kbd className="rounded border border-border bg-muted px-1 text-[10px] text-muted-foreground">
-                ⌘K
-              </kbd>
-            </Button>
-            <AccountControl language={language} />
-            <div className="hidden items-center gap-1.5 rounded-md border border-border bg-muted px-2.5 py-1.5 text-xs text-muted-foreground sm:flex">
+        <div className="flex items-center gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setCommandOpen(true)}
+            title={`${ui.commandHint} (⌘K)`}
+            className="hidden gap-2 sm:inline-flex"
+          >
+            <Search className="size-4" />
+            <span className="text-xs">{ui.commandHint}</span>
+            <kbd className="rounded border border-border bg-muted px-1 text-[10px] text-muted-foreground">
+              ⌘K
+            </kbd>
+          </Button>
+          <AccountControl language={language} />
+          <div className="hidden items-center gap-1.5 rounded-md border border-border bg-muted px-2.5 py-1.5 text-xs text-muted-foreground sm:flex">
             <Clock className="size-3.5" />
             <span className="hidden md:inline">
               {formatTimezoneOffset(displayTimezone)}

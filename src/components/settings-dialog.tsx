@@ -115,7 +115,7 @@ export function SettingsDialog({
       <DialogContent>
         <DialogHeader>
           <DialogTitle>{ui.settings}</DialogTitle>
-          <DialogDescription>{ui.region}</DialogDescription>
+          <DialogDescription>{ui.settingsDescription}</DialogDescription>
         </DialogHeader>
 
         <div className="grid gap-4 sm:grid-cols-2">

@@ -137,6 +137,7 @@ const zh = {
   placeholderCategory: "住宿 / 共享办公 / 餐饮",
   placeholderNote: "选填备注",
   settings: "设置",
+  settingsDescription: "管理地区、语言、币种、时区和数据备份。",
   region: "地区",
   regionGlobal: "全球",
   regionUS: "美国",
@@ -364,6 +365,8 @@ const en: Record<keyof typeof zh, string> = {
   placeholderCategory: "Accommodation / Coworking / Food",
   placeholderNote: "Optional note",
   settings: "Settings",
+  settingsDescription:
+    "Manage region, language, currency, timezone, and data backup.",
   region: "Region",
   regionGlobal: "Global",
   regionUS: "United States",
@@ -593,6 +596,8 @@ const ja: Record<keyof typeof zh, string> = {
   placeholderCategory: "宿泊 / コワーキング / 食事",
   placeholderNote: "任意のメモ",
   settings: "設定",
+  settingsDescription:
+    "地域・言語・通貨・タイムゾーン・データバックアップを管理します。",
   region: "地域",
   regionGlobal: "グローバル",
   regionUS: "アメリカ",
