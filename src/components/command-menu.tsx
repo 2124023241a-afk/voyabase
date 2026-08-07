@@ -80,7 +80,7 @@ export function CommandMenu({
           className="overflow-hidden rounded-md bg-popover text-popover-foreground"
           shouldFilter={false}
         >
-          <div className="flex items-center gap-2 border-b border-border px-3">
+          <div className="flex items-center gap-2 border-b border-border px-3 pr-10">
             <Search className="size-4 shrink-0 text-muted-foreground" />
             <Command.Input
               value={query}
@@ -88,9 +88,6 @@ export function CommandMenu({
               placeholder={ui.commandSearch}
               className="h-12 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
             />
-            <kbd className="hidden rounded-md border border-border bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground sm:inline-block">
-              ESC
-            </kbd>
           </div>
 
           <Command.List className="max-h-80 overflow-y-auto p-1">

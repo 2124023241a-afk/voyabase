@@ -18,6 +18,7 @@ import {
 } from "@/lib/location-guides";
 import { messages } from "@/lib/i18n";
 import type { Language, Stay } from "@/lib/types";
+import { Badge } from "@/components/ui/badge";
 
 const TOPIC_ICONS: Record<LocationTopicId, typeof MapPin> = {
   accommodation: BedDouble,
@@ -32,19 +33,26 @@ const TOPIC_ICONS: Record<LocationTopicId, typeof MapPin> = {
 export function LocationGuidePanel({
   stay,
   language,
+  context = "current",
 }: {
   stay: Stay;
   language: Language;
+  context?: "current" | "next";
 }) {
   const ui = messages(language);
   const guide = getLocationGuide(stay, language);
 
   return (
-    <section className="mt-6 rounded-md border border-border bg-card shadow-card">
+    <section className="mb-6 rounded-md border border-border bg-card shadow-card">
       <div className="border-b border-border px-4 py-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-sm font-semibold">{ui.cityGuide}</h2>
+            <div className="flex items-center gap-2">
+              <h2 className="text-sm font-semibold">{ui.cityGuide}</h2>
+              <Badge variant={context === "next" ? "upcoming" : "active"}>
+                {context === "next" ? ui.nextStay : ui.activeNow}
+              </Badge>
+            </div>
             <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
               <MapPin className="size-3.5" />
               {guide.city}, {guide.country}

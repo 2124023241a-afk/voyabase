@@ -250,6 +250,9 @@ export function StayDashboard() {
     () => (state ? dashboardSummary(state.stays, today) : null),
     [state, today],
   );
+  const guideStay = summary
+    ? (summary.activeStay ?? summary.nextStay)
+    : null;
 
   const activeBudgetSummary = summary?.activeStay
     ? budgetSummaries.get(summary.activeStay.id)
@@ -500,6 +503,14 @@ export function StayDashboard() {
           onNewTransaction={() => openNewTransaction()}
         />
 
+        {guideStay && (
+          <LocationGuidePanel
+            stay={guideStay}
+            language={language}
+            context={summary.activeStay ? "current" : "next"}
+          />
+        )}
+
         <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <StatCard
             icon={<MapPin className="size-4" />}
@@ -537,13 +548,6 @@ export function StayDashboard() {
             tone={alertTone}
           />
         </section>
-
-        {summary.activeStay && (
-          <LocationGuidePanel
-            stay={summary.activeStay}
-            language={language}
-          />
-        )}
 
         <ItineraryTimeline
           stays={state.stays}
