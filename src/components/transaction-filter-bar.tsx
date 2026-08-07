@@ -41,7 +41,7 @@ export function TransactionFilterBar({
     filters.month === DEFAULT_TRANSACTION_FILTERS.month;
 
   return (
-    <div className="rounded-md border border-border bg-card p-3 shadow-sm">
+    <div className="rounded-md border border-border bg-card p-3 shadow-card">
       <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
         <div className="relative">
           <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />

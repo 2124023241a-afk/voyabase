@@ -70,7 +70,9 @@ export default function ItineraryPage() {
       />
       <main className="mx-auto w-full max-w-7xl px-4 py-6">
         <div className="mb-5">
-          <h1 className="text-xl font-semibold">{ui.navItinerary}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">
+            {ui.navItinerary}
+          </h1>
           <p className="mt-1 text-sm text-muted-foreground">
             {ui.today} · {formatDate(today, language)} ·{" "}
             {state.settings.displayTimezone}
@@ -94,7 +96,7 @@ export default function ItineraryPage() {
 
           <aside className="space-y-4">
             {activeStay && (
-              <section className="rounded-md border border-border bg-card p-4 shadow-sm">
+              <section className="rounded-md border border-border bg-card p-4 shadow-card">
                 <p className="text-xs font-medium text-muted-foreground">
                   {ui.activeNow}
                 </p>
@@ -138,7 +140,7 @@ export default function ItineraryPage() {
             )}
 
             {nextStay && (
-              <section className="rounded-md border border-border bg-card p-4 shadow-sm">
+              <section className="rounded-md border border-border bg-card p-4 shadow-card">
                 <p className="text-xs font-medium text-muted-foreground">
                   {ui.nextStay}
                 </p>

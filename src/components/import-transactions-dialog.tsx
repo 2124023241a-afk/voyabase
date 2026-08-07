@@ -177,7 +177,7 @@ export function ImportTransactionsDialog({
                     className="flex items-center justify-between gap-3 px-3 py-2 text-sm"
                   >
                     <div className="min-w-0">
-                      <p className="truncate">{row.description || "—"}</p>
+                      <p className="truncate">{row.description || "-"}</p>
                       <p className="mt-0.5 text-xs text-muted-foreground">
                         {formatDate(row.date, language)} ·{" "}
                         {categoryLabel(language, row.category)}

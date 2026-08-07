@@ -100,7 +100,7 @@ export function RemindersCard({
   }
 
   return (
-    <section className="rounded-md border border-border bg-card p-4 shadow-sm">
+    <section className="rounded-md border border-border bg-card p-4 shadow-card">
       <div className="flex items-center gap-2">
         <CalendarClock className="size-4 text-muted-foreground" />
         <p className="text-xs font-medium text-muted-foreground">

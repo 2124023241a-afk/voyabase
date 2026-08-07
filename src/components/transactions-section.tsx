@@ -43,7 +43,7 @@ export function TransactionsSection({
   );
 
   return (
-    <section className="rounded-md border border-border bg-card shadow-sm">
+    <section className="rounded-md border border-border bg-card shadow-card">
       <div className="flex items-center justify-between border-b border-border px-4 py-3">
         <h2 className="text-sm font-semibold">{ui.transactions}</h2>
         <div className="flex items-center gap-3">
@@ -110,7 +110,7 @@ export function TransactionsSection({
                           ? ui.income
                           : ui.expense}
                       </Badge>
-                      <span className="ml-2">{stay?.city ?? "—"}</span>
+                      <span className="ml-2">{stay?.city ?? "-"}</span>
                     </p>
                     <p className="mt-0.5 truncate text-xs text-muted-foreground">
                       {[
@@ -119,7 +119,7 @@ export function TransactionsSection({
                         transaction.note,
                       ]
                         .filter(Boolean)
-                        .join(" · ") || "—"}{" "}
+                        .join(" · ") || "-"}{" "}
                       ·{" "}
                       {formatDate(transaction.date, language)}
                     </p>

@@ -10,7 +10,7 @@ export function PartnerReferrals({ language }: { language: Language }) {
   const ui = messages(language);
 
   return (
-    <section className="rounded-md border border-border bg-card p-4 shadow-sm">
+    <section className="rounded-md border border-border bg-card p-4 shadow-card">
       <div className="flex items-center justify-between gap-2">
         <p className="text-xs font-medium text-muted-foreground">
           {ui.partnerProgram}

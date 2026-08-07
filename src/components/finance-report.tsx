@@ -15,6 +15,7 @@ import {
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
 import {
   Dialog,
   DialogContent,
@@ -129,7 +130,7 @@ export function FinanceReport({
   const maxCategory = report.byCategory[0]?.amount ?? 1;
 
   return (
-    <section className="rounded-md border border-border bg-card shadow-sm">
+    <section className="rounded-md border border-border bg-card shadow-card">
       <div className="flex items-center justify-between border-b border-border px-4 py-3">
         <h2 className="text-sm font-semibold">{ui.financeReport}</h2>
         <Badge variant={plan === "pro" ? "active" : "secondary"}>
@@ -187,15 +188,15 @@ export function FinanceReport({
               {formatMoney(report.expense, defaultCurrency, language)}
             </p>
           </div>
-          <div className="rounded-md border border-sky-200 bg-sky-50/60 p-3">
-            <div className="flex items-center gap-1.5 text-xs font-medium text-sky-800">
+          <div className="rounded-md border border-teal-200 bg-teal-50/60 p-3">
+            <div className="flex items-center gap-1.5 text-xs font-medium text-teal-800">
               <Wallet className="size-3.5" />
               {ui.net}
             </div>
             <p
               className={cn(
                 "mt-1.5 text-sm font-semibold tabular-nums",
-                report.net >= 0 ? "text-sky-900" : "text-destructive",
+                report.net >= 0 ? "text-teal-900" : "text-destructive",
               )}
             >
               {formatMoney(report.net, defaultCurrency, language)}
@@ -219,50 +220,36 @@ export function FinanceReport({
                       {formatMoney(item.amount, defaultCurrency, language)}
                     </span>
                   </div>
-                  <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-muted">
-                    <div
-                      className={cn(
-                        "h-full rounded-full",
-                        item.category.toLowerCase().includes("accommodation") ||
-                          item.category.includes("住宿") ||
-                          item.category.includes("宿泊")
-                          ? "bg-sky-500"
-                          : "bg-amber-500",
-                      )}
-                      style={{
-                        width: `${Math.max(2, (item.amount / maxCategory) * 100)}%`,
-                      }}
-                    />
-                  </div>
+                  <Progress
+                    value={Math.max(2, (item.amount / maxCategory) * 100)}
+                    tone="accent"
+                    className="mt-1 h-1.5"
+                  />
                 </div>
               ))}
             </div>
           </div>
         )}
 
-        <Button
-          variant={plan === "pro" ? "default" : "outline"}
-          size="sm"
-          className="mt-4"
-          onClick={handleExport}
-        >
-          {plan === "pro" ? (
-            <FileDown className="size-4" />
-          ) : (
-            <Lock className="size-4" />
-          )}
-          {plan === "pro" ? ui.csvExport : ui.upgradePro}
-        </Button>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Button
+            variant={plan === "pro" ? "default" : "outline"}
+            size="sm"
+            onClick={handleExport}
+          >
+            {plan === "pro" ? (
+              <FileDown className="size-4" />
+            ) : (
+              <Lock className="size-4" />
+            )}
+            {plan === "pro" ? ui.csvExport : ui.upgradePro}
+          </Button>
 
-        <Button
-          variant="outline"
-          size="sm"
-          className="mt-4"
-          onClick={handlePdf}
-        >
-          <FileText className="size-4" />
-          {ui.pdfReport}
-        </Button>
+          <Button variant="outline" size="sm" onClick={handlePdf}>
+            <FileText className="size-4" />
+            {ui.pdfReport}
+          </Button>
+        </div>
       </div>
 
       <Dialog open={upgradeOpen} onOpenChange={setUpgradeOpen}>

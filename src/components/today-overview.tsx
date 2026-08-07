@@ -82,7 +82,7 @@ export function TodayOverview({
       </div>
 
       <div className="mt-4 grid gap-4 md:grid-cols-3">
-        <div className="rounded-md border border-border bg-card p-4 shadow-sm">
+        <div className="rounded-md border border-border bg-card p-4 shadow-card">
           <p className="text-xs font-medium text-muted-foreground">
             {ui.activeNow}
           </p>
@@ -123,7 +123,7 @@ export function TodayOverview({
           )}
         </div>
 
-        <div className="rounded-md border border-border bg-card p-4 shadow-sm">
+        <div className="rounded-md border border-border bg-card p-4 shadow-card">
           <div className="flex items-center gap-2">
             {compliance.level === "good" ? (
               <ShieldCheck className="size-4 text-emerald-600" />
@@ -157,7 +157,7 @@ export function TodayOverview({
           </p>
         </div>
 
-        <div className="rounded-md border border-border bg-card p-4 shadow-sm">
+        <div className="rounded-md border border-border bg-card p-4 shadow-card">
           <p className="text-xs font-medium text-muted-foreground">
             {ui.quickActions}
           </p>

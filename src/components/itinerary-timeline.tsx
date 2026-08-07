@@ -57,7 +57,7 @@ export function ItineraryTimeline({
   );
 
   return (
-    <section className="mt-6 rounded-md border border-border bg-card shadow-sm">
+    <section className="mt-6 rounded-md border border-border bg-card shadow-card">
       <div className="border-b border-border px-4 py-3">
         <h2 className="text-sm font-semibold">{ui.itinerary}</h2>
         <p className="mt-0.5 text-xs text-muted-foreground">

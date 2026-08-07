@@ -107,7 +107,9 @@ export function FinanceView({ initialQuery }: { initialQuery: string }) {
       />
       <main className="mx-auto w-full max-w-7xl px-4 py-6">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-          <h1 className="text-xl font-semibold">{ui.navFinance}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">
+            {ui.navFinance}
+          </h1>
           <div>
             <p className="mt-1 text-sm text-muted-foreground">
               {ui.today} · {formatDate(today, language)} ·{" "}
@@ -163,7 +165,7 @@ export function FinanceView({ initialQuery }: { initialQuery: string }) {
           </div>
 
           <aside className="space-y-4">
-            <section className="rounded-md border border-border bg-card p-4 shadow-sm">
+            <section className="rounded-md border border-border bg-card p-4 shadow-card">
               <p className="text-xs font-medium text-muted-foreground">
                 {currentMonth}
               </p>
@@ -201,7 +203,7 @@ export function FinanceView({ initialQuery }: { initialQuery: string }) {
               </dl>
             </section>
 
-            <section className="rounded-md border border-border bg-card p-4 shadow-sm">
+            <section className="rounded-md border border-border bg-card p-4 shadow-card">
               <div className="flex items-center justify-between gap-2">
                 <p className="text-xs font-medium text-muted-foreground">
                   {ui.planPro}

@@ -31,7 +31,7 @@ export function ComplianceScoreCard({
     };
 
   return (
-    <section className="rounded-md border border-border bg-card p-4 shadow-sm">
+    <section className="rounded-md border border-border bg-card p-4 shadow-card">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           {result.level === "good" ? (

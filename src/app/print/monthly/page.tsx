@@ -143,9 +143,9 @@ export default function MonthlyPrintPage() {
                       <td className="py-2 pr-3">
                         {transaction.category
                           ? categoryLabel(language, transaction.category)
-                          : "—"}
+                          : "-"}
                       </td>
-                      <td className="py-2 pr-3">{stay?.city ?? "—"}</td>
+                      <td className="py-2 pr-3">{stay?.city ?? "-"}</td>
                       <td className="py-2 text-right">
                         {formatMoney(
                           transaction.amount,

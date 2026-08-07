@@ -70,11 +70,11 @@ export function AppHeader({
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-card/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/90 shadow-[0_1px_0_rgb(25_25_24/0.02)] backdrop-blur supports-[backdrop-filter]:bg-background/80">
       <div className="mx-auto flex h-14 w-full max-w-7xl items-center justify-between gap-3 px-4">
         <div className="flex min-w-0 items-center gap-2.5">
           <Link href="/" className="flex min-w-0 items-center gap-2.5">
-            <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-foreground text-background shadow-sm">
+            <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-foreground text-background shadow-card">
               <Compass className="size-4" />
             </div>
             <div className="min-w-0">
@@ -96,10 +96,11 @@ export function AppHeader({
                 <Link
                   key={link.href}
                   href={link.href}
+                  aria-current={active ? "page" : undefined}
                   className={cn(
                     "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
                     active &&
-                      "bg-accent text-accent-foreground shadow-sm",
+                      "bg-accent text-accent-foreground",
                   )}
                 >
                   <link.icon className="size-3.5" />

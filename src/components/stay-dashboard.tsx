@@ -7,9 +7,7 @@ import {
   MapPin,
   Pencil,
   Plus,
-  ReceiptText,
   Trash2,
-  Wallet,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
@@ -26,6 +24,7 @@ import { SettingsDialog } from "@/components/settings-dialog";
 import { RemindersCard } from "@/components/reminders-card";
 import { ComplianceScoreCard } from "@/components/compliance-score-card";
 import { TodayOverview } from "@/components/today-overview";
+import { TransactionsSection } from "@/components/transactions-section";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -80,7 +79,7 @@ function StatCard({
   } as const;
 
   return (
-    <div className="flex items-start gap-3 rounded-md border border-border bg-card p-4 shadow-sm transition-shadow hover:shadow-md">
+    <div className="flex items-start gap-3 rounded-md border border-border bg-card p-4 shadow-card transition-colors hover:border-border/80">
       <div
         className={cn(
           "flex size-9 shrink-0 items-center justify-center rounded-md border",
@@ -245,13 +244,6 @@ export function StayDashboard() {
     );
   }, [state, usdRates]);
 
-  const sortedTransactions = useMemo(() => {
-    if (!state) return [] as Transaction[];
-    return [...state.transactions].sort((a, b) =>
-      b.date.localeCompare(a.date),
-    );
-  }, [state]);
-
   const summary = useMemo(
     () => (state ? dashboardSummary(state.stays, today) : null),
     [state, today],
@@ -398,7 +390,7 @@ export function StayDashboard() {
       <main className="mx-auto w-full max-w-7xl px-4 py-6">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h1 className="text-xl font-semibold text-foreground">
+            <h1 className="text-2xl font-semibold tracking-tight text-foreground">
               {ui.workbench}
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
@@ -409,7 +401,7 @@ export function StayDashboard() {
         </div>
 
         {!onboardingDismissed && (
-          <section className="mb-6 rounded-md border border-border bg-card p-4 shadow-sm">
+          <section className="mb-6 rounded-md border border-border bg-card p-4 shadow-card">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="text-sm font-semibold">{ui.getStarted}</h2>
@@ -510,7 +502,7 @@ export function StayDashboard() {
             value={
               summary.activeStay
                 ? `${summary.activeStay.city}, ${summary.activeStay.country}`
-                : "—"
+                : "-"
             }
             hint={
               summary.activeStay
@@ -529,7 +521,7 @@ export function StayDashboard() {
             icon={<CalendarDays className="size-4" />}
             label={ui.next30Days}
             value={`${summary.next30Count}`}
-            hint={summary.nextStay ? summary.nextStay.city : "—"}
+            hint={summary.nextStay ? summary.nextStay.city : "-"}
             tone="warning"
           />
           <StatCard
@@ -554,7 +546,7 @@ export function StayDashboard() {
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
           <div className="min-w-0 space-y-6">
-            <section className="rounded-md border border-border bg-card shadow-sm transition-shadow hover:shadow-md">
+            <section className="rounded-md border border-border bg-card shadow-card">
             <div className="flex items-center justify-between border-b border-border px-4 py-3">
               <h2 className="text-sm font-semibold">{ui.allStays}</h2>
               <span className="text-xs text-muted-foreground">
@@ -703,124 +695,15 @@ export function StayDashboard() {
             )}
           </section>
 
-            <section className="rounded-md border border-border bg-card shadow-sm transition-shadow hover:shadow-md">
-              <div className="flex items-center justify-between border-b border-border px-4 py-3">
-                <h2 className="text-sm font-semibold">{ui.transactions}</h2>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => openNewTransaction()}
-                >
-                  <Plus className="size-4" />
-                  {ui.newTransaction}
-                </Button>
-              </div>
-
-              {sortedTransactions.length === 0 ? (
-                <div className="flex flex-col items-center gap-2 px-6 py-10 text-center">
-                  <ReceiptText className="size-7 text-muted-foreground" />
-                  <p className="text-sm text-muted-foreground">
-                    {ui.noTransactions}
-                  </p>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => openNewTransaction()}
-                  >
-                    <Plus className="size-4" />
-                    {ui.newTransaction}
-                  </Button>
-                </div>
-              ) : (
-                <ul className="divide-y divide-border">
-                  {sortedTransactions.map((transaction) => {
-                    const stay = stayById.get(transaction.stayId);
-                    return (
-                      <li
-                        key={transaction.id}
-                        className="flex items-center justify-between gap-3 px-4 py-3"
-                      >
-                        <div className="flex min-w-0 items-center gap-3">
-                          <div
-                            className={cn(
-                              "flex size-8 shrink-0 items-center justify-center rounded-md border",
-                              transaction.type === "income"
-                                ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                                : "border-neutral-200 bg-muted text-muted-foreground",
-                            )}
-                          >
-                            {transaction.type === "income" ? (
-                              <Wallet className="size-4" />
-                            ) : (
-                              <ReceiptText className="size-4" />
-                            )}
-                          </div>
-                          <div className="min-w-0">
-                            <p className="truncate text-sm font-medium">
-                              <Badge
-                                variant={
-                                  transaction.type === "income"
-                                    ? "active"
-                                    : "ended"
-                                }
-                              >
-                                {transaction.type === "income"
-                                  ? ui.income
-                                  : ui.expense}
-                              </Badge>
-                              <span className="ml-2">
-                                {stay?.city ?? "—"}
-                              </span>
-                            </p>
-                            <p className="mt-0.5 truncate text-xs text-muted-foreground">
-                              {transaction.category ||
-                                transaction.note ||
-                                "—"}{" "}
-                              · {formatDate(transaction.date, language)}
-                            </p>
-                          </div>
-                        </div>
-                        <div className="flex shrink-0 items-center gap-2">
-                          <p
-                            className={cn(
-                              "text-sm font-semibold tabular-nums",
-                              transaction.type === "income"
-                                ? "text-emerald-700"
-                                : "text-foreground",
-                            )}
-                          >
-                            {transaction.type === "income" ? "+" : "−"}{" "}
-                            {formatMoney(
-                              transaction.amount,
-                              transaction.currency,
-                              language,
-                            )}
-                          </p>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            onClick={() => openEditTransaction(transaction)}
-                            title={ui.edit}
-                            aria-label={ui.edit}
-                          >
-                            <Pencil className="size-4" />
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            onClick={() => handleDeleteTransaction(transaction)}
-                            title={ui.deleteTransaction}
-                            aria-label={ui.deleteTransaction}
-                          >
-                            <Trash2 className="size-4" />
-                          </Button>
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
-            </section>
+            <TransactionsSection
+              transactions={state.transactions}
+              stays={state.stays}
+              language={language}
+              onAdd={() => openNewTransaction()}
+              onDelete={handleDeleteTransaction}
+              onEdit={openEditTransaction}
+              resultCount={state.transactions.length}
+            />
 
             {usdRates && (
               <FinanceReport
@@ -855,7 +738,7 @@ export function StayDashboard() {
             />
 
             {summary.activeStay && activeBudgetSummary && (
-              <section className="rounded-md border border-border bg-card p-4 shadow-sm">
+              <section className="rounded-md border border-border bg-card p-4 shadow-card">
                 <p className="text-xs font-medium text-muted-foreground">
                   {ui.financeOverview}
                 </p>
@@ -928,7 +811,7 @@ export function StayDashboard() {
 
             <section
               id="alerts"
-              className="rounded-md border border-border bg-card shadow-sm transition-shadow hover:shadow-md"
+              className="rounded-md border border-border bg-card shadow-card"
             >
               <div className="border-b border-border px-4 py-3">
                 <h2 className="text-sm font-semibold">{ui.alerts}</h2>
@@ -981,7 +864,7 @@ export function StayDashboard() {
             </section>
 
             {summary.nextStay && (
-              <section className="rounded-md border border-border bg-card p-4 shadow-sm">
+              <section className="rounded-md border border-border bg-card p-4 shadow-card">
                 <p className="text-xs font-medium text-muted-foreground">
                   {ui.nextStay}
                 </p>

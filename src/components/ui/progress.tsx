@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 interface ProgressProps {
   value: number;
-  tone?: "auto" | "positive" | "warning" | "critical";
+  tone?: "auto" | "positive" | "warning" | "critical" | "accent";
   className?: string;
 }
 
@@ -21,9 +21,11 @@ export function Progress({
           : "bg-emerald-600"
       : tone === "positive"
         ? "bg-emerald-600"
-        : tone === "warning"
+      : tone === "warning"
           ? "bg-amber-500"
-          : "bg-red-500";
+          : tone === "critical"
+            ? "bg-red-500"
+            : "bg-teal-600";
 
   return (
     <div
