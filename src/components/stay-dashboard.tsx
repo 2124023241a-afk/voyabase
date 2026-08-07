@@ -15,6 +15,7 @@ import { StayFormDialog } from "@/components/stay-form-dialog";
 import { TransactionFormDialog } from "@/components/transaction-form-dialog";
 import { FinanceReport } from "@/components/finance-report";
 import { ItineraryTimeline } from "@/components/itinerary-timeline";
+import { LocationGuidePanel } from "@/components/location-guide-panel";
 import { AppHeader } from "@/components/app-header";
 import { ComplianceFooter } from "@/components/compliance-footer";
 import { MobileNav } from "@/components/mobile-nav";
@@ -536,6 +537,13 @@ export function StayDashboard() {
             tone={alertTone}
           />
         </section>
+
+        {summary.activeStay && (
+          <LocationGuidePanel
+            stay={summary.activeStay}
+            language={language}
+          />
+        )}
 
         <ItineraryTimeline
           stays={state.stays}

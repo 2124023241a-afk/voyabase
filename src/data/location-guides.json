@@ -1,0 +1,447 @@
+{
+  "version": 1,
+  "updatedAt": "2026-08-07",
+  "disclaimer": "Location guides are informational and change frequently. Verify prices, visa rules and health requirements with official sources.",
+  "cities": [
+    {
+      "city": "Chiang Mai",
+      "country": "Thailand",
+      "countryCode": "TH",
+      "summary": {
+        "en": "Chiang Mai has one of the most mature digital nomad communities in Asia, with low living costs and a relaxed pace.",
+        "zh": "清迈是亚洲最成熟的数字游民社区之一，生活成本低，节奏轻松。",
+        "ja": "チェンマイはアジアでも有数のデジタルノマドコミュニティがあり、生活費が安く、ゆったりしたペースです。"
+      },
+      "topics": {
+        "accommodation": {
+          "en": [
+            "Nimman is the easiest base for cafes and coworking; Old City is quieter and cheaper.",
+            "Monthly condos often cost 8,000-15,000 THB including utilities; negotiate for stays over 30 days."
+          ],
+          "zh": [
+            "尼曼区咖啡馆和共享办公最密集，古城更安静也更便宜。",
+            "月租公寓通常 8000-15000 泰铢且含水电，长住 30 天以上可以议价。"
+          ],
+          "ja": [
+            "ニマンはカフェとコワーキングに便利、旧市街は静かで安めです。",
+            "月極コンドは光熱費込みで8,000〜15,000バーツが相場。30日以上で交渉しましょう。"
+          ]
+        },
+        "coworking": {
+          "en": [
+            "Punspace and CAMP at Maya are popular; both sell day and monthly passes.",
+            "Coffee shops fill up by noon, so arrive early if you work from cafes."
+          ],
+          "zh": [
+            "Punspace 和 Maya 商场里的 CAMP 很受欢迎，都有日卡和月卡。",
+            "咖啡馆中午后会坐满，想工作的话尽量早到。"
+          ],
+          "ja": [
+            "PunspaceとMAYAのCAMPが人気で、日額・月額パスがあります。",
+            "カフェは昼過ぎに混むので、早めに席を取りましょう。"
+          ]
+        },
+        "connectivity": {
+          "en": [
+            "AIS and True 5G SIM plans start around 300-400 THB per month.",
+            "Most monthly condos include fiber internet; confirm the speed before signing."
+          ],
+          "zh": [
+            "AIS 和 True 的 5G 套餐每月约 300-400 泰铢起。",
+            "多数月租公寓包含光纤宽带，签约前确认网速。"
+          ],
+          "ja": [
+            "AIS・Trueの5G SIMは月300〜400バーツから。",
+            "月極物件の多くは光回線込み。速度は契約前に確認しましょう。"
+          ]
+        },
+        "transport": {
+          "en": [
+            "Grab and Bolt cover most trips; red songthaews cost around 20-40 THB.",
+            "Renting a scooter is about 2,000-3,000 THB per month; wear a helmet."
+          ],
+          "zh": [
+            "Grab 和 Bolt 可以覆盖大部分行程，红色双条车约 20-40 泰铢。",
+            "摩托车月租约 2000-3000 泰铢，务必戴头盔。"
+          ],
+          "ja": [
+            "Grab・Boltが便利、赤いソンテウは20〜40バーツ程度。",
+            "スクーターは月2,000〜3,000バーツ。ヘルメット必須です。"
+          ]
+        },
+        "food": {
+          "en": [
+            "Street food is 40-80 THB per plate; night markets are the best place to sample local dishes.",
+            "Large supermarkets and local markets keep monthly food costs around 6,000-9,000 THB."
+          ],
+          "zh": [
+            "街头美食一份约 40-80 泰铢，夜市最适合尝试当地菜。",
+            "大型超市加本地市场，每月伙食费约 6000-9000 泰铢。"
+          ],
+          "ja": [
+            "屋台は1皿40〜80バーツ、ナイトマーケットがおすすめ。",
+            "スーパーと地元市場なら月6,000〜9,000バーツで食費が収まります。"
+          ]
+        },
+        "healthSafety": {
+          "en": [
+            "Chiang Mai Ram and Bangkok Hospital have international clinics; travel insurance is still essential.",
+            "Air quality drops during the February-April burning season; keep an N95 mask handy."
+          ],
+          "zh": [
+            "清迈兰医院和曼谷医院有国际门诊，但旅行保险仍然必要。",
+            "2-4 月烧山季空气质量下降，建议随身带 N95 口罩。"
+          ],
+          "ja": [
+            "チェンマイ・ラムやバンコク病院に国際外来あり。旅行保険は必須。",
+            "2〜4月の焼却シーズンは大気汚染に注意。N95マスクを常備しましょう。"
+          ]
+        },
+        "moneyTips": {
+          "en": [
+            "Use Wise or a multi-currency card for transfers; exchange cash at local money changers, not the airport.",
+            "Markets and small shops still prefer cash; keep small notes for daily spending."
+          ],
+          "zh": [
+            "转账用 Wise 或多币种卡，现金兑换去市区兑换点，别在机场换。",
+            "市场和街边小店仍偏好现金，日常备些小额纸币。"
+          ],
+          "ja": [
+            "送金はWiseやマルチカレンシーカード、両替は市内の両替所で。",
+            "市場や小規模店は現金中心。小額紙幣を用意しておきましょう。"
+          ]
+        }
+      }
+    },
+    {
+      "city": "Lisbon",
+      "country": "Portugal",
+      "countryCode": "PT",
+      "summary": {
+        "en": "Lisbon mixes warm weather, a strong remote-work community and good public transport for medium stays.",
+        "zh": "里斯本气候温和、远程工作者社区成熟、公共交通方便，适合中短期旅居。",
+        "ja": "リスボンは温暖な気候、充実したリモートワーク環境、公共交通が整った中長期滞在向きの街です。"
+      },
+      "topics": {
+        "accommodation": {
+          "en": [
+            "Principe Real and Estrela are quieter; Bairro Alto is lively but noisy at night.",
+            "Monthly rentals run 900-1,400 EUR; book at least 4-6 weeks ahead for longer stays."
+          ],
+          "zh": [
+            "王子区和埃斯特雷拉更安静，上城区热闹但晚上吵。",
+            "月租约 900-1400 欧元，长住建议提前 4-6 周预订。"
+          ],
+          "ja": [
+            "プリンシペ・レアルやエストレラは静か、バイロ・アルトは夜が賑やか。",
+            "月額家賃は900〜1,400ユーロ。長期滞在は4〜6週間前に予約を。"
+          ]
+        },
+        "coworking": {
+          "en": [
+            "Second Home, Village Underground and Heden all sell day passes and monthly memberships.",
+            "Laptop-friendly cafes fill quickly; coworking spaces are more reliable for video calls."
+          ],
+          "zh": [
+            "Second Home、Village Underground、Heden 都有日卡和月卡。",
+            "适合办公的咖啡馆很快满座，视频会议建议去共享办公。"
+          ],
+          "ja": [
+            "Second Home・Village Underground・Hedenに日額・月額会員あり。",
+            "作業OKなカフェはすぐ混雑。Web会議はコワーキングが安心です。"
+          ]
+        },
+        "connectivity": {
+          "en": [
+            "Vodafone, NOS and MEO offer prepaid eSIM plans; fiber internet is common in monthly rentals.",
+            "Public Wi-Fi exists in many squares, but a local SIM is more reliable for daily work."
+          ],
+          "zh": [
+            "Vodafone、NOS、MEO 都有预付费 eSIM，月租公寓普遍有光纤。",
+            "公共广场有 Wi-Fi，但日常办公还是本地 SIM 更稳定。"
+          ],
+          "ja": [
+            "Vodafone・NOS・MEOにプリペイドeSIMあり。月極物件は光回線が一般的。",
+            "広場に公衆Wi-Fiがありますが、仕事用には現地SIMが安定します。"
+          ]
+        },
+        "transport": {
+          "en": [
+            "The Navegante card covers metro, trains and buses for a low monthly fee.",
+            "The city is hilly; trams and walking are scenic, but Uber and Bolt are cheap for luggage days."
+          ],
+          "zh": [
+            "Navegante 交通卡可以乘坐地铁、火车和公交，月费很低。",
+            "里斯本多坡，电车和步行很有味道，行李多时用 Uber/Bolt。"
+          ],
+          "ja": [
+            "Naveganteカードで地下鉄・電車・バスに月額で乗り放題。",
+            "坂の街なのでトラムと徒歩が便利、荷物が多い日はUber/Boltを。"
+          ]
+        },
+        "food": {
+          "en": [
+            "Try pastel de nata, grilled sardines and the Time Out Market food hall.",
+            "Pingo Doce and Lidl keep groceries affordable; local mercados are best for produce."
+          ],
+          "zh": [
+            "一定要试葡式蛋挞、烤沙丁鱼和 Time Out Market 美食市集。",
+            "Pingo Doce 和 Lidl 买菜很便宜，本地市场的新鲜蔬果最好。"
+          ],
+          "ja": [
+            "パステル・デ・ナタ、焼きイワシ、タイムアウトマーケットを。",
+            "Pingo DoceやLidlで食費を抑え、青果は地元市場がおすすめ。"
+          ]
+        },
+        "healthSafety": {
+          "en": [
+            "Public healthcare requires a NIF and residency registration; private insurance covers the first weeks.",
+            "Tourist-heavy areas see pickpocketing; keep phones and wallets out of back pockets."
+          ],
+          "zh": [
+            "公立医疗需要税号 NIF 和居住登记，初到几周建议先买商业保险。",
+            "游客密集区有扒手，手机钱包不要放后裤袋。"
+          ],
+          "ja": [
+            "公的医療にはNIFと居住登録が必要。到着直後は民間保険が安心。",
+            "観光地ではスリに注意。スマホと財布は後ろポケット禁止です。"
+          ]
+        },
+        "moneyTips": {
+          "en": [
+            "MB Way is widely used for transfers and payments; many smaller shops still prefer cash.",
+            "Wise or Revolut works well with the euro; keep 20-50 EUR cash for markets and tips."
+          ],
+          "zh": [
+            "MB Way 在转账和支付中很常用，小店仍偏好现金。",
+            "Wise 或 Revolut 很适合欧元账户，随身留 20-50 欧元现金。"
+          ],
+          "ja": [
+            "送金・支払いはMB Wayが一般的。小規模店は現金中心。",
+            "WiseやRevolutでユーロ管理、市場用に20〜50ユーロ現金を。"
+          ]
+        }
+      }
+    },
+    {
+      "city": "Tokyo",
+      "country": "Japan",
+      "countryCode": "JP",
+      "summary": {
+        "en": "Tokyo has exceptional infrastructure and safety, best for shorter stays because accommodation is expensive.",
+        "zh": "东京基础设施和安全度极高，适合短期旅居体验，但住宿较贵。",
+        "ja": "東京はインフラと安全性が抜群。宿泊費が高いため短期滞在に向いています。"
+      },
+      "topics": {
+        "accommodation": {
+          "en": [
+            "Shinjuku and Shibuya are convenient; share houses and monthly guesthouses cost 80,000-120,000 JPY.",
+            "Platforms like Oakhouse and Sharehouse.Asia cover monthly stays without Japanese credit checks."
+          ],
+          "zh": [
+            "新宿和涩谷最方便，合租公寓和月租民宿约 8-12 万日元。",
+            "Oakhouse、Sharehouse.Asia 可以月租且不需要日本信用审查。"
+          ],
+          "ja": [
+            "新宿・渋谷が便利。シェアハウスや月極ゲストハウスは8〜12万円。",
+            "OakhouseやSharehouse.Asiaは在留審査なしで月単位で借りられます。"
+          ]
+        },
+        "coworking": {
+          "en": [
+            "WeWork, Regus and local share offices sell day passes; many require advance registration.",
+            "Cafe laptop rules vary; check signs before opening a laptop."
+          ],
+          "zh": [
+            "WeWork、Regus 和本地共享办公有日卡，多数需要提前注册。",
+            "咖啡馆对笔记本的规定不一，先看店内告示。"
+          ],
+          "ja": [
+            "WeWork・Regus・地元シェアオフィスに日額パスあり。事前登録が必要な場合も。",
+            "カフェのPC利用ルールは店により異なります。表示を確認しましょう。"
+          ]
+        },
+        "connectivity": {
+          "en": [
+            "Buy a Japan SIM or eSIM at the airport; Ubigi and Airalo work immediately.",
+            "Free Wi-Fi is available in stations, but a local data plan is much more reliable."
+          ],
+          "zh": [
+            "机场买日本 SIM 或 eSIM，Ubigi、Airalo 可以即开即用。",
+            "车站有免费 Wi-Fi，但本地流量套餐稳定得多。"
+          ],
+          "ja": [
+            "空港でSIM・eSIMを。UbigiやAiraloなら到着後すぐ使えます。",
+            "駅に無料Wi-Fiはありますが、現地データプランが安定。"
+          ]
+        },
+        "transport": {
+          "en": [
+            "Suica or Pasmo covers JR, metro and buses; add it to Apple Wallet or get a physical card.",
+            "Taxis are expensive; last train times matter for late-night plans."
+          ],
+          "zh": [
+            "Suica 或 Pasmo 可坐 JR、地铁和公交，可以加入 Apple Wallet。",
+            "出租车很贵，夜归要留意末班车时间。"
+          ],
+          "ja": [
+            "Suica・PasmoでJR、地下鉄、バスが利用可能。Apple Walletにも追加できます。",
+            "タクシーは高額。深夜移動は終電時間を確認してください。"
+          ]
+        },
+        "food": {
+          "en": [
+            "Konbini meals, ramen and supermarket bento keep costs low without sacrificing quality.",
+            "Lunch sets at office districts are cheaper than dinner menus at the same restaurants."
+          ],
+          "zh": [
+            "便利店、拉面和超市便当又便宜又好吃。",
+            "办公区午市套餐通常比同店晚餐更便宜。"
+          ],
+          "ja": [
+            "コンビニ、ラーメン、スーパーの弁当は安くておいしい。",
+            "オフィス街のランチ定食は夜より安いことが多いです。"
+          ]
+        },
+        "healthSafety": {
+          "en": [
+            "Tokyo is very safe, but medical costs without insurance can be high; keep travel insurance active.",
+            "Download earthquake and NHK World apps for alerts in English, Chinese or Japanese."
+          ],
+          "zh": [
+            "东京非常安全，但没有保险的医疗费很高，旅行保险要保持有效。",
+            "建议下载地震预警和 NHK World 应用，支持中英日文。"
+          ],
+          "ja": [
+            "東京は非常に安全ですが、無保険の医療費は高額。旅行保険を維持しましょう。",
+            "地震速報アプリとNHK Worldを入れておくと安心です。"
+          ]
+        },
+        "moneyTips": {
+          "en": [
+            "PayPay, IC cards and credit cards cover most payments; keep some coins for small shops.",
+            "Use 7-Eleven ATMs for cash; avoid airport exchange counters."
+          ],
+          "zh": [
+            "PayPay、IC 卡和信用卡覆盖大部分场景，小店仍需要硬币。",
+            "取现用 7-Eleven 的 ATM，别在机场换汇。"
+          ],
+          "ja": [
+            "PayPay・ICカード・クレジットカードが主流。小銭も少し用意。",
+            "現金はセブンイレブンのATMで。空港両替は避けましょう。"
+          ]
+        }
+      }
+    },
+    {
+      "city": "",
+      "country": "Global",
+      "countryCode": "GLOBAL",
+      "summary": {
+        "en": "General remote-work tips that apply to most long-stay destinations.",
+        "zh": "适用于大多数旅居城市的通用远程工作建议。",
+        "ja": "多くの旅先で使える一般的なリモートワークのヒントです。"
+      },
+      "topics": {
+        "accommodation": {
+          "en": [
+            "Search monthly rental platforms before booking hotels; monthly rates are usually 20-40% cheaper.",
+            "Check internet speed, laundry and air conditioning before signing."
+          ],
+          "zh": [
+            "长住先查月租平台，月租通常比酒店便宜 20-40%。",
+            "签约前确认网速、洗衣和空调。"
+          ],
+          "ja": [
+            "長期滞在は月極プラットフォームを。ホテルより2〜4割安くなります。",
+            "契約前に通信速度、洗濯、空調を確認しましょう。"
+          ]
+        },
+        "coworking": {
+          "en": [
+            "Try day passes first, then buy a monthly membership once you know the vibe.",
+            "Check whether the space is quiet, has video-call booths and reliable power outlets."
+          ],
+          "zh": [
+            "先买日卡体验，确定合适再买月卡。",
+            "确认是否安静、有视频会议间和稳定的电源。"
+          ],
+          "ja": [
+            "最初は日額パスで試し、合えば月額に切り替えましょう。",
+            "静かさ、Web会議ブース、電源の有無を確認してください。"
+          ]
+        },
+        "connectivity": {
+          "en": [
+            "Buy a local eSIM as soon as you arrive; airport plans are convenient but rarely the cheapest.",
+            "Test video-call quality at your apartment before booking long-term."
+          ],
+          "zh": [
+            "抵达后尽快购买本地 eSIM，机场套餐方便但不一定便宜。",
+            "长租前先测试公寓的视频通话质量。"
+          ],
+          "ja": [
+            "到着後すぐ現地eSIMを。空港プランは便利ですが割高な場合も。",
+            "長期契約前にアパートでWeb会議の品質をテストしましょう。"
+          ]
+        },
+        "transport": {
+          "en": [
+            "Use transit apps for route planning and buy multi-day passes when available.",
+            "Ride-sharing apps are cheaper than taxis for airport runs in most cities."
+          ],
+          "zh": [
+            "用公共交通 App 规划路线，有周卡/月卡就买。",
+            "去机场多数城市用网约车比出租车便宜。"
+          ],
+          "ja": [
+            "交通アプリで経路検索し、周パス・月パスがあれば活用。",
+            "空港移動は多くの都市でタクシーより配車アプリが安いです。"
+          ]
+        },
+        "food": {
+          "en": [
+            "Local markets and supermarkets beat tourist restaurants on both price and quality.",
+            "Learn the names of two or three local dishes to order confidently."
+          ],
+          "zh": [
+            "本地市场和超市比游客餐厅更便宜也更好吃。",
+            "学会两三个当地菜名，点餐会更从容。"
+          ],
+          "ja": [
+            "地元市場やスーパーは観光客向けレストランより安くて質が高い。",
+            "現地料理を2〜3品覚えると注文が楽になります。"
+          ]
+        },
+        "healthSafety": {
+          "en": [
+            "Keep travel insurance active for the whole trip; hospital bills abroad add up fast.",
+            "Save local emergency numbers and your embassy contact in your phone."
+          ],
+          "zh": [
+            "全程保持旅行保险有效，海外医疗账单增长很快。",
+            "把当地紧急电话和大使馆联系方式存进手机。"
+          ],
+          "ja": [
+            "旅行保険は滞在中ずっと有効に。海外の医療費は高額です。",
+            "現地の緊急電話と大使館の連絡先をスマホに保存しましょう。"
+          ]
+        },
+        "moneyTips": {
+          "en": [
+            "Use a multi-currency card and withdraw from bank ATMs instead of airport exchange.",
+            "Set a weekly budget in your home currency and review it before spending."
+          ],
+          "zh": [
+            "使用多币种卡，取现去银行 ATM，别在机场换汇。",
+            "按本币设定每周预算，花钱前先看一眼。"
+          ],
+          "ja": [
+            "マルチカレンシーカードを使い、現金は銀行ATMで。空港両替は避けましょう。",
+            "自国通貨で週間予算を決め、支出前に確認を。"
+          ]
+        }
+      }
+    }
+  ]
+}

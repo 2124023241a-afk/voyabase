@@ -10,8 +10,9 @@
   - monthly reports, invoices, CSV export
   - tax deadlines and regional templates
   - timezone mapping
+  - city guide lookup and localization
   - bank CSV parsing and auto-categorization
-- One Playwright E2E suite covers the main revenue flows.
+- Playwright E2E suites cover the main revenue and workbench flows.
 
 ## Why the `DataStore` abstraction matters
 
