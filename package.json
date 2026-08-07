@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "security": "npm audit --audit-level=high"
+    "security": "npm audit --audit-level=high",
+    "check:production": "node scripts/check-production-env.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.15",

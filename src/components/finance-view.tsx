@@ -17,6 +17,7 @@ import { PartnerReferrals } from "@/components/partner-referrals";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { formatDate, formatMoney } from "@/lib/format";
+import { formatPlanUsage } from "@/lib/plan-limits";
 import { buildMonthReport } from "@/lib/report";
 import {
   DEFAULT_TRANSACTION_FILTERS,
@@ -215,7 +216,9 @@ export function FinanceView({ initialQuery }: { initialQuery: string }) {
                 </Badge>
               </div>
               <p className="mt-2 text-sm text-muted-foreground">
-                {plan === "pro" ? ui.csvExport : ui.upgradePro}
+                {plan === "pro"
+                  ? ui.csvExport
+                  : formatPlanUsage(state, language)}
               </p>
             </section>
 

@@ -254,6 +254,7 @@ Supabase 预留表：
 - [x] README 与架构文档
 - [x] 单元测试、lint、typecheck、build、E2E 基线
 - [x] PWA 与隐私/条款页
+- [x] 公开定价页 `/pricing`
 - [ ] 部署 Vercel
 - [ ] 配置 `NEXT_PUBLIC_APP_URL`
 
@@ -298,8 +299,8 @@ npm run security
 
 当前基线：
 
-- 56 个单元测试
-- 7 个 Playwright E2E
+- 57 个单元测试
+- 8 个 Playwright E2E
 
 发布前必须通过全部检查，且 `npm audit` 无可修复的高危漏洞。
 

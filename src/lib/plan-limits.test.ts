@@ -6,6 +6,7 @@ import {
   canAddTransaction,
   FREE_STAY_LIMIT,
   FREE_TRANSACTION_LIMIT,
+  formatPlanUsage,
   remainingTransactionQuota,
 } from "./plan-limits";
 
@@ -79,5 +80,10 @@ describe("plan limits", () => {
     const existing = state(0, FREE_TRANSACTION_LIMIT - 5).transactions;
     expect(remainingTransactionQuota(existing, "free")).toBe(5);
     expect(remainingTransactionQuota(existing, "pro")).toBe(Infinity);
+  });
+
+  it("formats remaining quota in the selected language", () => {
+    expect(formatPlanUsage(state(1, 2), "en")).toContain("1/2 stays");
+    expect(formatPlanUsage(state(1, 2), "zh")).toContain("1/2 停留");
   });
 });

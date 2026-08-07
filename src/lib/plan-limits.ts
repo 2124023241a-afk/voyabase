@@ -1,6 +1,6 @@
 import type { NomadState } from "./data-store";
 import type { Plan } from "./plan";
-import type { Transaction } from "./types";
+import type { Language, Transaction } from "./types";
 
 export const FREE_STAY_LIMIT = 2;
 export const FREE_TRANSACTION_LIMIT = 30;
@@ -57,4 +57,18 @@ export function planUsage(state: NomadState) {
     stayLimit: FREE_STAY_LIMIT,
     transactionLimit: FREE_TRANSACTION_LIMIT,
   };
+}
+
+export function formatPlanUsage(
+  state: NomadState,
+  language: Language,
+): string {
+  const usage = planUsage(state);
+  if (language === "zh") {
+    return `${usage.stays}/${usage.stayLimit} 停留 · ${usage.transactions}/${usage.transactionLimit} 交易`;
+  }
+  if (language === "ja") {
+    return `滞在 ${usage.stays}/${usage.stayLimit} · 取引 ${usage.transactions}/${usage.transactionLimit}`;
+  }
+  return `${usage.stays}/${usage.stayLimit} stays · ${usage.transactions}/${usage.transactionLimit} transactions`;
 }

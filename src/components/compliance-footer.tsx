@@ -15,6 +15,9 @@ export function ComplianceFooter({ language }: { language: Language }) {
         <p>{ui.complianceDisclaimer}</p>
       </div>
       <div className="mt-2 flex items-center gap-3 px-1 text-xs text-muted-foreground">
+        <Link href="/pricing" className="hover:text-foreground">
+          {ui.pricing}
+        </Link>
         <Link href="/privacy" className="hover:text-foreground">
           {ui.privacyPolicy}
         </Link>

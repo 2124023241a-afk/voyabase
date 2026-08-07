@@ -7,6 +7,7 @@ collaboration, and reminders are derived from stays instead of being entered
 twice.
 
 Product requirements and roadmap live in [PRD.md](PRD.md).
+Production launch steps live in [docs/LAUNCH.md](docs/LAUNCH.md).
 
 ## Features
 
@@ -29,6 +30,8 @@ Product requirements and roadmap live in [PRD.md](PRD.md).
 - **Pro plan:** free users are capped at 2 stays and 30 transactions; Pro
   unlocks unlimited entries through the demo upgrade flow. Supabase and Stripe
   integration points are already in place.
+- **Pricing page:** `/pricing` presents Free, Pro and Team tiers with a clear
+  upgrade path.
 
 ## Architecture
 
@@ -58,12 +61,13 @@ offline and seeds sample stays and transactions on first launch.
 ## Checks
 
 ```bash
-npm test          # 56 unit tests for domain logic
+npm test          # 57 unit tests for domain logic
 npm run lint
 npm run typecheck
 npm run build
 npm run test:e2e  # Playwright suite (starts a dev server on port 3012)
 npm run security  # npm audit with high severity threshold
+npm run check:production  # validates required production env vars
 ```
 
 ## Services
