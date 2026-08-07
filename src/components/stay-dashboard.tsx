@@ -251,8 +251,13 @@ export function StayDashboard() {
     [state, today],
   );
   const guideStay = summary
-    ? (summary.activeStay ?? summary.nextStay)
+    ? (summary.activeStay ?? summary.nextStay ?? sortedStays[0])
     : null;
+  const guideContext: "current" | "next" | "recent" = summary?.activeStay
+    ? "current"
+    : summary?.nextStay
+      ? "next"
+      : "recent";
 
   const activeBudgetSummary = summary?.activeStay
     ? budgetSummaries.get(summary.activeStay.id)
@@ -507,7 +512,7 @@ export function StayDashboard() {
           <LocationGuidePanel
             stay={guideStay}
             language={language}
-            context={summary.activeStay ? "current" : "next"}
+            context={guideContext}
           />
         )}
 

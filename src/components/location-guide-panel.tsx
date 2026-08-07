@@ -37,7 +37,7 @@ export function LocationGuidePanel({
 }: {
   stay: Stay;
   language: Language;
-  context?: "current" | "next";
+  context?: "current" | "next" | "recent";
 }) {
   const ui = messages(language);
   const guide = getLocationGuide(stay, language);
@@ -49,8 +49,20 @@ export function LocationGuidePanel({
           <div>
             <div className="flex items-center gap-2">
               <h2 className="text-sm font-semibold">{ui.cityGuide}</h2>
-              <Badge variant={context === "next" ? "upcoming" : "active"}>
-                {context === "next" ? ui.nextStay : ui.activeNow}
+              <Badge
+                variant={
+                  context === "next"
+                    ? "upcoming"
+                    : context === "recent"
+                      ? "ended"
+                      : "active"
+                }
+              >
+                {context === "next"
+                  ? ui.nextStay
+                  : context === "recent"
+                    ? ui.recentStay
+                    : ui.activeNow}
               </Badge>
             </div>
             <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">

@@ -11,10 +11,12 @@ import {
   Search,
   Settings,
   Wallet,
+  X,
 } from "lucide-react";
 
 import {
   Dialog,
+  DialogClose,
   DialogContent,
 } from "@/components/ui/dialog";
 import { categoryLabel, messages } from "@/lib/i18n";
@@ -75,7 +77,7 @@ export function CommandMenu({
 
   return (
     <Dialog open onOpenChange={onOpenChange}>
-      <DialogContent className="p-0">
+      <DialogContent className="p-0" hideCloseButton>
         <Command
           className="overflow-hidden rounded-md bg-popover text-popover-foreground"
           shouldFilter={false}
@@ -89,6 +91,12 @@ export function CommandMenu({
               className="h-12 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
             />
           </div>
+          <DialogClose
+            className="absolute right-4 top-4 rounded-md p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            aria-label={ui.commandClose}
+          >
+            <X className="size-4" />
+          </DialogClose>
 
           <Command.List className="max-h-80 overflow-y-auto p-1">
             <Command.Empty className="px-3 py-6 text-center text-sm text-muted-foreground">

@@ -10,6 +10,9 @@ test("opens command menu with Ctrl+K and navigates to Finance", async ({
   await page
     .getByPlaceholder("Search stays, transactions and actions…")
     .waitFor({ state: "visible" });
+  await expect(
+    page.getByRole("button", { name: "Close search" }),
+  ).toHaveCount(1);
   await page.keyboard.type("Finance");
   await page.getByRole("option", { name: "Finance", exact: true }).click();
 
