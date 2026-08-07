@@ -3,13 +3,15 @@ import { createSupabaseClient } from "./supabase";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 const STORAGE_KEY = "nomad-os:state:v3";
-export const SCHEMA_VERSION = 3;
+export const SCHEMA_VERSION = 4;
+const SEED_UPDATED_AT = "2026-08-07T00:00:00.000Z";
 
 export interface NomadState {
   version: number;
   stays: Stay[];
   transactions: Transaction[];
   settings: Settings;
+  updatedAt?: string;
 }
 
 export interface DataStore {
@@ -66,7 +68,7 @@ function seedState(): NomadState {
     },
   ];
 
-  return {
+  const seed: NomadState = {
     version: SCHEMA_VERSION,
     stays,
     transactions: [
@@ -98,6 +100,23 @@ function seedState(): NomadState {
       displayTimezone: "UTC",
       language: "en",
       region: "global",
+    },
+  };
+
+  return {
+    ...seed,
+    updatedAt: SEED_UPDATED_AT,
+    stays: seed.stays.map((stay) => ({
+      ...stay,
+      updatedAt: SEED_UPDATED_AT,
+    })),
+    transactions: seed.transactions.map((transaction) => ({
+      ...transaction,
+      updatedAt: SEED_UPDATED_AT,
+    })),
+    settings: {
+      ...seed.settings,
+      updatedAt: SEED_UPDATED_AT,
     },
   };
 }
@@ -154,6 +173,7 @@ function migrateState(state: NomadState): NomadState {
   if (version < SCHEMA_VERSION) {
     version = SCHEMA_VERSION;
   }
+  const now = new Date().toISOString();
   const language = state.settings.language;
   const settings: Settings = {
     defaultCurrency: state.settings.defaultCurrency,
@@ -161,25 +181,80 @@ function migrateState(state: NomadState): NomadState {
     language,
     region: (state.settings as Partial<Settings>).region ?? "global",
     reminderEmail: state.settings.reminderEmail,
+    updatedAt: state.settings.updatedAt ?? now,
   };
   return {
     ...state,
     version,
+    updatedAt: state.updatedAt ?? now,
     settings,
     stays: state.stays.map((stay) => {
       const place = SAMPLE_PLACES[stay.id]?.[language];
       const note = SAMPLE_NOTES[stay.id]?.[language];
-      if (!place && !note) return stay;
+      if (!place && !note && stay.updatedAt) return stay;
       return {
         ...stay,
         ...(place ?? {}),
         ...(note ? { notes: note } : {}),
+        updatedAt: stay.updatedAt ?? now,
       };
     }),
     transactions: state.transactions.map((transaction) => {
       const category = SAMPLE_CATEGORIES[transaction.id]?.[language];
-      return category ? { ...transaction, category } : transaction;
+      if (!category && transaction.updatedAt) return transaction;
+      return {
+        ...transaction,
+        ...(category ? { category } : {}),
+        updatedAt: transaction.updatedAt ?? now,
+      };
     }),
+  };
+}
+
+function maxTimestamp(a: string | undefined, b: string | undefined): string {
+  if (!a) return b ?? "";
+  if (!b) return a;
+  return a >= b ? a : b;
+}
+
+function pickNewer<T extends { updatedAt?: string }>(left: T, right: T): T {
+  const leftTime = left.updatedAt ?? "";
+  const rightTime = right.updatedAt ?? "";
+  if (rightTime > leftTime) return right;
+  return left;
+}
+
+function mergeById<T extends { id: string; updatedAt?: string }>(
+  left: T[],
+  right: T[],
+): T[] {
+  const merged = new Map<string, T>();
+  for (const item of left) merged.set(item.id, item);
+  for (const item of right) {
+    const existing = merged.get(item.id);
+    merged.set(item.id, existing ? pickNewer(existing, item) : item);
+  }
+  return Array.from(merged.values());
+}
+
+export function mergeStates(local: NomadState, remote: NomadState): NomadState {
+  const localSettingsTime = local.settings.updatedAt ?? "";
+  const remoteSettingsTime = remote.settings.updatedAt ?? "";
+  const newerSettings =
+    localSettingsTime !== remoteSettingsTime
+      ? localSettingsTime > remoteSettingsTime
+        ? local.settings
+        : remote.settings
+      : (local.updatedAt ?? "") >= (remote.updatedAt ?? "")
+        ? local.settings
+        : remote.settings;
+
+  return {
+    version: Math.max(local.version, remote.version),
+    updatedAt: maxTimestamp(local.updatedAt, remote.updatedAt),
+    stays: mergeById(local.stays, remote.stays),
+    transactions: mergeById(local.transactions, remote.transactions),
+    settings: newerSettings,
   };
 }
 
@@ -203,6 +278,7 @@ export class LocalStorageDataStore implements DataStore {
 
   private write(state: NomadState) {
     if (typeof window === "undefined") return;
+    state.updatedAt = new Date().toISOString();
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     this.listeners.forEach((listener) => listener());
   }
@@ -216,16 +292,33 @@ export class LocalStorageDataStore implements DataStore {
   }
 
   async replaceState(state: NomadState): Promise<void> {
-    this.write(migrateState(state));
+    const migrated = migrateState(state);
+    const now = new Date().toISOString();
+    this.write({
+      ...migrated,
+      stays: migrated.stays.map((stay) => ({
+        ...stay,
+        updatedAt: stay.updatedAt ?? now,
+      })),
+      transactions: migrated.transactions.map((transaction) => ({
+        ...transaction,
+        updatedAt: transaction.updatedAt ?? now,
+      })),
+      settings: {
+        ...migrated.settings,
+        updatedAt: migrated.settings.updatedAt ?? now,
+      },
+    });
   }
 
   async saveStay(stay: Stay): Promise<void> {
     const state = this.load();
+    const nextStay = { ...stay, updatedAt: new Date().toISOString() };
     const index = state.stays.findIndex((item) => item.id === stay.id);
     if (index >= 0) {
-      state.stays[index] = stay;
+      state.stays[index] = nextStay;
     } else {
-      state.stays.push(stay);
+      state.stays.push(nextStay);
     }
     this.write(state);
   }
@@ -241,13 +334,17 @@ export class LocalStorageDataStore implements DataStore {
 
   async saveTransaction(transaction: Transaction): Promise<void> {
     const state = this.load();
+    const nextTransaction = {
+      ...transaction,
+      updatedAt: new Date().toISOString(),
+    };
     const index = state.transactions.findIndex(
-      (item) => item.id === transaction.id,
+      (item) => item.id === nextTransaction.id,
     );
     if (index >= 0) {
-      state.transactions[index] = transaction;
+      state.transactions[index] = nextTransaction;
     } else {
-      state.transactions.push(transaction);
+      state.transactions.push(nextTransaction);
     }
     this.write(state);
   }
@@ -262,7 +359,10 @@ export class LocalStorageDataStore implements DataStore {
 
   async saveSettings(settings: Settings): Promise<void> {
     const state = this.load();
-    state.settings = settings;
+    state.settings = {
+      ...settings,
+      updatedAt: new Date().toISOString(),
+    };
     this.write(state);
   }
 
@@ -307,13 +407,20 @@ export class SupabaseDataStore implements DataStore {
     const local = await this.local.getState();
     const userId = await this.currentUserId();
     if (!userId) return local;
-    return (await this.remoteState(userId)) ?? local;
+    const remote = await this.remoteState(userId);
+    if (!remote) return local;
+    const merged = mergeStates(local, remote);
+    await this.local.replaceState(merged);
+    if (merged.updatedAt !== remote.updatedAt) {
+      await this.pushState(userId, merged);
+    }
+    return merged;
   }
 
   async replaceState(state: NomadState): Promise<void> {
     await this.local.replaceState(state);
     const userId = await this.currentUserId();
-    if (userId) await this.pushState(userId, state);
+    if (userId) await this.pushState(userId, await this.local.getState());
   }
 
   async saveStay(stay: Stay): Promise<void> {
@@ -358,11 +465,13 @@ export class SupabaseDataStore implements DataStore {
   async syncRemote(): Promise<void> {
     const userId = await this.currentUserId();
     if (!userId) return;
+    const local = await this.local.getState();
     const remote = await this.remoteState(userId);
-    if (remote) {
-      await this.local.replaceState(remote);
-      this.listeners.forEach((listener) => listener());
-    }
+    if (!remote) return;
+    const merged = mergeStates(local, remote);
+    await this.local.replaceState(merged);
+    await this.pushState(userId, merged);
+    this.listeners.forEach((listener) => listener());
   }
 }
 

@@ -50,6 +50,27 @@ export function useNomadData() {
       async (_event, session) => {
         if (session) {
           if (store.syncRemote) await store.syncRemote();
+          const response = await fetch("/api/plan", {
+            headers: {
+              Authorization: `Bearer ${session.access_token}`,
+            },
+          });
+          const data = (await response.json().catch(() => ({}))) as {
+            source?: string;
+            plan?: "free" | "pro";
+          };
+
+          if (data.source === "server") {
+            if (data.plan === "pro") {
+              writePlan("pro");
+              setPlan("pro");
+            } else {
+              writePlan("free");
+              setPlan("free");
+            }
+            return;
+          }
+
           const { data: profile } = await supabase
             .from("profiles")
             .select("plan")

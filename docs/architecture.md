@@ -19,6 +19,10 @@ Components never read `localStorage` directly. They call `getState()`, `saveStay
 `saveTransaction()`, `deleteStay()`, `deleteTransaction()`, `saveSettings()` and
 `subscribe()`.
 
+State and entities carry `updatedAt` timestamps. When both local storage and
+Supabase have data, `mergeStates()` merges stays, transactions and settings by
+id and picks the newer version instead of overwriting either side.
+
 To move to Supabase later:
 
 1. Create `SupabaseDataStore implements DataStore` with the same method signatures.
@@ -76,9 +80,10 @@ migration step; keep reading old values until the next upgrade.
 
 ## Compliance guardrails
 
-- Visa and tax numbers are derived from maintained rule tables and are labeled
-  as informational, not legal/tax advice. The disclaimer is rendered in
-  English, Japanese and Chinese on every module.
+- Visa and tax numbers are derived from `src/data/visa-rules.json` and
+  `src/data/tax-rules.json` and are labeled as informational, not legal/tax
+  advice. The disclaimer is rendered in English, Japanese and Chinese on every
+  module.
 - Dates are stored as `YYYY-MM-DD` and converted to the display timezone only
   at render time.
 - Every amount is rendered with its currency code; reports always show the

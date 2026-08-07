@@ -57,11 +57,12 @@ offline and seeds sample stays and transactions on first launch.
 ## Checks
 
 ```bash
-npm test          # 46 unit tests for domain logic
+npm test          # 49 unit tests for domain logic
 npm run lint
 npm run typecheck
 npm run build
 npm run test:e2e  # Playwright suite (starts a dev server on port 3012)
+npm run security  # npm audit with high severity threshold
 ```
 
 ## Services

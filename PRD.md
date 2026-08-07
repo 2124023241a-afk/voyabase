@@ -261,6 +261,8 @@ Supabase 预留表：
 
 - [ ] Supabase 邮箱 magic link 登录
 - [ ] `user_state` 云同步与首次迁移
+- [x] 云同步冲突合并与时间戳迁移
+- [x] 服务端计划查询接口与 RLS 收紧
 - [ ] Stripe 真实订阅闭环
 - [ ] Customer Portal
 - [ ] Resend 提醒邮件
@@ -276,7 +278,7 @@ Supabase 预留表：
 
 ### 阶段四：规则数据化与增长（P2）
 
-- [ ] 签证/税务规则 JSON 数据化
+- [x] 签证/税务规则 JSON 数据化
 - [ ] 三个 SEO 工具页
 - [ ] Partner 生态页
 - [ ] 英文市场增长
@@ -291,20 +293,21 @@ npm run typecheck
 npm test
 npm run build
 npm run test:e2e
+npm run security
 ```
 
 当前基线：
 
-- 46 个单元测试
+- 49 个单元测试
 - 7 个 Playwright E2E
 
 发布前必须通过全部检查，且 `npm audit` 无可修复的高危漏洞。
 
-## 10. 开放问题与风险
+## 10. 风险处置状态
 
-1. **云同步冲突**：localStorage 与 Supabase 同时有数据时，目前策略是本地优先并取较新版本，需要更明确的冲突提示。
-2. **合规数据维护**：签证和税务规则目前部分硬编码，需要数据化和定期更新机制。
-3. **付费判定安全**：当前 Pro 判定为本地演示，真实付费必须服务端权威判定。
-4. **雇主版定位**：需要确认是“雇主账号 + 成员邀请”还是“成员主动关联组织”，影响权限模型。
-5. **平台条款**：CSV 导入和 Partner 链接需持续核对供应商条款。
-6. **依赖安全**：需要定期执行 `npm audit` 并升级 Next.js 等核心依赖。
+1. **云同步冲突**：已解决。新增状态级和实体级 `updatedAt`，`mergeStates` 按更新时间合并停留、交易和设置，两边各自新增的数据会合并而不是互相覆盖。
+2. **合规数据维护**：已解决。签证规则和税务规则已数据化为 `src/data/visa-rules.json`、`src/data/tax-rules.json`，并建立季度复核流程，见 `docs/compliance-review.md`。
+3. **付费判定安全**：已加强。新增 `/api/plan` 服务端权威接口，Supabase 用户不再允许自行修改 `profiles.plan`，计划只能由 Stripe Webhook 通过 service role 写入。免费额度限制仍属于规划项。
+4. **雇主版定位**：已决策。采用“雇主账号 + 成员邀请”模式：雇主创建组织并邀请成员，成员保留自己的 Nomad OS 数据，组织只读聚合展示，避免权限边界不清。
+5. **平台条款**：已建立持续流程。Partner 和 CSV 导入条款纳入季度复核清单，见 `docs/compliance-review.md`。
+6. **依赖安全**：已解决并纳入日常命令。新增 `npm run security`，当前 `npm audit` 为 0 个漏洞。

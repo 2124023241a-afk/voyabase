@@ -1,0 +1,192 @@
+{
+  "version": 1,
+  "updatedAt": "2026-08-07",
+  "disclaimer": "Visa rules are informational only and change frequently. Verify with official government sources before travel.",
+  "countries": [
+    {
+      "countryCode": "TH",
+      "countryName": "Thailand",
+      "sourceUrl": "https://www.thaievisa.go.th/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 60 },
+        { "visaType": "tourist", "maxDays": 60 },
+        { "visaType": "e-visa", "maxDays": 90 },
+        { "visaType": "digital-nomad", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "PT",
+      "countryName": "Portugal",
+      "sourceUrl": "https://vistos.mne.gov.pt/en/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 },
+        { "visaType": "digital-nomad", "maxDays": 365 }
+      ]
+    },
+    {
+      "countryCode": "JP",
+      "countryName": "Japan",
+      "sourceUrl": "https://www.mofa.go.jp/j_info/visit/visa/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "US",
+      "countryName": "United States",
+      "sourceUrl": "https://travel.state.gov/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "GB",
+      "countryName": "United Kingdom",
+      "sourceUrl": "https://www.gov.uk/foreign-travel-advice",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 180 },
+        { "visaType": "tourist", "maxDays": 180 }
+      ]
+    },
+    {
+      "countryCode": "DE",
+      "countryName": "Germany",
+      "sourceUrl": "https://travel-europe.europa.eu/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "FR",
+      "countryName": "France",
+      "sourceUrl": "https://travel-europe.europa.eu/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "ES",
+      "countryName": "Spain",
+      "sourceUrl": "https://travel-europe.europa.eu/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 },
+        { "visaType": "digital-nomad", "maxDays": 365 }
+      ]
+    },
+    {
+      "countryCode": "IT",
+      "countryName": "Italy",
+      "sourceUrl": "https://travel-europe.europa.eu/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "NL",
+      "countryName": "Netherlands",
+      "sourceUrl": "https://travel-europe.europa.eu/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "SG",
+      "countryName": "Singapore",
+      "sourceUrl": "https://www.ica.gov.sg/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "MY",
+      "countryName": "Malaysia",
+      "sourceUrl": "https://www.imi.gov.my/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "ID",
+      "countryName": "Indonesia",
+      "sourceUrl": "https://www.imigrasi.go.id/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 30 },
+        { "visaType": "tourist", "maxDays": 30 }
+      ]
+    },
+    {
+      "countryCode": "VN",
+      "countryName": "Vietnam",
+      "sourceUrl": "https://evisa.xuatnhapcanh.gov.vn/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 45 },
+        { "visaType": "tourist", "maxDays": 45 },
+        { "visaType": "e-visa", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "KR",
+      "countryName": "South Korea",
+      "sourceUrl": "https://www.visa.go.kr/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "AU",
+      "countryName": "Australia",
+      "sourceUrl": "https://immi.homeaffairs.gov.au/",
+      "rules": [
+        { "visaType": "tourist", "maxDays": 90 },
+        { "visaType": "e-visa", "maxDays": 365 }
+      ]
+    },
+    {
+      "countryCode": "CA",
+      "countryName": "Canada",
+      "sourceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship.html",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 180 },
+        { "visaType": "tourist", "maxDays": 180 }
+      ]
+    },
+    {
+      "countryCode": "MX",
+      "countryName": "Mexico",
+      "sourceUrl": "https://www.inm.gob.mx/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 180 },
+        { "visaType": "tourist", "maxDays": 180 }
+      ]
+    },
+    {
+      "countryCode": "BR",
+      "countryName": "Brazil",
+      "sourceUrl": "https://www.gov.br/mre/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "AR",
+      "countryName": "Argentina",
+      "sourceUrl": "https://www.argentina.gob.ar/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    }
+  ]
+}

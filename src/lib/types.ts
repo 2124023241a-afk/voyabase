@@ -33,6 +33,7 @@ export interface Stay {
   budgetCurrency: CurrencyCode;
   budgetAmount: number;
   notes: string;
+  updatedAt?: string;
 }
 
 export type TransactionType = "income" | "expense";
@@ -49,6 +50,7 @@ export interface Transaction {
   description?: string;
   source?: "manual" | "csv";
   importKey?: string;
+  updatedAt?: string;
 }
 
 export interface Settings {
@@ -57,6 +59,7 @@ export interface Settings {
   language: Language;
   region: Region;
   reminderEmail?: string;
+  updatedAt?: string;
 }
 
 export type StayStatus = "active" | "upcoming" | "ended";

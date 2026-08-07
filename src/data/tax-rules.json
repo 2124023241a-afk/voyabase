@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "updatedAt": "2026-08-07",
+  "disclaimer": "Tax deadlines are informational only. Confirm dates with the relevant tax authority.",
+  "regions": [
+    {
+      "region": "us",
+      "sourceUrl": "https://www.irs.gov/payments",
+      "deadlines": [
+        { "id": "q1", "kind": "quarterly-payment", "yearOffset": 0, "month": 4, "day": 15 },
+        { "id": "q2", "kind": "quarterly-payment", "yearOffset": 0, "month": 6, "day": 15 },
+        { "id": "q3", "kind": "quarterly-payment", "yearOffset": 0, "month": 9, "day": 15 },
+        { "id": "q4", "kind": "quarterly-payment", "yearOffset": 1, "month": 1, "day": 15 }
+      ]
+    },
+    {
+      "region": "jp",
+      "sourceUrl": "https://www.nta.go.jp/",
+      "deadlines": [
+        {
+          "id": "filing",
+          "kind": "filing-window",
+          "yearOffset": 1,
+          "month": 3,
+          "day": 15,
+          "windowStart": { "yearOffset": 1, "month": 2, "day": 16 },
+          "windowEnd": { "yearOffset": 1, "month": 3, "day": 15 }
+        }
+      ]
+    },
+    {
+      "region": "eu",
+      "sourceUrl": "https://taxation-customs.ec.europa.eu/",
+      "deadlines": [
+        {
+          "id": "filing",
+          "kind": "filing-window",
+          "yearOffset": 1,
+          "month": 5,
+          "day": 31,
+          "windowStart": { "yearOffset": 1, "month": 1, "day": 1 },
+          "windowEnd": { "yearOffset": 1, "month": 5, "day": 31 }
+        }
+      ]
+    }
+  ]
+}
