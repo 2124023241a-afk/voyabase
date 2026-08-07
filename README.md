@@ -6,6 +6,8 @@ transactions. Visa compliance, multi-currency finance, timezone-aware
 collaboration, and reminders are derived from stays instead of being entered
 twice.
 
+Product requirements and roadmap live in [PRD.md](PRD.md).
+
 ## Features
 
 - **Stay timeline:** active, upcoming, and ended stays with remaining days,
