@@ -901,6 +901,8 @@ export function StayDashboard() {
           onSave={handleSave}
           language={language}
           displayTimezone={state.settings.displayTimezone}
+          plan={plan}
+          existingStays={state.stays.length}
         />
       )}
 
@@ -916,6 +918,8 @@ export function StayDashboard() {
           onSave={handleSaveTransaction}
           language={language}
           initial={editingTransaction}
+          plan={plan}
+          existingTransactions={state.transactions.length}
         />
       )}
 

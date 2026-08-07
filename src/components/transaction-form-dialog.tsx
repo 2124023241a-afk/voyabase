@@ -22,6 +22,8 @@ import {
 } from "@/components/ui/select";
 import { CURRENCIES } from "@/lib/finance";
 import { messages } from "@/lib/i18n";
+import { FREE_TRANSACTION_LIMIT } from "@/lib/plan-limits";
+import type { Plan } from "@/lib/plan";
 import { todayInTimezone } from "@/lib/stay-utils";
 import { createId } from "@/lib/utils";
 import type {
@@ -42,6 +44,8 @@ interface TransactionFormDialogProps {
   onSave: (transaction: Transaction) => void;
   language: Language;
   initial?: Transaction | null;
+  plan?: Plan;
+  existingTransactions?: number;
 }
 
 export function TransactionFormDialog({
@@ -54,6 +58,8 @@ export function TransactionFormDialog({
   onSave,
   language,
   initial,
+  plan = "free",
+  existingTransactions = 0,
 }: TransactionFormDialogProps) {
   const ui = messages(language);
   const [stayId, setStayId] = useState(
@@ -75,6 +81,14 @@ export function TransactionFormDialog({
   const [error, setError] = useState("");
 
   function handleSubmit() {
+    if (
+      !initial &&
+      plan === "free" &&
+      existingTransactions >= FREE_TRANSACTION_LIMIT
+    ) {
+      setError(ui.planLimitTransactions);
+      return;
+    }
     if (!stayId) {
       setError(ui.required);
       return;

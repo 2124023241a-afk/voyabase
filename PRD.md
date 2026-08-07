@@ -266,7 +266,7 @@ Supabase 预留表：
 - [ ] Stripe 真实订阅闭环
 - [ ] Customer Portal
 - [ ] Resend 提醒邮件
-- [ ] 免费额度限制
+- [x] 免费额度限制（本地演示层，服务端计费上线后复核）
 
 ### 阶段三：雇主版（P1）
 
@@ -298,7 +298,7 @@ npm run security
 
 当前基线：
 
-- 49 个单元测试
+- 53 个单元测试
 - 7 个 Playwright E2E
 
 发布前必须通过全部检查，且 `npm audit` 无可修复的高危漏洞。

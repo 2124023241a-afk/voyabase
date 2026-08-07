@@ -34,6 +34,7 @@ export interface Stay {
   budgetAmount: number;
   notes: string;
   updatedAt?: string;
+  sample?: boolean;
 }
 
 export type TransactionType = "income" | "expense";
@@ -51,6 +52,7 @@ export interface Transaction {
   source?: "manual" | "csv";
   importKey?: string;
   updatedAt?: string;
+  sample?: boolean;
 }
 
 export interface Settings {

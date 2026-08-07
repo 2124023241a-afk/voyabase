@@ -23,6 +23,8 @@ import {
 } from "@/components/ui/select";
 import { messages, visaTypeLabel } from "@/lib/i18n";
 import { CURRENCIES } from "@/lib/finance";
+import { FREE_STAY_LIMIT } from "@/lib/plan-limits";
+import type { Plan } from "@/lib/plan";
 import { todayInTimezone } from "@/lib/stay-utils";
 import { calculateVisaDaysLeft } from "@/lib/visa";
 import { createId } from "@/lib/utils";
@@ -65,6 +67,8 @@ interface StayFormDialogProps {
   onSave: (stay: Stay) => void;
   language: Language;
   displayTimezone: string;
+  plan?: Plan;
+  existingStays?: number;
 }
 
 export function StayFormDialog({
@@ -74,6 +78,8 @@ export function StayFormDialog({
   onSave,
   language,
   displayTimezone,
+  plan = "free",
+  existingStays = 0,
 }: StayFormDialogProps) {
   const ui = messages(language);
   const [form, setForm] = useState<Stay>(() =>
@@ -86,6 +92,10 @@ export function StayFormDialog({
   }
 
   function handleSubmit() {
+    if (!initialStay && plan === "free" && existingStays >= FREE_STAY_LIMIT) {
+      setErrors({ city: ui.planLimitStays });
+      return;
+    }
     const nextErrors: Record<string, string> = {};
     if (!form.city.trim()) nextErrors.city = ui.required;
     if (!form.country.trim()) nextErrors.country = ui.required;

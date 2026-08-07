@@ -39,6 +39,7 @@ function seedState(): NomadState {
       budgetCurrency: "THB",
       budgetAmount: 40_000,
       notes: "Sample data",
+      sample: true,
     },
     {
       id: "stay-lisbon",
@@ -52,6 +53,7 @@ function seedState(): NomadState {
       budgetCurrency: "EUR",
       budgetAmount: 5_200,
       notes: "",
+      sample: true,
     },
     {
       id: "stay-tokyo",
@@ -65,6 +67,7 @@ function seedState(): NomadState {
       budgetCurrency: "JPY",
       budgetAmount: 350_000,
       notes: "",
+      sample: true,
     },
   ];
 
@@ -82,6 +85,7 @@ function seedState(): NomadState {
         date: "2026-07-25",
         note: "",
         description: "Bangkok apartment",
+        sample: true,
       },
       {
         id: "tx-chiang-mai-income",
@@ -93,6 +97,7 @@ function seedState(): NomadState {
         date: "2026-08-01",
         note: "",
         description: "Client A invoice",
+        sample: true,
       },
     ],
     settings: {

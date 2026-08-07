@@ -1,54 +1,30 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 import { Printer } from "lucide-react";
 
-import { createDataStore, type NomadState } from "@/lib/data-store";
-import { getUsdRates, type UsdRateTable } from "@/lib/finance";
+import { useNomadData } from "@/hooks/use-nomad-data";
 import { formatDate, formatMoney, formatTimezoneOffset } from "@/lib/format";
-import { categoryLabel, messages } from "@/lib/i18n";
+import { categoryLabel } from "@/lib/i18n";
 import { buildIncomeInvoices } from "@/lib/invoice";
 import { buildMonthReport } from "@/lib/report";
-import { todayInTimezone } from "@/lib/stay-utils";
 
-export default function MonthlyPrintPage() {
-  const [state, setState] = useState<NomadState | null>(null);
-  const [rates, setRates] = useState<UsdRateTable | null>(null);
-  const [month, setMonth] = useState("2026-08");
+function MonthlyPrintView() {
+  const { state, usdRates, language, ui, today } = useNomadData();
+  const searchParams = useSearchParams();
+  const month = searchParams.get("month") ?? "2026-08";
 
-  useEffect(() => {
-    let cancelled = false;
-    const store = createDataStore();
-    void store.getState().then(async (next) => {
-      const query = new URLSearchParams(window.location.search).get("month");
-      if (!cancelled) {
-        setState(next);
-        if (query) setMonth(query);
-        const nextRates = await getUsdRates();
-        if (!cancelled) setRates(nextRates);
-      }
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  if (!state || !rates) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-muted/40">
-        <Printer className="size-8 animate-pulse text-muted-foreground" />
-      </div>
-    );
+  if (!state || !usdRates) {
+    return <PrintLoading />;
   }
 
-  const language = state.settings.language;
-  const ui = messages(language);
   const report = buildMonthReport(
     state.transactions,
     month,
     state.settings.defaultCurrency,
-    rates,
+    usdRates,
   );
   const invoices = buildIncomeInvoices(
     state.transactions,
@@ -87,7 +63,7 @@ export default function MonthlyPrintPage() {
             <div className="text-right text-xs text-muted-foreground">
               <p>
                 {ui.preparedOn} ·{" "}
-                {formatDate(todayInTimezone(state.settings.displayTimezone), language)}
+                {formatDate(today, language)}
               </p>
               <p className="mt-1">
                 {formatTimezoneOffset(state.settings.displayTimezone)}
@@ -192,5 +168,21 @@ export default function MonthlyPrintPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+function PrintLoading() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-muted/40">
+      <Printer className="size-8 animate-pulse text-muted-foreground" />
+    </div>
+  );
+}
+
+export default function MonthlyPrintPage() {
+  return (
+    <Suspense fallback={<PrintLoading />}>
+      <MonthlyPrintView />
+    </Suspense>
   );
 }

@@ -238,6 +238,8 @@ export function FinanceView({ initialQuery }: { initialQuery: string }) {
           onSave={handleSave}
           language={language}
           initial={editingTransaction}
+          plan={plan}
+          existingTransactions={state.transactions.length}
         />
       )}
 

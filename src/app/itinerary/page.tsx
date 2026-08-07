@@ -23,6 +23,7 @@ export default function ItineraryPage() {
     state,
     reload,
     usdRates,
+    plan,
     clock,
     language,
     ui,
@@ -175,6 +176,8 @@ export default function ItineraryPage() {
           displayTimezone={state.settings.displayTimezone}
           onSave={handleSave}
           language={language}
+          plan={plan}
+          existingTransactions={state.transactions.length}
         />
       )}
     </div>

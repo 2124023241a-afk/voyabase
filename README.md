@@ -26,8 +26,9 @@ Product requirements and roadmap live in [PRD.md](PRD.md).
 - **Localization:** English, Chinese, and Japanese UI.
 - **PWA shell:** installable web app metadata and an offline-friendly static
   shell.
-- **Pro plan:** demo upgrade flow works today; Supabase and Stripe integration
-  points are already in place.
+- **Pro plan:** free users are capped at 2 stays and 30 transactions; Pro
+  unlocks unlimited entries through the demo upgrade flow. Supabase and Stripe
+  integration points are already in place.
 
 ## Architecture
 
@@ -57,7 +58,7 @@ offline and seeds sample stays and transactions on first launch.
 ## Checks
 
 ```bash
-npm test          # 49 unit tests for domain logic
+npm test          # 53 unit tests for domain logic
 npm run lint
 npm run typecheck
 npm run build
