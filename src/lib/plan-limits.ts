@@ -1,5 +1,6 @@
 import type { NomadState } from "./data-store";
 import type { Plan } from "./plan";
+import type { Transaction } from "./types";
 
 export const FREE_STAY_LIMIT = 2;
 export const FREE_TRANSACTION_LIMIT = 30;
@@ -30,19 +31,21 @@ export function canAddTransaction(
   state: NomadState,
   plan: Plan,
 ): PlanLimitResult {
-  if (plan === "pro") return { allowed: true, remaining: Infinity };
-  const used = state.transactions.filter(
-    (transaction) => !transaction.sample,
-  ).length;
-  const remaining = Math.max(
-    0,
-    FREE_TRANSACTION_LIMIT - used,
-  );
+  const remaining = remainingTransactionQuota(state.transactions, plan);
   return {
     allowed: remaining > 0,
     reason: remaining > 0 ? undefined : "transaction-limit",
     remaining,
   };
+}
+
+export function remainingTransactionQuota(
+  existing: Transaction[],
+  plan: Plan,
+): number {
+  if (plan === "pro") return Infinity;
+  const used = existing.filter((transaction) => !transaction.sample).length;
+  return Math.max(0, FREE_TRANSACTION_LIMIT - used);
 }
 
 export function planUsage(state: NomadState) {

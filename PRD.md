@@ -264,8 +264,8 @@ Supabase 预留表：
 - [x] 云同步冲突合并与时间戳迁移
 - [x] 服务端计划查询接口与 RLS 收紧
 - [ ] Stripe 真实订阅闭环
-- [ ] Customer Portal
-- [ ] Resend 提醒邮件
+- [x] Customer Portal API
+- [x] Resend 提醒邮件 API（需配置密钥）
 - [x] 免费额度限制（本地演示层，服务端计费上线后复核）
 
 ### 阶段三：雇主版（P1）
@@ -298,16 +298,16 @@ npm run security
 
 当前基线：
 
-- 53 个单元测试
+- 56 个单元测试
 - 7 个 Playwright E2E
 
 发布前必须通过全部检查，且 `npm audit` 无可修复的高危漏洞。
 
 ## 10. 风险处置状态
 
-1. **云同步冲突**：已解决。新增状态级和实体级 `updatedAt`，`mergeStates` 按更新时间合并停留、交易和设置，两边各自新增的数据会合并而不是互相覆盖。
+1. **云同步冲突**：已解决。新增状态级和实体级 `updatedAt` 和删除墓碑，`mergeStates` 按更新时间合并停留、交易和设置，删除不会被另一端“复活”。
 2. **合规数据维护**：已解决。签证规则和税务规则已数据化为 `src/data/visa-rules.json`、`src/data/tax-rules.json`，并建立季度复核流程，见 `docs/compliance-review.md`。
-3. **付费判定安全**：已加强。新增 `/api/plan` 服务端权威接口，Supabase 用户不再允许自行修改 `profiles.plan`，计划只能由 Stripe Webhook 通过 service role 写入。免费额度限制仍属于规划项。
+3. **付费判定安全**：已加强。新增 `/api/plan` 服务端权威接口，Checkout/Customer Portal/Webhook 全部要求登录态，Stripe Webhook 支持订阅创建、更新和取消，并用事件幂等表防止重复处理。Supabase 用户不再允许自行修改 `profiles.plan`。
 4. **雇主版定位**：已决策。采用“雇主账号 + 成员邀请”模式：雇主创建组织并邀请成员，成员保留自己的 Nomad OS 数据，组织只读聚合展示，避免权限边界不清。
 5. **平台条款**：已建立持续流程。Partner 和 CSV 导入条款纳入季度复核清单，见 `docs/compliance-review.md`。
 6. **依赖安全**：已解决并纳入日常命令。新增 `npm run security`，当前 `npm audit` 为 0 个漏洞。

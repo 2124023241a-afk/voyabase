@@ -77,7 +77,8 @@ export function buildMonthReport(
 }
 
 function escapeCsv(value: string): string {
-  return `"${value.replace(/"/g, '""')}"`;
+  const sanitized = /^[=+@-]/.test(value) ? `'${value}` : value;
+  return `"${sanitized.replace(/"/g, '""')}"`;
 }
 
 export function transactionsToCsv(

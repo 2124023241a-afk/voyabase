@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { getAuthedUser } from "@/lib/server-auth";
 import { stripeClient } from "@/lib/stripe";
 
 export async function POST(request: Request) {
@@ -12,14 +13,22 @@ export async function POST(request: Request) {
     );
   }
 
-  const body = (await request.json()) as { email?: string; userId?: string };
+  const user = await getAuthedUser(request);
+  if (!user) {
+    return NextResponse.json(
+      { ok: false, code: "UNAUTHORIZED" },
+      { status: 401 },
+    );
+  }
+
+  const body = (await request.json()) as { email?: string };
   const origin = request.headers.get("origin") ?? process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3010";
   const session = await stripe.checkout.sessions.create({
     mode: "subscription",
     line_items: [{ price: priceId, quantity: 1 }],
-    customer_email: body.email || undefined,
-    client_reference_id: body.userId || undefined,
-    metadata: { userId: body.userId ?? "" },
+    customer_email: body.email || user.email || undefined,
+    client_reference_id: user.id,
+    metadata: { userId: user.id },
     success_url: `${origin}/?checkout=success`,
     cancel_url: `${origin}/?checkout=cancel`,
   });

@@ -21,7 +21,8 @@ Components never read `localStorage` directly. They call `getState()`, `saveStay
 
 State and entities carry `updatedAt` timestamps. When both local storage and
 Supabase have data, `mergeStates()` merges stays, transactions and settings by
-id and picks the newer version instead of overwriting either side.
+id and picks the newer version instead of overwriting either side. Deleted
+entities are recorded as tombstones so an older device cannot resurrect them.
 
 To move to Supabase later:
 
@@ -152,9 +153,18 @@ live with accounts, sync and payments:
 ### PWA and legal pages
 
 - `public/manifest.webmanifest` and `public/icon.svg` provide installable-app
-  metadata.
+  metadata, and `public/sw.js` caches the app shell in production.
 - `/privacy` and `/terms` ship with launch-grade copy; keep them updated as
   features and data processing change.
+
+### API security
+
+- Payment, plan and email routes require a Supabase access token verified with
+  the service role.
+- Reminder email is rate-limited per user (5/hour).
+- Stripe webhooks use an event-idempotency table and handle subscription
+  created/updated/deleted events.
+- `next.config.ts` adds CSP and standard security headers.
 
 ## Upgrade and maintenance workflow
 

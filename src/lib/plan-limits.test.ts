@@ -6,6 +6,7 @@ import {
   canAddTransaction,
   FREE_STAY_LIMIT,
   FREE_TRANSACTION_LIMIT,
+  remainingTransactionQuota,
 } from "./plan-limits";
 
 function state(stays: number, transactions: number): NomadState {
@@ -72,5 +73,11 @@ describe("plan limits", () => {
       sample: index < FREE_STAY_LIMIT + 1,
     }));
     expect(canAddStay(withSamples, "free").allowed).toBe(true);
+  });
+
+  it("caps CSV imports to the remaining free transaction quota", () => {
+    const existing = state(0, FREE_TRANSACTION_LIMIT - 5).transactions;
+    expect(remainingTransactionQuota(existing, "free")).toBe(5);
+    expect(remainingTransactionQuota(existing, "pro")).toBe(Infinity);
   });
 });

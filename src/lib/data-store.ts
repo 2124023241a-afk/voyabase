@@ -12,6 +12,8 @@ export interface NomadState {
   transactions: Transaction[];
   settings: Settings;
   updatedAt?: string;
+  deletedStayIds?: string[];
+  deletedTransactionIds?: string[];
 }
 
 export interface DataStore {
@@ -111,6 +113,8 @@ function seedState(): NomadState {
   return {
     ...seed,
     updatedAt: SEED_UPDATED_AT,
+    deletedStayIds: [],
+    deletedTransactionIds: [],
     stays: seed.stays.map((stay) => ({
       ...stay,
       updatedAt: SEED_UPDATED_AT,
@@ -192,6 +196,8 @@ function migrateState(state: NomadState): NomadState {
     ...state,
     version,
     updatedAt: state.updatedAt ?? now,
+    deletedStayIds: state.deletedStayIds ?? [],
+    deletedTransactionIds: state.deletedTransactionIds ?? [],
     settings,
     stays: state.stays.map((stay) => {
       const place = SAMPLE_PLACES[stay.id]?.[language];
@@ -253,12 +259,27 @@ export function mergeStates(local: NomadState, remote: NomadState): NomadState {
       : (local.updatedAt ?? "") >= (remote.updatedAt ?? "")
         ? local.settings
         : remote.settings;
+  const deletedStayIds = Array.from(
+    new Set([...(local.deletedStayIds ?? []), ...(remote.deletedStayIds ?? [])]),
+  );
+  const deletedTransactionIds = Array.from(
+    new Set([
+      ...(local.deletedTransactionIds ?? []),
+      ...(remote.deletedTransactionIds ?? []),
+    ]),
+  );
 
   return {
     version: Math.max(local.version, remote.version),
     updatedAt: maxTimestamp(local.updatedAt, remote.updatedAt),
-    stays: mergeById(local.stays, remote.stays),
-    transactions: mergeById(local.transactions, remote.transactions),
+    deletedStayIds,
+    deletedTransactionIds,
+    stays: mergeById(local.stays, remote.stays).filter(
+      (stay) => !deletedStayIds.includes(stay.id),
+    ),
+    transactions: mergeById(local.transactions, remote.transactions).filter(
+      (transaction) => !deletedTransactionIds.includes(transaction.id),
+    ),
     settings: newerSettings,
   };
 }
@@ -319,6 +340,9 @@ export class LocalStorageDataStore implements DataStore {
   async saveStay(stay: Stay): Promise<void> {
     const state = this.load();
     const nextStay = { ...stay, updatedAt: new Date().toISOString() };
+    state.deletedStayIds = (state.deletedStayIds ?? []).filter(
+      (id) => id !== stay.id,
+    );
     const index = state.stays.findIndex((item) => item.id === stay.id);
     if (index >= 0) {
       state.stays[index] = nextStay;
@@ -330,6 +354,18 @@ export class LocalStorageDataStore implements DataStore {
 
   async deleteStay(id: string): Promise<void> {
     const state = this.load();
+    state.deletedStayIds = Array.from(
+      new Set([...(state.deletedStayIds ?? []), id]),
+    );
+    const removedTransactionIds = state.transactions
+      .filter((transaction) => transaction.stayId === id)
+      .map((transaction) => transaction.id);
+    state.deletedTransactionIds = Array.from(
+      new Set([
+        ...(state.deletedTransactionIds ?? []),
+        ...removedTransactionIds,
+      ]),
+    );
     state.stays = state.stays.filter((stay) => stay.id !== id);
     state.transactions = state.transactions.filter(
       (transaction) => transaction.stayId !== id,
@@ -343,6 +379,9 @@ export class LocalStorageDataStore implements DataStore {
       ...transaction,
       updatedAt: new Date().toISOString(),
     };
+    state.deletedTransactionIds = (state.deletedTransactionIds ?? []).filter(
+      (id) => id !== transaction.id,
+    );
     const index = state.transactions.findIndex(
       (item) => item.id === nextTransaction.id,
     );
@@ -356,6 +395,9 @@ export class LocalStorageDataStore implements DataStore {
 
   async deleteTransaction(id: string): Promise<void> {
     const state = this.load();
+    state.deletedTransactionIds = Array.from(
+      new Set([...(state.deletedTransactionIds ?? []), id]),
+    );
     state.transactions = state.transactions.filter(
       (transaction) => transaction.id !== id,
     );

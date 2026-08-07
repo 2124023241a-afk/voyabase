@@ -29,6 +29,8 @@ import {
 } from "@/lib/csv-import";
 import { formatDate, formatMoney } from "@/lib/format";
 import { categoryLabel, messages } from "@/lib/i18n";
+import { remainingTransactionQuota } from "@/lib/plan-limits";
+import type { Plan } from "@/lib/plan";
 import { createId } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 import type {
@@ -45,6 +47,7 @@ interface ImportTransactionsDialogProps {
   defaultStayId: string | null;
   language: Language;
   onImport: (transactions: Transaction[]) => void;
+  plan?: Plan;
 }
 
 function readFile(file: File): Promise<string> {
@@ -64,6 +67,7 @@ export function ImportTransactionsDialog({
   defaultStayId,
   language,
   onImport,
+  plan = "free",
 }: ImportTransactionsDialogProps) {
   const ui = messages(language);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -84,11 +88,16 @@ export function ImportTransactionsDialog({
   }
 
   const freshRows = filterNewImports(rows, existing);
-  const preview = freshRows.slice(0, 8);
+  const remaining = remainingTransactionQuota(existing, plan);
+  const importableRows =
+    remaining === Infinity
+      ? freshRows
+      : freshRows.slice(0, remaining);
+  const preview = importableRows.slice(0, 8);
 
   function handleImport() {
-    if (!stayId || freshRows.length === 0) return;
-    const transactions: Transaction[] = freshRows.map((row) => ({
+    if (!stayId || importableRows.length === 0) return;
+    const transactions: Transaction[] = importableRows.map((row) => ({
       id: createId("tx"),
       stayId,
       type: row.type,
@@ -162,11 +171,11 @@ export function ImportTransactionsDialog({
             </div>
           )}
 
-          {freshRows.length > 0 && (
+          {importableRows.length > 0 && (
             <div>
               <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
                 <span>
-                  {ui.importRows}: {freshRows.length}
+                  {ui.importRows}: {importableRows.length}
                 </span>
                 <span>{ui.importDuplicateHint}</span>
               </div>
@@ -200,9 +209,9 @@ export function ImportTransactionsDialog({
                     </div>
                   </div>
                 ))}
-                {freshRows.length > preview.length && (
+                {importableRows.length > preview.length && (
                   <p className="px-3 py-2 text-xs text-muted-foreground">
-                    +{freshRows.length - preview.length}
+                    +{importableRows.length - preview.length}
                   </p>
                 )}
               </div>
@@ -214,6 +223,12 @@ export function ImportTransactionsDialog({
               {ui.importSuccess}: {importedCount}
             </p>
           )}
+
+          {freshRows.length > importableRows.length && (
+            <p className="text-xs text-destructive">
+              {ui.planLimitTransactions}
+            </p>
+          )}
         </div>
 
         <DialogFooter>
@@ -221,11 +236,11 @@ export function ImportTransactionsDialog({
             {ui.cancel}
           </Button>
           <Button
-            disabled={!stayId || freshRows.length === 0}
+            disabled={!stayId || importableRows.length === 0}
             onClick={handleImport}
           >
             <Upload className="size-4" />
-            {ui.importNow} ({freshRows.length})
+            {ui.importNow} ({importableRows.length})
           </Button>
         </DialogFooter>
       </DialogContent>

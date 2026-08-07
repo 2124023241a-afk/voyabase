@@ -1,8 +1,14 @@
 create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   plan text not null default 'free' check (plan in ('free', 'pro')),
+  stripe_customer_id text,
+  stripe_subscription_id text,
   updated_at timestamptz not null default now()
 );
+
+create unique index if not exists profiles_stripe_customer_id_key
+  on public.profiles (stripe_customer_id)
+  where stripe_customer_id is not null;
 
 alter table public.profiles enable row level security;
 
@@ -57,3 +63,10 @@ create policy "user_state update own"
 
 grant select on public.profiles to authenticated;
 grant select, insert, update on public.user_state to authenticated;
+
+create table if not exists public.stripe_events (
+  event_id text primary key,
+  processed_at timestamptz not null default now()
+);
+
+alter table public.stripe_events enable row level security;

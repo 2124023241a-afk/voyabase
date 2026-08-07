@@ -24,8 +24,8 @@ Product requirements and roadmap live in [PRD.md](PRD.md).
 - **Itinerary and print:** trip planning plus a printable monthly report.
 - **Data backup:** export and restore the full state as a dated JSON file.
 - **Localization:** English, Chinese, and Japanese UI.
-- **PWA shell:** installable web app metadata and an offline-friendly static
-  shell.
+- **PWA shell:** installable web app metadata and a production service worker
+  that caches the app shell for offline use.
 - **Pro plan:** free users are capped at 2 stays and 30 transactions; Pro
   unlocks unlimited entries through the demo upgrade flow. Supabase and Stripe
   integration points are already in place.
@@ -58,7 +58,7 @@ offline and seeds sample stays and transactions on first launch.
 ## Checks
 
 ```bash
-npm test          # 53 unit tests for domain logic
+npm test          # 56 unit tests for domain logic
 npm run lint
 npm run typecheck
 npm run build
@@ -74,6 +74,10 @@ enable:
 - **Supabase:** email magic link login and `user_state` cloud sync.
 - **Stripe:** real Pro subscriptions, webhook handling, and Customer Portal.
 - **Resend:** visa, tax, and budget reminder emails.
+
+API routes that touch payments, plans, or email require a Supabase access
+token. Reminder email is rate-limited per user, CSV exports neutralize
+spreadsheet formulas, and the app ships CSP plus standard security headers.
 
 Without these keys the app remains fully functional in local mode.
 

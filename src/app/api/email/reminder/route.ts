@@ -1,6 +1,25 @@
 import { NextResponse } from "next/server";
 
+import { getAuthedUser } from "@/lib/server-auth";
+
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const RATE_LIMIT = 5;
+const RATE_WINDOW_MS = 60 * 60 * 1000;
+const MAX_SUBJECT_LENGTH = 200;
+const MAX_TEXT_LENGTH = 10_000;
+
+const emailAttempts = new Map<string, number[]>();
+
+function allowEmail(key: string): boolean {
+  const now = Date.now();
+  const recent = (emailAttempts.get(key) ?? []).filter(
+    (timestamp) => now - timestamp < RATE_WINDOW_MS,
+  );
+  if (recent.length >= RATE_LIMIT) return false;
+  recent.push(now);
+  emailAttempts.set(key, recent);
+  return true;
+}
 
 export async function POST(request: Request) {
   const apiKey = process.env.RESEND_API_KEY;
@@ -8,6 +27,21 @@ export async function POST(request: Request) {
     return NextResponse.json(
       { ok: false, code: "EMAIL_NOT_CONFIGURED" },
       { status: 501 },
+    );
+  }
+
+  const user = await getAuthedUser(request);
+  if (!user) {
+    return NextResponse.json(
+      { ok: false, code: "UNAUTHORIZED" },
+      { status: 401 },
+    );
+  }
+
+  if (!allowEmail(user.id)) {
+    return NextResponse.json(
+      { ok: false, code: "RATE_LIMITED" },
+      { status: 429 },
     );
   }
 
@@ -20,7 +54,9 @@ export async function POST(request: Request) {
     !body.to ||
     !EMAIL_PATTERN.test(body.to) ||
     !body.subject ||
-    !body.text
+    !body.text ||
+    body.subject.length > MAX_SUBJECT_LENGTH ||
+    body.text.length > MAX_TEXT_LENGTH
   ) {
     return NextResponse.json({ ok: false }, { status: 400 });
   }

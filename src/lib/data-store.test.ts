@@ -129,4 +129,46 @@ describe("mergeStates", () => {
 
     expect(mergeStates(local, remote).settings.language).toBe("ja");
   });
+
+  it("honors deletions with tombstones instead of resurrecting entities", () => {
+    const local = state({
+      stays: [
+        {
+          id: "stay-deleted",
+          city: "Deleted",
+          country: "Thailand",
+          countryCode: "TH",
+          startDate: "2026-08-01",
+          endDate: "2026-08-31",
+          visaType: "visa-free",
+          visaDaysLeft: 30,
+          budgetCurrency: "THB",
+          budgetAmount: 10_000,
+          notes: "",
+          updatedAt: "2026-08-07T11:00:00.000Z",
+        },
+      ],
+      deletedStayIds: ["stay-deleted"],
+    });
+    const remote = state({
+      stays: [
+        {
+          id: "stay-deleted",
+          city: "Should not return",
+          country: "Thailand",
+          countryCode: "TH",
+          startDate: "2026-08-01",
+          endDate: "2026-08-31",
+          visaType: "visa-free",
+          visaDaysLeft: 30,
+          budgetCurrency: "THB",
+          budgetAmount: 10_000,
+          notes: "",
+          updatedAt: "2026-08-07T12:00:00.000Z",
+        },
+      ],
+    });
+
+    expect(mergeStates(local, remote).stays).toHaveLength(0);
+  });
 });

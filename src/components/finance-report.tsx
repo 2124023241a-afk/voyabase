@@ -52,6 +52,7 @@ interface FinanceReportProps {
   language: Language;
   onUpgrade: () => void;
   customerEmail?: string;
+  accessToken?: string | null;
 }
 
 function downloadCsv(csv: string, filename: string) {
@@ -74,6 +75,7 @@ export function FinanceReport({
   language,
   onUpgrade,
   customerEmail,
+  accessToken,
 }: FinanceReportProps) {
   const ui = messages(language);
   const checkoutEnabled = Boolean(
@@ -120,8 +122,23 @@ export function FinanceReport({
     }
     const response = await fetch("/api/checkout", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        ...(accessToken
+          ? { Authorization: `Bearer ${accessToken}` }
+          : {}),
+      },
       body: JSON.stringify({ email: customerEmail || undefined }),
+    });
+    const data = (await response.json().catch(() => ({}))) as { url?: string };
+    if (data.url) window.location.href = data.url;
+  }
+
+  async function handlePortal() {
+    if (!accessToken) return;
+    const response = await fetch("/api/portal", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${accessToken}` },
     });
     const data = (await response.json().catch(() => ({}))) as { url?: string };
     if (data.url) window.location.href = data.url;
@@ -249,6 +266,11 @@ export function FinanceReport({
             <FileText className="size-4" />
             {ui.pdfReport}
           </Button>
+          {plan === "pro" && checkoutEnabled && (
+            <Button variant="outline" size="sm" onClick={() => void handlePortal()}>
+              {ui.manageSubscription}
+            </Button>
+          )}
         </div>
       </div>
 

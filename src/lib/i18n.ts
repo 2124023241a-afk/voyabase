@@ -116,6 +116,7 @@ const zh = {
   proFeatureReports: "多币种月度财务报告",
   planLimitStays: "免费版最多创建 2 个停留，升级 Pro 后无限制。",
   planLimitTransactions: "免费版最多记录 30 笔交易，升级 Pro 后无限制。",
+  manageSubscription: "管理订阅",
   itinerary: "行程时间线",
   itineraryHint: "停留、预算与交易自动整合",
   localTime: "当地时间",
@@ -346,6 +347,7 @@ const en: Record<keyof typeof zh, string> = {
   planLimitStays: "Free plan allows up to 2 stays. Upgrade to Pro for unlimited.",
   planLimitTransactions:
     "Free plan allows up to 30 transactions. Upgrade to Pro for unlimited.",
+  manageSubscription: "Manage subscription",
   itinerary: "Itinerary",
   itineraryHint: "Stays, budgets and transactions on one timeline",
   localTime: "Local time",
@@ -580,6 +582,7 @@ const ja: Record<keyof typeof zh, string> = {
   proFeatureReports: "多通貨の月次財務レポート",
   planLimitStays: "無料プランは滞在2件までです。Proにアップグレードすると無制限です。",
   planLimitTransactions: "無料プランは取引30件までです。Proにアップグレードすると無制限です。",
+  manageSubscription: "サブスクリプション管理",
   itinerary: "旅程タイムライン",
   itineraryHint: "滞在・予算・取引を1つのタイムラインに統合",
   localTime: "現地時間",

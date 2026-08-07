@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 
+import { getAuthedUser } from "@/lib/server-auth";
+
 export async function GET(request: Request) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -12,10 +14,8 @@ export async function GET(request: Request) {
     });
   }
 
-  const token = request.headers
-    .get("authorization")
-    ?.replace(/^Bearer\s+/i, "");
-  if (!token) {
+  const user = await getAuthedUser(request);
+  if (!user) {
     return NextResponse.json(
       { ok: false, code: "UNAUTHORIZED" },
       { status: 401 },
@@ -23,17 +23,6 @@ export async function GET(request: Request) {
   }
 
   const admin = createClient(url, serviceKey);
-  const {
-    data: { user },
-    error,
-  } = await admin.auth.getUser(token);
-  if (error || !user) {
-    return NextResponse.json(
-      { ok: false, code: "UNAUTHORIZED" },
-      { status: 401 },
-    );
-  }
-
   const { data: profile } = await admin
     .from("profiles")
     .select("plan")

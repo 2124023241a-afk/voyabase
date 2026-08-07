@@ -19,7 +19,10 @@ export function useNomadData() {
   const supabase = useState(() => createSupabaseClient())[0];
   const [state, setState] = useState<NomadState | null>(null);
   const [usdRates, setUsdRates] = useState<UsdRateTable | null>(null);
-  const [plan, setPlan] = useState<Plan>("free");
+  const [plan, setPlan] = useState<Plan>(() =>
+    createSupabaseClient() ? "free" : readPlan(),
+  );
+  const [accessToken, setAccessToken] = useState<string | null>(null);
   const [clock, setClock] = useState(() => new Date());
 
   const reload = useCallback(async () => {
@@ -46,8 +49,12 @@ export function useNomadData() {
 
   useEffect(() => {
     if (!supabase) return;
+    void supabase.auth.getSession().then(({ data }) => {
+      setAccessToken(data.session?.access_token ?? null);
+    });
     const { data: subscription } = supabase.auth.onAuthStateChange(
       async (_event, session) => {
+        setAccessToken(session?.access_token ?? null);
         if (session) {
           if (store.syncRemote) await store.syncRemote();
           const response = await fetch("/api/plan", {
@@ -111,6 +118,7 @@ export function useNomadData() {
   }, [language, reload, state, store]);
 
   const upgrade = useCallback(() => {
+    if (createSupabaseClient()) return;
     writePlan("pro");
     setPlan("pro");
   }, []);
@@ -122,6 +130,7 @@ export function useNomadData() {
     usdRates,
     plan,
     upgrade,
+    accessToken,
     clock,
     language,
     ui,

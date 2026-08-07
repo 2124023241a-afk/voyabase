@@ -35,6 +35,7 @@ export function FinanceView({ initialQuery }: { initialQuery: string }) {
     usdRates,
     plan,
     upgrade,
+    accessToken,
     language,
     ui,
     today,
@@ -161,6 +162,7 @@ export function FinanceView({ initialQuery }: { initialQuery: string }) {
               language={language}
               onUpgrade={upgrade}
               customerEmail={state.settings.reminderEmail}
+              accessToken={accessToken}
             />
           </div>
 
@@ -253,6 +255,7 @@ export function FinanceView({ initialQuery }: { initialQuery: string }) {
           defaultStayId={null}
           language={language}
           onImport={handleImport}
+          plan={plan}
         />
       )}
 

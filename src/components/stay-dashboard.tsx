@@ -116,6 +116,7 @@ export function StayDashboard() {
     usdRates,
     plan,
     upgrade,
+    accessToken,
     clock,
     language,
     ui,
@@ -335,7 +336,10 @@ export function StayDashboard() {
     }
     const response = await fetch("/api/email/reminder", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+      },
       body: JSON.stringify({ to, subject, text }),
     });
     const data = (await response.json().catch(() => ({}))) as {
@@ -716,6 +720,7 @@ export function StayDashboard() {
               language={language}
               onUpgrade={upgrade}
               customerEmail={state.settings.reminderEmail}
+              accessToken={accessToken}
             />
             )}
           </div>

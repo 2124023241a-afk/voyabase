@@ -96,4 +96,20 @@ describe("CSV export", () => {
     expect(csv).toContain('"Accommodation"');
     expect(monthKey("2026-08-02")).toBe("2026-08");
   });
+
+  it("neutralizes spreadsheet formula injection in exported cells", () => {
+    const csv = transactionsToCsv(
+      [
+        {
+          ...transactions[0],
+          category: "=1+1",
+          note: "+malicious",
+        },
+      ],
+      [stay],
+      "en",
+    );
+    expect(csv).toContain('"\'=1+1"');
+    expect(csv).toContain('"\'+malicious"');
+  });
 });
