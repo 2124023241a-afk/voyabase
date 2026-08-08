@@ -48,7 +48,7 @@ export function CityCompare({ language }: CityCompareProps) {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="max-w-2xl">
           <p className="text-xs font-medium text-muted-foreground">
-            {ui.contentBestSeason}
+            {ui.navCompare}
           </p>
           <h1 className="mt-3 text-3xl font-semibold tracking-tight">
             {ui.compareTitle}

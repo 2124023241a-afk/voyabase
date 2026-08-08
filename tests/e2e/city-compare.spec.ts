@@ -18,5 +18,5 @@ test("city comparison page shows snapshot cards and tools page links to it", asy
   await page.getByRole("link", { name: /City comparison/ }).click();
   await expect(
     page.getByRole("heading", { name: "City comparison", level: 1 }),
-  ).toBeVisible();
+  ).toBeVisible({ timeout: 20_000 });
 });

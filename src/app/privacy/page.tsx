@@ -1,29 +1,44 @@
 import Link from "next/link";
 
-export default function PrivacyPage() {
+import { PublicSiteShell } from "@/components/public-site-shell";
+import { ToolLanguageSwitch } from "@/components/tool-language-switch";
+import { messages } from "@/lib/i18n";
+import type { Language } from "@/lib/types";
+
+export default async function PrivacyPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ lang?: string }>;
+}) {
+  const params = await searchParams;
+  const language: Language =
+    params.lang === "zh" || params.lang === "ja" ? params.lang : "en";
+  const ui = messages(language);
+
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 py-10">
-      <h1 className="text-xl font-semibold">Privacy Policy</h1>
-      <p className="mt-2 text-sm text-muted-foreground">Last updated: August 2026</p>
-      <div className="mt-6 space-y-4 text-sm leading-6">
-        <p>
-          Nomad OS stores your stays, transactions and settings in your
-          browser and, when you sign in, in your Supabase project. We do not
-          sell your data.
-        </p>
-        <p>
-          Payment processing is handled by Stripe. We never store your card
-          number. Email reminders are sent through Resend only when you
-          configure the service.
-        </p>
-        <p>
-          Visa and tax figures are informational only. Always verify with
-          official sources before relying on them.
-        </p>
+    <PublicSiteShell language={language}>
+      <div className="mx-auto w-full max-w-3xl">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h1 className="text-xl font-semibold">{ui.legalPrivacyTitle}</h1>
+            <p className="mt-2 text-sm text-muted-foreground">
+              {ui.legalUpdated}
+            </p>
+          </div>
+          <ToolLanguageSwitch language={language} path="/privacy" />
+        </div>
+        <div className="mt-6 space-y-4 text-sm leading-6">
+          <p>{ui.legalPrivacyBody1}</p>
+          <p>{ui.legalPrivacyBody2}</p>
+          <p>{ui.legalPrivacyBody3}</p>
+        </div>
+        <Link
+          href="/"
+          className="mt-8 inline-block text-sm font-medium underline"
+        >
+          {ui.legalBack}
+        </Link>
       </div>
-      <Link href="/" className="mt-8 inline-block text-sm font-medium underline">
-        Back to workbench
-      </Link>
-    </main>
+    </PublicSiteShell>
   );
 }

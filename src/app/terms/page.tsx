@@ -1,27 +1,45 @@
 import Link from "next/link";
 
-export default function TermsPage() {
+import { PublicSiteShell } from "@/components/public-site-shell";
+import { ToolLanguageSwitch } from "@/components/tool-language-switch";
+import { messages } from "@/lib/i18n";
+import type { Language } from "@/lib/types";
+
+export default async function TermsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ lang?: string }>;
+}) {
+  const params = await searchParams;
+  const language: Language =
+    params.lang === "zh" || params.lang === "ja" ? params.lang : "en";
+  const ui = messages(language);
+
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 py-10">
-      <h1 className="text-xl font-semibold">Terms of Service</h1>
-      <p className="mt-2 text-sm text-muted-foreground">Last updated: August 2026</p>
-      <div className="mt-6 space-y-4 text-sm leading-6">
-        <p>
-          Nomad OS is a planning tool. It is not a licensed tax advisor,
-          immigration lawyer, or accounting firm.
-        </p>
-        <p>
-          You are responsible for verifying visa eligibility, tax filing
-          requirements and deadlines with official authorities in each country.
-        </p>
-        <p>
-          Pro subscriptions are billed by Stripe. You can cancel anytime;
-          access continues until the end of the billing period.
-        </p>
+    <PublicSiteShell language={language}>
+      <div className="mx-auto w-full max-w-3xl">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h1 className="text-xl font-semibold">{ui.legalTermsTitle}</h1>
+            <p className="mt-2 text-sm text-muted-foreground">
+              {ui.legalUpdated}
+            </p>
+          </div>
+          <ToolLanguageSwitch language={language} path="/terms" />
+        </div>
+        <div className="mt-6 space-y-4 text-sm leading-6">
+          <p>{ui.legalTermsBody1}</p>
+          <p>{ui.legalTermsBody2}</p>
+          <p>{ui.legalTermsBody3}</p>
+          <p>{ui.legalTermsBody4}</p>
+        </div>
+        <Link
+          href="/"
+          className="mt-8 inline-block text-sm font-medium underline"
+        >
+          {ui.legalBack}
+        </Link>
       </div>
-      <Link href="/" className="mt-8 inline-block text-sm font-medium underline">
-        Back to workbench
-      </Link>
-    </main>
+    </PublicSiteShell>
   );
 }

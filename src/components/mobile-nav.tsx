@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Compass, Map, Wallet } from "lucide-react";
+import { BarChart3, Compass, Map, Wallet, Wrench } from "lucide-react";
 
 import { messages } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -15,11 +15,13 @@ export function MobileNav({ language }: { language: Language }) {
     { href: "/", label: ui.navOverview, icon: Compass },
     { href: "/finance", label: ui.navFinance, icon: Wallet },
     { href: "/itinerary", label: ui.navItinerary, icon: Map },
+    { href: "/tools", label: ui.navTools, icon: Wrench },
+    { href: "/compare", label: ui.navCompare, icon: BarChart3 },
   ];
 
   return (
     <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 backdrop-blur md:hidden">
-      <div className="grid grid-cols-3">
+      <div className="grid grid-cols-5">
         {items.map((item) => {
           const active =
             item.href === "/"

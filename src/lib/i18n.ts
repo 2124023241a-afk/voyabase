@@ -313,6 +313,55 @@ const zh = {
   compareRemove: "移除",
   compareSourceHint: "数据为编辑整理的研究参考，请以官方来源核实。",
   navCompare: "城市对比",
+  planTeam: "团队版",
+  planFreePrice: "$0",
+  planProPrice: "$9",
+  planTeamPrice: "联系销售",
+  planFreePeriod: "永久免费",
+  planProPeriod: "每月",
+  planTeamPeriod: "按成员",
+  pricingRecommended: "推荐",
+  pricingOpenWorkbench: "打开工作台",
+  pricingUpgrade: "升级到 Pro",
+  pricingComingSoon: "即将上线",
+  pricingTitle: "一个让签证焦虑值回票价的工作台",
+  pricingSubtitle: "免费版即可本地优先使用。需要无限停留、财务导出和云同步时再升级。",
+  pricingDisclaimer:
+    "签证与税务信息仅供参考，不构成法律或税务建议。云同步与支付在配置 Supabase 和 Stripe 后启用。",
+  freeFeatureStays: "2 个停留",
+  freeFeatureTransactions: "30 笔交易",
+  freeFeatureVisa: "签证与税务提醒",
+  freeFeatureBackup: "本地备份与恢复",
+  freeFeatureLanguages: "中英日三语",
+  proFeatureResidency: "183 天税务居住追踪",
+  proFeatureTravel: "年度旅行概览与目的地排名",
+  proFeatureCloud: "Supabase 云同步",
+  teamFeatureCompliance: "远程合规看板",
+  teamFeatureTaxCalendar: "团队税务日历",
+  teamFeatureTimezone: "时区可约链接",
+  teamFeatureInvites: "邀请制成员管理",
+  teamFeatureBilling: "按成员计费",
+  notFoundTitle: "页面不存在",
+  notFoundDesc: "这个页面不存在或已经移动。",
+  notFoundBack: "返回工作台",
+  legalPrivacyTitle: "隐私政策",
+  legalTermsTitle: "服务条款",
+  legalUpdated: "最后更新：2026 年 8 月",
+  legalPrivacyBody1:
+    "Nomad OS 会将你的停留、交易和设置存储在浏览器中；登录后，还会存储在你的 Supabase 项目中。我们不会出售你的数据。",
+  legalPrivacyBody2:
+    "支付处理由 Stripe 完成。我们不会存储你的银行卡号。邮件提醒只在你配置服务后通过 Resend 发送。",
+  legalPrivacyBody3:
+    "签证与税务数据仅供参考。依赖这些信息前，请务必通过官方来源核实。",
+  legalTermsBody1:
+    "Nomad OS 是规划工具，不是持牌税务顾问、移民律师或会计师事务所。",
+  legalTermsBody2:
+    "你有责任通过各国官方机构核实签证资格、报税要求与截止日期。",
+  legalTermsBody3:
+    "Pro 订阅由 Stripe 计费。你可以随时取消；访问权限将持续到当前计费周期结束。",
+  legalTermsBody4:
+    "城市攻略、签证规则和税务日历为研究用途整理，可能滞后于官方政策。",
+  legalBack: "返回工作台",
 } as const;
 
 const en: Record<keyof typeof zh, string> = {
@@ -641,6 +690,57 @@ const en: Record<keyof typeof zh, string> = {
   compareSourceHint:
     "Editorial research for planning. Verify details with official sources.",
   navCompare: "Compare",
+  planTeam: "Team",
+  planFreePrice: "$0",
+  planProPrice: "$9",
+  planTeamPrice: "Contact",
+  planFreePeriod: "forever",
+  planProPeriod: "per month",
+  planTeamPeriod: "per member",
+  pricingRecommended: "Recommended",
+  pricingOpenWorkbench: "Open workbench",
+  pricingUpgrade: "Upgrade to Pro",
+  pricingComingSoon: "Coming soon",
+  pricingTitle:
+    "A workbench that pays for itself in one visa headache",
+  pricingSubtitle:
+    "Start free with local-first privacy. Upgrade when you need unlimited stays, finance exports and cloud sync.",
+  pricingDisclaimer:
+    "Visa and tax figures are informational only and do not constitute legal or tax advice. Cloud sync and payments activate when Supabase and Stripe are configured.",
+  freeFeatureStays: "2 active stays",
+  freeFeatureTransactions: "30 transactions",
+  freeFeatureVisa: "Visa and tax reminders",
+  freeFeatureBackup: "Local backup and restore",
+  freeFeatureLanguages: "English, Chinese and Japanese",
+  proFeatureResidency: "183-day tax residency tracker",
+  proFeatureTravel: "Annual travel overview and destination ranking",
+  proFeatureCloud: "Cloud sync with Supabase",
+  teamFeatureCompliance: "Remote compliance dashboard",
+  teamFeatureTaxCalendar: "Team tax calendar",
+  teamFeatureTimezone: "Timezone availability links",
+  teamFeatureInvites: "Invite-based member management",
+  teamFeatureBilling: "Billed per member",
+  notFoundTitle: "Page not found",
+  notFoundDesc: "This page does not exist or has moved.",
+  notFoundBack: "Back to workbench",
+  legalPrivacyTitle: "Privacy Policy",
+  legalTermsTitle: "Terms of Service",
+  legalUpdated: "Last updated: August 2026",
+  legalPrivacyBody1:
+    "Nomad OS stores your stays, transactions and settings in your browser and, when you sign in, in your Supabase project. We do not sell your data.",
+  legalPrivacyBody2:
+    "Payment processing is handled by Stripe. We never store your card number. Email reminders are sent through Resend only when you configure the service.",
+  legalPrivacyBody3:
+    "Visa and tax figures are informational only. Always verify with official sources before relying on them.",
+  legalTermsBody1:
+    "Nomad OS is a planning tool. It is not a licensed tax advisor, immigration lawyer, or accounting firm.",
+  legalTermsBody2:
+    "You are responsible for verifying visa eligibility, tax filing requirements and deadlines with official authorities in each country.",
+  legalTermsBody3:
+    "Pro subscriptions are billed by Stripe. You can cancel anytime; access continues until the end of the billing period.",
+  legalTermsBody4:
+    "City guides, visa rules and tax calendars are compiled for research and may lag official policy.",
+  legalBack: "Back to workbench",
 };
 
 const ja: Record<keyof typeof zh, string> = {
@@ -965,6 +1065,56 @@ const ja: Record<keyof typeof zh, string> = {
   compareSourceHint:
     "編集部による調査参考です。詳細は公式情報で確認してください。",
   navCompare: "都市比較",
+  planTeam: "チーム",
+  planFreePrice: "$0",
+  planProPrice: "$9",
+  planTeamPrice: "お問い合わせ",
+  planFreePeriod: "無料でずっと",
+  planProPeriod: "月額",
+  planTeamPeriod: "メンバー毎",
+  pricingRecommended: "おすすめ",
+  pricingOpenWorkbench: "ワークベンチを開く",
+  pricingUpgrade: "Proへアップグレード",
+  pricingComingSoon: "近日公開",
+  pricingTitle: "ビザの頭痛ひとつで元が取れるワークベンチ",
+  pricingSubtitle:
+    "ローカル優先のプライバシーで無料スタート。無制限の滞在や財務エクスポート、クラウド同期が必要になったらアップグレード。",
+  pricingDisclaimer:
+    "ビザ・税務情報は参考情報であり、法的・税務上の助言ではありません。SupabaseとStripeの設定後にクラウド同期と決済が有効になります。",
+  freeFeatureStays: "滞在2件",
+  freeFeatureTransactions: "取引30件",
+  freeFeatureVisa: "ビザ・税務リマインダー",
+  freeFeatureBackup: "ローカルバックアップと復元",
+  freeFeatureLanguages: "英語・中国語・日本語",
+  proFeatureResidency: "183日税務居住トラッカー",
+  proFeatureTravel: "年間旅行サマリーと目的地ランキング",
+  proFeatureCloud: "Supabaseクラウド同期",
+  teamFeatureCompliance: "リモートコンプライアンスダッシュボード",
+  teamFeatureTaxCalendar: "チーム税務カレンダー",
+  teamFeatureTimezone: "タイムゾーン空き状況リンク",
+  teamFeatureInvites: "招待制メンバー管理",
+  teamFeatureBilling: "メンバー毎の請求",
+  notFoundTitle: "ページが見つかりません",
+  notFoundDesc: "このページは存在しないか、移動しました。",
+  notFoundBack: "ワークベンチへ戻る",
+  legalPrivacyTitle: "プライバシーポリシー",
+  legalTermsTitle: "利用規約",
+  legalUpdated: "最終更新：2026年8月",
+  legalPrivacyBody1:
+    "Nomad OSは滞在・取引・設定をブラウザに保存し、サインイン時はSupabaseプロジェクトにも保存します。データを販売することはありません。",
+  legalPrivacyBody2:
+    "決済はStripeが処理します。カード番号は保存しません。メール通知はサービス設定時のみResend経由で送信されます。",
+  legalPrivacyBody3:
+    "ビザ・税務情報は参考情報です。利用前に公式情報で必ず確認してください。",
+  legalTermsBody1:
+    "Nomad OSは計画ツールであり、税理士・移民弁護士・会計事務所ではありません。",
+  legalTermsBody2:
+    "ビザ資格・納税要件・期限の確認は、各国の公式機関で行う責任が利用者にあります。",
+  legalTermsBody3:
+    "ProサブスクリプションはStripeが請求します。いつでも解約可能で、アクセスは請求期間末まで継続します。",
+  legalTermsBody4:
+    "都市ガイド・ビザ規則・税務カレンダーは調査用にまとめたもので、公式情報に遅れる場合があります。",
+  legalBack: "ワークベンチへ戻る",
 };
 
 export type UiText = { [Key in keyof typeof zh]: string };

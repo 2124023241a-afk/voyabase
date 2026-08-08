@@ -20,7 +20,23 @@ interface ShareYearReportProps {
 }
 
 export function ShareYearReport({ language }: ShareYearReportProps) {
-  const ui = messages(language);
+  const [activeLanguage] = useState<Language>(() => {
+    if (typeof window === "undefined") return language;
+    try {
+      const raw = window.localStorage.getItem("nomad-os:state:v3");
+      if (!raw) return language;
+      const state = JSON.parse(raw) as {
+        settings?: { language?: Language };
+      };
+      const saved = state.settings?.language;
+      return saved === "en" || saved === "ja" || saved === "zh"
+        ? saved
+        : language;
+    } catch {
+      return language;
+    }
+  });
+  const ui = messages(activeLanguage);
   const [stays] = useState<Stay[] | null>(() => {
     if (typeof window === "undefined") return null;
     try {
