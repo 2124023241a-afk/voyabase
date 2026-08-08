@@ -36,6 +36,9 @@ Production launch steps live in [docs/LAUNCH.md](docs/LAUNCH.md).
 - **City rankings:** `/cities` scores destinations by cost, internet, safety
   and season, with filters for budget, connection quality and region, plus
   live weather and air quality from Open-Meteo.
+- **City detail pages:** every ranked city has a dedicated guide at
+  `/cities/[city]` with score, snapshot, visa info, live weather and similar
+  cities. A generated `sitemap.xml` exposes all routes to search engines.
 - **Itinerary and print:** trip planning plus a printable monthly report.
 - **Data backup:** export and restore the full state as a dated JSON file.
 - **Localization:** English, Chinese, and Japanese UI.
@@ -80,7 +83,7 @@ offline and seeds sample stays and transactions on first launch.
 ## Checks
 
 ```bash
-npm test          # 95 unit tests for domain logic
+npm test          # 96 unit tests for domain logic
 npm run lint
 npm run typecheck
 npm run build

@@ -1255,6 +1255,174 @@
           ]
         }
       }
+    },
+    {
+      "city": "Medellín",
+      "country": "Colombia",
+      "countryCode": "CO",
+      "summary": {
+        "en": "Medellín's spring-like weather, strong nomad scene and low costs make it a favorite year-round base.",
+        "zh": "麦德林四季如春，数字游民氛围浓厚，生活成本低，是全年适合的基地。",
+        "ja": "メデジンは春のような気候、活発なノマドシーン、低い生活費で年間を通して人気です。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 45,
+        "internetScore": 76,
+        "bestSeason": "Dec-Mar",
+        "monthlyBudgetUsd": 1200,
+        "timezone": "America/Bogota",
+        "vibe": {
+          "en": "Eternal-spring city with an energetic, welcoming community.",
+          "zh": "四季如春的城市，社区热情而有活力。",
+          "ja": "常春の街。活気があり、迎え入れる雰囲気が魅力。"
+        },
+        "recommendedStay": {
+          "en": "1-3 months",
+          "zh": "1-3 个月",
+          "ja": "1〜3ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Ubud",
+      "country": "Indonesia",
+      "countryCode": "ID",
+      "summary": {
+        "en": "Ubud blends rice terraces, yoga and a deep creative culture at a relaxed pace.",
+        "zh": "乌布融合稻田、瑜伽与深厚创意文化，节奏舒缓。",
+        "ja": "ウブドは棚田、ヨガ、深いクリエイティブ文化が融合した街。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 42,
+        "internetScore": 68,
+        "bestSeason": "Apr-Oct",
+        "monthlyBudgetUsd": 1100,
+        "timezone": "Asia/Makassar",
+        "vibe": {
+          "en": "Wellness and creativity meet in a lush jungle setting.",
+          "zh": "养生与创意在葱郁的丛林环境中交汇。",
+          "ja": "ウェルネスとクリエイティブが緑豊かな環境で交わる。"
+        },
+        "recommendedStay": {
+          "en": "1-2 months",
+          "zh": "1-2 个月",
+          "ja": "1〜2ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Buenos Aires",
+      "country": "Argentina",
+      "countryCode": "AR",
+      "summary": {
+        "en": "Buenos Aires pairs European architecture with Latin energy and very affordable living.",
+        "zh": "布宜诺斯艾利斯融合欧式建筑与拉丁活力，生活成本很低。",
+        "ja": "ブエノスアイレスは欧州建築とラテンの活気、非常に手頃な生活費が魅力。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 40,
+        "internetScore": 80,
+        "bestSeason": "Oct-Apr",
+        "monthlyBudgetUsd": 1300,
+        "timezone": "America/Argentina/Buenos_Aires",
+        "vibe": {
+          "en": "Artsy, late-night capital with strong cafe culture.",
+          "zh": "充满艺术气息的夜猫子首都，咖啡馆文化浓厚。",
+          "ja": "アート溢れる夜型の首都。カフェ文化も濃厚。"
+        },
+        "recommendedStay": {
+          "en": "1-3 months",
+          "zh": "1-3 个月",
+          "ja": "1〜3ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Hanoi",
+      "country": "Vietnam",
+      "countryCode": "VN",
+      "summary": {
+        "en": "Hanoi is a chaotic, charming capital with cheap food and a fast-growing nomad community.",
+        "zh": "河内混乱而迷人，美食便宜，数字游民社区快速成长。",
+        "ja": "ハノイは活気と魅力にあふれる首都。食は安く、ノマドコミュニティも成長中。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 38,
+        "internetScore": 78,
+        "bestSeason": "Oct-Apr",
+        "monthlyBudgetUsd": 1000,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "vibe": {
+          "en": "Old-quarter energy with incredible street food.",
+          "zh": "老城区活力十足，街头美食惊人。",
+          "ja": "旧市街の活気と驚くべき屋台グルメ。"
+        },
+        "recommendedStay": {
+          "en": "1-2 months",
+          "zh": "1-2 个月",
+          "ja": "1〜2ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Budapest",
+      "country": "Hungary",
+      "countryCode": "HU",
+      "summary": {
+        "en": "Budapest offers grand architecture, thermal baths and strong internet at central European prices.",
+        "zh": "布达佩斯有宏伟建筑、温泉浴场和稳定网络，价格处于中欧水平。",
+        "ja": "ブダペストは壮大な建築、温泉、安定した回線を中欧価格で楽しめます。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 52,
+        "internetScore": 88,
+        "bestSeason": "May-Sep",
+        "monthlyBudgetUsd": 1500,
+        "timezone": "Europe/Budapest",
+        "vibe": {
+          "en": "Historic spa city with a lively cafe and ruin bar scene.",
+          "zh": "历史悠久的温泉之城，咖啡馆与废墟酒吧氛围活跃。",
+          "ja": "歴史ある温泉都市。カフェやルインバーも活気。"
+        },
+        "recommendedStay": {
+          "en": "1-2 months",
+          "zh": "1-2 个月",
+          "ja": "1〜2ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Tbilisi",
+      "country": "Georgia",
+      "countryCode": "GE",
+      "summary": {
+        "en": "Tbilisi's old town, wine culture and low cost of living attract long-stay remote workers.",
+        "zh": "第比利斯老城、葡萄酒文化和低生活成本吸引长住远程工作者。",
+        "ja": "トビリシの旧市街、ワイン文化、低い生活費が長期滞在のリモートワーカーを惹きつけます。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 44,
+        "internetScore": 86,
+        "bestSeason": "May-Oct",
+        "monthlyBudgetUsd": 1200,
+        "timezone": "Asia/Tbilisi",
+        "vibe": {
+          "en": "Laid-back Caucasus capital with warm hospitality.",
+          "zh": "悠闲的高加索首都，热情好客。",
+          "ja": "のんびりしたコーカサスの首都。おもてなしも温かい。"
+        },
+        "recommendedStay": {
+          "en": "1-3 months",
+          "zh": "1-3 个月",
+          "ja": "1〜3ヶ月"
+        }
+      }
     }
   ]
 }

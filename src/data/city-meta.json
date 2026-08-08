@@ -73,6 +73,54 @@
       "safetyIndex": 55,
       "region": "Middle East",
       "climate": "mediterranean"
+    },
+    {
+      "city": "Medellín",
+      "latitude": 6.2442,
+      "longitude": -75.5812,
+      "safetyIndex": 52,
+      "region": "South America",
+      "climate": "subtropical-highland"
+    },
+    {
+      "city": "Ubud",
+      "latitude": -8.5069,
+      "longitude": 115.2625,
+      "safetyIndex": 65,
+      "region": "Asia",
+      "climate": "tropical"
+    },
+    {
+      "city": "Buenos Aires",
+      "latitude": -34.6037,
+      "longitude": -58.3816,
+      "safetyIndex": 58,
+      "region": "South America",
+      "climate": "temperate"
+    },
+    {
+      "city": "Hanoi",
+      "latitude": 21.0278,
+      "longitude": 105.8342,
+      "safetyIndex": 55,
+      "region": "Asia",
+      "climate": "humid-subtropical"
+    },
+    {
+      "city": "Budapest",
+      "latitude": 47.4979,
+      "longitude": 19.0402,
+      "safetyIndex": 75,
+      "region": "Europe",
+      "climate": "continental"
+    },
+    {
+      "city": "Tbilisi",
+      "latitude": 41.7151,
+      "longitude": 44.8271,
+      "safetyIndex": 70,
+      "region": "Europe",
+      "climate": "subtropical-highland"
     }
   ]
 }

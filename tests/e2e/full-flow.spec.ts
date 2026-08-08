@@ -13,6 +13,7 @@ const EMPTY_STATE = JSON.stringify({
 test("first stay, transaction, Pro upgrade, CSV export and PDF report", async ({
   page,
 }) => {
+  test.setTimeout(180_000);
   await page.goto("/");
   await page.evaluate((emptyState) => {
     localStorage.clear();

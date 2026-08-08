@@ -163,6 +163,9 @@ export function getLocationGuide(
         city.city.trim().toLowerCase() === cityKey,
     ) ??
     locationGuides.cities.find((city) => city.countryCode === "GLOBAL")!;
+  const globalGuide = locationGuides.cities.find(
+    (city) => city.countryCode === "GLOBAL",
+  )!;
 
   return {
     city: cityGuide.city || stay.city,
@@ -185,7 +188,29 @@ export function getLocationGuide(
     topics: LOCATION_TOPIC_IDS.map((id) => ({
       id,
       title: LOCATION_TOPICS[id][language],
-      items: cityGuide.topics[id][language] ?? [],
+      items:
+        cityGuide.topics[id]?.[language] ??
+        globalGuide.topics[id]?.[language] ??
+        [],
     })),
   };
+}
+
+export function citySlug(city: string): string {
+  return city
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, "-");
+}
+
+export function findCityBySlug(
+  slug: string,
+): { city: string; countryCode: string } | null {
+  const target = slug.toLowerCase();
+  const match = locationGuides.cities.find(
+    (city) =>
+      city.countryCode !== "GLOBAL" && citySlug(city.city) === target,
+  );
+  return match ? { city: match.city, countryCode: match.countryCode } : null;
 }

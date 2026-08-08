@@ -29,6 +29,9 @@ const COUNTRIES: Record<
   AU: { en: "Australia", zh: "澳大利亚", ja: "オーストラリア" },
   NZ: { en: "New Zealand", zh: "新西兰", ja: "ニュージーランド" },
   CA: { en: "Canada", zh: "加拿大", ja: "カナダ" },
+  AR: { en: "Argentina", zh: "阿根廷", ja: "アルゼンチン" },
+  HU: { en: "Hungary", zh: "匈牙利", ja: "ハンガリー" },
+  GE: { en: "Georgia", zh: "格鲁吉亚", ja: "ジョージア" },
 };
 
 const REGIONS: Record<
@@ -72,6 +75,16 @@ const CITIES: Record<
   Bogotá: { en: "Bogotá", zh: "波哥大", ja: "ボゴタ" },
   "George Town": { en: "George Town", zh: "乔治市", ja: "ジョージタウン" },
   Istanbul: { en: "Istanbul", zh: "伊斯坦布尔", ja: "イスタンブール" },
+  Medellín: { en: "Medellín", zh: "麦德林", ja: "メデジン" },
+  Ubud: { en: "Ubud", zh: "乌布", ja: "ウブド" },
+  "Buenos Aires": {
+    en: "Buenos Aires",
+    zh: "布宜诺斯艾利斯",
+    ja: "ブエノスアイレス",
+  },
+  Hanoi: { en: "Hanoi", zh: "河内", ja: "ハノイ" },
+  Budapest: { en: "Budapest", zh: "布达佩斯", ja: "ブダペスト" },
+  Tbilisi: { en: "Tbilisi", zh: "第比利斯", ja: "トビリシ" },
 };
 
 export function countryName(

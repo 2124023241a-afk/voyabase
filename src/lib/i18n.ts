@@ -395,6 +395,13 @@ const zh = {
   shareFootprints: "城市足迹",
   shareRoute: "年度路线",
   shareMonth: "月",
+  cityVisa: "签证信息",
+  cityRelated: "同类城市推荐",
+  cityVisitNow: "现在正当时",
+  cityNomadScore: "综合评分",
+  visaMaxDays: "最长停留",
+  cityDetailHint: "数据为研究参考，请以官方来源核实。",
+  cityNotPublished: "该城市攻略尚未收录。",
 } as const;
 
 const en: Record<keyof typeof zh, string> = {
@@ -810,6 +817,13 @@ const en: Record<keyof typeof zh, string> = {
   shareFootprints: "City footprints",
   shareRoute: "Year route",
   shareMonth: "month",
+  cityVisa: "Visa info",
+  cityRelated: "Similar cities",
+  cityVisitNow: "Good to visit now",
+  cityNomadScore: "Nomad score",
+  visaMaxDays: "Max stay",
+  cityDetailHint: "Research reference only. Verify with official sources.",
+  cityNotPublished: "This city guide is not available yet.",
 };
 
 const ja: Record<keyof typeof zh, string> = {
@@ -1220,6 +1234,13 @@ const ja: Record<keyof typeof zh, string> = {
   shareFootprints: "都市の足跡",
   shareRoute: "年間ルート",
   shareMonth: "月",
+  cityVisa: "ビザ情報",
+  cityRelated: "関連都市",
+  cityVisitNow: "今がおすすめ",
+  cityNomadScore: "総合スコア",
+  visaMaxDays: "最大滞在日数",
+  cityDetailHint: "調査参考です。公式情報で確認してください。",
+  cityNotPublished: "この都市ガイドはまだ公開されていません。",
 };
 
 export type UiText = { [Key in keyof typeof zh]: string };

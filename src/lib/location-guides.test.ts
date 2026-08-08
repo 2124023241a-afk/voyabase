@@ -82,4 +82,15 @@ describe("location guides", () => {
       }
     }
   });
+
+  it("falls back to global topics for snapshot-only cities", () => {
+    const medellin = getLocationGuide(
+      { city: "Medellín", countryCode: "CO" },
+      "en",
+    );
+    expect(medellin.snapshot?.costIndex).toBe(45);
+    expect(medellin.topics.every((topic) => topic.items.length > 0)).toBe(
+      true,
+    );
+  });
 });

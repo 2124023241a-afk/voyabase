@@ -23,6 +23,7 @@ import {
   type RankedCity,
 } from "@/lib/city-scores";
 import { messages } from "@/lib/i18n";
+import { citySlug } from "@/lib/location-guides";
 import {
   countryName,
   localizeCityName,
@@ -258,7 +259,12 @@ function RankedCityCard({
           </span>
           <div>
             <h2 className="text-base font-semibold">
-              {localizeCityName(city.city, language)}
+              <Link
+                href={`/cities/${citySlug(city.city)}`}
+                className="hover:underline"
+              >
+                {localizeCityName(city.city, language)}
+              </Link>
             </h2>
             <p className="mt-0.5 text-xs text-muted-foreground">
               {countryName(city.countryCode, language)} ·{" "}
