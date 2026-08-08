@@ -43,6 +43,11 @@ import {
   statusLabel,
   visaTypeLabel,
 } from "@/lib/i18n";
+import {
+  countryName,
+  displayPlace,
+  localizeCityName,
+} from "@/lib/localize";
 import { calculateVisaDaysLeft } from "@/lib/visa";
 import { complianceScore } from "@/lib/compliance";
 import { nextTaxDeadline } from "@/lib/regional";
@@ -527,7 +532,7 @@ export function StayDashboard() {
             label={ui.activeNow}
             value={
               summary.activeStay
-                ? `${summary.activeStay.city}, ${summary.activeStay.country}`
+                ? displayPlace(summary.activeStay, language)
                 : "-"
             }
             hint={
@@ -547,7 +552,11 @@ export function StayDashboard() {
             icon={<CalendarDays className="size-4" />}
             label={ui.next30Days}
             value={`${summary.next30Count}`}
-            hint={summary.nextStay ? summary.nextStay.city : "-"}
+            hint={
+              summary.nextStay
+                ? localizeCityName(summary.nextStay.city, language)
+                : "-"
+            }
             tone="warning"
           />
           <StatCard
@@ -658,10 +667,11 @@ export function StayDashboard() {
                       >
                         <div className="min-w-0">
                           <p className="truncate text-sm font-semibold">
-                            {stay.city}
+                            {localizeCityName(stay.city, language)}
                           </p>
                           <p className="truncate text-xs text-muted-foreground">
-                            {stay.country} · {stay.countryCode}
+                            {countryName(stay.countryCode, language)} ·{" "}
+                            {stay.countryCode}
                           </p>
                         </div>
 
@@ -830,7 +840,7 @@ export function StayDashboard() {
                   {ui.financeOverview}
                 </p>
                 <p className="mt-1 truncate text-sm font-semibold">
-                  {summary.activeStay.city}, {summary.activeStay.country}
+                  {displayPlace(summary.activeStay, language)}
                 </p>
 
                 <div className="mt-3 space-y-1.5">
@@ -924,7 +934,7 @@ export function StayDashboard() {
                       >
                         <div className="flex items-center justify-between gap-2">
                           <p className="text-sm font-medium text-foreground">
-                            {stay.city}
+                            {localizeCityName(stay.city, language)}
                           </p>
                           <Badge
                             variant={
@@ -961,7 +971,7 @@ export function StayDashboard() {
                   </div>
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold">
-                      {summary.nextStay.city}, {summary.nextStay.country}
+                      {displayPlace(summary.nextStay, language)}
                     </p>
                     <p className="truncate text-xs text-muted-foreground">
                       {daysUntilStart(summary.nextStay, today)} {ui.days}{" "}

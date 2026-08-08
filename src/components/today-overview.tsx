@@ -18,6 +18,7 @@ import { Progress } from "@/components/ui/progress";
 import type { ComplianceScoreResult } from "@/lib/compliance";
 import { formatDate } from "@/lib/format";
 import { messages } from "@/lib/i18n";
+import { displayPlace } from "@/lib/localize";
 import { daysUntilEnd } from "@/lib/stay-utils";
 import { formatTimeInTimezone, timezoneForStay } from "@/lib/timezone";
 import { calculateVisaDaysLeft } from "@/lib/visa";
@@ -92,7 +93,7 @@ export function TodayOverview({
                 <MapPin className="mt-0.5 size-4 shrink-0 text-emerald-600" />
                 <div className="min-w-0">
                   <p className="truncate text-sm font-semibold">
-                    {activeStay.city}, {activeStay.country}
+                    {displayPlace(activeStay, language)}
                   </p>
                   <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
                     <Clock className="size-3" />
@@ -152,7 +153,7 @@ export function TodayOverview({
           />
           <p className="mt-2 text-xs text-muted-foreground">
             {nextStay
-              ? `${ui.nextStay}: ${nextStay.city}, ${nextStay.country}`
+              ? `${ui.nextStay}: ${displayPlace(nextStay, language)}`
               : ui.complianceAllGood}
           </p>
         </div>

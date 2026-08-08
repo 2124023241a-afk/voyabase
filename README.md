@@ -85,7 +85,7 @@ offline and seeds sample stays and transactions on first launch.
 ## Checks
 
 ```bash
-npm test          # 98 unit tests for domain logic
+npm test          # 99 unit tests for domain logic
 npm run lint
 npm run typecheck
 npm run build

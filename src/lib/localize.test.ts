@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   countryName,
+  displayPlace,
   localizeCityName,
   localizeSeason,
   regionLabel,
@@ -35,5 +36,28 @@ describe("localized names", () => {
     expect(localizeCityName("Tokyo", "ja")).toBe("東京");
     expect(localizeCityName("Lisbon", "en")).toBe("Lisbon");
     expect(localizeCityName("Somewhere Else", "zh")).toBe("Somewhere Else");
+  });
+
+  it("renders a localized place label with country fallback", () => {
+    expect(
+      displayPlace(
+        {
+          city: "Chiang Mai",
+          country: "Thailand",
+          countryCode: "TH",
+        },
+        "zh",
+      ),
+    ).toBe("清迈, 泰国");
+    expect(
+      displayPlace(
+        {
+          city: "Custom Town",
+          country: "Custom Land",
+          countryCode: "XX",
+        },
+        "zh",
+      ),
+    ).toBe("Custom Town, Custom Land");
   });
 });

@@ -7,6 +7,7 @@ import { Progress } from "@/components/ui/progress";
 import type { BudgetSummary } from "@/lib/budget";
 import { formatDate, formatMoney } from "@/lib/format";
 import { messages, statusLabel } from "@/lib/i18n";
+import { displayPlace } from "@/lib/localize";
 import { daysUntilEnd, stayStatus } from "@/lib/stay-utils";
 import { formatTimeInTimezone, timezoneForStay } from "@/lib/timezone";
 import { calculateVisaDaysLeft } from "@/lib/visa";
@@ -103,7 +104,7 @@ export function ItineraryTimeline({
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                     <p className="text-sm font-semibold">
-                      {stay.city}, {stay.country}
+                      {displayPlace(stay, language)}
                     </p>
                     <Badge
                       variant={

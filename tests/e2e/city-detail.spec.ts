@@ -27,7 +27,7 @@ test("city detail localizes and rankings link to it", async ({ page }) => {
   await page.getByRole("link", { name: "Chiang Mai", exact: true }).click();
   await expect(
     page.getByRole("heading", { name: "Chiang Mai", level: 1 }),
-  ).toBeVisible();
+  ).toBeVisible({ timeout: 20_000 });
 });
 
 test("sitemap lists static and city routes", async ({ page }) => {

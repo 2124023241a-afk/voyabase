@@ -32,6 +32,22 @@ const COUNTRIES: Record<
   AR: { en: "Argentina", zh: "阿根廷", ja: "アルゼンチン" },
   HU: { en: "Hungary", zh: "匈牙利", ja: "ハンガリー" },
   GE: { en: "Georgia", zh: "格鲁吉亚", ja: "ジョージア" },
+  CZ: { en: "Czechia", zh: "捷克", ja: "チェコ" },
+  EE: { en: "Estonia", zh: "爱沙尼亚", ja: "エストニア" },
+  BG: { en: "Bulgaria", zh: "保加利亚", ja: "ブルガリア" },
+  RS: { en: "Serbia", zh: "塞尔维亚", ja: "セルビア" },
+  GR: { en: "Greece", zh: "希腊", ja: "ギリシャ" },
+  TW: { en: "Taiwan", zh: "台湾", ja: "台湾" },
+  PE: { en: "Peru", zh: "秘鲁", ja: "ペルー" },
+  EC: { en: "Ecuador", zh: "厄瓜多尔", ja: "エクアドル" },
+  CL: { en: "Chile", zh: "智利", ja: "チリ" },
+  PA: { en: "Panama", zh: "巴拿马", ja: "パナマ" },
+  CR: { en: "Costa Rica", zh: "哥斯达黎加", ja: "コスタリカ" },
+  JO: { en: "Jordan", zh: "约旦", ja: "ヨルダン" },
+  MA: { en: "Morocco", zh: "摩洛哥", ja: "モロッコ" },
+  ZA: { en: "South Africa", zh: "南非", ja: "南アフリカ" },
+  IN: { en: "India", zh: "印度", ja: "インド" },
+  NP: { en: "Nepal", zh: "尼泊尔", ja: "ネパール" },
 };
 
 const REGIONS: Record<
@@ -85,6 +101,54 @@ const CITIES: Record<
   Hanoi: { en: "Hanoi", zh: "河内", ja: "ハノイ" },
   Budapest: { en: "Budapest", zh: "布达佩斯", ja: "ブダペスト" },
   Tbilisi: { en: "Tbilisi", zh: "第比利斯", ja: "トビリシ" },
+  Berlin: { en: "Berlin", zh: "柏林", ja: "ベルリン" },
+  Prague: { en: "Prague", zh: "布拉格", ja: "プラハ" },
+  Barcelona: { en: "Barcelona", zh: "巴塞罗那", ja: "バルセロナ" },
+  Valencia: { en: "Valencia", zh: "瓦伦西亚", ja: "バレンシア" },
+  Porto: { en: "Porto", zh: "波尔图", ja: "ポルト" },
+  Paris: { en: "Paris", zh: "巴黎", ja: "パリ" },
+  Amsterdam: { en: "Amsterdam", zh: "阿姆斯特丹", ja: "アムステルダム" },
+  Tallinn: { en: "Tallinn", zh: "塔林", ja: "タリン" },
+  Sofia: { en: "Sofia", zh: "索非亚", ja: "ソフィア" },
+  Belgrade: { en: "Belgrade", zh: "贝尔格莱德", ja: "ベオグラード" },
+  Athens: { en: "Athens", zh: "雅典", ja: "アテネ" },
+  "Ho Chi Minh City": {
+    en: "Ho Chi Minh City",
+    zh: "胡志明市",
+    ja: "ホーチミン",
+  },
+  "Da Nang": { en: "Da Nang", zh: "岘港", ja: "ダナン" },
+  "Kuala Lumpur": {
+    en: "Kuala Lumpur",
+    zh: "吉隆坡",
+    ja: "クアラルンプール",
+  },
+  Taipei: { en: "Taipei", zh: "台北", ja: "台北" },
+  Seoul: { en: "Seoul", zh: "首尔", ja: "ソウル" },
+  "Phnom Penh": { en: "Phnom Penh", zh: "金边", ja: "プノンペン" },
+  "Siem Reap": { en: "Siem Reap", zh: "暹粒", ja: "シェムリアップ" },
+  Kathmandu: { en: "Kathmandu", zh: "加德满都", ja: "カトマンズ" },
+  Panaji: { en: "Panaji", zh: "帕纳吉", ja: "パナジ" },
+  Singapore: { en: "Singapore", zh: "新加坡", ja: "シンガポール" },
+  Lima: { en: "Lima", zh: "利马", ja: "リマ" },
+  Quito: { en: "Quito", zh: "基多", ja: "キト" },
+  "São Paulo": { en: "São Paulo", zh: "圣保罗", ja: "サンパウロ" },
+  "Rio de Janeiro": {
+    en: "Rio de Janeiro",
+    zh: "里约热内卢",
+    ja: "リオデジャネイロ",
+  },
+  Santiago: { en: "Santiago", zh: "圣地亚哥", ja: "サンティアゴ" },
+  "Panama City": { en: "Panama City", zh: "巴拿马城", ja: "パナマシティ" },
+  "San José": { en: "San José", zh: "圣何塞", ja: "サンホセ" },
+  Dubai: { en: "Dubai", zh: "迪拜", ja: "ドバイ" },
+  Amman: { en: "Amman", zh: "安曼", ja: "アンマン" },
+  Marrakesh: { en: "Marrakesh", zh: "马拉喀什", ja: "マラケシュ" },
+  "Cape Town": { en: "Cape Town", zh: "开普敦", ja: "ケープタウン" },
+  Montreal: { en: "Montreal", zh: "蒙特利尔", ja: "モントリオール" },
+  Toronto: { en: "Toronto", zh: "多伦多", ja: "トロント" },
+  Vancouver: { en: "Vancouver", zh: "温哥华", ja: "バンクーバー" },
+  Austin: { en: "Austin", zh: "奥斯汀", ja: "オースティン" },
 };
 
 export function countryName(
@@ -118,4 +182,16 @@ export function localizeCityName(
   language: Language,
 ): string {
   return CITIES[city]?.[language] ?? city;
+}
+
+export function displayPlace(
+  place: { city: string; country: string; countryCode: string },
+  language: Language,
+): string {
+  const localizedCountry = countryName(place.countryCode, language);
+  const country =
+    localizedCountry !== place.countryCode.toUpperCase()
+      ? localizedCountry
+      : place.country;
+  return `${localizeCityName(place.city, language)}, ${country}`;
 }
