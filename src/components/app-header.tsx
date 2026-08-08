@@ -12,6 +12,7 @@ import {
   Search,
   Settings,
   Wallet,
+  Wrench,
 } from "lucide-react";
 
 import { AccountControl } from "@/components/account-control";
@@ -55,6 +56,7 @@ export function AppHeader({
     { href: "/", label: ui.navOverview, icon: Compass },
     { href: "/finance", label: ui.navFinance, icon: Wallet },
     { href: "/itinerary", label: ui.navItinerary, icon: Map },
+    { href: "/tools", label: ui.navTools, icon: Wrench },
   ];
   const [commandOpen, setCommandOpen] = useState(false);
 

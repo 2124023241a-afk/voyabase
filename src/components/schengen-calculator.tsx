@@ -1,0 +1,185 @@
+"use client";
+
+import Link from "next/link";
+import {
+  CalendarRange,
+  Globe,
+  Plus,
+  Trash2,
+} from "lucide-react";
+import { useMemo, useState } from "react";
+
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
+import { messages } from "@/lib/i18n";
+import {
+  schengenToolResult,
+  type ToolStayInput,
+} from "@/lib/tool-calculators";
+import { todayInTimezone } from "@/lib/stay-utils";
+import { cn } from "@/lib/utils";
+import type { Language } from "@/lib/types";
+
+interface SchengenCalculatorProps {
+  language: Language;
+}
+
+export function SchengenCalculator({
+  language,
+}: SchengenCalculatorProps) {
+  const ui = messages(language);
+  const [today] = useState(() => todayInTimezone("UTC"));
+  const [stays, setStays] = useState<ToolStayInput[]>([
+    { id: "stay-1", startDate: "2026-06-01", endDate: "2026-06-30" },
+  ]);
+
+  const result = useMemo(() => schengenToolResult(stays, today), [stays, today]);
+
+  function updateStay(
+    id: string,
+    field: "startDate" | "endDate",
+    value: string,
+  ) {
+    setStays((current) =>
+      current.map((stay) =>
+        stay.id === id ? { ...stay, [field]: value } : stay,
+      ),
+    );
+  }
+
+  function addStay() {
+    setStays((current) => [
+      ...current,
+      {
+        id: `stay-${current.length + 1}-${Date.now()}`,
+        startDate: "",
+        endDate: "",
+      },
+    ]);
+  }
+
+  function removeStay(id: string) {
+    setStays((current) => current.filter((stay) => stay.id !== id));
+  }
+
+  return (
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <section className="rounded-md border border-border bg-card p-5 shadow-card">
+        <div className="flex items-center gap-2">
+          <Globe className="size-4 text-muted-foreground" />
+          <h2 className="text-sm font-semibold">{ui.schengenTitle}</h2>
+        </div>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          {ui.schengenRule}
+        </p>
+
+        <div className="mt-4 space-y-3">
+          {stays.map((stay, index) => (
+            <div
+              key={stay.id}
+              className="grid gap-3 rounded-md border border-border bg-muted/30 p-3 sm:grid-cols-[1fr_1fr_auto]"
+            >
+              <label className="grid gap-1">
+                <span className="text-xs text-muted-foreground">
+                  {index + 1} · {ui.toolStartDate}
+                </span>
+                <input
+                  type="date"
+                  value={stay.startDate}
+                  onChange={(event) =>
+                    updateStay(stay.id, "startDate", event.target.value)
+                  }
+                  className="h-9 rounded-md border border-input bg-card px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                />
+              </label>
+              <label className="grid gap-1">
+                <span className="text-xs text-muted-foreground">
+                  {index + 1} · {ui.toolEndDate}
+                </span>
+                <input
+                  type="date"
+                  value={stay.endDate}
+                  onChange={(event) =>
+                    updateStay(stay.id, "endDate", event.target.value)
+                  }
+                  className="h-9 rounded-md border border-input bg-card px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                />
+              </label>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => removeStay(stay.id)}
+                aria-label={ui.deleteStay}
+                className="self-end text-destructive hover:text-destructive"
+              >
+                <Trash2 className="size-4" />
+              </Button>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <Button variant="outline" size="sm" onClick={addStay}>
+            <Plus className="size-4" />
+            {ui.toolAddStay}
+          </Button>
+          <p className="text-xs text-muted-foreground">
+            <CalendarRange className="mr-1 inline size-3.5" />
+            {ui.toolWindow}: 180 {ui.days}
+          </p>
+        </div>
+      </section>
+
+      <section className="rounded-md border border-border bg-card p-5 shadow-card">
+        <div className="flex items-center gap-2">
+          <CalendarRange className="size-4 text-muted-foreground" />
+          <h2 className="text-sm font-semibold">{ui.toolResultTitle}</h2>
+        </div>
+
+        <div className="mt-4 grid grid-cols-2 gap-2">
+          <div className="rounded-md border border-border bg-muted/30 p-3">
+            <p className="text-xs text-muted-foreground">{ui.toolDaysUsed}</p>
+            <p
+              className={cn(
+                "mt-1 text-xl font-semibold tabular-nums",
+                result.exceeds && "text-destructive",
+              )}
+            >
+              {result.usedDays}
+            </p>
+          </div>
+          <div className="rounded-md border border-border bg-muted/30 p-3">
+            <p className="text-xs text-muted-foreground">
+              {ui.toolDaysRemaining}
+            </p>
+            <p className="mt-1 text-xl font-semibold tabular-nums text-emerald-700">
+              {result.remainingDays}
+            </p>
+          </div>
+        </div>
+
+        <Progress
+          value={result.percent}
+          tone={result.exceeds ? "critical" : result.percent >= 70 ? "warning" : "positive"}
+          className="mt-4 h-2"
+        />
+        <div className="mt-2 flex items-center justify-between">
+          <p className="text-xs tabular-nums text-muted-foreground">
+            {Math.round(result.percent)}%
+          </p>
+          {result.exceeds && (
+            <Badge variant="critical">{ui.residencyStateRisk}</Badge>
+          )}
+        </div>
+
+        <Link
+          href="/"
+          className="mt-5 inline-flex h-9 w-full items-center justify-center gap-2 rounded-md bg-foreground px-4 text-sm font-medium text-background transition-transform active:scale-[0.98]"
+        >
+          {ui.toolSaveToWorkbench}
+        </Link>
+      </section>
+    </div>
+  );
+}

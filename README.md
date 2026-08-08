@@ -40,6 +40,9 @@ Production launch steps live in [docs/LAUNCH.md](docs/LAUNCH.md).
   integration points are already in place.
 - **Pricing page:** `/pricing` presents Free, Pro and Team tiers with a clear
   upgrade path.
+- **Free SEO tools:** `/tools/tax-residency` and `/tools/schengen` are public,
+  no-signup calculators that funnel visitors into the workbench. A shareable
+  annual travel report lives at `/share/year`.
 
 ## Architecture
 
@@ -69,7 +72,7 @@ offline and seeds sample stays and transactions on first launch.
 ## Checks
 
 ```bash
-npm test          # 68 unit tests for domain logic
+npm test          # 74 unit tests for domain logic
 npm run lint
 npm run typecheck
 npm run build

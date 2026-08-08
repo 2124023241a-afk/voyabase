@@ -1,0 +1,52 @@
+import { expect, test } from "@playwright/test";
+
+test("public tools pages render calculators and link to the workbench", async ({
+  page,
+}) => {
+  await page.goto("/tools");
+  await expect(
+    page.getByRole("heading", { name: "Digital nomad tools" }),
+  ).toBeVisible();
+  await expect(page.getByText("183-day tax residency calculator")).toBeVisible();
+  await expect(page.getByText("Schengen 90/180 calculator")).toBeVisible();
+
+  await page.goto("/tools/tax-residency");
+  await expect(
+    page.getByRole("heading", {
+      name: "183-day tax residency calculator",
+      level: 1,
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Result", exact: true }),
+  ).toBeVisible();
+  await expect(page.getByText("Days used")).toBeVisible();
+  await expect(page.getByText("Days remaining")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Save to workbench" })).toBeVisible();
+
+  await page.goto("/tools/schengen");
+  await expect(
+    page.getByRole("heading", {
+      name: "Schengen 90/180 calculator",
+      level: 1,
+    }),
+  ).toBeVisible();
+  await expect(page.getByText("30", { exact: true }).first()).toBeVisible();
+});
+
+test("share year report shows the empty state and app header links to tools", async ({
+  page,
+}) => {
+  await page.goto("/share/year");
+  await expect(
+    page.getByRole("heading", { name: "My travel year in review" }),
+  ).toBeVisible();
+  await expect(page.getByText("No travel data to show yet.")).toBeVisible();
+
+  await page.goto("/");
+  await page
+    .locator("header")
+    .getByRole("link", { name: "Tools", exact: true })
+    .click();
+  await expect(page.getByText("Digital nomad tools")).toBeVisible();
+});

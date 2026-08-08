@@ -1,0 +1,206 @@
+"use client";
+
+import Link from "next/link";
+import {
+  CalendarDays,
+  Check,
+  Copy,
+  Flag,
+  MapPin,
+  MoonStar,
+} from "lucide-react";
+import { useMemo, useState } from "react";
+
+import { messages } from "@/lib/i18n";
+import { daysBetween } from "@/lib/stay-utils";
+import type { Language, Stay } from "@/lib/types";
+
+interface ShareYearReportProps {
+  language: Language;
+}
+
+export function ShareYearReport({ language }: ShareYearReportProps) {
+  const ui = messages(language);
+  const [stays] = useState<Stay[] | null>(() => {
+    if (typeof window === "undefined") return null;
+    try {
+      const raw = window.localStorage.getItem("nomad-os:state:v3");
+      if (!raw) return [];
+      const state = JSON.parse(raw) as { stays?: Stay[] };
+      return state.stays ?? [];
+    } catch {
+      return [];
+    }
+  });
+  const [copied, setCopied] = useState(false);
+
+  const report = useMemo(() => {
+    if (!stays) return null;
+    const year = new Date().getUTCFullYear();
+    const yearStart = `${year}-01-01`;
+    const today = new Date().toISOString().slice(0, 10);
+    const countries = new Set<string>();
+    const cities = new Map<string, { city: string; country: string; nights: number }>();
+    let nights = 0;
+
+    for (const stay of stays) {
+      countries.add(stay.countryCode.toUpperCase());
+      const start = stay.startDate < yearStart ? yearStart : stay.startDate;
+      const end = stay.endDate > today ? today : stay.endDate;
+      if (start > end) continue;
+      const stayNights = daysBetween(start, end) + 1;
+      nights += stayNights;
+      const key = `${stay.city.trim().toLowerCase()}::${stay.countryCode.toUpperCase()}`;
+      const existing = cities.get(key) ?? {
+        city: stay.city,
+        country: stay.country,
+        nights: 0,
+      };
+      existing.nights += stayNights;
+      cities.set(key, existing);
+    }
+
+    return {
+      year,
+      countries: countries.size,
+      nights,
+      cities: cities.size,
+      topCities: Array.from(cities.values())
+        .sort((a, b) => b.nights - a.nights)
+        .slice(0, 5),
+    };
+  }, [stays]);
+
+  async function handleCopy() {
+    if (!stays || !report) return;
+    const lines = [
+      `${ui.shareReportTitle} ${report.year}`,
+      `${ui.travelCountries}: ${report.countries} · ${ui.travelNights}: ${report.nights} · ${ui.travelCities}: ${report.cities}`,
+      ...report.topCities.map(
+        (item) => `- ${item.city}, ${item.country} (${item.nights} ${ui.nights})`,
+      ),
+    ];
+    await navigator.clipboard.writeText(lines.join("\n"));
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2000);
+  }
+
+  return (
+    <div className="mx-auto max-w-3xl">
+      <div className="rounded-md border border-border bg-card shadow-card">
+        <div className="border-b border-border px-6 py-5">
+          <div className="flex items-center gap-2">
+            <CalendarDays className="size-4 text-muted-foreground" />
+            <p className="text-xs font-medium text-muted-foreground">
+              {ui.shareYearLabel} {report?.year ?? new Date().getUTCFullYear()}
+            </p>
+          </div>
+          <h1 className="mt-3 text-2xl font-semibold tracking-tight">
+            {ui.shareReportTitle}
+          </h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            {ui.shareReportSubtitle}
+          </p>
+        </div>
+
+        {report && stays && stays.length > 0 ? (
+          <div className="p-6">
+            <div className="grid gap-3 sm:grid-cols-3">
+              <div className="rounded-md border border-border bg-muted/30 p-4">
+                <Flag className="size-4 text-muted-foreground" />
+                <p className="mt-2 text-2xl font-semibold tabular-nums">
+                  {report.countries}
+                </p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {ui.travelCountries}
+                </p>
+              </div>
+              <div className="rounded-md border border-border bg-muted/30 p-4">
+                <MoonStar className="size-4 text-muted-foreground" />
+                <p className="mt-2 text-2xl font-semibold tabular-nums">
+                  {report.nights}
+                </p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {ui.travelNights}
+                </p>
+              </div>
+              <div className="rounded-md border border-border bg-muted/30 p-4">
+                <MapPin className="size-4 text-muted-foreground" />
+                <p className="mt-2 text-2xl font-semibold tabular-nums">
+                  {report.cities}
+                </p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {ui.travelCities}
+                </p>
+              </div>
+            </div>
+
+            {report.topCities.length > 0 && (
+              <div className="mt-6">
+                <p className="text-xs font-medium text-muted-foreground">
+                  {ui.travelTopDestinations}
+                </p>
+                <ul className="mt-3 divide-y divide-border rounded-md border border-border">
+                  {report.topCities.map((item, index) => (
+                    <li
+                      key={`${item.city}::${item.country}`}
+                      className="flex items-center gap-3 px-4 py-3"
+                    >
+                      <span className="flex size-7 items-center justify-center rounded-md bg-foreground text-xs font-semibold text-background">
+                        {index + 1}
+                      </span>
+                      <span className="min-w-0 flex-1 truncate text-sm font-medium">
+                        {item.city}, {item.country}
+                      </span>
+                      <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
+                        {item.nights} {ui.nights}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <div className="mt-6 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => void handleCopy()}
+                className="inline-flex h-9 items-center gap-2 rounded-md border border-input bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+              >
+                {copied ? (
+                  <Check className="size-4 text-emerald-600" />
+                ) : (
+                  <Copy className="size-4" />
+                )}
+                {copied ? ui.digestCopied : ui.copyDigest}
+              </button>
+              <Link
+                href="/"
+                className="inline-flex h-9 items-center gap-2 rounded-md bg-foreground px-4 text-sm font-medium text-background transition-transform active:scale-[0.98]"
+              >
+                {ui.shareOpenWorkbench}
+              </Link>
+            </div>
+          </div>
+        ) : (
+          <div className="px-6 py-12 text-center">
+            <MapPin className="mx-auto size-8 text-muted-foreground" />
+            <p className="mt-3 text-sm text-muted-foreground">
+              {ui.shareNoData}
+            </p>
+            <Link
+              href="/"
+              className="mt-4 inline-flex h-9 items-center rounded-md bg-foreground px-4 text-sm font-medium text-background"
+            >
+              {ui.shareOpenWorkbench}
+            </Link>
+          </div>
+        )}
+      </div>
+
+      <p className="mt-4 text-center text-xs text-muted-foreground">
+        {ui.shareDataHint}
+      </p>
+    </div>
+  );
+}

@@ -1,0 +1,259 @@
+"use client";
+
+import Link from "next/link";
+import {
+  CalendarRange,
+  Landmark,
+  Plus,
+  Trash2,
+} from "lucide-react";
+import { useMemo, useState } from "react";
+
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
+import { messages } from "@/lib/i18n";
+import {
+  TAX_RESIDENCY_COUNTRIES,
+  taxResidencyToolResult,
+  type ToolStayInput,
+} from "@/lib/tool-calculators";
+import { todayInTimezone } from "@/lib/stay-utils";
+import { cn } from "@/lib/utils";
+import type { Language } from "@/lib/types";
+
+interface TaxResidencyCalculatorProps {
+  language: Language;
+}
+
+function riskLabel(
+  ui: ReturnType<typeof messages>,
+  risk: "clear" | "watch" | "risk",
+): string {
+  if (risk === "risk") return ui.residencyStateRisk;
+  if (risk === "watch") return ui.residencyStateWatch;
+  return ui.residencyStateClear;
+}
+
+export function TaxResidencyCalculator({
+  language,
+}: TaxResidencyCalculatorProps) {
+  const ui = messages(language);
+  const [today] = useState(() => todayInTimezone("UTC"));
+  const [countryCode, setCountryCode] = useState("TH");
+  const [stays, setStays] = useState<ToolStayInput[]>([
+    { id: "stay-1", startDate: "2026-01-01", endDate: "2026-02-01" },
+  ]);
+
+  const result = useMemo(
+    () => taxResidencyToolResult(countryCode, stays, today),
+    [countryCode, stays, today],
+  );
+
+  function updateStay(
+    id: string,
+    field: "startDate" | "endDate",
+    value: string,
+  ) {
+    setStays((current) =>
+      current.map((stay) =>
+        stay.id === id ? { ...stay, [field]: value } : stay,
+      ),
+    );
+  }
+
+  function addStay() {
+    setStays((current) => [
+      ...current,
+      {
+        id: `stay-${current.length + 1}-${Date.now()}`,
+        startDate: "",
+        endDate: "",
+      },
+    ]);
+  }
+
+  function removeStay(id: string) {
+    setStays((current) => current.filter((stay) => stay.id !== id));
+  }
+
+  return (
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <section className="rounded-md border border-border bg-card p-5 shadow-card">
+        <div className="flex items-center gap-2">
+          <Landmark className="size-4 text-muted-foreground" />
+          <h2 className="text-sm font-semibold">{ui.residencyTitle}</h2>
+        </div>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          {ui.residencyRule}
+        </p>
+
+        <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          <label className="grid gap-1.5">
+            <span className="text-xs font-medium text-muted-foreground">
+              {ui.toolCountry}
+            </span>
+            <select
+              value={countryCode}
+              onChange={(event) => setCountryCode(event.target.value)}
+              className="h-9 rounded-md border border-input bg-card px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              aria-label={ui.toolCountry}
+            >
+              {TAX_RESIDENCY_COUNTRIES.map((country) => (
+                <option key={country.code} value={country.code}>
+                  {country.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <div className="flex items-end">
+            <Button variant="outline" size="sm" onClick={addStay}>
+              <Plus className="size-4" />
+              {ui.toolAddStay}
+            </Button>
+          </div>
+        </div>
+
+        <div className="mt-4 space-y-3">
+          {stays.map((stay, index) => (
+            <div
+              key={stay.id}
+              className="grid gap-3 rounded-md border border-border bg-muted/30 p-3 sm:grid-cols-[1fr_1fr_auto]"
+            >
+              <label className="grid gap-1">
+                <span className="text-xs text-muted-foreground">
+                  {index + 1} · {ui.toolStartDate}
+                </span>
+                <input
+                  type="date"
+                  value={stay.startDate}
+                  onChange={(event) =>
+                    updateStay(stay.id, "startDate", event.target.value)
+                  }
+                  className="h-9 rounded-md border border-input bg-card px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                />
+              </label>
+              <label className="grid gap-1">
+                <span className="text-xs text-muted-foreground">
+                  {index + 1} · {ui.toolEndDate}
+                </span>
+                <input
+                  type="date"
+                  value={stay.endDate}
+                  onChange={(event) =>
+                    updateStay(stay.id, "endDate", event.target.value)
+                  }
+                  className="h-9 rounded-md border border-input bg-card px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                />
+              </label>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => removeStay(stay.id)}
+                aria-label={ui.deleteStay}
+                className="self-end text-destructive hover:text-destructive"
+              >
+                <Trash2 className="size-4" />
+              </Button>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-xs text-muted-foreground">
+            <CalendarRange className="mr-1 inline size-3.5" />
+            {ui.toolWindow}: {ui.residencyModeCurrent} 365 {ui.days}
+          </p>
+          <Button variant="outline" size="sm" onClick={() => setStays([])}>
+            {ui.toolReset}
+          </Button>
+        </div>
+      </section>
+
+      <section className="rounded-md border border-border bg-card p-5 shadow-card">
+        <div className="flex items-center gap-2">
+          <CalendarRange className="size-4 text-muted-foreground" />
+          <h2 className="text-sm font-semibold">{ui.toolResultTitle}</h2>
+        </div>
+
+        {result ? (
+          <>
+            <div className="mt-4 flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <p className="truncate text-lg font-semibold">
+                  {result.countryName}
+                </p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {ui.toolThreshold}: {result.thresholdDays} {ui.days}
+                </p>
+              </div>
+              <Badge
+                variant={
+                  result.risk === "risk"
+                    ? "critical"
+                    : result.risk === "watch"
+                      ? "warning"
+                      : "active"
+                }
+              >
+                {riskLabel(ui, result.risk)}
+              </Badge>
+            </div>
+
+            <div className="mt-4 grid grid-cols-2 gap-2">
+              <div className="rounded-md border border-border bg-muted/30 p-3">
+                <p className="text-xs text-muted-foreground">
+                  {ui.toolDaysUsed}
+                </p>
+                <p className="mt-1 text-xl font-semibold tabular-nums">
+                  {result.currentDays}
+                </p>
+              </div>
+              <div className="rounded-md border border-border bg-muted/30 p-3">
+                <p className="text-xs text-muted-foreground">
+                  {ui.toolDaysRemaining}
+                </p>
+                <p
+                  className={cn(
+                    "mt-1 text-xl font-semibold tabular-nums",
+                    result.remainingDays === 0
+                      ? "text-destructive"
+                      : "text-emerald-700",
+                  )}
+                >
+                  {result.remainingDays}
+                </p>
+              </div>
+            </div>
+
+            <Progress
+              value={result.percent}
+              tone={
+                result.risk === "risk"
+                  ? "critical"
+                  : result.risk === "watch"
+                    ? "warning"
+                    : "positive"
+              }
+              className="mt-4 h-2"
+            />
+            <p className="mt-2 text-right text-xs tabular-nums text-muted-foreground">
+              {Math.round(result.percent)}%
+            </p>
+          </>
+        ) : (
+          <p className="mt-4 text-sm text-muted-foreground">
+            {ui.toolNoStays}
+          </p>
+        )}
+
+        <Link
+          href="/"
+          className="mt-5 inline-flex h-9 w-full items-center justify-center gap-2 rounded-md bg-foreground px-4 text-sm font-medium text-background transition-transform active:scale-[0.98]"
+        >
+          {ui.toolSaveToWorkbench}
+        </Link>
+      </section>
+    </div>
+  );
+}
