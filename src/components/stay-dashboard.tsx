@@ -27,6 +27,7 @@ import { SettingsDialog } from "@/components/settings-dialog";
 import { RemindersCard } from "@/components/reminders-card";
 import { ComplianceScoreCard } from "@/components/compliance-score-card";
 import { ResidencyTrackerCard } from "@/components/residency-tracker-card";
+import { RunwayCard } from "@/components/runway-card";
 import { TravelYearCard } from "@/components/travel-year-card";
 import { TodayOverview } from "@/components/today-overview";
 import { TransactionsSection } from "@/components/transactions-section";
@@ -788,6 +789,16 @@ export function StayDashboard() {
               plan={plan}
               onUpgrade={upgrade}
             />
+
+            {usdRates && (
+              <RunwayCard
+                transactions={state.transactions}
+                defaultCurrency={state.settings.defaultCurrency}
+                rates={usdRates}
+                language={language}
+                today={today}
+              />
+            )}
 
             <TravelYearCard
               stays={state.stays}

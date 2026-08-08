@@ -378,6 +378,23 @@ const zh = {
   weatherNow: "现在",
   weatherUnavailable: "暂无实时数据",
   compareCities: "对比城市",
+  runwayTitle: "财务续航计算器",
+  runwayHint: "按你的储蓄和月支出，算出还能撑多久，以及是否该调整计划。",
+  runwaySavings: "当前储蓄",
+  runwayMonthlyExpense: "每月支出",
+  runwayMonthlyIncome: "每月收入（可选）",
+  runwayMonths: "还能支撑",
+  runwayDate: "预计耗尽",
+  runwayNet: "每月净流入",
+  runwayRiskHigh: "安全",
+  runwayRiskWatch: "需要关注",
+  runwayRiskCritical: "有风险",
+  runwayUsdHint: "金额统一按美元计算。",
+  runwayOpenWorkbench: "用真实交易计算",
+  runwayNoData: "录入交易后，系统会按默认货币自动计算月均支出。",
+  shareFootprints: "城市足迹",
+  shareRoute: "年度路线",
+  shareMonth: "月",
 } as const;
 
 const en: Record<keyof typeof zh, string> = {
@@ -774,6 +791,25 @@ const en: Record<keyof typeof zh, string> = {
   weatherNow: "Now",
   weatherUnavailable: "Live data unavailable",
   compareCities: "Compare cities",
+  runwayTitle: "Financial runway calculator",
+  runwayHint:
+    "See how long your savings last based on monthly spending, and when to adjust the plan.",
+  runwaySavings: "Current savings",
+  runwayMonthlyExpense: "Monthly spending",
+  runwayMonthlyIncome: "Monthly income (optional)",
+  runwayMonths: "Runway",
+  runwayDate: "Depletion date",
+  runwayNet: "Net monthly",
+  runwayRiskHigh: "Healthy",
+  runwayRiskWatch: "Watch",
+  runwayRiskCritical: "Critical",
+  runwayUsdHint: "Amounts are calculated in USD.",
+  runwayOpenWorkbench: "Use my real transactions",
+  runwayNoData:
+    "Add transactions and the workbench will calculate your average monthly spending.",
+  shareFootprints: "City footprints",
+  shareRoute: "Year route",
+  shareMonth: "month",
 };
 
 const ja: Record<keyof typeof zh, string> = {
@@ -1165,6 +1201,25 @@ const ja: Record<keyof typeof zh, string> = {
   weatherNow: "現在",
   weatherUnavailable: "ライブデータなし",
   compareCities: "都市を比較",
+  runwayTitle: "財務ランナウェイ計算ツール",
+  runwayHint:
+    "貯蓄と月支出から資金が何ヶ月持つかを計算し、計画の調整タイミングを確認します。",
+  runwaySavings: "現在の貯蓄",
+  runwayMonthlyExpense: "月の支出",
+  runwayMonthlyIncome: "月の収入（任意）",
+  runwayMonths: "持続可能な月数",
+  runwayDate: "資金切れの時期",
+  runwayNet: "月の収支",
+  runwayRiskHigh: "余裕あり",
+  runwayRiskWatch: "要注意",
+  runwayRiskCritical: "リスクあり",
+  runwayUsdHint: "金額は米ドルで計算します。",
+  runwayOpenWorkbench: "実際の取引で計算",
+  runwayNoData:
+    "取引を追加すると、デフォルト通貨で平均月支出を自動計算します。",
+  shareFootprints: "都市の足跡",
+  shareRoute: "年間ルート",
+  shareMonth: "月",
 };
 
 export type UiText = { [Key in keyof typeof zh]: string };

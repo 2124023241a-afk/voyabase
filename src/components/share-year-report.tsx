@@ -55,22 +55,34 @@ export function ShareYearReport({ language }: ShareYearReportProps) {
     if (!stays) return null;
     const year = new Date().getUTCFullYear();
     const yearStart = `${year}-01-01`;
+    const yearEnd = `${year}-12-31`;
     const today = new Date().toISOString().slice(0, 10);
     const countries = new Set<string>();
     const cities = new Map<
       string,
       { city: string; countryCode: string; nights: number }
     >();
+    const footprints: { city: string; countryCode: string }[] = [];
+    const footprintSeen = new Set<string>();
+    const route: { city: string; countryCode: string; nights: number; month: number }[] = [];
     let nights = 0;
 
     for (const stay of stays) {
       countries.add(stay.countryCode.toUpperCase());
+      const footprintKey = `${stay.city.trim().toLowerCase()}::${stay.countryCode.toUpperCase()}`;
+      if (!footprintSeen.has(footprintKey)) {
+        footprintSeen.add(footprintKey);
+        footprints.push({
+          city: stay.city,
+          countryCode: stay.countryCode.toUpperCase(),
+        });
+      }
       const start = stay.startDate < yearStart ? yearStart : stay.startDate;
       const end = stay.endDate > today ? today : stay.endDate;
       if (start > end) continue;
       const stayNights = daysBetween(start, end) + 1;
       nights += stayNights;
-      const key = `${stay.city.trim().toLowerCase()}::${stay.countryCode.toUpperCase()}`;
+      const key = footprintKey;
       const existing = cities.get(key) ?? {
         city: stay.city,
         countryCode: stay.countryCode.toUpperCase(),
@@ -78,6 +90,17 @@ export function ShareYearReport({ language }: ShareYearReportProps) {
       };
       existing.nights += stayNights;
       cities.set(key, existing);
+
+      const routeStart = stay.startDate < yearStart ? yearStart : stay.startDate;
+      const routeEnd = stay.endDate > yearEnd ? yearEnd : stay.endDate;
+      if (routeStart <= routeEnd) {
+        route.push({
+          city: stay.city,
+          countryCode: stay.countryCode.toUpperCase(),
+          nights: daysBetween(routeStart, routeEnd) + 1,
+          month: Number(routeStart.slice(5, 7)),
+        });
+      }
     }
 
     return {
@@ -88,8 +111,19 @@ export function ShareYearReport({ language }: ShareYearReportProps) {
       topCities: Array.from(cities.values())
         .sort((a, b) => b.nights - a.nights)
         .slice(0, 5),
+      footprints,
+      route: route.sort((a, b) => a.month - b.month),
     };
   }, [stays]);
+
+  function monthLabel(month: number): string {
+    if (activeLanguage === "en") {
+      return new Intl.DateTimeFormat("en", { month: "short" }).format(
+        new Date(Date.UTC(2026, month - 1, 1)),
+      );
+    }
+    return `${month}${ui.shareMonth}`;
+  }
 
   async function handleCopy() {
     if (!stays || !report) return;
@@ -183,6 +217,52 @@ export function ShareYearReport({ language }: ShareYearReportProps) {
                     </li>
                   ))}
                 </ul>
+              </div>
+            )}
+
+            {report.route.length > 0 && (
+              <div className="mt-6">
+                <p className="text-xs font-medium text-muted-foreground">
+                  {ui.shareRoute}
+                </p>
+                <ol className="mt-3 space-y-2">
+                  {report.route.map((stop) => (
+                    <li
+                      key={`${stop.city}::${stop.countryCode}::${stop.month}`}
+                      className="flex items-center gap-3 rounded-md border border-border bg-muted/30 px-3 py-2"
+                    >
+                      <span className="w-14 shrink-0 text-xs font-medium tabular-nums text-muted-foreground">
+                        {monthLabel(stop.month)}
+                      </span>
+                      <span className="min-w-0 flex-1 truncate text-sm font-medium">
+                        {localizeCityName(stop.city, activeLanguage)},{" "}
+                        {countryName(stop.countryCode, activeLanguage)}
+                      </span>
+                      <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
+                        {stop.nights} {ui.nights}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
+
+            {report.footprints.length > 0 && (
+              <div className="mt-6">
+                <p className="text-xs font-medium text-muted-foreground">
+                  {ui.shareFootprints}
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {report.footprints.map((place) => (
+                    <span
+                      key={`${place.city}::${place.countryCode}`}
+                      className="rounded-md border border-border bg-card px-2.5 py-1 text-xs font-medium"
+                    >
+                      {localizeCityName(place.city, activeLanguage)},{" "}
+                      {countryName(place.countryCode, activeLanguage)}
+                    </span>
+                  ))}
+                </div>
               </div>
             )}
 

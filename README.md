@@ -49,6 +49,8 @@ Production launch steps live in [docs/LAUNCH.md](docs/LAUNCH.md).
 - **Free SEO tools:** `/tools/tax-residency` and `/tools/schengen` are public,
   no-signup calculators that funnel visitors into the workbench. A shareable
   annual travel report lives at `/share/year`.
+- **Financial runway:** `/tools/runway` estimates how long savings last from
+  monthly spending and income; the dashboard card uses real transactions.
 
 ## Architecture
 
@@ -78,7 +80,7 @@ offline and seeds sample stays and transactions on first launch.
 ## Checks
 
 ```bash
-npm test          # 90 unit tests for domain logic
+npm test          # 95 unit tests for domain logic
 npm run lint
 npm run typecheck
 npm run build
