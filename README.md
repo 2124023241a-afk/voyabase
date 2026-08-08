@@ -20,6 +20,12 @@ Production launch steps live in [docs/LAUNCH.md](docs/LAUNCH.md).
   CSV import with duplicate detection.
 - **Regional compliance:** tax deadline templates, regional alerts, and a
   compliance disclaimer rendered in English, Japanese, and Chinese.
+- **Tax residency radar:** a rolling 365-day view of cumulative nights per
+  country against common 180/182/183-day thresholds, including projected risk
+  from planned stays. Free shows the top country; Pro unlocks the full country
+  breakdown.
+- **Travel year overview:** countries visited, nights abroad, cities, and
+  upcoming destinations for the current year.
 - **Timezone awareness:** stays map to IANA timezones; reminders and reports
   render in the selected display timezone.
 - **City guide:** the active stay shows localized recommendations for
@@ -63,7 +69,7 @@ offline and seeds sample stays and transactions on first launch.
 ## Checks
 
 ```bash
-npm test          # 60 unit tests for domain logic
+npm test          # 68 unit tests for domain logic
 npm run lint
 npm run typecheck
 npm run build

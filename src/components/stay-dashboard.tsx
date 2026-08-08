@@ -24,6 +24,8 @@ import { LoadingScreen } from "@/components/loading-screen";
 import { SettingsDialog } from "@/components/settings-dialog";
 import { RemindersCard } from "@/components/reminders-card";
 import { ComplianceScoreCard } from "@/components/compliance-score-card";
+import { ResidencyTrackerCard } from "@/components/residency-tracker-card";
+import { TravelYearCard } from "@/components/travel-year-card";
 import { TodayOverview } from "@/components/today-overview";
 import { TransactionsSection } from "@/components/transactions-section";
 import { Badge } from "@/components/ui/badge";
@@ -593,7 +595,7 @@ export function StayDashboard() {
               </div>
             ) : (
               <div>
-                <div className="hidden grid-cols-[minmax(140px,1.6fr)_minmax(180px,1.4fr)_100px_130px_130px_104px] gap-3 border-b border-border bg-muted/50 px-4 py-2 text-xs font-medium text-muted-foreground md:grid">
+                <div className="hidden grid-cols-[minmax(110px,1.5fr)_minmax(130px,1.3fr)_84px_100px_104px_72px] gap-3 border-b border-border bg-muted/50 px-4 py-2 text-xs font-medium text-muted-foreground md:grid">
                   <span>{ui.cityCountry}</span>
                   <span>{ui.period}</span>
                   <span>{ui.status}</span>
@@ -615,7 +617,7 @@ export function StayDashboard() {
                     return (
                       <li
                         key={stay.id}
-                        className="grid gap-3 px-4 py-3.5 md:grid-cols-[minmax(140px,1.6fr)_minmax(180px,1.4fr)_100px_130px_130px_104px] md:items-center md:gap-3 md:px-4"
+                        className="grid gap-3 px-4 py-3.5 md:grid-cols-[minmax(110px,1.5fr)_minmax(130px,1.3fr)_84px_100px_104px_72px] md:items-center md:gap-3 md:px-4"
                       >
                         <div className="min-w-0">
                           <p className="truncate text-sm font-semibold">
@@ -743,6 +745,22 @@ export function StayDashboard() {
           </div>
 
           <aside className="space-y-4">
+            <ResidencyTrackerCard
+              stays={state.stays}
+              language={language}
+              today={today}
+              plan={plan}
+              onUpgrade={upgrade}
+            />
+
+            <TravelYearCard
+              stays={state.stays}
+              language={language}
+              today={today}
+              plan={plan}
+              onUpgrade={upgrade}
+            />
+
             <ComplianceScoreCard
               result={complianceResult}
               language={language}

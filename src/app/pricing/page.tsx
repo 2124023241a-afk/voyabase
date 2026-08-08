@@ -34,6 +34,8 @@ const tiers = [
     icon: Crown,
     features: [
       "Unlimited stays and transactions",
+      "183-day tax residency tracker",
+      "Annual travel overview and destination ranking",
       "CSV export and PDF reports",
       "Bank CSV import",
       "Customer Portal billing",

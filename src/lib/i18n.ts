@@ -234,6 +234,36 @@ const zh = {
   emptyStaysHint: "创建停留后，签证、预算和时区模块会自动生效。",
   emptyTransactionsHint: "导入银行 CSV 或手动记一笔，即可生成月度报告。",
   confirm: "确认",
+  residencyRadar: "税务居住滑移",
+  residencyRadarHint:
+    "过去 365 天你在每个国家的累计停留，以及未来行程会如何接近居住门槛。",
+  residencyModeCurrent: "当前",
+  residencyModeProjected: "未来 365 天",
+  residencyDaysInWindow: "窗口内天数",
+  residencyTracked: "已停留",
+  residencyUpcoming: "计划中",
+  residencyProjected: "预计",
+  residencyCountry: "国家",
+  residencyTopCountry: "主要风险国",
+  residencyThresholdMark: "183 天门槛",
+  residencyStateClear: "安全",
+  residencyStateWatch: "关注",
+  residencyStateRisk: "风险",
+  residencyBreakdown: "国家明细",
+  residencyProTeaser:
+    "Pro 版会展示每个国家的滚动 365 天累计、计划内行程和风险预警。",
+  residencyUpgradeCta: "用 Pro 解锁",
+  residencyDisclaimer:
+    "各国门槛差异很大且会更新，本估算仅作参考，不构成税务建议。",
+  travelYear: "旅行年度概览",
+  travelYearHint: "一年里你去过哪里、住过几天，下一步又去哪里。",
+  travelCountries: "国家数",
+  travelNights: "旅途夜数",
+  travelCities: "城市数",
+  travelPlanned: "计划中",
+  travelTopDestinations: "主要目的地",
+  travelComingUp: "下一站",
+  travelProTeaser: "Pro 版会展示完整年度路线与目的地排名。",
 } as const;
 
 const en: Record<keyof typeof zh, string> = {
@@ -476,6 +506,38 @@ const en: Record<keyof typeof zh, string> = {
   emptyTransactionsHint:
     "Import a bank CSV or add a transaction to start your monthly report.",
   confirm: "Confirm",
+  residencyRadar: "Tax residency slider",
+  residencyRadarHint:
+    "Cumulative days per country over the last 365 days, plus how planned stays move you toward a threshold.",
+  residencyModeCurrent: "Current",
+  residencyModeProjected: "Next 365 days",
+  residencyDaysInWindow: "Days in window",
+  residencyTracked: "Tracked",
+  residencyUpcoming: "Planned",
+  residencyProjected: "Projected",
+  residencyCountry: "Country",
+  residencyTopCountry: "Top country",
+  residencyThresholdMark: "183-day mark",
+  residencyStateClear: "Clear",
+  residencyStateWatch: "Watch",
+  residencyStateRisk: "Risk",
+  residencyBreakdown: "Country breakdown",
+  residencyProTeaser:
+    "Pro shows every country, your rolling 365-day total, planned stays and projected risk.",
+  residencyUpgradeCta: "Unlock with Pro",
+  residencyDisclaimer:
+    "Country thresholds vary and change. This estimate is informational only and is not tax advice.",
+  travelYear: "Travel year",
+  travelYearHint:
+    "Where you have been, how many nights you spent, and what comes next.",
+  travelCountries: "Countries",
+  travelNights: "Nights abroad",
+  travelCities: "Cities",
+  travelPlanned: "Planned",
+  travelTopDestinations: "Top destinations",
+  travelComingUp: "Coming up",
+  travelProTeaser:
+    "Pro shows the full annual route and destination ranking.",
 };
 
 const ja: Record<keyof typeof zh, string> = {
@@ -716,6 +778,37 @@ const ja: Record<keyof typeof zh, string> = {
   emptyTransactionsHint:
     "銀行CSVをインポートするか取引を追加すると、月次レポートが生成されます。",
   confirm: "確認",
+  residencyRadar: "税務居住スライダー",
+  residencyRadarHint:
+    "過去365日間の国ごとの累計滞在日数と、今後の予定が居住基準にどう近づくかを表示します。",
+  residencyModeCurrent: "現在",
+  residencyModeProjected: "今後365日",
+  residencyDaysInWindow: "ウィンドウ内日数",
+  residencyTracked: "滞在済み",
+  residencyUpcoming: "予定",
+  residencyProjected: "見込み",
+  residencyCountry: "国",
+  residencyTopCountry: "主なリスク国",
+  residencyThresholdMark: "183日目安",
+  residencyStateClear: "安全",
+  residencyStateWatch: "要注意",
+  residencyStateRisk: "リスク",
+  residencyBreakdown: "国別内訳",
+  residencyProTeaser:
+    "Proでは全国の365日累計・予定・リスク予測を確認できます。",
+  residencyUpgradeCta: "Proで解除",
+  residencyDisclaimer:
+    "各国の基準は異なり更新されます。この見積もりは参考情報であり税務アドバイスではありません。",
+  travelYear: "旅行年次サマリー",
+  travelYearHint:
+    "1年間でどこに行き、何泊し、次にどこへ向かうかを表示します。",
+  travelCountries: "訪問国",
+  travelNights: "海外宿泊数",
+  travelCities: "都市数",
+  travelPlanned: "予定",
+  travelTopDestinations: "主な目的地",
+  travelComingUp: "次の滞在",
+  travelProTeaser: "Proでは年間ルートと目的地ランキングを表示します。",
 };
 
 export type UiText = { [Key in keyof typeof zh]: string };
