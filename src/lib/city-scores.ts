@@ -38,11 +38,14 @@ interface CityMetaEntry {
   safetyIndex: number;
   region: string;
   climate: string;
+  trend?: CityTrend;
 }
 
 interface CityMetaFile {
   cities: CityMetaEntry[];
 }
+
+export type CityTrend = "rising" | "stable" | "cooling";
 
 const cityMeta = cityMetaJson as CityMetaFile;
 
@@ -164,4 +167,8 @@ export function getCityCoordinates(
   return meta
     ? { latitude: meta.latitude, longitude: meta.longitude }
     : null;
+}
+
+export function getCityTrend(city: string): CityTrend {
+  return cityMeta.cities.find((item) => item.city === city)?.trend ?? "stable";
 }

@@ -11,6 +11,7 @@ test("city detail page renders guide, score and visa info", async ({
   await expect(page.getByText("Visa info")).toBeVisible();
   await expect(page.getByText("Nomad score")).toBeVisible();
   await expect(page.getByText("Similar cities").first()).toBeVisible();
+  await expect(page.getByText("Stable").first()).toBeVisible();
 });
 
 test("city detail localizes and rankings link to it", async ({ page }) => {
@@ -20,6 +21,7 @@ test("city detail localizes and rankings link to it", async ({ page }) => {
   ).toBeVisible();
   await expect(page.getByText("签证信息").first()).toBeVisible();
   await expect(page.getByText("同类城市推荐").first()).toBeVisible();
+  await expect(page.getByText("正在升温").first()).toBeVisible();
 
   await page.goto("/cities");
   await page.getByRole("link", { name: "Chiang Mai", exact: true }).click();
@@ -36,4 +38,6 @@ test("sitemap lists static and city routes", async ({ page }) => {
   expect(body).toContain("/cities/chiang-mai");
   expect(body).toContain("/cities/medellin");
   expect(body).toContain("/cities/budapest");
+  expect(body).toContain("/cities/berlin");
+  expect(body).toContain("/cities/ho-chi-minh-city");
 });

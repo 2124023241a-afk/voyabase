@@ -7,6 +7,13 @@ export interface CityWeather {
   fetchedAt: string | null;
 }
 
+export interface ForecastDay {
+  date: string;
+  temperatureMaxC: number;
+  temperatureMinC: number;
+  weatherCode: number;
+}
+
 export type AirTone = "good" | "moderate" | "unhealthy";
 
 interface WeatherCodeLabels {
@@ -133,4 +140,45 @@ export async function fetchCityWeather(
     usAqi,
     fetchedAt: new Date().toISOString(),
   };
+}
+
+export function parseForecastPayload(payload: unknown): ForecastDay[] {
+  const daily = (payload as {
+    daily?: {
+      time?: string[];
+      temperature_2m_max?: number[];
+      temperature_2m_min?: number[];
+      weather_code?: number[];
+    };
+  })?.daily;
+  if (
+    !daily?.time ||
+    !daily.temperature_2m_max ||
+    !daily.temperature_2m_min ||
+    !daily.weather_code
+  ) {
+    return [];
+  }
+
+  return daily.time.map((date, index) => ({
+    date,
+    temperatureMaxC: daily.temperature_2m_max?.[index] ?? 0,
+    temperatureMinC: daily.temperature_2m_min?.[index] ?? 0,
+    weatherCode: daily.weather_code?.[index] ?? 0,
+  }));
+}
+
+export async function fetchCityForecast(
+  latitude: number,
+  longitude: number,
+  signal?: AbortSignal,
+): Promise<ForecastDay[]> {
+  const timeout = signal ?? AbortSignal.timeout(8_000);
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=auto&forecast_days=7`;
+  try {
+    const payload = await fetchJson(url, timeout);
+    return parseForecastPayload(payload);
+  } catch {
+    return [];
+  }
 }

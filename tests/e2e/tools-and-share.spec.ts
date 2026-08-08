@@ -50,3 +50,37 @@ test("share year report shows the empty state and app header links to tools", as
     .click();
   await expect(page.getByText("Digital nomad tools")).toBeVisible();
 });
+
+test("share year report can download a share image", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => {
+    localStorage.setItem(
+      "nomad-os:state:v3",
+      JSON.stringify({
+        stays: [
+          {
+            id: "s1",
+            city: "Chiang Mai",
+            country: "Thailand",
+            countryCode: "TH",
+            startDate: "2026-01-01",
+            endDate: "2026-02-01",
+            visaType: "visa-free",
+            visaDaysLeft: 60,
+            budgetCurrency: "THB",
+            budgetAmount: 40000,
+            notes: "",
+          },
+        ],
+        transactions: [],
+        settings: { language: "en" },
+      }),
+    );
+  });
+  await page.goto("/share/year");
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download image" }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toContain("nomad-os-");
+  expect(download.suggestedFilename()).toContain(".png");
+});

@@ -6,12 +6,13 @@ import {
   Check,
   Copy,
   Flag,
+  ImageDown,
   MapPin,
   MoonStar,
 } from "lucide-react";
 import { useMemo, useState } from "react";
 
-import { messages } from "@/lib/i18n";
+import { messages, type UiText } from "@/lib/i18n";
 import { countryName, localizeCityName } from "@/lib/localize";
 import { daysBetween } from "@/lib/stay-utils";
 import type { Language, Stay } from "@/lib/types";
@@ -143,6 +144,16 @@ export function ShareYearReport({ language }: ShareYearReportProps) {
     window.setTimeout(() => setCopied(false), 2000);
   }
 
+  function handleDownloadImage() {
+    if (!report || !stays || stays.length === 0) return;
+    const dataUrl = drawShareCard(report, ui, activeLanguage);
+    if (!dataUrl) return;
+    const anchor = document.createElement("a");
+    anchor.href = dataUrl;
+    anchor.download = `nomad-os-${report.year}.png`;
+    anchor.click();
+  }
+
   return (
     <div className="mx-auto max-w-3xl">
       <div className="rounded-md border border-border bg-card shadow-card">
@@ -269,6 +280,14 @@ export function ShareYearReport({ language }: ShareYearReportProps) {
             <div className="mt-6 flex flex-wrap gap-2">
               <button
                 type="button"
+                onClick={handleDownloadImage}
+                className="inline-flex h-9 items-center gap-2 rounded-md border border-input bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+              >
+                <ImageDown className="size-4" />
+                {ui.shareDownloadImage}
+              </button>
+              <button
+                type="button"
                 onClick={() => void handleCopy()}
                 className="inline-flex h-9 items-center gap-2 rounded-md border border-input bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted"
               >
@@ -308,4 +327,105 @@ export function ShareYearReport({ language }: ShareYearReportProps) {
       </p>
     </div>
   );
+}
+
+interface ShareCardReport {
+  year: number;
+  countries: number;
+  nights: number;
+  cities: number;
+  topCities: { city: string; countryCode: string; nights: number }[];
+}
+
+function drawShareCard(
+  report: ShareCardReport,
+  ui: UiText,
+  language: Language,
+): string {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1200;
+  canvas.height = 800;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return "";
+
+  const gradient = ctx.createLinearGradient(0, 0, 0, 800);
+  gradient.addColorStop(0, "#0f766e");
+  gradient.addColorStop(1, "#134e4a");
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, 1200, 800);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 54px sans-serif";
+  ctx.fillText(`${ui.shareReportTitle} ${report.year}`, 72, 100);
+  ctx.font = "24px sans-serif";
+  ctx.fillStyle = "#d1fae5";
+  ctx.fillText(ui.shareReportSubtitle, 72, 146);
+
+  const stats = [
+    { label: ui.travelCountries, value: report.countries },
+    { label: ui.travelNights, value: report.nights },
+    { label: ui.travelCities, value: report.cities },
+  ];
+  stats.forEach((stat, index) => {
+    const x = 72 + index * 370;
+    ctx.fillStyle = "rgba(255,255,255,0.10)";
+    roundRect(ctx, x, 184, 330, 130, 16);
+    ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 44px sans-serif";
+    ctx.fillText(String(stat.value), x + 24, 252);
+    ctx.font = "20px sans-serif";
+    ctx.fillStyle = "#d1fae5";
+    ctx.fillText(stat.label, x + 24, 288);
+  });
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 30px sans-serif";
+  ctx.fillText(ui.travelTopDestinations, 72, 380);
+
+  ctx.font = "24px sans-serif";
+  report.topCities.forEach((item, index) => {
+    if (index >= 5) return;
+    const y = 430 + index * 54;
+    ctx.fillStyle = "rgba(255,255,255,0.08)";
+    roundRect(ctx, 72, y - 30, 1056, 42, 10);
+    ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(
+      `${index + 1}. ${localizeCityName(item.city, language)}, ${countryName(
+        item.countryCode,
+        language,
+      )}`,
+      92,
+      y,
+    );
+    ctx.fillStyle = "#d1fae5";
+    ctx.fillText(`${item.nights} ${ui.nights}`, 980, y);
+  });
+
+  ctx.fillStyle = "#99f6e4";
+  ctx.font = "20px sans-serif";
+  ctx.fillText("Nomad OS", 72, 748);
+  return canvas.toDataURL("image/png");
+}
+
+function roundRect(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  radius: number,
+) {
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.lineTo(x + width - radius, y);
+  ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+  ctx.lineTo(x + width, y + height - radius);
+  ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+  ctx.lineTo(x + radius, y + height);
+  ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+  ctx.lineTo(x, y + radius);
+  ctx.quadraticCurveTo(x, y, x + radius, y);
+  ctx.closePath();
 }

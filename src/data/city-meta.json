@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "updatedAt": "2026-08-08",
   "cities": [
     {
@@ -8,7 +8,8 @@
       "longitude": 98.9853,
       "safetyIndex": 70,
       "region": "Asia",
-      "climate": "subtropical-highland"
+      "climate": "subtropical-highland",
+      "trend": "stable"
     },
     {
       "city": "Lisbon",
@@ -16,7 +17,8 @@
       "longitude": -9.1393,
       "safetyIndex": 78,
       "region": "Europe",
-      "climate": "mediterranean"
+      "climate": "mediterranean",
+      "trend": "rising"
     },
     {
       "city": "Tokyo",
@@ -24,7 +26,8 @@
       "longitude": 139.6503,
       "safetyIndex": 90,
       "region": "Asia",
-      "climate": "humid-subtropical"
+      "climate": "humid-subtropical",
+      "trend": "cooling"
     },
     {
       "city": "Bangkok",
@@ -32,7 +35,8 @@
       "longitude": 100.5018,
       "safetyIndex": 60,
       "region": "Asia",
-      "climate": "tropical"
+      "climate": "tropical",
+      "trend": "stable"
     },
     {
       "city": "Canggu",
@@ -40,7 +44,8 @@
       "longitude": 115.133,
       "safetyIndex": 62,
       "region": "Asia",
-      "climate": "tropical"
+      "climate": "tropical",
+      "trend": "rising"
     },
     {
       "city": "Mexico City",
@@ -48,7 +53,8 @@
       "longitude": -99.1332,
       "safetyIndex": 45,
       "region": "North America",
-      "climate": "subtropical-highland"
+      "climate": "subtropical-highland",
+      "trend": "rising"
     },
     {
       "city": "Bogotá",
@@ -56,7 +62,8 @@
       "longitude": -74.0721,
       "safetyIndex": 40,
       "region": "South America",
-      "climate": "highland"
+      "climate": "highland",
+      "trend": "stable"
     },
     {
       "city": "George Town",
@@ -64,7 +71,8 @@
       "longitude": 100.3288,
       "safetyIndex": 75,
       "region": "Asia",
-      "climate": "tropical"
+      "climate": "tropical",
+      "trend": "stable"
     },
     {
       "city": "Istanbul",
@@ -72,7 +80,8 @@
       "longitude": 28.9784,
       "safetyIndex": 55,
       "region": "Middle East",
-      "climate": "mediterranean"
+      "climate": "mediterranean",
+      "trend": "cooling"
     },
     {
       "city": "Medellín",
@@ -80,7 +89,8 @@
       "longitude": -75.5812,
       "safetyIndex": 52,
       "region": "South America",
-      "climate": "subtropical-highland"
+      "climate": "subtropical-highland",
+      "trend": "rising"
     },
     {
       "city": "Ubud",
@@ -88,7 +98,8 @@
       "longitude": 115.2625,
       "safetyIndex": 65,
       "region": "Asia",
-      "climate": "tropical"
+      "climate": "tropical",
+      "trend": "stable"
     },
     {
       "city": "Buenos Aires",
@@ -96,7 +107,8 @@
       "longitude": -58.3816,
       "safetyIndex": 58,
       "region": "South America",
-      "climate": "temperate"
+      "climate": "temperate",
+      "trend": "rising"
     },
     {
       "city": "Hanoi",
@@ -104,7 +116,8 @@
       "longitude": 105.8342,
       "safetyIndex": 55,
       "region": "Asia",
-      "climate": "humid-subtropical"
+      "climate": "humid-subtropical",
+      "trend": "rising"
     },
     {
       "city": "Budapest",
@@ -112,7 +125,8 @@
       "longitude": 19.0402,
       "safetyIndex": 75,
       "region": "Europe",
-      "climate": "continental"
+      "climate": "continental",
+      "trend": "stable"
     },
     {
       "city": "Tbilisi",
@@ -120,7 +134,332 @@
       "longitude": 44.8271,
       "safetyIndex": 70,
       "region": "Europe",
-      "climate": "subtropical-highland"
+      "climate": "subtropical-highland",
+      "trend": "rising"
+    },
+    {
+      "city": "Berlin",
+      "latitude": 52.52,
+      "longitude": 13.405,
+      "safetyIndex": 80,
+      "region": "Europe",
+      "climate": "continental",
+      "trend": "cooling"
+    },
+    {
+      "city": "Prague",
+      "latitude": 50.0755,
+      "longitude": 14.4378,
+      "safetyIndex": 78,
+      "region": "Europe",
+      "climate": "continental",
+      "trend": "stable"
+    },
+    {
+      "city": "Barcelona",
+      "latitude": 41.3874,
+      "longitude": 2.1686,
+      "safetyIndex": 62,
+      "region": "Europe",
+      "climate": "mediterranean",
+      "trend": "rising"
+    },
+    {
+      "city": "Valencia",
+      "latitude": 39.4699,
+      "longitude": -0.3763,
+      "safetyIndex": 70,
+      "region": "Europe",
+      "climate": "mediterranean",
+      "trend": "rising"
+    },
+    {
+      "city": "Porto",
+      "latitude": 41.1579,
+      "longitude": -8.6291,
+      "safetyIndex": 76,
+      "region": "Europe",
+      "climate": "mediterranean",
+      "trend": "rising"
+    },
+    {
+      "city": "Paris",
+      "latitude": 48.8566,
+      "longitude": 2.3522,
+      "safetyIndex": 55,
+      "region": "Europe",
+      "climate": "temperate",
+      "trend": "stable"
+    },
+    {
+      "city": "Amsterdam",
+      "latitude": 52.3676,
+      "longitude": 4.9041,
+      "safetyIndex": 72,
+      "region": "Europe",
+      "climate": "temperate",
+      "trend": "stable"
+    },
+    {
+      "city": "Tallinn",
+      "latitude": 59.437,
+      "longitude": 24.7536,
+      "safetyIndex": 80,
+      "region": "Europe",
+      "climate": "continental",
+      "trend": "rising"
+    },
+    {
+      "city": "Sofia",
+      "latitude": 42.6977,
+      "longitude": 23.3219,
+      "safetyIndex": 66,
+      "region": "Europe",
+      "climate": "continental",
+      "trend": "rising"
+    },
+    {
+      "city": "Belgrade",
+      "latitude": 44.7866,
+      "longitude": 20.4489,
+      "safetyIndex": 58,
+      "region": "Europe",
+      "climate": "continental",
+      "trend": "rising"
+    },
+    {
+      "city": "Athens",
+      "latitude": 37.9838,
+      "longitude": 23.7275,
+      "safetyIndex": 55,
+      "region": "Europe",
+      "climate": "mediterranean",
+      "trend": "stable"
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "latitude": 10.8231,
+      "longitude": 106.6297,
+      "safetyIndex": 52,
+      "region": "Asia",
+      "climate": "tropical",
+      "trend": "rising"
+    },
+    {
+      "city": "Da Nang",
+      "latitude": 16.0544,
+      "longitude": 108.2022,
+      "safetyIndex": 62,
+      "region": "Asia",
+      "climate": "tropical",
+      "trend": "rising"
+    },
+    {
+      "city": "Kuala Lumpur",
+      "latitude": 3.139,
+      "longitude": 101.6869,
+      "safetyIndex": 62,
+      "region": "Asia",
+      "climate": "tropical",
+      "trend": "stable"
+    },
+    {
+      "city": "Taipei",
+      "latitude": 25.033,
+      "longitude": 121.5654,
+      "safetyIndex": 82,
+      "region": "Asia",
+      "climate": "humid-subtropical",
+      "trend": "stable"
+    },
+    {
+      "city": "Seoul",
+      "latitude": 37.5665,
+      "longitude": 126.978,
+      "safetyIndex": 80,
+      "region": "Asia",
+      "climate": "continental",
+      "trend": "cooling"
+    },
+    {
+      "city": "Phnom Penh",
+      "latitude": 11.5564,
+      "longitude": 104.9282,
+      "safetyIndex": 52,
+      "region": "Asia",
+      "climate": "tropical",
+      "trend": "stable"
+    },
+    {
+      "city": "Siem Reap",
+      "latitude": 13.3671,
+      "longitude": 103.8448,
+      "safetyIndex": 62,
+      "region": "Asia",
+      "climate": "tropical",
+      "trend": "stable"
+    },
+    {
+      "city": "Kathmandu",
+      "latitude": 27.7172,
+      "longitude": 85.324,
+      "safetyIndex": 58,
+      "region": "Asia",
+      "climate": "subtropical-highland",
+      "trend": "stable"
+    },
+    {
+      "city": "Panaji",
+      "latitude": 15.4909,
+      "longitude": 73.8278,
+      "safetyIndex": 58,
+      "region": "Asia",
+      "climate": "tropical",
+      "trend": "rising"
+    },
+    {
+      "city": "Singapore",
+      "latitude": 1.3521,
+      "longitude": 103.8198,
+      "safetyIndex": 92,
+      "region": "Asia",
+      "climate": "tropical",
+      "trend": "cooling"
+    },
+    {
+      "city": "Lima",
+      "latitude": -12.0464,
+      "longitude": -77.0428,
+      "safetyIndex": 46,
+      "region": "South America",
+      "climate": "mild-tropical",
+      "trend": "stable"
+    },
+    {
+      "city": "Quito",
+      "latitude": -0.1807,
+      "longitude": -78.4678,
+      "safetyIndex": 52,
+      "region": "South America",
+      "climate": "subtropical-highland",
+      "trend": "stable"
+    },
+    {
+      "city": "São Paulo",
+      "latitude": -23.5505,
+      "longitude": -46.6333,
+      "safetyIndex": 42,
+      "region": "South America",
+      "climate": "temperate",
+      "trend": "rising"
+    },
+    {
+      "city": "Rio de Janeiro",
+      "latitude": -22.9068,
+      "longitude": -43.1729,
+      "safetyIndex": 40,
+      "region": "South America",
+      "climate": "tropical",
+      "trend": "stable"
+    },
+    {
+      "city": "Santiago",
+      "latitude": -33.4489,
+      "longitude": -70.6693,
+      "safetyIndex": 58,
+      "region": "South America",
+      "climate": "mediterranean",
+      "trend": "stable"
+    },
+    {
+      "city": "Panama City",
+      "latitude": 8.9824,
+      "longitude": -79.5199,
+      "safetyIndex": 54,
+      "region": "North America",
+      "climate": "tropical",
+      "trend": "rising"
+    },
+    {
+      "city": "San José",
+      "latitude": 9.9281,
+      "longitude": -84.0907,
+      "safetyIndex": 60,
+      "region": "North America",
+      "climate": "tropical",
+      "trend": "stable"
+    },
+    {
+      "city": "Dubai",
+      "latitude": 25.2048,
+      "longitude": 55.2708,
+      "safetyIndex": 82,
+      "region": "Middle East",
+      "climate": "desert",
+      "trend": "cooling"
+    },
+    {
+      "city": "Amman",
+      "latitude": 31.9454,
+      "longitude": 35.9284,
+      "safetyIndex": 62,
+      "region": "Middle East",
+      "climate": "mild-tropical",
+      "trend": "stable"
+    },
+    {
+      "city": "Marrakesh",
+      "latitude": 31.6295,
+      "longitude": -7.9811,
+      "safetyIndex": 56,
+      "region": "Africa",
+      "climate": "mild-tropical",
+      "trend": "stable"
+    },
+    {
+      "city": "Cape Town",
+      "latitude": -33.9249,
+      "longitude": 18.4241,
+      "safetyIndex": 58,
+      "region": "Africa",
+      "climate": "mediterranean",
+      "trend": "stable"
+    },
+    {
+      "city": "Montreal",
+      "latitude": 45.5019,
+      "longitude": -73.5674,
+      "safetyIndex": 78,
+      "region": "North America",
+      "climate": "continental",
+      "trend": "rising"
+    },
+    {
+      "city": "Toronto",
+      "latitude": 43.6532,
+      "longitude": -79.3832,
+      "safetyIndex": 74,
+      "region": "North America",
+      "climate": "continental",
+      "trend": "stable"
+    },
+    {
+      "city": "Vancouver",
+      "latitude": 49.2827,
+      "longitude": -123.1207,
+      "safetyIndex": 76,
+      "region": "North America",
+      "climate": "temperate",
+      "trend": "stable"
+    },
+    {
+      "city": "Austin",
+      "latitude": 30.2672,
+      "longitude": -97.7431,
+      "safetyIndex": 62,
+      "region": "North America",
+      "climate": "humid-subtropical",
+      "trend": "cooling"
     }
   ]
 }

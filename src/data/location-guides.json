@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "updatedAt": "2026-08-08",
   "disclaimer": "Location guides are informational and change frequently. Verify prices, visa rules and health requirements with official sources.",
   "cities": [
@@ -1421,6 +1421,1014 @@
           "en": "1-3 months",
           "zh": "1-3 个月",
           "ja": "1〜3ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Berlin",
+      "country": "Germany",
+      "countryCode": "DE",
+      "summary": {
+        "en": "Berlin pairs creative energy with reliable infrastructure and a big remote-work scene.",
+        "zh": "柏林融合创意活力与可靠基础设施，远程工作场景庞大。",
+        "ja": "ベルリンはクリエイティブなエネルギーと安定したインフラ、大きなリモートワークシーンが魅力。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 68,
+        "internetScore": 90,
+        "bestSeason": "May-Sep",
+        "monthlyBudgetUsd": 2200,
+        "timezone": "Europe/Berlin",
+        "vibe": {
+          "en": "Creative, historical and never boring.",
+          "zh": "创意、历史感强，永远不会无聊。",
+          "ja": "クリエイティブで歴史深く、退屈しない街。"
+        },
+        "recommendedStay": {
+          "en": "1-3 months",
+          "zh": "1-3 个月",
+          "ja": "1〜3ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Prague",
+      "country": "Czechia",
+      "countryCode": "CZ",
+      "summary": {
+        "en": "Prague is a walkable, affordable European capital with excellent internet.",
+        "zh": "布拉格步行友好、物价适中，网络出色。",
+        "ja": "プラハは歩きやすく手頃な欧州の首都。回線も優秀。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 55,
+        "internetScore": 90,
+        "bestSeason": "May-Sep",
+        "monthlyBudgetUsd": 1600,
+        "timezone": "Europe/Prague",
+        "vibe": {
+          "en": "Fairytale architecture with modern comforts.",
+          "zh": "童话建筑与现代便利并存。",
+          "ja": "おとぎ話のような建築と現代的な快適さ。"
+        },
+        "recommendedStay": {
+          "en": "1-2 months",
+          "zh": "1-2 个月",
+          "ja": "1〜2ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Barcelona",
+      "country": "Spain",
+      "countryCode": "ES",
+      "summary": {
+        "en": "Barcelona mixes beach life, design and one of Europe's strongest startup scenes.",
+        "zh": "巴塞罗那融合海滩生活、设计与欧洲最强的创业生态之一。",
+        "ja": "バルセロナはビーチ、デザイン、欧州有数のスタートアップ文化が融合。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 70,
+        "internetScore": 85,
+        "bestSeason": "May-Oct",
+        "monthlyBudgetUsd": 2200,
+        "timezone": "Europe/Madrid",
+        "vibe": {
+          "en": "Sunny, social and full of creative energy.",
+          "zh": "阳光、社交、创意充沛。",
+          "ja": "陽気で社交的、クリエイティブなエネルギーに満ちている。"
+        },
+        "recommendedStay": {
+          "en": "1-2 months",
+          "zh": "1-2 个月",
+          "ja": "1〜2ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Valencia",
+      "country": "Spain",
+      "countryCode": "ES",
+      "summary": {
+        "en": "Valencia is a cheaper, calmer alternative to Barcelona with strong food and sun.",
+        "zh": "瓦伦西亚是巴塞罗那之外更便宜更安静的选择，美食与阳光俱佳。",
+        "ja": "バレンシアはバルセロナより安く落ち着いており、食と太陽が魅力。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 58,
+        "internetScore": 84,
+        "bestSeason": "Apr-Oct",
+        "monthlyBudgetUsd": 1700,
+        "timezone": "Europe/Madrid",
+        "vibe": {
+          "en": "Laid-back beach city with great food.",
+          "zh": "悠闲的海滨城市，美食出众。",
+          "ja": "落ち着いたビーチ都市。食も素晴らしい。"
+        },
+        "recommendedStay": {
+          "en": "1-2 months",
+          "zh": "1-2 个月",
+          "ja": "1〜2ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Porto",
+      "country": "Portugal",
+      "countryCode": "PT",
+      "summary": {
+        "en": "Porto offers riverside charm, low costs and a fast-growing nomad community.",
+        "zh": "波尔图河畔风情迷人，成本低，游民社区快速成长。",
+        "ja": "ポルトは川沿いの魅力、低コスト、成長するノマドコミュニティが魅力。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 50,
+        "internetScore": 86,
+        "bestSeason": "May-Sep",
+        "monthlyBudgetUsd": 1600,
+        "timezone": "Europe/Lisbon",
+        "vibe": {
+          "en": "Warm, historic and pleasantly affordable.",
+          "zh": "温暖、历史悠久且价格友好。",
+          "ja": "温かく歴史があり、手頃な価格が魅力。"
+        },
+        "recommendedStay": {
+          "en": "1-3 months",
+          "zh": "1-3 个月",
+          "ja": "1〜3ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Paris",
+      "country": "France",
+      "countryCode": "FR",
+      "summary": {
+        "en": "Paris is expensive but unmatched for culture, design and global networking.",
+        "zh": "巴黎昂贵，但在文化、设计与全球人脉方面无可匹敌。",
+        "ja": "パリは高いが、文化・デザイン・人脈では右に出るものがない。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 82,
+        "internetScore": 88,
+        "bestSeason": "May-Sep",
+        "monthlyBudgetUsd": 3000,
+        "timezone": "Europe/Paris",
+        "vibe": {
+          "en": "Elegant, dense and deeply inspiring.",
+          "zh": "优雅、密集且极具启发性。",
+          "ja": "エレガントで密度が高く、刺激に満ちている。"
+        },
+        "recommendedStay": {
+          "en": "1-2 months",
+          "zh": "1-2 个月",
+          "ja": "1〜2ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Amsterdam",
+      "country": "Netherlands",
+      "countryCode": "NL",
+      "summary": {
+        "en": "Amsterdam has superb internet, cycling infrastructure and an international vibe.",
+        "zh": "阿姆斯特丹网络一流、骑行便利、国际化氛围浓。",
+        "ja": "アムステルダムは回線、自転車インフラ、国際的な雰囲気が最高。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 78,
+        "internetScore": 95,
+        "bestSeason": "May-Sep",
+        "monthlyBudgetUsd": 2800,
+        "timezone": "Europe/Amsterdam",
+        "vibe": {
+          "en": "Orderly, green and wonderfully walkable.",
+          "zh": "井然有序、绿意盎然，步行体验极佳。",
+          "ja": "整然として緑が多く、歩くのに最適。"
+        },
+        "recommendedStay": {
+          "en": "1-2 months",
+          "zh": "1-2 个月",
+          "ja": "1〜2ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Tallinn",
+      "country": "Estonia",
+      "countryCode": "EE",
+      "summary": {
+        "en": "Tallinn is a digital society with e-residency, fast internet and low costs.",
+        "zh": "塔林是数字社会，有电子居民、高速网络和低生活成本。",
+        "ja": "タリンは電子居住、高速回線、低コストを備えたデジタル社会。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 54,
+        "internetScore": 92,
+        "bestSeason": "Jun-Aug",
+        "monthlyBudgetUsd": 1700,
+        "timezone": "Europe/Tallinn",
+        "vibe": {
+          "en": "Compact, tech-forward and quietly cool.",
+          "zh": "紧凑、科技领先、低调酷炫。",
+          "ja": "コンパクトでテック志向、静かにかっこいい。"
+        },
+        "recommendedStay": {
+          "en": "1-3 months",
+          "zh": "1-3 个月",
+          "ja": "1〜3ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Sofia",
+      "country": "Bulgaria",
+      "countryCode": "BG",
+      "summary": {
+        "en": "Sofia is one of Europe's cheapest capitals with solid internet and mountain views.",
+        "zh": "索非亚是欧洲最便宜的首都之一，网络稳定，能望见山景。",
+        "ja": "ソフィアは欧州最安クラスの首都。回線も安定し山も見える。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 40,
+        "internetScore": 84,
+        "bestSeason": "May-Sep",
+        "monthlyBudgetUsd": 1200,
+        "timezone": "Europe/Sofia",
+        "vibe": {
+          "en": "Bargain-friendly with surprising culture.",
+          "zh": "性价比极高，文化也出人意料。",
+          "ja": "コスパ抜群、文化も驚きがある。"
+        },
+        "recommendedStay": {
+          "en": "1-3 months",
+          "zh": "1-3 个月",
+          "ja": "1〜3ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Belgrade",
+      "country": "Serbia",
+      "countryCode": "RS",
+      "summary": {
+        "en": "Belgrade is lively, affordable and increasingly popular with remote workers.",
+        "zh": "贝尔格莱德充满活力、物价低廉，越来越受远程工作者欢迎。",
+        "ja": "ベオグラードは活気があり手頃で、リモートワーカーに人気上昇中。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 42,
+        "internetScore": 82,
+        "bestSeason": "May-Sep",
+        "monthlyBudgetUsd": 1300,
+        "timezone": "Europe/Belgrade",
+        "vibe": {
+          "en": "Energetic nightlife meets everyday affordability.",
+          "zh": "热闹夜生活与日常低消费并存。",
+          "ja": "活発なナイトライフと手頃な暮らし。"
+        },
+        "recommendedStay": {
+          "en": "1-2 months",
+          "zh": "1-2 个月",
+          "ja": "1〜2ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Athens",
+      "country": "Greece",
+      "countryCode": "GR",
+      "summary": {
+        "en": "Athens combines ancient history, modern cafes and very reasonable costs.",
+        "zh": "雅典融合古老历史、现代咖啡馆与合理的物价。",
+        "ja": "アテネは古代史、現代カフェ、手頃な物価が融合。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 56,
+        "internetScore": 82,
+        "bestSeason": "Apr-Oct",
+        "monthlyBudgetUsd": 1700,
+        "timezone": "Europe/Athens",
+        "vibe": {
+          "en": "Historic heart with a youthful pulse.",
+          "zh": "历史之心，年轻脉动。",
+          "ja": "歴史の中心に若々しい活気。"
+        },
+        "recommendedStay": {
+          "en": "1-2 months",
+          "zh": "1-2 个月",
+          "ja": "1〜2ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "country": "Vietnam",
+      "countryCode": "VN",
+      "summary": {
+        "en": "Saigon is chaotic, cheap and full of energy with a booming nomad scene.",
+        "zh": "西贡混乱但便宜，活力十足，游民生态正在爆发。",
+        "ja": "サイゴンは混沌としているが安く、ノマドシーンも急成長。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 36,
+        "internetScore": 82,
+        "bestSeason": "Dec-Apr",
+        "monthlyBudgetUsd": 1100,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "vibe": {
+          "en": "Electric streets and incredible street food.",
+          "zh": "活力街道与惊人街头美食。",
+          "ja": "活気あふれる街と驚くべき屋台グルメ。"
+        },
+        "recommendedStay": {
+          "en": "1-3 months",
+          "zh": "1-3 个月",
+          "ja": "1〜3ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Da Nang",
+      "country": "Vietnam",
+      "countryCode": "VN",
+      "summary": {
+        "en": "Da Nang offers beach living at very low cost with fast-growing infrastructure.",
+        "zh": "岘港海滩生活成本极低，基础设施快速成长。",
+        "ja": "ダナンはビーチ暮らしを低コストで提供し、インフラも成長中。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 34,
+        "internetScore": 80,
+        "bestSeason": "Feb-Aug",
+        "monthlyBudgetUsd": 1000,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "vibe": {
+          "en": "Relaxed beach town with modern amenities.",
+          "zh": "悠闲海滨小镇，设施现代。",
+          "ja": "リラックスしたビーチタウン、設備も現代風。"
+        },
+        "recommendedStay": {
+          "en": "1-3 months",
+          "zh": "1-3 个月",
+          "ja": "1〜3ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Kuala Lumpur",
+      "country": "Malaysia",
+      "countryCode": "MY",
+      "summary": {
+        "en": "Kuala Lumpur is modern, diverse and affordable with strong internet.",
+        "zh": "吉隆坡现代、多元、物价适中，网络良好。",
+        "ja": "クアラルンプールは現代的で多様、手頃で回線も良好。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 44,
+        "internetScore": 85,
+        "bestSeason": "Jan-Mar",
+        "monthlyBudgetUsd": 1400,
+        "timezone": "Asia/Kuala_Lumpur",
+        "vibe": {
+          "en": "Skyline energy with warm hospitality.",
+          "zh": "天际线能量与热情好客。",
+          "ja": "スカイラインの活気と温かいおもてなし。"
+        },
+        "recommendedStay": {
+          "en": "1-3 months",
+          "zh": "1-3 个月",
+          "ja": "1〜3ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Taipei",
+      "country": "Taiwan",
+      "countryCode": "TW",
+      "summary": {
+        "en": "Taipei is safe, walkable and filled with excellent food and tech culture.",
+        "zh": "台北安全、步行友好，美食与科技文化丰富。",
+        "ja": "台北は安全で歩きやすく、食とテック文化が豊か。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 60,
+        "internetScore": 90,
+        "bestSeason": "Oct-Apr",
+        "monthlyBudgetUsd": 1800,
+        "timezone": "Asia/Taipei",
+        "vibe": {
+          "en": "Safe, busy and endlessly snackable.",
+          "zh": "安全、繁忙，美食无穷。",
+          "ja": "安全で活気があり、グルメが尽きない。"
+        },
+        "recommendedStay": {
+          "en": "1-2 months",
+          "zh": "1-2 个月",
+          "ja": "1〜2ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Seoul",
+      "country": "South Korea",
+      "countryCode": "KR",
+      "summary": {
+        "en": "Seoul has world-class internet, transport and 24-hour energy.",
+        "zh": "首尔拥有世界级网络、交通与全天候活力。",
+        "ja": "ソウルは世界最高水準の回線・交通・24時間のエネルギー。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 68,
+        "internetScore": 95,
+        "bestSeason": "Apr-Jun",
+        "monthlyBudgetUsd": 2200,
+        "timezone": "Asia/Seoul",
+        "vibe": {
+          "en": "Fast, futuristic and food-obsessed.",
+          "zh": "快速、未来感、痴迷美食。",
+          "ja": "速く未来的で、食への情熱がすごい。"
+        },
+        "recommendedStay": {
+          "en": "1-2 months",
+          "zh": "1-2 个月",
+          "ja": "1〜2ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Phnom Penh",
+      "country": "Cambodia",
+      "countryCode": "KH",
+      "summary": {
+        "en": "Phnom Penh is inexpensive with a growing expat and nomad community.",
+        "zh": "金边物价低，外籍与游民社区在成长。",
+        "ja": "プノンペンは物価が安く、駐在員・ノマドコミュニティも成長中。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 36,
+        "internetScore": 76,
+        "bestSeason": "Nov-Mar",
+        "monthlyBudgetUsd": 1000,
+        "timezone": "Asia/Phnom_Penh",
+        "vibe": {
+          "en": "Riverside calm with emerging energy.",
+          "zh": "河畔宁静与新生的活力。",
+          "ja": "川沿いの穏やかさと新たな活気。"
+        },
+        "recommendedStay": {
+          "en": "1-2 months",
+          "zh": "1-2 个月",
+          "ja": "1〜2ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Siem Reap",
+      "country": "Cambodia",
+      "countryCode": "KH",
+      "summary": {
+        "en": "Siem Reap is a small, affordable town near the temples of Angkor.",
+        "zh": "暹粒靠近吴哥窟，小镇氛围，物价很低。",
+        "ja": "シェムリアップはアンコール遺跡近くの小さく安い町。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 34,
+        "internetScore": 72,
+        "bestSeason": "Nov-Mar",
+        "monthlyBudgetUsd": 900,
+        "timezone": "Asia/Phnom_Penh",
+        "vibe": {
+          "en": "Temple-town tranquility at a bargain.",
+          "zh": "寺庙小镇的宁静与超低消费。",
+          "ja": "遺跡の街の静けさを格安で。"
+        },
+        "recommendedStay": {
+          "en": "1-2 months",
+          "zh": "1-2 个月",
+          "ja": "1〜2ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Kathmandu",
+      "country": "Nepal",
+      "countryCode": "NP",
+      "summary": {
+        "en": "Kathmandu is a unique base for mountain culture and very low costs.",
+        "zh": "加德满都是山地文化的独特基地，成本极低。",
+        "ja": "カトマンズは山岳文化のユニークな拠点。コストも極めて低い。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 32,
+        "internetScore": 60,
+        "bestSeason": "Oct-Apr",
+        "monthlyBudgetUsd": 900,
+        "timezone": "Asia/Kathmandu",
+        "vibe": {
+          "en": "Spiritual, chaotic and unforgettable.",
+          "zh": "灵性、混乱而难忘。",
+          "ja": "精神的で混沌とし、忘れられない。"
+        },
+        "recommendedStay": {
+          "en": "1-2 months",
+          "zh": "1-2 个月",
+          "ja": "1〜2ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Panaji",
+      "country": "India",
+      "countryCode": "IN",
+      "summary": {
+        "en": "Panaji and Goa's beaches attract remote workers with low costs and sunshine.",
+        "zh": "帕纳吉与果阿海滩以低成本和阳光吸引远程工作者。",
+        "ja": "パナジとゴアのビーチは低コストと太陽でリモートワーカーを惹きつける。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 36,
+        "internetScore": 70,
+        "bestSeason": "Nov-Mar",
+        "monthlyBudgetUsd": 1000,
+        "timezone": "Asia/Kolkata",
+        "vibe": {
+          "en": "Beach ease with a creative crowd.",
+          "zh": "海滩松弛与创意人群。",
+          "ja": "ビーチの気楽さとクリエイティブな人々。"
+        },
+        "recommendedStay": {
+          "en": "1-3 months",
+          "zh": "1-3 个月",
+          "ja": "1〜3ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Singapore",
+      "country": "Singapore",
+      "countryCode": "SG",
+      "summary": {
+        "en": "Singapore is expensive but exceptionally clean, safe and connected.",
+        "zh": "新加坡昂贵但极其干净、安全、互联。",
+        "ja": "シンガポールは高いが、極めて清潔で安全、接続性も抜群。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 88,
+        "internetScore": 96,
+        "bestSeason": "Feb-Apr",
+        "monthlyBudgetUsd": 3200,
+        "timezone": "Asia/Singapore",
+        "vibe": {
+          "en": "Ultra-modern order in the tropics.",
+          "zh": "热带中的超现代秩序。",
+          "ja": "熱帯にありながら超現代的で整然。"
+        },
+        "recommendedStay": {
+          "en": "1-2 months",
+          "zh": "1-2 个月",
+          "ja": "1〜2ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Lima",
+      "country": "Peru",
+      "countryCode": "PE",
+      "summary": {
+        "en": "Lima is a food capital with low costs and a growing creative scene.",
+        "zh": "利马是美食之都，成本低，创意场景成长中。",
+        "ja": "リマは美食の都。コストも低くクリエイティブなシーンが成長中。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 38,
+        "internetScore": 76,
+        "bestSeason": "Dec-Apr",
+        "monthlyBudgetUsd": 1100,
+        "timezone": "America/Lima",
+        "vibe": {
+          "en": "Food-first coastal metropolis.",
+          "zh": "以美食为先的海岸都会。",
+          "ja": "食を中心にした海岸の大都市。"
+        },
+        "recommendedStay": {
+          "en": "1-2 months",
+          "zh": "1-2 个月",
+          "ja": "1〜2ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Quito",
+      "country": "Ecuador",
+      "countryCode": "EC",
+      "summary": {
+        "en": "Quito offers highland climate, colonial charm and very low costs.",
+        "zh": "基多气候高原、殖民风情，成本很低。",
+        "ja": "キトは高地気候、植民地の魅力、低コストが魅力。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 36,
+        "internetScore": 72,
+        "bestSeason": "Jun-Sep",
+        "monthlyBudgetUsd": 1000,
+        "timezone": "America/Guayaquil",
+        "vibe": {
+          "en": "High-altitude calm with colonial soul.",
+          "zh": "高原的宁静与殖民灵魂。",
+          "ja": "高地の穏やかさと植民地の魂。"
+        },
+        "recommendedStay": {
+          "en": "1-2 months",
+          "zh": "1-2 个月",
+          "ja": "1〜2ヶ月"
+        }
+      }
+    },
+    {
+      "city": "São Paulo",
+      "country": "Brazil",
+      "countryCode": "BR",
+      "summary": {
+        "en": "São Paulo is Brazil's business and culture hub with strong coworking.",
+        "zh": "圣保罗是巴西商业与文化中心，共享办公发达。",
+        "ja": "サンパウロはブラジルのビジネス・文化の中心。コワーキングも充実。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 58,
+        "internetScore": 82,
+        "bestSeason": "Mar-May / Sep-Nov",
+        "monthlyBudgetUsd": 1700,
+        "timezone": "America/Sao_Paulo",
+        "vibe": {
+          "en": "Endless options, enormous energy.",
+          "zh": "选择无穷，能量巨大。",
+          "ja": "選択肢が尽きず、エネルギーに満ちている。"
+        },
+        "recommendedStay": {
+          "en": "1-2 months",
+          "zh": "1-2 个月",
+          "ja": "1〜2ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Rio de Janeiro",
+      "country": "Brazil",
+      "countryCode": "BR",
+      "summary": {
+        "en": "Rio is spectacularly scenic but demands caution and a solid budget.",
+        "zh": "里约风景绝佳，但需要谨慎和充足预算。",
+        "ja": "リオは絶景だが注意としっかりした予算が必要。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 55,
+        "internetScore": 72,
+        "bestSeason": "May-Oct",
+        "monthlyBudgetUsd": 1600,
+        "timezone": "America/Sao_Paulo",
+        "vibe": {
+          "en": "Beach life with unforgettable views.",
+          "zh": "海滩生活与难忘景致。",
+          "ja": "ビーチライフと忘れられない景色。"
+        },
+        "recommendedStay": {
+          "en": "1-2 months",
+          "zh": "1-2 个月",
+          "ja": "1〜2ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Santiago",
+      "country": "Chile",
+      "countryCode": "CL",
+      "summary": {
+        "en": "Santiago is modern and safe by regional standards with mountains nearby.",
+        "zh": "圣地亚哥区域标准下现代安全，附近有山。",
+        "ja": "サンティアゴは地域基準で現代的かつ安全。山も近い。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 50,
+        "internetScore": 82,
+        "bestSeason": "Oct-Mar",
+        "monthlyBudgetUsd": 1500,
+        "timezone": "America/Santiago",
+        "vibe": {
+          "en": "Orderly capital with mountain access.",
+          "zh": "秩序井然的首都，山景触手可及。",
+          "ja": "整然とした首都、山も近い。"
+        },
+        "recommendedStay": {
+          "en": "1-2 months",
+          "zh": "1-2 个月",
+          "ja": "1〜2ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Panama City",
+      "country": "Panama",
+      "countryCode": "PA",
+      "summary": {
+        "en": "Panama City is a regional hub with a digital nomad visa and warm weather.",
+        "zh": "巴拿马城是区域枢纽，提供数字游民签证，气候温暖。",
+        "ja": "パナマシティは地域のハブ。ノマドビザもあり気候も温暖。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 50,
+        "internetScore": 78,
+        "bestSeason": "Dec-Apr",
+        "monthlyBudgetUsd": 1500,
+        "timezone": "America/Panama",
+        "vibe": {
+          "en": "Skyline business meets tropical life.",
+          "zh": "天际线商业与热带生活交汇。",
+          "ja": "スカイラインのビジネスと熱帯の暮らし。"
+        },
+        "recommendedStay": {
+          "en": "1-2 months",
+          "zh": "1-2 个月",
+          "ja": "1〜2ヶ月"
+        }
+      }
+    },
+    {
+      "city": "San José",
+      "country": "Costa Rica",
+      "countryCode": "CR",
+      "summary": {
+        "en": "San José is a calm base for exploring Costa Rica with decent infrastructure.",
+        "zh": "圣何塞是探索哥斯达黎加的宁静基地，基础设施尚可。",
+        "ja": "サンホセはコスタリカ探索の穏やかな拠点。インフラも十分。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 50,
+        "internetScore": 70,
+        "bestSeason": "Dec-Apr",
+        "monthlyBudgetUsd": 1500,
+        "timezone": "America/Costa_Rica",
+        "vibe": {
+          "en": "Safe gateway to nature and beaches.",
+          "zh": "通往自然与海滩的安全门户。",
+          "ja": "自然とビーチへの安全な玄関口。"
+        },
+        "recommendedStay": {
+          "en": "1-2 months",
+          "zh": "1-2 个月",
+          "ja": "1〜2ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Dubai",
+      "country": "United Arab Emirates",
+      "countryCode": "AE",
+      "summary": {
+        "en": "Dubai is a luxury hub with superb internet, safety and tax-free income.",
+        "zh": "迪拜是奢华枢纽，网络、安全出色，收入免税。",
+        "ja": "ドバイは高級ハブ。回線・安全・非課税所得が魅力。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 78,
+        "internetScore": 95,
+        "bestSeason": "Nov-Mar",
+        "monthlyBudgetUsd": 2800,
+        "timezone": "Asia/Dubai",
+        "vibe": {
+          "en": "Ambitious, polished and sun-drenched.",
+          "zh": "雄心勃勃、光鲜亮丽、阳光充足。",
+          "ja": "野心的で洗練され、太陽が降り注ぐ。"
+        },
+        "recommendedStay": {
+          "en": "1-2 months",
+          "zh": "1-2 个月",
+          "ja": "1〜2ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Amman",
+      "country": "Jordan",
+      "countryCode": "JO",
+      "summary": {
+        "en": "Amman is safe and affordable with easy access to regional history.",
+        "zh": "安曼安全、物价适中，前往区域历史古迹方便。",
+        "ja": "アンマンは安全で手頃、地域の歴史へもアクセスしやすい。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 46,
+        "internetScore": 72,
+        "bestSeason": "Mar-May / Sep-Nov",
+        "monthlyBudgetUsd": 1200,
+        "timezone": "Asia/Amman",
+        "vibe": {
+          "en": "Warm hospitality in a hilltop capital.",
+          "zh": "山顶首都，热情好客。",
+          "ja": "丘の上の首都、温かいおもてなし。"
+        },
+        "recommendedStay": {
+          "en": "1-2 months",
+          "zh": "1-2 个月",
+          "ja": "1〜2ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Marrakesh",
+      "country": "Morocco",
+      "countryCode": "MA",
+      "summary": {
+        "en": "Marrakesh offers exotic culture and low costs near Europe.",
+        "zh": "马拉喀什靠近欧洲，异域文化与低消费兼得。",
+        "ja": "マラケシュは欧州に近く、異国情緒と低消費を両立。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 42,
+        "internetScore": 68,
+        "bestSeason": "Mar-May / Sep-Nov",
+        "monthlyBudgetUsd": 1200,
+        "timezone": "Africa/Casablanca",
+        "vibe": {
+          "en": "Colorful medina life and desert light.",
+          "zh": "彩色麦地那生活与沙漠光线。",
+          "ja": "色鮮やかなメディナと砂漠の光。"
+        },
+        "recommendedStay": {
+          "en": "1-2 months",
+          "zh": "1-2 个月",
+          "ja": "1〜2ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Cape Town",
+      "country": "South Africa",
+      "countryCode": "ZA",
+      "summary": {
+        "en": "Cape Town combines mountain, ocean and creative energy at moderate cost.",
+        "zh": "开普敦融合山、海与创意能量，成本适中。",
+        "ja": "ケープタウンは山、海、クリエイティブなエネルギーを適度なコストで。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 55,
+        "internetScore": 78,
+        "bestSeason": "Oct-Apr",
+        "monthlyBudgetUsd": 1800,
+        "timezone": "Africa/Johannesburg",
+        "vibe": {
+          "en": "Stunning nature with a creative pulse.",
+          "zh": "惊人自然与创意脉动。",
+          "ja": "素晴らしい自然とクリエイティブな鼓動。"
+        },
+        "recommendedStay": {
+          "en": "1-2 months",
+          "zh": "1-2 个月",
+          "ja": "1〜2ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Montreal",
+      "country": "Canada",
+      "countryCode": "CA",
+      "summary": {
+        "en": "Montreal is a creative, affordable North American city with strong internet.",
+        "zh": "蒙特利尔是北美有创意且物价适中的城市，网络稳定。",
+        "ja": "モントリオールは創造的で手頃な北米の都市。回線も安定。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 60,
+        "internetScore": 92,
+        "bestSeason": "May-Sep",
+        "monthlyBudgetUsd": 2200,
+        "timezone": "America/Toronto",
+        "vibe": {
+          "en": "European charm in North America.",
+          "zh": "北美里的欧洲风情。",
+          "ja": "北米にありながら欧州の魅力。"
+        },
+        "recommendedStay": {
+          "en": "1-3 months",
+          "zh": "1-3 个月",
+          "ja": "1〜3ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Toronto",
+      "country": "Canada",
+      "countryCode": "CA",
+      "summary": {
+        "en": "Toronto is a global business city with dependable services and diversity.",
+        "zh": "多伦多是全球商业城市，服务可靠、文化多元。",
+        "ja": "トロントは世界的なビジネス都市。サービスも多様性も信頼できる。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 72,
+        "internetScore": 92,
+        "bestSeason": "May-Sep",
+        "monthlyBudgetUsd": 2600,
+        "timezone": "America/Toronto",
+        "vibe": {
+          "en": "Multicultural, polished and busy.",
+          "zh": "多元、精致而繁忙。",
+          "ja": "多文化的で洗練され、忙しい。"
+        },
+        "recommendedStay": {
+          "en": "1-2 months",
+          "zh": "1-2 个月",
+          "ja": "1〜2ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Vancouver",
+      "country": "Canada",
+      "countryCode": "CA",
+      "summary": {
+        "en": "Vancouver offers ocean and mountains but carries a high cost of living.",
+        "zh": "温哥华拥有海与山，但生活成本高。",
+        "ja": "バンクーバーは海と山を誇るが生活費は高い。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 74,
+        "internetScore": 90,
+        "bestSeason": "Jun-Sep",
+        "monthlyBudgetUsd": 2800,
+        "timezone": "America/Vancouver",
+        "vibe": {
+          "en": "Outdoor paradise in a city frame.",
+          "zh": "城市框架里的户外天堂。",
+          "ja": "都市でありながらアウトドアの楽園。"
+        },
+        "recommendedStay": {
+          "en": "1-2 months",
+          "zh": "1-2 个月",
+          "ja": "1〜2ヶ月"
+        }
+      }
+    },
+    {
+      "city": "Austin",
+      "country": "United States",
+      "countryCode": "US",
+      "summary": {
+        "en": "Austin is a tech hub with live music and a strong remote-work culture.",
+        "zh": "奥斯汀是科技中心，现场音乐与远程文化浓厚。",
+        "ja": "オースティンはテックハブ。ライブ音楽とリモート文化が盛ん。"
+      },
+      "topics": {},
+      "snapshot": {
+        "costIndex": 66,
+        "internetScore": 92,
+        "bestSeason": "Mar-May / Sep-Nov",
+        "monthlyBudgetUsd": 2600,
+        "timezone": "America/Chicago",
+        "vibe": {
+          "en": "Weird, friendly and booming.",
+          "zh": "古怪、友好、蒸蒸日上。",
+          "ja": "ユニークで友好的、成長著しい。"
+        },
+        "recommendedStay": {
+          "en": "1-2 months",
+          "zh": "1-2 个月",
+          "ja": "1〜2ヶ月"
         }
       }
     }

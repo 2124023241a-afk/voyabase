@@ -16,6 +16,7 @@ import { Badge } from "@/components/ui/badge";
 import {
   getCityCoordinates,
   getCityRankInputs,
+  getCityTrend,
   rankCities,
 } from "@/lib/city-scores";
 import { messages, visaTypeLabel } from "@/lib/i18n";
@@ -33,8 +34,10 @@ import {
 import { VISA_RULES } from "@/lib/visa";
 import {
   airQualityLabel,
+  fetchCityForecast,
   fetchCityWeather,
   weatherLabel,
+  type ForecastDay,
   type CityWeather,
 } from "@/lib/weather";
 import type { Language, VisaType } from "@/lib/types";
@@ -72,6 +75,7 @@ export function CityDetail({ slug, language }: CityDetailProps) {
     { city: found.city, countryCode: found.countryCode },
     language,
   );
+  const coordinates = getCityCoordinates(found.city);
   const ranked = rankCities(getCityRankInputs(), new Date().getMonth() + 1);
   const current = ranked.find((city) => city.city === found.city);
   const related = ranked
@@ -83,6 +87,13 @@ export function CityDetail({ slug, language }: CityDetailProps) {
   const visaEntries = Object.entries(visaRules) as [VisaType, number][];
   const inSeason =
     current?.scores.season === 100 && current != null;
+  const trend = getCityTrend(found.city);
+  const trendLabel =
+    trend === "rising"
+      ? ui.trendRising
+      : trend === "cooling"
+        ? ui.trendCooling
+        : ui.trendStable;
 
   return (
     <div>
@@ -99,6 +110,20 @@ export function CityDetail({ slug, language }: CityDetailProps) {
             {countryName(found.countryCode, language)} ·{" "}
             {found.countryCode}
           </p>
+          <div className="mt-2 flex gap-2">
+            <Badge
+              variant={
+                trend === "rising"
+                  ? "active"
+                  : trend === "cooling"
+                    ? "ended"
+                    : "outline"
+              }
+            >
+              {trendLabel}
+            </Badge>
+            {inSeason && <Badge variant="warning">{ui.cityVisitNow}</Badge>}
+          </div>
         </div>
         <div className="flex flex-col items-end gap-2">
           {current && (
@@ -110,9 +135,6 @@ export function CityDetail({ slug, language }: CityDetailProps) {
                 <p className="text-[11px] text-muted-foreground">
                   {ui.cityNomadScore}
                 </p>
-                {inSeason && (
-                  <Badge variant="active">{ui.cityVisitNow}</Badge>
-                )}
               </div>
             </div>
           )}
@@ -170,6 +192,14 @@ export function CityDetail({ slug, language }: CityDetailProps) {
             value={guide.snapshot.recommendedStay}
           />
         </div>
+      )}
+
+      {coordinates && (
+        <ForecastStrip
+          latitude={coordinates.latitude}
+          longitude={coordinates.longitude}
+          language={language}
+        />
       )}
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
@@ -272,5 +302,60 @@ function SnapshotItem({
         </p>
       </div>
     </div>
+  );
+}
+
+function ForecastStrip({
+  latitude,
+  longitude,
+  language,
+}: {
+  latitude: number;
+  longitude: number;
+  language: Language;
+}) {
+  const ui = messages(language);
+  const [days, setDays] = useState<ForecastDay[]>([]);
+
+  useEffect(() => {
+    let cancelled = false;
+    void fetchCityForecast(latitude, longitude).then((data) => {
+      if (!cancelled) setDays(data);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [latitude, longitude]);
+
+  if (days.length === 0) return null;
+
+  return (
+    <section className="mt-6 rounded-md border border-border bg-card p-4 shadow-card">
+      <h2 className="text-sm font-semibold">{ui.forecastTitle}</h2>
+      <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
+        {days.map((day) => {
+          const label = weatherLabel(day.weatherCode, language);
+          const weekday = new Intl.DateTimeFormat(
+            language === "zh" ? "zh-CN" : language === "ja" ? "ja-JP" : "en-US",
+            { weekday: "short" },
+          ).format(new Date(`${day.date}T00:00:00Z`));
+          return (
+            <div
+              key={day.date}
+              className="min-w-16 rounded-md border border-border bg-muted/30 p-2.5 text-center"
+            >
+              <p className="text-[11px] font-medium text-muted-foreground">
+                {weekday}
+              </p>
+              <p className="mt-1 truncate text-xs">{label ?? "—"}</p>
+              <p className="mt-1 text-xs font-medium tabular-nums">
+                {Math.round(day.temperatureMaxC)}° /{" "}
+                {Math.round(day.temperatureMinC)}°
+              </p>
+            </div>
+          );
+        })}
+      </div>
+    </section>
   );
 }

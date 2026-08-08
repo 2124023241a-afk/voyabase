@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { airQualityLabel, weatherLabel } from "./weather";
+import {
+  airQualityLabel,
+  parseForecastPayload,
+  weatherLabel,
+} from "./weather";
 
 describe("weather labels", () => {
   it("maps common WMO codes in all languages", () => {
@@ -24,5 +28,28 @@ describe("weather labels", () => {
       tone: "unhealthy",
     });
     expect(airQualityLabel(null, "en")).toBeNull();
+  });
+
+  it("parses a seven-day forecast payload", () => {
+    const days = parseForecastPayload({
+      daily: {
+        time: ["2026-08-08", "2026-08-09"],
+        temperature_2m_max: [30, 31],
+        temperature_2m_min: [22, 23],
+        weather_code: [1, 3],
+      },
+    });
+    expect(days).toHaveLength(2);
+    expect(days[0]).toEqual({
+      date: "2026-08-08",
+      temperatureMaxC: 30,
+      temperatureMinC: 22,
+      weatherCode: 1,
+    });
+  });
+
+  it("returns an empty array for malformed forecast payloads", () => {
+    expect(parseForecastPayload({})).toEqual([]);
+    expect(parseForecastPayload({ daily: { time: [] } })).toEqual([]);
   });
 });

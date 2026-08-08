@@ -402,6 +402,11 @@ const zh = {
   visaMaxDays: "最长停留",
   cityDetailHint: "数据为研究参考，请以官方来源核实。",
   cityNotPublished: "该城市攻略尚未收录。",
+  trendRising: "正在升温",
+  trendStable: "热度稳定",
+  trendCooling: "热度下降",
+  forecastTitle: "未来 7 天",
+  shareDownloadImage: "下载分享图",
 } as const;
 
 const en: Record<keyof typeof zh, string> = {
@@ -824,6 +829,11 @@ const en: Record<keyof typeof zh, string> = {
   visaMaxDays: "Max stay",
   cityDetailHint: "Research reference only. Verify with official sources.",
   cityNotPublished: "This city guide is not available yet.",
+  trendRising: "Rising",
+  trendStable: "Stable",
+  trendCooling: "Cooling",
+  forecastTitle: "Next 7 days",
+  shareDownloadImage: "Download image",
 };
 
 const ja: Record<keyof typeof zh, string> = {
@@ -1241,6 +1251,11 @@ const ja: Record<keyof typeof zh, string> = {
   visaMaxDays: "最大滞在日数",
   cityDetailHint: "調査参考です。公式情報で確認してください。",
   cityNotPublished: "この都市ガイドはまだ公開されていません。",
+  trendRising: "人気上昇中",
+  trendStable: "安定",
+  trendCooling: "やや落ち着き",
+  forecastTitle: "今後7日間",
+  shareDownloadImage: "画像をダウンロード",
 };
 
 export type UiText = { [Key in keyof typeof zh]: string };
