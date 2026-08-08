@@ -19,6 +19,11 @@ import {
   type LocationTopicId,
 } from "@/lib/location-guides";
 import { messages } from "@/lib/i18n";
+import {
+  countryName,
+  localizeCityName,
+  localizeSeason,
+} from "@/lib/localize";
 import type { Language, Stay } from "@/lib/types";
 import { Badge } from "@/components/ui/badge";
 
@@ -69,7 +74,8 @@ export function LocationGuidePanel({
             </div>
             <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
               <MapPin className="size-3.5" />
-              {guide.city}, {guide.country}
+              {localizeCityName(guide.city, language)},{" "}
+              {countryName(guide.countryCode, language)}
             </p>
           </div>
           <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -107,7 +113,7 @@ export function LocationGuidePanel({
               <div>
                 <p className="text-xs font-medium">{ui.contentBestSeason}</p>
                 <p className="mt-0.5 text-xs text-muted-foreground">
-                  {guide.snapshot.bestSeason}
+                  {localizeSeason(guide.snapshot.bestSeason, language)}
                 </p>
               </div>
             </div>

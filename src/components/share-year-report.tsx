@@ -12,6 +12,7 @@ import {
 import { useMemo, useState } from "react";
 
 import { messages } from "@/lib/i18n";
+import { countryName, localizeCityName } from "@/lib/localize";
 import { daysBetween } from "@/lib/stay-utils";
 import type { Language, Stay } from "@/lib/types";
 
@@ -56,7 +57,10 @@ export function ShareYearReport({ language }: ShareYearReportProps) {
     const yearStart = `${year}-01-01`;
     const today = new Date().toISOString().slice(0, 10);
     const countries = new Set<string>();
-    const cities = new Map<string, { city: string; country: string; nights: number }>();
+    const cities = new Map<
+      string,
+      { city: string; countryCode: string; nights: number }
+    >();
     let nights = 0;
 
     for (const stay of stays) {
@@ -69,7 +73,7 @@ export function ShareYearReport({ language }: ShareYearReportProps) {
       const key = `${stay.city.trim().toLowerCase()}::${stay.countryCode.toUpperCase()}`;
       const existing = cities.get(key) ?? {
         city: stay.city,
-        country: stay.country,
+        countryCode: stay.countryCode.toUpperCase(),
         nights: 0,
       };
       existing.nights += stayNights;
@@ -93,7 +97,11 @@ export function ShareYearReport({ language }: ShareYearReportProps) {
       `${ui.shareReportTitle} ${report.year}`,
       `${ui.travelCountries}: ${report.countries} · ${ui.travelNights}: ${report.nights} · ${ui.travelCities}: ${report.cities}`,
       ...report.topCities.map(
-        (item) => `- ${item.city}, ${item.country} (${item.nights} ${ui.nights})`,
+        (item) =>
+          `- ${localizeCityName(item.city, activeLanguage)}, ${countryName(
+            item.countryCode,
+            activeLanguage,
+          )} (${item.nights} ${ui.nights})`,
       ),
     ];
     await navigator.clipboard.writeText(lines.join("\n"));
@@ -159,14 +167,15 @@ export function ShareYearReport({ language }: ShareYearReportProps) {
                 <ul className="mt-3 divide-y divide-border rounded-md border border-border">
                   {report.topCities.map((item, index) => (
                     <li
-                      key={`${item.city}::${item.country}`}
+                      key={`${item.city}::${item.countryCode}`}
                       className="flex items-center gap-3 px-4 py-3"
                     >
                       <span className="flex size-7 items-center justify-center rounded-md bg-foreground text-xs font-semibold text-background">
                         {index + 1}
                       </span>
                       <span className="min-w-0 flex-1 truncate text-sm font-medium">
-                        {item.city}, {item.country}
+                        {localizeCityName(item.city, activeLanguage)},{" "}
+                        {countryName(item.countryCode, activeLanguage)}
                       </span>
                       <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
                         {item.nights} {ui.nights}

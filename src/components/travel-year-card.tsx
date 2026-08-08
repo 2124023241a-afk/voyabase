@@ -12,6 +12,7 @@ import { useMemo } from "react";
 
 import { Button } from "@/components/ui/button";
 import { messages } from "@/lib/i18n";
+import { countryName, localizeCityName } from "@/lib/localize";
 import type { Plan } from "@/lib/plan";
 import { daysBetween } from "@/lib/stay-utils";
 import type { Language, Stay } from "@/lib/types";
@@ -38,7 +39,10 @@ export function TravelYearCard({
     const countries = new Set<string>();
     const cities = new Set<string>();
     let nights = 0;
-    const nightsByCity = new Map<string, { city: string; country: string; nights: number }>();
+    const nightsByCity = new Map<
+      string,
+      { city: string; countryCode: string; nights: number }
+    >();
 
     for (const stay of stays) {
       const code = stay.countryCode.toUpperCase();
@@ -53,7 +57,7 @@ export function TravelYearCard({
         nights += stayNights;
         const entry = nightsByCity.get(cityKey) ?? {
           city: stay.city,
-          country: stay.country,
+          countryCode: code,
           nights: 0,
         };
         entry.nights += stayNights;
@@ -137,11 +141,12 @@ export function TravelYearCard({
           <ul className="mt-2 space-y-1.5">
             {stats.topCities.map((item) => (
               <li
-                key={`${item.city}::${item.country}`}
+                key={`${item.city}::${item.countryCode}`}
                 className="flex items-center justify-between gap-2 text-xs"
               >
                 <span className="min-w-0 truncate font-medium">
-                  {item.city}, {item.country}
+                  {localizeCityName(item.city, language)},{" "}
+                  {countryName(item.countryCode, language)}
                 </span>
                 <span className="shrink-0 tabular-nums text-muted-foreground">
                   {item.nights} {ui.nights}
@@ -164,7 +169,8 @@ export function TravelYearCard({
                 className="flex items-center justify-between gap-2 text-xs"
               >
                 <span className="min-w-0 truncate font-medium">
-                  {stay.city}, {stay.country}
+                  {localizeCityName(stay.city, language)},{" "}
+                  {countryName(stay.countryCode, language)}
                 </span>
                 <span className="shrink-0 tabular-nums text-muted-foreground">
                   {daysBetween(today, stay.startDate)} {ui.days}

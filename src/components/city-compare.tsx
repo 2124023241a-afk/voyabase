@@ -13,6 +13,11 @@ import { useMemo, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { messages } from "@/lib/i18n";
+import {
+  countryName,
+  localizeCityName,
+  localizeSeason,
+} from "@/lib/localize";
 import { getCitySnapshots, type CitySnapshot } from "@/lib/location-guides";
 import type { Language } from "@/lib/types";
 
@@ -67,7 +72,8 @@ export function CityCompare({ language }: CityCompareProps) {
             <option value="">{ui.compareAddCity}</option>
             {available.map((city) => (
               <option key={city.city} value={city.city}>
-                {city.city}, {city.country}
+                {localizeCityName(city.city, language)},{" "}
+                {countryName(city.countryCode, language)}
               </option>
             ))}
           </select>
@@ -121,9 +127,11 @@ function CityCard({
     <section className="rounded-md border border-border bg-card p-5 shadow-card">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <h2 className="text-base font-semibold">{city.city}</h2>
+          <h2 className="text-base font-semibold">
+            {localizeCityName(city.city, language)}
+          </h2>
           <p className="mt-0.5 text-xs text-muted-foreground">
-            {city.country} · {city.countryCode}
+            {countryName(city.countryCode, language)} · {city.countryCode}
           </p>
         </div>
         <Button
@@ -155,7 +163,7 @@ function CityCard({
         <StatRow
           icon={<Sun className="size-4" />}
           label={ui.contentBestSeason}
-          value={city.bestSeason}
+          value={localizeSeason(city.bestSeason, language)}
         />
         <StatRow
           icon={<CalendarClock className="size-4" />}

@@ -24,6 +24,12 @@ import {
 } from "@/lib/city-scores";
 import { messages } from "@/lib/i18n";
 import {
+  countryName,
+  localizeCityName,
+  localizeSeason,
+  regionLabel,
+} from "@/lib/localize";
+import {
   airQualityLabel,
   fetchCityWeather,
   weatherLabel,
@@ -174,7 +180,7 @@ export function CityRankings({ language }: CityRankingsProps) {
             <option value="">{ui.regionAny}</option>
             {regions.map((region) => (
               <option key={region} value={region}>
-                {region}
+                {regionLabel(region, language)}
               </option>
             ))}
           </select>
@@ -251,9 +257,12 @@ function RankedCityCard({
             {rank}
           </span>
           <div>
-            <h2 className="text-base font-semibold">{city.city}</h2>
+            <h2 className="text-base font-semibold">
+              {localizeCityName(city.city, language)}
+            </h2>
             <p className="mt-0.5 text-xs text-muted-foreground">
-              {city.country} · {city.region}
+              {countryName(city.countryCode, language)} ·{" "}
+              {regionLabel(city.region, language)}
             </p>
           </div>
         </div>
@@ -330,7 +339,7 @@ function RankedCityCard({
         </span>
         <span className="flex items-center gap-1">
           <Sun className="size-3.5" />
-          {city.bestSeason}
+          {localizeSeason(city.bestSeason, language)}
         </span>
       </div>
     </section>

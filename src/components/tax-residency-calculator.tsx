@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { messages } from "@/lib/i18n";
+import { countryName } from "@/lib/localize";
 import {
   TAX_RESIDENCY_COUNTRIES,
   taxResidencyToolResult,
@@ -101,7 +102,7 @@ export function TaxResidencyCalculator({
             >
               {TAX_RESIDENCY_COUNTRIES.map((country) => (
                 <option key={country.code} value={country.code}>
-                  {country.name}
+                  {countryName(country.code, language)}
                 </option>
               ))}
             </select>
@@ -181,7 +182,7 @@ export function TaxResidencyCalculator({
             <div className="mt-4 flex items-center justify-between gap-2">
               <div className="min-w-0">
                 <p className="truncate text-lg font-semibold">
-                  {result.countryName}
+                  {countryName(result.countryCode, language)}
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground">
                   {ui.toolThreshold}: {result.thresholdDays} {ui.days}

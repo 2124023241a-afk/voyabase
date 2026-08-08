@@ -307,7 +307,7 @@ npm run security
 
 当前基线：
 
-- 86 个单元测试
+- 90 个单元测试
 - 18 个 Playwright E2E
 
 发布前必须通过全部检查，且 `npm audit` 无可修复的高危漏洞。
