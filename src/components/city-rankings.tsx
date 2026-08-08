@@ -49,12 +49,37 @@ export function CityRankings({ language }: CityRankingsProps) {
   const [filters, setFilters] = useState<CityFilters>({});
   const [weather, setWeather] = useState<Map<string, CityWeather>>(new Map());
   const [loadingWeather, setLoadingWeather] = useState(true);
+  const [visitedCities, setVisitedCities] = useState<Set<string>>(new Set());
+  const [visitedOnly, setVisitedOnly] = useState(false);
   const month = new Date().getMonth() + 1;
 
   const ranked = useMemo(
-    () => rankCities(inputs, month, filters),
-    [inputs, month, filters],
+    () =>
+      rankCities(inputs, month, filters).filter(
+        (city) => !visitedOnly || visitedCities.has(city.city),
+      ),
+    [inputs, month, filters, visitedOnly, visitedCities],
   );
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      try {
+        const raw = window.localStorage.getItem("nomad-os:state:v3");
+        if (!raw) return;
+        const state = JSON.parse(raw) as {
+          stays?: { city?: string }[];
+        };
+        const cities = new Set<string>();
+        for (const stay of state.stays ?? []) {
+          if (stay.city?.trim()) cities.add(stay.city.trim());
+        }
+        setVisitedCities(cities);
+      } catch {
+        // Ignore malformed local state.
+      }
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -187,6 +212,22 @@ export function CityRankings({ language }: CityRankingsProps) {
           </select>
         </label>
 
+        <label className="grid gap-1">
+          <span className="text-[11px] font-medium text-muted-foreground">
+            {ui.visitedFilter}
+          </span>
+          <select
+            value={visitedOnly ? "visited" : "all"}
+            onChange={(event) =>
+              setVisitedOnly(event.target.value === "visited")
+            }
+            className="h-8 rounded-md border border-input bg-card px-2 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <option value="all">{ui.visitedAll}</option>
+            <option value="visited">{ui.youHaveBeen}</option>
+          </select>
+        </label>
+
         <Button
           variant="outline"
           size="sm"
@@ -206,6 +247,7 @@ export function CityRankings({ language }: CityRankingsProps) {
             rank={index + 1}
             language={language}
             weather={weather.get(city.city) ?? null}
+            visited={visitedCities.has(city.city)}
           />
         ))}
       </div>
@@ -240,11 +282,13 @@ function RankedCityCard({
   rank,
   language,
   weather,
+  visited,
 }: {
   city: RankedCity;
   rank: number;
   language: Language;
   weather: CityWeather | null;
+  visited: boolean;
 }) {
   const ui = messages(language);
   const air = airQualityLabel(weather?.usAqi ?? null, language);
@@ -281,6 +325,12 @@ function RankedCityCard({
           </p>
         </div>
       </div>
+
+      {visited && (
+        <Badge variant="active" className="mt-3">
+          {ui.youHaveBeen}
+        </Badge>
+      )}
 
       {weather?.temperatureC != null && (
         <div className="mt-3 flex flex-wrap items-center gap-2 rounded-md border border-border bg-muted/30 px-3 py-2">

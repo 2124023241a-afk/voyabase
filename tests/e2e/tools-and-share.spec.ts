@@ -84,3 +84,21 @@ test("share year report can download a share image", async ({ page }) => {
   expect(download.suggestedFilename()).toContain("nomad-os-");
   expect(download.suggestedFilename()).toContain(".png");
 });
+
+test("traveler profile shows a name and empty state", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => {
+    localStorage.setItem(
+      "nomad-os:state:v3",
+      JSON.stringify({
+        stays: [],
+        transactions: [],
+        settings: { language: "en" },
+      }),
+    );
+  });
+  await page.goto("/traveler");
+  await expect(page.getByText("No travel data to show yet.")).toBeVisible();
+  await page.getByLabel("Your name").fill("Sam");
+  await expect(page.getByText("Sam", { exact: true })).toBeVisible();
+});

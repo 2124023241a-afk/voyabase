@@ -42,6 +42,7 @@ interface CityMetaEntry {
 }
 
 interface CityMetaFile {
+  updatedAt?: string;
   cities: CityMetaEntry[];
 }
 
@@ -171,4 +172,8 @@ export function getCityCoordinates(
 
 export function getCityTrend(city: string): CityTrend {
   return cityMeta.cities.find((item) => item.city === city)?.trend ?? "stable";
+}
+
+export function getCityDataUpdatedAt(): string {
+  return cityMeta.updatedAt ?? "";
 }

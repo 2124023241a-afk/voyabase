@@ -304,6 +304,12 @@ export function ShareYearReport({ language }: ShareYearReportProps) {
               >
                 {ui.shareOpenWorkbench}
               </Link>
+              <Link
+                href="/traveler"
+                className="inline-flex h-9 items-center rounded-md border border-input bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+              >
+                {ui.travelerOpen}
+              </Link>
             </div>
           </div>
         ) : (

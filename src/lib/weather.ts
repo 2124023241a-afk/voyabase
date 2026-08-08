@@ -95,51 +95,34 @@ export function airQualityLabel(
   };
 }
 
-async function fetchJson(url: string, signal: AbortSignal): Promise<unknown> {
-  const response = await fetch(url, { signal });
-  if (!response.ok) throw new Error(`weather request failed: ${response.status}`);
-  return response.json() as Promise<unknown>;
-}
-
 export async function fetchCityWeather(
   latitude: number,
   longitude: number,
   signal?: AbortSignal,
 ): Promise<CityWeather> {
-  const timeout = signal ?? AbortSignal.timeout(8_000);
-  const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code&timezone=auto`;
-  const airUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${latitude}&longitude=${longitude}&current=us_aqi`;
-
-  const [weatherResult, airResult] = await Promise.allSettled([
-    fetchJson(weatherUrl, timeout),
-    fetchJson(airUrl, timeout),
-  ]);
-
-  let temperatureC: number | null = null;
-  let weatherCode: number | null = null;
-  let usAqi: number | null = null;
-
-  if (weatherResult.status === "fulfilled") {
-    const payload = weatherResult.value as {
-      current?: { temperature_2m?: number; weather_code?: number };
+  try {
+    const response = await fetch(
+      `/api/weather?lat=${latitude}&lon=${longitude}`,
+      { signal: signal ?? AbortSignal.timeout(8_000) },
+    );
+    if (!response.ok) throw new Error(`weather proxy ${response.status}`);
+    const data = (await response.json()) as {
+      weather?: CityWeather;
     };
-    temperatureC = payload.current?.temperature_2m ?? null;
-    weatherCode = payload.current?.weather_code ?? null;
-  }
-
-  if (airResult.status === "fulfilled") {
-    const payload = airResult.value as {
-      current?: { us_aqi?: number };
+    return data.weather ?? {
+      temperatureC: null,
+      weatherCode: null,
+      usAqi: null,
+      fetchedAt: null,
     };
-    usAqi = payload.current?.us_aqi ?? null;
+  } catch {
+    return {
+      temperatureC: null,
+      weatherCode: null,
+      usAqi: null,
+      fetchedAt: null,
+    };
   }
-
-  return {
-    temperatureC,
-    weatherCode,
-    usAqi,
-    fetchedAt: new Date().toISOString(),
-  };
 }
 
 export function parseForecastPayload(payload: unknown): ForecastDay[] {
@@ -173,11 +156,16 @@ export async function fetchCityForecast(
   longitude: number,
   signal?: AbortSignal,
 ): Promise<ForecastDay[]> {
-  const timeout = signal ?? AbortSignal.timeout(8_000);
-  const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=auto&forecast_days=7`;
   try {
-    const payload = await fetchJson(url, timeout);
-    return parseForecastPayload(payload);
+    const response = await fetch(
+      `/api/weather?lat=${latitude}&lon=${longitude}`,
+      { signal: signal ?? AbortSignal.timeout(8_000) },
+    );
+    if (!response.ok) throw new Error(`weather proxy ${response.status}`);
+    const data = (await response.json()) as {
+      forecast?: ForecastDay[];
+    };
+    return data.forecast ?? [];
   } catch {
     return [];
   }

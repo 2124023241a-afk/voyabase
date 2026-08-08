@@ -407,6 +407,17 @@ const zh = {
   trendCooling: "热度下降",
   forecastTitle: "未来 7 天",
   shareDownloadImage: "下载分享图",
+  dataUpdated: "数据更新于",
+  visitedFilter: "你去过",
+  visitedAll: "全部城市",
+  youHaveBeen: "你去过",
+  travelerTitle: "我的旅行主页",
+  travelerHint: "你的城市足迹、年度路线和旅行统计，都汇总在这一页。",
+  travelerNamePlaceholder: "你的名字",
+  travelerOpen: "打开旅行主页",
+  errorTitle: "页面出了点问题",
+  errorDesc: "请刷新重试；如果持续出现，稍后再来。",
+  errorRefresh: "刷新页面",
 } as const;
 
 const en: Record<keyof typeof zh, string> = {
@@ -834,6 +845,18 @@ const en: Record<keyof typeof zh, string> = {
   trendCooling: "Cooling",
   forecastTitle: "Next 7 days",
   shareDownloadImage: "Download image",
+  dataUpdated: "Data updated",
+  visitedFilter: "Visited",
+  visitedAll: "All cities",
+  youHaveBeen: "You have been",
+  travelerTitle: "My travel profile",
+  travelerHint:
+    "Your city footprints, year route and travel stats in one place.",
+  travelerNamePlaceholder: "Your name",
+  travelerOpen: "Open travel profile",
+  errorTitle: "Something went wrong",
+  errorDesc: "Please refresh and try again, or come back later.",
+  errorRefresh: "Refresh page",
 };
 
 const ja: Record<keyof typeof zh, string> = {
@@ -1256,6 +1279,18 @@ const ja: Record<keyof typeof zh, string> = {
   trendCooling: "やや落ち着き",
   forecastTitle: "今後7日間",
   shareDownloadImage: "画像をダウンロード",
+  dataUpdated: "データ更新日",
+  visitedFilter: "訪問済み",
+  visitedAll: "すべての都市",
+  youHaveBeen: "訪問済み",
+  travelerTitle: "わたしの旅行プロフィール",
+  travelerHint:
+    "都市の足跡、年間ルート、旅行統計を1か所にまとめます。",
+  travelerNamePlaceholder: "あなたの名前",
+  travelerOpen: "旅行プロフィールを開く",
+  errorTitle: "ページで問題が発生しました",
+  errorDesc: "更新してやり直すか、時間をおいて再度お試しください。",
+  errorRefresh: "ページを更新",
 };
 
 export type UiText = { [Key in keyof typeof zh]: string };

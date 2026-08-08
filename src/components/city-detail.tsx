@@ -15,10 +15,12 @@ import { useEffect, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import {
   getCityCoordinates,
+  getCityDataUpdatedAt,
   getCityRankInputs,
   getCityTrend,
   rankCities,
 } from "@/lib/city-scores";
+import { formatDate } from "@/lib/format";
 import { messages, visaTypeLabel } from "@/lib/i18n";
 import {
   findCityBySlug,
@@ -201,6 +203,10 @@ export function CityDetail({ slug, language }: CityDetailProps) {
           language={language}
         />
       )}
+
+      <p className="mt-4 text-xs text-muted-foreground">
+        {ui.dataUpdated}: {formatDate(getCityDataUpdatedAt(), language)}
+      </p>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
         <section className="rounded-md border border-border bg-card p-5 shadow-card">

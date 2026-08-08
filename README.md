@@ -41,6 +41,12 @@ Production launch steps live in [docs/LAUNCH.md](docs/LAUNCH.md).
   cities. A generated `sitemap.xml` exposes all routes to search engines.
 - **Now-feel data:** city pages show a heat trend, next-7-day forecast and
   live weather; the share report can be downloaded as a PNG share card.
+- **Data pipeline:** `npm run validate:data` checks all city guides and
+  metadata in CI; weather goes through a cached server proxy.
+- **Travel profile:** `/traveler` builds a personal profile with city
+  footprints, year route, stats and a downloadable share card.
+- **Reliability:** an error boundary catches render failures, and the service
+  worker precaches key routes with stale-while-revalidate caching.
 - **Itinerary and print:** trip planning plus a printable monthly report.
 - **Data backup:** export and restore the full state as a dated JSON file.
 - **Localization:** English, Chinese, and Japanese UI.
@@ -88,6 +94,7 @@ offline and seeds sample stays and transactions on first launch.
 npm test          # 99 unit tests for domain logic
 npm run lint
 npm run typecheck
+npm run validate:data
 npm run build
 npm run test:e2e  # Playwright suite (starts a dev server on port 3012)
 npm run security  # npm audit with high severity threshold
