@@ -583,6 +583,12 @@ export function StayDashboard() {
             >
               {ui.toolsSchengen}
             </Link>
+            <Link
+              href="/compare"
+              className="inline-flex h-8 items-center rounded-md border border-input bg-card px-3 text-xs font-medium text-foreground transition-colors hover:bg-muted"
+            >
+              {ui.compareTitle}
+            </Link>
           </div>
         </section>
 

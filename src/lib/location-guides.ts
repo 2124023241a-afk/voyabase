@@ -20,12 +20,23 @@ interface LocationTopicData {
   [language: string]: string[];
 }
 
+interface LocationSnapshotData {
+  costIndex: number;
+  internetScore: number;
+  bestSeason: string;
+  monthlyBudgetUsd: number;
+  timezone: string;
+  vibe: LocalizedText;
+  recommendedStay: LocalizedText;
+}
+
 interface LocationCityData {
   city: string;
   country: string;
   countryCode: string;
   summary: LocalizedText;
   topics: Record<LocationTopicId, LocationTopicData>;
+  snapshot?: LocationSnapshotData;
 }
 
 interface LocationGuidesFile {
@@ -47,6 +58,15 @@ export interface LocationGuide {
   countryCode: string;
   summary: string;
   topics: LocationGuideTopic[];
+  snapshot?: {
+    costIndex: number;
+    internetScore: number;
+    bestSeason: string;
+    monthlyBudgetUsd: number;
+    timezone: string;
+    vibe: string;
+    recommendedStay: string;
+  };
   updatedAt: string;
   disclaimer: string;
 }
@@ -98,6 +118,38 @@ export const LOCATION_TOPIC_IDS = Object.keys(
   LOCATION_TOPICS,
 ) as LocationTopicId[];
 
+export interface CitySnapshot {
+  city: string;
+  country: string;
+  countryCode: string;
+  summary: LocalizedText;
+  costIndex: number;
+  internetScore: number;
+  bestSeason: string;
+  monthlyBudgetUsd: number;
+  timezone: string;
+  vibe: LocalizedText;
+  recommendedStay: LocalizedText;
+}
+
+export function getCitySnapshots(): CitySnapshot[] {
+  return locationGuides.cities
+    .filter((city) => city.countryCode !== "GLOBAL" && city.snapshot)
+    .map((city) => ({
+      city: city.city,
+      country: city.country,
+      countryCode: city.countryCode,
+      summary: city.summary,
+      costIndex: city.snapshot!.costIndex,
+      internetScore: city.snapshot!.internetScore,
+      bestSeason: city.snapshot!.bestSeason,
+      monthlyBudgetUsd: city.snapshot!.monthlyBudgetUsd,
+      timezone: city.snapshot!.timezone,
+      vibe: city.snapshot!.vibe,
+      recommendedStay: city.snapshot!.recommendedStay,
+    }));
+}
+
 export function getLocationGuide(
   stay: Pick<Stay, "city" | "countryCode">,
   language: Language,
@@ -119,6 +171,17 @@ export function getLocationGuide(
     summary: cityGuide.summary[language],
     updatedAt: locationGuides.updatedAt,
     disclaimer: locationGuides.disclaimer,
+    snapshot: cityGuide.snapshot
+      ? {
+          costIndex: cityGuide.snapshot.costIndex,
+          internetScore: cityGuide.snapshot.internetScore,
+          bestSeason: cityGuide.snapshot.bestSeason,
+          monthlyBudgetUsd: cityGuide.snapshot.monthlyBudgetUsd,
+          timezone: cityGuide.snapshot.timezone,
+          vibe: cityGuide.snapshot.vibe[language],
+          recommendedStay: cityGuide.snapshot.recommendedStay[language],
+        }
+      : undefined,
     topics: LOCATION_TOPIC_IDS.map((id) => ({
       id,
       title: LOCATION_TOPICS[id][language],

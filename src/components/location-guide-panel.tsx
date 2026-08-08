@@ -5,7 +5,9 @@ import {
   Bus,
   CalendarClock,
   Coffee,
+  Gauge,
   MapPin,
+  Sun,
   ShieldCheck,
   Utensils,
   Wallet,
@@ -79,6 +81,57 @@ export function LocationGuidePanel({
 
       <div className="p-4">
         <p className="text-sm text-muted-foreground">{guide.summary}</p>
+
+        {guide.snapshot && (
+          <div className="mt-4 grid gap-3 rounded-md border border-border bg-muted/30 p-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="flex items-start gap-2">
+              <Wallet className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+              <div>
+                <p className="text-xs font-medium">{ui.contentCost}</p>
+                <p className="mt-0.5 text-xs tabular-nums text-muted-foreground">
+                  {guide.snapshot.costIndex}{ui.contentOutOf100} · ${guide.snapshot.monthlyBudgetUsd}
+                </p>
+              </div>
+            </div>
+            <div className="flex items-start gap-2">
+              <Gauge className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+              <div>
+                <p className="text-xs font-medium">{ui.contentInternet}</p>
+                <p className="mt-0.5 text-xs tabular-nums text-muted-foreground">
+                  {guide.snapshot.internetScore}{ui.contentOutOf100}
+                </p>
+              </div>
+            </div>
+            <div className="flex items-start gap-2">
+              <Sun className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+              <div>
+                <p className="text-xs font-medium">{ui.contentBestSeason}</p>
+                <p className="mt-0.5 text-xs text-muted-foreground">
+                  {guide.snapshot.bestSeason}
+                </p>
+              </div>
+            </div>
+            <div className="flex items-start gap-2">
+              <CalendarClock className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+              <div>
+                <p className="text-xs font-medium">{ui.contentTimezone}</p>
+                <p className="mt-0.5 text-xs text-muted-foreground">
+                  {guide.snapshot.timezone}
+                </p>
+              </div>
+            </div>
+            <div className="flex items-start gap-2 sm:col-span-2 lg:col-span-1">
+              <MapPin className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+              <div>
+                <p className="text-xs font-medium">{ui.contentVibe}</p>
+                <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
+                  {guide.snapshot.vibe} · {ui.contentRecommendedStay}:{" "}
+                  {guide.snapshot.recommendedStay}
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
 
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {guide.topics.map((topic) => {

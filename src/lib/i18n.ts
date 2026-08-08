@@ -299,6 +299,20 @@ const zh = {
   shareDataHint: "页面只读取你本机的数据，不会上传任何内容。",
   shareNoData: "还没有可展示的旅行数据。",
   shareYearLabel: "年度",
+  contentCost: "生活成本",
+  contentInternet: "网络质量",
+  contentBestSeason: "最佳季节",
+  contentMonthlyBudget: "月预算",
+  contentTimezone: "时区",
+  contentVibe: "城市气质",
+  contentRecommendedStay: "建议停留",
+  contentOutOf100: "分",
+  compareTitle: "城市对比",
+  compareHint: "从成本、网络、季节和月预算等维度，对比适合数字游民的城市。",
+  compareAddCity: "添加城市",
+  compareRemove: "移除",
+  compareSourceHint: "数据为编辑整理的研究参考，请以官方来源核实。",
+  navCompare: "城市对比",
 } as const;
 
 const en: Record<keyof typeof zh, string> = {
@@ -611,6 +625,22 @@ const en: Record<keyof typeof zh, string> = {
   shareDataHint: "This page only reads data stored on your device.",
   shareNoData: "No travel data to show yet.",
   shareYearLabel: "Year",
+  contentCost: "Cost",
+  contentInternet: "Internet",
+  contentBestSeason: "Best season",
+  contentMonthlyBudget: "Monthly budget",
+  contentTimezone: "Timezone",
+  contentVibe: "Vibe",
+  contentRecommendedStay: "Recommended stay",
+  contentOutOf100: "/100",
+  compareTitle: "City comparison",
+  compareHint:
+    "Compare nomad-friendly cities across cost, internet, season and monthly budget.",
+  compareAddCity: "Add city",
+  compareRemove: "Remove",
+  compareSourceHint:
+    "Editorial research for planning. Verify details with official sources.",
+  navCompare: "Compare",
 };
 
 const ja: Record<keyof typeof zh, string> = {
@@ -919,6 +949,22 @@ const ja: Record<keyof typeof zh, string> = {
   shareDataHint: "このページは端末内のデータのみを読み込みます。",
   shareNoData: "表示できる旅行データがまだありません。",
   shareYearLabel: "年度",
+  contentCost: "生活費",
+  contentInternet: "回線品質",
+  contentBestSeason: "ベストシーズン",
+  contentMonthlyBudget: "月予算",
+  contentTimezone: "タイムゾーン",
+  contentVibe: "街の雰囲気",
+  contentRecommendedStay: "推奨滞在期間",
+  contentOutOf100: "/100",
+  compareTitle: "都市比較",
+  compareHint:
+    "生活費・回線・季節・月予算などからノマド向きの都市を比較します。",
+  compareAddCity: "都市を追加",
+  compareRemove: "削除",
+  compareSourceHint:
+    "編集部による調査参考です。詳細は公式情報で確認してください。",
+  navCompare: "都市比較",
 };
 
 export type UiText = { [Key in keyof typeof zh]: string };

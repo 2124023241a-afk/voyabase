@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
+  BarChart3,
   Clock,
   Compass,
   Languages,
@@ -57,6 +58,7 @@ export function AppHeader({
     { href: "/finance", label: ui.navFinance, icon: Wallet },
     { href: "/itinerary", label: ui.navItinerary, icon: Map },
     { href: "/tools", label: ui.navTools, icon: Wrench },
+    { href: "/compare", label: ui.navCompare, icon: BarChart3 },
   ];
   const [commandOpen, setCommandOpen] = useState(false);
 

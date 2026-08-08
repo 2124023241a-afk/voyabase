@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import { getLocationGuide } from "./location-guides";
+import {
+  getCitySnapshots,
+  getLocationGuide,
+} from "./location-guides";
 
 describe("location guides", () => {
   it("returns a city-specific guide for a known city", () => {
@@ -27,5 +30,26 @@ describe("location guides", () => {
     const ja = getLocationGuide({ city: "Lisbon", countryCode: "PT" }, "ja");
     expect(en.summary).toContain("Lisbon");
     expect(ja.summary).toContain("リスボン");
+  });
+
+  it("provides city snapshots for comparison", () => {
+    const snapshots = getCitySnapshots();
+    expect(snapshots.length).toBeGreaterThanOrEqual(8);
+    const chiangMai = snapshots.find((city) => city.city === "Chiang Mai");
+    expect(chiangMai?.costIndex).toBe(38);
+    expect(chiangMai?.internetScore).toBe(82);
+    expect(chiangMai?.monthlyBudgetUsd).toBe(1000);
+    expect(chiangMai?.timezone).toBe("Asia/Bangkok");
+  });
+
+  it("includes snapshot fields in city-specific guides but not the global fallback", () => {
+    const lisbon = getLocationGuide({ city: "Lisbon", countryCode: "PT" }, "en");
+    expect(lisbon.snapshot?.internetScore).toBe(88);
+
+    const fallback = getLocationGuide(
+      { city: "Elsewhere", countryCode: "XX" },
+      "en",
+    );
+    expect(fallback.snapshot).toBeUndefined();
   });
 });
