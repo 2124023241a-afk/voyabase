@@ -52,4 +52,34 @@ describe("location guides", () => {
     );
     expect(fallback.snapshot).toBeUndefined();
   });
+
+  it("keeps all localized content free of broken question-mark placeholders", () => {
+    const codes: Record<string, string> = {
+      "Chiang Mai": "TH",
+      Lisbon: "PT",
+      Tokyo: "JP",
+      Bangkok: "TH",
+      Canggu: "ID",
+      "Mexico City": "MX",
+      Bogotá: "CO",
+      "George Town": "MY",
+      Istanbul: "TR",
+    };
+    for (const language of ["en", "zh", "ja"] as const) {
+      for (const [city, code] of Object.entries(codes)) {
+        const guide = getLocationGuide(
+          { city, countryCode: code },
+          language,
+        );
+        expect(guide.summary).not.toContain("?");
+        expect(guide.snapshot?.vibe).not.toContain("?");
+        expect(guide.snapshot?.recommendedStay).not.toContain("?");
+        for (const topic of guide.topics) {
+          for (const item of topic.items) {
+            expect(item).not.toContain("?");
+          }
+        }
+      }
+    }
+  });
 });
