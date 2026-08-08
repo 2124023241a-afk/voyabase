@@ -362,6 +362,22 @@ const zh = {
   legalTermsBody4:
     "城市攻略、签证规则和税务日历为研究用途整理，可能滞后于官方政策。",
   legalBack: "返回工作台",
+  navCities: "城市评分",
+  citiesTitle: "城市评分榜",
+  citiesHint: "按成本、网速、安全和季节综合评分，数据驱动发现下一个目的地。",
+  scoreTotal: "综合分",
+  scoreCost: "成本",
+  scoreInternet: "网络",
+  scoreSafety: "安全",
+  scoreSeason: "季节",
+  filterBudget: "月预算上限",
+  budgetAny: "不限",
+  filterInternet: "最低网络分",
+  filterRegion: "地区",
+  regionAny: "全部地区",
+  weatherNow: "现在",
+  weatherUnavailable: "暂无实时数据",
+  compareCities: "对比城市",
 } as const;
 
 const en: Record<keyof typeof zh, string> = {
@@ -741,6 +757,23 @@ const en: Record<keyof typeof zh, string> = {
   legalTermsBody4:
     "City guides, visa rules and tax calendars are compiled for research and may lag official policy.",
   legalBack: "Back to workbench",
+  navCities: "City rankings",
+  citiesTitle: "City rankings",
+  citiesHint:
+    "Data-driven rankings weighted by cost, internet, safety and season.",
+  scoreTotal: "Score",
+  scoreCost: "Cost",
+  scoreInternet: "Internet",
+  scoreSafety: "Safety",
+  scoreSeason: "Season",
+  filterBudget: "Max monthly budget",
+  budgetAny: "Any",
+  filterInternet: "Min internet score",
+  filterRegion: "Region",
+  regionAny: "All regions",
+  weatherNow: "Now",
+  weatherUnavailable: "Live data unavailable",
+  compareCities: "Compare cities",
 };
 
 const ja: Record<keyof typeof zh, string> = {
@@ -1115,6 +1148,23 @@ const ja: Record<keyof typeof zh, string> = {
   legalTermsBody4:
     "都市ガイド・ビザ規則・税務カレンダーは調査用にまとめたもので、公式情報に遅れる場合があります。",
   legalBack: "ワークベンチへ戻る",
+  navCities: "都市ランキング",
+  citiesTitle: "都市ランキング",
+  citiesHint:
+    "コスト・回線・安全・季節を総合評価したデータドリブンなランキングです。",
+  scoreTotal: "総合スコア",
+  scoreCost: "コスト",
+  scoreInternet: "回線",
+  scoreSafety: "安全",
+  scoreSeason: "季節",
+  filterBudget: "月予算上限",
+  budgetAny: "すべて",
+  filterInternet: "最低回線スコア",
+  filterRegion: "地域",
+  regionAny: "全地域",
+  weatherNow: "現在",
+  weatherUnavailable: "ライブデータなし",
+  compareCities: "都市を比較",
 };
 
 export type UiText = { [Key in keyof typeof zh]: string };

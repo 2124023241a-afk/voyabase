@@ -16,7 +16,7 @@ export function MobileNav({ language }: { language: Language }) {
     { href: "/finance", label: ui.navFinance, icon: Wallet },
     { href: "/itinerary", label: ui.navItinerary, icon: Map },
     { href: "/tools", label: ui.navTools, icon: Wrench },
-    { href: "/compare", label: ui.navCompare, icon: BarChart3 },
+    { href: "/cities", label: ui.navCities, icon: BarChart3 },
   ];
 
   return (

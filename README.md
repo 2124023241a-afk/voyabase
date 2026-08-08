@@ -33,6 +33,9 @@ Production launch steps live in [docs/LAUNCH.md](docs/LAUNCH.md).
   plus a structured snapshot of cost, internet, season, timezone and budget.
 - **City comparison:** `/compare` compares 9 nomad cities across cost,
   internet, best season, monthly budget and vibe.
+- **City rankings:** `/cities` scores destinations by cost, internet, safety
+  and season, with filters for budget, connection quality and region, plus
+  live weather and air quality from Open-Meteo.
 - **Itinerary and print:** trip planning plus a printable monthly report.
 - **Data backup:** export and restore the full state as a dated JSON file.
 - **Localization:** English, Chinese, and Japanese UI.
@@ -75,7 +78,7 @@ offline and seeds sample stays and transactions on first launch.
 ## Checks
 
 ```bash
-npm test          # 76 unit tests for domain logic
+npm test          # 86 unit tests for domain logic
 npm run lint
 npm run typecheck
 npm run build

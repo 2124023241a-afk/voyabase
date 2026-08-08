@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "updatedAt": "2026-08-08",
+  "cities": [
+    {
+      "city": "Chiang Mai",
+      "latitude": 18.7883,
+      "longitude": 98.9853,
+      "safetyIndex": 70,
+      "region": "Asia",
+      "climate": "subtropical-highland"
+    },
+    {
+      "city": "Lisbon",
+      "latitude": 38.7223,
+      "longitude": -9.1393,
+      "safetyIndex": 78,
+      "region": "Europe",
+      "climate": "mediterranean"
+    },
+    {
+      "city": "Tokyo",
+      "latitude": 35.6762,
+      "longitude": 139.6503,
+      "safetyIndex": 90,
+      "region": "Asia",
+      "climate": "humid-subtropical"
+    },
+    {
+      "city": "Bangkok",
+      "latitude": 13.7563,
+      "longitude": 100.5018,
+      "safetyIndex": 60,
+      "region": "Asia",
+      "climate": "tropical"
+    },
+    {
+      "city": "Canggu",
+      "latitude": -8.6534,
+      "longitude": 115.133,
+      "safetyIndex": 62,
+      "region": "Asia",
+      "climate": "tropical"
+    },
+    {
+      "city": "Mexico City",
+      "latitude": 19.4326,
+      "longitude": -99.1332,
+      "safetyIndex": 45,
+      "region": "North America",
+      "climate": "subtropical-highland"
+    },
+    {
+      "city": "Bogotá",
+      "latitude": 4.711,
+      "longitude": -74.0721,
+      "safetyIndex": 40,
+      "region": "South America",
+      "climate": "highland"
+    },
+    {
+      "city": "George Town",
+      "latitude": 5.4141,
+      "longitude": 100.3288,
+      "safetyIndex": 75,
+      "region": "Asia",
+      "climate": "tropical"
+    },
+    {
+      "city": "Istanbul",
+      "latitude": 41.0082,
+      "longitude": 28.9784,
+      "safetyIndex": 55,
+      "region": "Middle East",
+      "climate": "mediterranean"
+    }
+  ]
+}

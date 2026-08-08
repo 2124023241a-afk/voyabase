@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BarChart3, Landmark, Globe, Wrench } from "lucide-react";
+import { BarChart3, Landmark, Globe, Medal, Wrench } from "lucide-react";
 
 import { PublicSiteShell } from "@/components/public-site-shell";
 import { ToolLanguageSwitch } from "@/components/tool-language-switch";
@@ -89,6 +89,26 @@ export default async function ToolsPage({
               <h2 className="text-base font-semibold">{ui.compareTitle}</h2>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                 {ui.compareHint}
+              </p>
+            </div>
+            <span className="ml-auto hidden shrink-0 text-xs font-medium text-foreground underline-offset-4 group-hover:underline sm:inline-block">
+              {ui.toolsOpen}
+            </span>
+          </div>
+        </Link>
+
+        <Link
+          href={`/cities?lang=${language}`}
+          className="group rounded-md border border-border bg-card p-6 shadow-card transition-colors hover:border-foreground/30 md:col-span-2"
+        >
+          <div className="flex items-center gap-4">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-md border border-amber-200 bg-amber-50 text-amber-700">
+              <Medal className="size-5" />
+            </div>
+            <div className="min-w-0">
+              <h2 className="text-base font-semibold">{ui.citiesTitle}</h2>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                {ui.citiesHint}
               </p>
             </div>
             <span className="ml-auto hidden shrink-0 text-xs font-medium text-foreground underline-offset-4 group-hover:underline sm:inline-block">

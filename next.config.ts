@@ -21,7 +21,7 @@ const nextConfig: NextConfig = {
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: blob:",
               "font-src 'self' data:",
-              "connect-src 'self' https://api.frankfurter.app https://*.supabase.co https://api.resend.com",
+              "connect-src 'self' https://api.frankfurter.app https://*.supabase.co https://api.resend.com https://api.open-meteo.com https://air-quality-api.open-meteo.com",
               "frame-ancestors 'none'",
             ].join("; "),
           },
