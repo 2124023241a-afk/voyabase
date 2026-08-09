@@ -538,4 +538,3 @@ export const en: Record<keyof typeof zh, string> = {
   errorDesc: "Please refresh and try again, or come back later.",
   errorRefresh: "Refresh page",
 };
-

@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BarChart3, Landmark, Globe, Medal, PiggyBank, Wrench } from "lucide-react";
+import {
+  BarChart3,
+  Globe,
+  Landmark,
+  Medal,
+  PiggyBank,
+  Plane,
+  Wrench,
+} from "lucide-react";
 
 import { PublicSiteShell } from "@/components/public-site-shell";
 import { ToolLanguageSwitch } from "@/components/tool-language-switch";
@@ -71,6 +79,22 @@ export default async function ToolsPage({
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             {ui.toolsSchengenDesc}
+          </p>
+          <span className="mt-4 inline-block text-xs font-medium text-foreground underline-offset-4 group-hover:underline">
+            {ui.toolsOpen}
+          </span>
+        </Link>
+
+        <Link
+          href={`/tools/feie?lang=${language}`}
+          className="group rounded-md border border-border bg-card p-6 shadow-card transition-colors hover:border-foreground/30"
+        >
+          <div className="flex size-10 items-center justify-center rounded-md border border-indigo-200 bg-indigo-50 text-indigo-700">
+            <Plane className="size-5" />
+          </div>
+          <h2 className="mt-4 text-base font-semibold">{ui.toolsFeie}</h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            {ui.toolsFeieDesc}
           </p>
           <span className="mt-4 inline-block text-xs font-medium text-foreground underline-offset-4 group-hover:underline">
             {ui.toolsOpen}

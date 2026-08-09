@@ -508,4 +508,3 @@ export const zh = {
   errorDesc: "请刷新重试；如果持续出现，稍后再来。",
   errorRefresh: "刷新页面",
 } as const;
-

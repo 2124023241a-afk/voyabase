@@ -1,0 +1,278 @@
+"use client";
+
+import Link from "next/link";
+import {
+  CalendarClock,
+  CalendarRange,
+  CheckCircle2,
+  Landmark,
+  Plane,
+  Plus,
+  Trash2,
+} from "lucide-react";
+import { useMemo, useState } from "react";
+
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
+import { formatDate } from "@/lib/format";
+import { messages } from "@/lib/i18n";
+import { todayInTimezone } from "@/lib/stay-utils";
+import {
+  feieToolResult,
+  type FeieStayInput,
+} from "@/lib/tool-calculators";
+import { FEIE_MIN_DAYS } from "@/lib/travel-days";
+import type { Language } from "@/lib/types";
+import { cn } from "@/lib/utils";
+
+interface FeieCalculatorProps {
+  language: Language;
+}
+
+export function FeieCalculator({ language }: FeieCalculatorProps) {
+  const ui = messages(language);
+  const [today] = useState(() => todayInTimezone("UTC"));
+  const [stays, setStays] = useState<FeieStayInput[]>([
+    {
+      id: "stay-1",
+      startDate: "2026-01-01",
+      endDate: "2026-06-30",
+      inUS: false,
+    },
+  ]);
+
+  const result = useMemo(
+    () => feieToolResult(stays, today),
+    [stays, today],
+  );
+
+  function updateStay(
+    id: string,
+    field: "startDate" | "endDate" | "inUS",
+    value: string | boolean,
+  ) {
+    setStays((current) =>
+      current.map((stay) =>
+        stay.id === id ? { ...stay, [field]: value } : stay,
+      ),
+    );
+  }
+
+  function addStay() {
+    setStays((current) => [
+      ...current,
+      {
+        id: `stay-${current.length + 1}-${Date.now()}`,
+        startDate: "",
+        endDate: "",
+        inUS: false,
+      },
+    ]);
+  }
+
+  function removeStay(id: string) {
+    setStays((current) => current.filter((stay) => stay.id !== id));
+  }
+
+  return (
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <section className="rounded-md border border-border bg-card p-5 shadow-card">
+        <div className="flex items-center gap-2">
+          <Plane className="size-4 text-muted-foreground" />
+          <h2 className="text-sm font-semibold">{ui.feieToolTitle}</h2>
+        </div>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          {ui.feieToolRule}
+        </p>
+
+        <div className="mt-4 space-y-3">
+          {stays.map((stay, index) => (
+            <div
+              key={stay.id}
+              className="grid gap-3 rounded-md border border-border bg-muted/30 p-3 sm:grid-cols-[1fr_1fr_1fr_auto]"
+            >
+              <label className="grid gap-1">
+                <span className="text-xs text-muted-foreground">
+                  {index + 1} - {ui.toolStartDate}
+                </span>
+                <input
+                  type="date"
+                  value={stay.startDate}
+                  onChange={(event) =>
+                    updateStay(stay.id, "startDate", event.target.value)
+                  }
+                  className="h-9 rounded-md border border-input bg-card px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                />
+              </label>
+              <label className="grid gap-1">
+                <span className="text-xs text-muted-foreground">
+                  {index + 1} - {ui.toolEndDate}
+                </span>
+                <input
+                  type="date"
+                  value={stay.endDate}
+                  onChange={(event) =>
+                    updateStay(stay.id, "endDate", event.target.value)
+                  }
+                  className="h-9 rounded-md border border-input bg-card px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                />
+              </label>
+              <label className="grid gap-1">
+                <span className="text-xs text-muted-foreground">
+                  {ui.feieLocationType}
+                </span>
+                <select
+                  value={stay.inUS ? "us" : "abroad"}
+                  onChange={(event) =>
+                    updateStay(
+                      stay.id,
+                      "inUS",
+                      event.target.value === "us",
+                    )
+                  }
+                  className="h-9 rounded-md border border-input bg-card px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  aria-label={ui.feieLocationType}
+                >
+                  <option value="abroad">{ui.feieAbroadOption}</option>
+                  <option value="us">{ui.feieUsOption}</option>
+                </select>
+              </label>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => removeStay(stay.id)}
+                aria-label={ui.deleteStay}
+                className="self-end text-destructive hover:text-destructive"
+              >
+                <Trash2 className="size-4" />
+              </Button>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <Button variant="outline" size="sm" onClick={addStay}>
+            <Plus className="size-4" />
+            {ui.toolAddStay}
+          </Button>
+          <Button variant="outline" size="sm" onClick={() => setStays([])}>
+            {ui.toolReset}
+          </Button>
+        </div>
+      </section>
+
+      <section className="rounded-md border border-border bg-card p-5 shadow-card">
+        <div className="flex items-center gap-2">
+          <Landmark className="size-4 text-muted-foreground" />
+          <h2 className="text-sm font-semibold">{ui.toolResultTitle}</h2>
+        </div>
+
+        {stays.length > 0 ? (
+          <>
+            <div className="mt-4 flex items-start justify-between gap-2">
+              <div>
+                <p className="text-xs text-muted-foreground">
+                  {ui.feieBestWindow}
+                </p>
+                <p className="mt-1 text-3xl font-semibold tabular-nums">
+                  {result.bestDays}
+                  <span className="text-sm font-normal text-muted-foreground">
+                    {" / "}
+                    {FEIE_MIN_DAYS} {ui.days}
+                  </span>
+                </p>
+                <p className="mt-1 text-[11px] text-muted-foreground">
+                  {ui.feieTarget}
+                </p>
+              </div>
+              {result.qualified ? (
+                <Badge variant="active">
+                  <CheckCircle2 className="mr-1 size-3" />
+                  {ui.feieCompleted}
+                </Badge>
+              ) : (
+                <Badge variant="warning">
+                  {result.daysRemaining} {ui.days}
+                </Badge>
+              )}
+            </div>
+
+            <Progress
+              value={result.progressPercent}
+              tone={
+                result.qualified
+                  ? "positive"
+                  : result.progressPercent >= 80
+                    ? "warning"
+                    : "auto"
+              }
+              className="mt-4 h-2"
+            />
+            <div className="mt-2 flex items-center justify-between">
+              <p className="text-xs tabular-nums text-muted-foreground">
+                {Math.round(result.progressPercent)}%
+              </p>
+              <p className="text-xs text-muted-foreground">
+                {ui.feieDaysNeeded}:{" "}
+                <span className="font-medium tabular-nums text-foreground">
+                  {result.daysRemaining}
+                </span>{" "}
+                {ui.days}
+              </p>
+            </div>
+
+            <div className="mt-4 grid gap-2">
+              <div className="flex items-center justify-between gap-2 rounded-md border border-border bg-muted/30 px-3 py-2 text-xs">
+                <span className="flex items-center gap-2 font-medium">
+                  <CalendarRange className="size-3.5 text-muted-foreground" />
+                  {ui.feieCurrentWindow}
+                </span>
+                <span className="tabular-nums">
+                  {result.currentWindowDays} {ui.days}
+                </span>
+              </div>
+              {result.projectedCompletionDate && (
+                <div className="flex items-center justify-between gap-2 rounded-md border border-border bg-muted/30 px-3 py-2 text-xs">
+                  <span className="flex items-center gap-2 font-medium">
+                    <CalendarClock className="size-3.5 text-muted-foreground" />
+                    {ui.feieProjectedDate}
+                  </span>
+                  <span className="tabular-nums">
+                    {formatDate(result.projectedCompletionDate, language)}
+                  </span>
+                </div>
+              )}
+              {result.bestWindowStart && result.bestWindowEnd && (
+                <p
+                  className={cn(
+                    "text-[11px] leading-relaxed text-muted-foreground",
+                    result.qualified && "text-emerald-700",
+                  )}
+                >
+                  {formatDate(result.bestWindowStart, language)} to{" "}
+                  {formatDate(result.bestWindowEnd, language)}
+                </p>
+              )}
+            </div>
+          </>
+        ) : (
+          <p className="mt-4 text-sm text-muted-foreground">
+            {ui.toolNoStays}
+          </p>
+        )}
+
+        <p className="mt-4 text-[11px] leading-relaxed text-muted-foreground">
+          {ui.feieDisclaimer}
+        </p>
+
+        <Link
+          href="/"
+          className="mt-4 inline-flex h-9 w-full items-center justify-center gap-2 rounded-md bg-foreground px-4 text-sm font-medium text-background transition-transform active:scale-[0.98]"
+        >
+          {ui.toolSaveToWorkbench}
+        </Link>
+      </section>
+    </div>
+  );
+}

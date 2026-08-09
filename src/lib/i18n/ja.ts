@@ -527,4 +527,3 @@ export const ja: Record<keyof typeof zh, string> = {
   errorDesc: "更新してやり直すか、時間をおいて再度お試しください。",
   errorRefresh: "ページを更新",
 };
-

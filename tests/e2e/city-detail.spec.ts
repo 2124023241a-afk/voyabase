@@ -34,7 +34,11 @@ test("sitemap lists static and city routes", async ({ page }) => {
   const response = await page.goto("/sitemap.xml");
   expect(response?.status()).toBe(200);
   const body = await response?.text();
+  expect(body).toContain("/pricing");
+  expect(body).toContain("/privacy");
+  expect(body).toContain("/terms");
   expect(body).toContain("/tools/runway");
+  expect(body).toContain("/tools/feie");
   expect(body).toContain("/cities/chiang-mai");
   expect(body).toContain("/cities/medellin");
   expect(body).toContain("/cities/budapest");
