@@ -50,7 +50,7 @@ export function LocationGuidePanel({
   const guide = getLocationGuide(stay, language);
 
   return (
-    <section className="mb-6 rounded-md border border-border bg-card shadow-card">
+    <section className="rounded-md border border-border bg-card shadow-card">
       <div className="border-b border-border px-4 py-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>

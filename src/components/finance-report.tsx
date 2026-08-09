@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import {
-  Crown,
   ChevronLeft,
   ChevronRight,
   FileText,
@@ -16,14 +15,8 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { UpgradeDialog } from "@/components/upgrade-dialog";
+import { track } from "@/lib/analytics";
 import type { UsdRateTable } from "@/lib/finance";
 import { formatMoney } from "@/lib/format";
 import { categoryLabel, messages } from "@/lib/i18n";
@@ -79,11 +72,17 @@ export function FinanceReport({
 }: FinanceReportProps) {
   const ui = messages(language);
   const checkoutEnabled = Boolean(
-    process.env.NEXT_PUBLIC_STRIPE_PRO_PRICE_ID,
+    process.env.NEXT_PUBLIC_STRIPE_PRO_PRICE_ID ||
+      process.env.NEXT_PUBLIC_CREEM_CHECKOUT_PRO,
   );
   const currentMonth = today.slice(0, 7);
   const [yearMonth, setYearMonth] = useState(currentMonth);
   const [upgradeOpen, setUpgradeOpen] = useState(false);
+
+  function openUpgrade() {
+    track("open_pricing");
+    setUpgradeOpen(true);
+  }
 
   const report = useMemo(
     () => buildMonthReport(transactions, yearMonth, defaultCurrency, rates),
@@ -100,7 +99,7 @@ export function FinanceReport({
 
   function handleExport() {
     if (plan !== "pro") {
-      setUpgradeOpen(true);
+      openUpgrade();
       return;
     }
     const csv = transactionsToCsv(monthTransactions, stays, language);
@@ -109,29 +108,10 @@ export function FinanceReport({
 
   function handlePdf() {
     if (plan !== "pro") {
-      setUpgradeOpen(true);
+      openUpgrade();
       return;
     }
     window.open(`/print/monthly?month=${yearMonth}`, "_blank");
-  }
-
-  async function handleUpgrade() {
-    if (!checkoutEnabled) {
-      onUpgrade();
-      return;
-    }
-    const response = await fetch("/api/checkout", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        ...(accessToken
-          ? { Authorization: `Bearer ${accessToken}` }
-          : {}),
-      },
-      body: JSON.stringify({ email: customerEmail || undefined }),
-    });
-    const data = (await response.json().catch(() => ({}))) as { url?: string };
-    if (data.url) window.location.href = data.url;
   }
 
   async function handlePortal() {
@@ -274,41 +254,15 @@ export function FinanceReport({
         </div>
       </div>
 
-      <Dialog open={upgradeOpen} onOpenChange={setUpgradeOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{ui.upgradePro}</DialogTitle>
-            <DialogDescription>{ui.upgradeHint}</DialogDescription>
-          </DialogHeader>
-          <ul className="space-y-2 text-sm">
-            <li className="flex items-center gap-2">
-              <Crown className="size-4 text-amber-600" />
-              {ui.proFeatureCsv}
-            </li>
-            <li className="flex items-center gap-2">
-              <Crown className="size-4 text-amber-600" />
-              {ui.proFeatureUnlimited}
-            </li>
-            <li className="flex items-center gap-2">
-              <Crown className="size-4 text-amber-600" />
-              {ui.proFeatureReports}
-            </li>
-          </ul>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setUpgradeOpen(false)}>
-              {ui.cancel}
-            </Button>
-            <Button
-              onClick={() => {
-                void handleUpgrade();
-                setUpgradeOpen(false);
-              }}
-            >
-              {checkoutEnabled ? ui.upgradePro : ui.demoUpgrade}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      <UpgradeDialog
+        open={upgradeOpen}
+        onOpenChange={setUpgradeOpen}
+        language={language}
+        checkoutEnabled={checkoutEnabled}
+        accessToken={accessToken}
+        customerEmail={customerEmail}
+        onDemoUpgrade={onUpgrade}
+      />
     </section>
   );
 }

@@ -1,7 +1,215 @@
 {
-  "version": 1,
-  "updatedAt": "2026-08-07",
+  "version": 2,
+  "updatedAt": "2026-08-08",
   "disclaimer": "Tax deadlines are informational only. Confirm dates with the relevant tax authority.",
+  "countries": [
+    {
+      "countryCode": "TH",
+      "countryName": "Thailand",
+      "thresholdDays": 180,
+      "taxYearStart": { "month": 1, "day": 1 },
+      "window": "rolling-365",
+      "sourceUrl": "https://www.rd.go.th/",
+      "note": "Thailand uses 180 days under the 2024 long-stay rule"
+    },
+    {
+      "countryCode": "PT",
+      "countryName": "Portugal",
+      "thresholdDays": 183,
+      "taxYearStart": { "month": 1, "day": 1 },
+      "window": "rolling-365",
+      "sourceUrl": "https://www.portaldasfinancas.gov.pt/",
+      "note": "Portugal also applies 120+ days / 12-month tests"
+    },
+    {
+      "countryCode": "US",
+      "countryName": "United States",
+      "thresholdDays": 183,
+      "taxYearStart": { "month": 1, "day": 1 },
+      "window": "spt",
+      "sourceUrl": "https://www.irs.gov/",
+      "note": "US applies the substantial presence test with weighted prior-year days"
+    },
+    {
+      "countryCode": "JP",
+      "countryName": "Japan",
+      "thresholdDays": 183,
+      "taxYearStart": { "month": 1, "day": 1 },
+      "window": "calendar-year",
+      "sourceUrl": "https://www.nta.go.jp/"
+    },
+    {
+      "countryCode": "ES",
+      "countryName": "Spain",
+      "thresholdDays": 183,
+      "taxYearStart": { "month": 1, "day": 1 },
+      "window": "calendar-year",
+      "sourceUrl": "https://sede.agenciatributaria.gob.es/"
+    },
+    {
+      "countryCode": "IT",
+      "countryName": "Italy",
+      "thresholdDays": 183,
+      "taxYearStart": { "month": 1, "day": 1 },
+      "window": "calendar-year",
+      "sourceUrl": "https://www.agenziaentrate.gov.it/"
+    },
+    {
+      "countryCode": "DE",
+      "countryName": "Germany",
+      "thresholdDays": 183,
+      "taxYearStart": { "month": 1, "day": 1 },
+      "window": "calendar-year",
+      "sourceUrl": "https://www.bzst.de/"
+    },
+    {
+      "countryCode": "FR",
+      "countryName": "France",
+      "thresholdDays": 183,
+      "taxYearStart": { "month": 1, "day": 1 },
+      "window": "calendar-year",
+      "sourceUrl": "https://www.impots.gouv.fr/"
+    },
+    {
+      "countryCode": "NL",
+      "countryName": "Netherlands",
+      "thresholdDays": 183,
+      "taxYearStart": { "month": 1, "day": 1 },
+      "window": "calendar-year",
+      "sourceUrl": "https://www.belastingdienst.nl/"
+    },
+    {
+      "countryCode": "GB",
+      "countryName": "United Kingdom",
+      "thresholdDays": 183,
+      "taxYearStart": { "month": 4, "day": 6 },
+      "window": "rolling-365",
+      "sourceUrl": "https://www.gov.uk/",
+      "note": "UK tax year runs 6 April to 5 April"
+    },
+    {
+      "countryCode": "IE",
+      "countryName": "Ireland",
+      "thresholdDays": 183,
+      "taxYearStart": { "month": 1, "day": 1 },
+      "window": "calendar-year",
+      "sourceUrl": "https://www.revenue.ie/"
+    },
+    {
+      "countryCode": "MX",
+      "countryName": "Mexico",
+      "thresholdDays": 183,
+      "taxYearStart": { "month": 1, "day": 1 },
+      "window": "calendar-year",
+      "sourceUrl": "https://www.sat.gob.mx/"
+    },
+    {
+      "countryCode": "CO",
+      "countryName": "Colombia",
+      "thresholdDays": 183,
+      "taxYearStart": { "month": 1, "day": 1 },
+      "window": "calendar-year",
+      "sourceUrl": "https://www.dian.gov.co/"
+    },
+    {
+      "countryCode": "BR",
+      "countryName": "Brazil",
+      "thresholdDays": 183,
+      "taxYearStart": { "month": 1, "day": 1 },
+      "window": "calendar-year",
+      "sourceUrl": "https://www.gov.br/receitafederal/"
+    },
+    {
+      "countryCode": "TR",
+      "countryName": "Türkiye",
+      "thresholdDays": 183,
+      "taxYearStart": { "month": 1, "day": 1 },
+      "window": "calendar-year",
+      "sourceUrl": "https://www.gib.gov.tr/"
+    },
+    {
+      "countryCode": "AE",
+      "countryName": "United Arab Emirates",
+      "thresholdDays": 183,
+      "taxYearStart": { "month": 1, "day": 1 },
+      "window": "calendar-year",
+      "sourceUrl": "https://mof.gov.ae/"
+    },
+    {
+      "countryCode": "SG",
+      "countryName": "Singapore",
+      "thresholdDays": 183,
+      "taxYearStart": { "month": 1, "day": 1 },
+      "window": "calendar-year",
+      "sourceUrl": "https://www.iras.gov.sg/"
+    },
+    {
+      "countryCode": "MY",
+      "countryName": "Malaysia",
+      "thresholdDays": 182,
+      "taxYearStart": { "month": 1, "day": 1 },
+      "window": "calendar-year",
+      "sourceUrl": "https://www.hasil.gov.my/"
+    },
+    {
+      "countryCode": "ID",
+      "countryName": "Indonesia",
+      "thresholdDays": 183,
+      "taxYearStart": { "month": 1, "day": 1 },
+      "window": "calendar-year",
+      "sourceUrl": "https://www.pajak.go.id/"
+    },
+    {
+      "countryCode": "VN",
+      "countryName": "Vietnam",
+      "thresholdDays": 183,
+      "taxYearStart": { "month": 1, "day": 1 },
+      "window": "calendar-year",
+      "sourceUrl": "https://www.gdt.gov.vn/"
+    },
+    {
+      "countryCode": "KH",
+      "countryName": "Cambodia",
+      "thresholdDays": 183,
+      "taxYearStart": { "month": 1, "day": 1 },
+      "window": "calendar-year",
+      "sourceUrl": "https://www.tax.gov.kh/"
+    },
+    {
+      "countryCode": "KR",
+      "countryName": "South Korea",
+      "thresholdDays": 183,
+      "taxYearStart": { "month": 1, "day": 1 },
+      "window": "calendar-year",
+      "sourceUrl": "https://www.nts.go.kr/"
+    },
+    {
+      "countryCode": "AU",
+      "countryName": "Australia",
+      "thresholdDays": 183,
+      "taxYearStart": { "month": 7, "day": 1 },
+      "window": "rolling-365",
+      "sourceUrl": "https://www.ato.gov.au/",
+      "note": "Australian tax year runs 1 July to 30 June"
+    },
+    {
+      "countryCode": "NZ",
+      "countryName": "New Zealand",
+      "thresholdDays": 183,
+      "taxYearStart": { "month": 4, "day": 1 },
+      "window": "rolling-365",
+      "sourceUrl": "https://www.ird.govt.nz/",
+      "note": "New Zealand tax year runs 1 April to 31 March"
+    },
+    {
+      "countryCode": "CA",
+      "countryName": "Canada",
+      "thresholdDays": 183,
+      "taxYearStart": { "month": 1, "day": 1 },
+      "window": "calendar-year",
+      "sourceUrl": "https://www.canada.ca/en/revenue-agency.html"
+    }
+  ],
   "regions": [
     {
       "region": "us",

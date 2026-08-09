@@ -40,6 +40,8 @@ interface SettingsDialogProps {
   onSave: (settings: Settings) => void;
   onExportBackup: () => void;
   onRestoreBackup: (state: NomadState) => Promise<void>;
+  deleteAccountEnabled: boolean;
+  onDeleteAccount: () => Promise<boolean>;
   language: Language;
 }
 
@@ -50,6 +52,8 @@ export function SettingsDialog({
   onSave,
   onExportBackup,
   onRestoreBackup,
+  deleteAccountEnabled,
+  onDeleteAccount,
   language,
 }: SettingsDialogProps) {
   const ui = messages(language);
@@ -58,6 +62,7 @@ export function SettingsDialog({
   const [backupStatus, setBackupStatus] = useState<
     "idle" | "restored" | "error"
   >("idle");
+  const [confirmDeleteAccount, setConfirmDeleteAccount] = useState(false);
   const restoreInputRef = useRef<HTMLInputElement>(null);
 
   function update<K extends keyof Settings>(key: K, value: Settings[K]) {
@@ -95,6 +100,11 @@ export function SettingsDialog({
     } finally {
       if (restoreInputRef.current) restoreInputRef.current.value = "";
     }
+  }
+
+  async function handleDeleteAccount() {
+    const ok = await onDeleteAccount();
+    if (ok) setConfirmDeleteAccount(false);
   }
 
   const regionLabels: Record<Region, string> = {
@@ -260,6 +270,44 @@ export function SettingsDialog({
             )}
           </div>
         </div>
+
+        {deleteAccountEnabled && (
+          <div className="rounded-md border border-destructive/30 bg-destructive/5 p-3">
+            <p className="text-xs font-medium text-destructive">
+              {ui.deleteAccount}
+            </p>
+            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+              {ui.deleteAccountHint}
+            </p>
+            {confirmDeleteAccount ? (
+              <div className="mt-2 flex flex-wrap gap-2">
+                <Button
+                  variant="destructive"
+                  size="sm"
+                  onClick={() => void handleDeleteAccount()}
+                >
+                  {ui.deleteAccountConfirm}
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setConfirmDeleteAccount(false)}
+                >
+                  {ui.cancel}
+                </Button>
+              </div>
+            ) : (
+              <Button
+                variant="outline"
+                size="sm"
+                className="mt-2 text-destructive"
+                onClick={() => setConfirmDeleteAccount(true)}
+              >
+                {ui.deleteAccount}
+              </Button>
+            )}
+          </div>
+        )}
 
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>

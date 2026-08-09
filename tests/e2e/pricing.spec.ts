@@ -7,6 +7,12 @@ test("pricing page shows all tiers and ships security headers", async ({
   expect(response?.headers()["content-security-policy"]).toContain(
     "default-src 'self'",
   );
+  expect(response?.headers()["content-security-policy"]).toContain(
+    "script-src 'self'",
+  );
+  expect(
+    response?.headers()["content-security-policy"],
+  ).not.toContain("script-src 'self' 'unsafe-inline'");
   expect(response?.headers()["x-frame-options"]).toBe("DENY");
 
   await expect(

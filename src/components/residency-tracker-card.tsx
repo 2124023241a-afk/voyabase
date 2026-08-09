@@ -11,6 +11,7 @@ import { useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { formatDate } from "@/lib/format";
 import { messages } from "@/lib/i18n";
 import type { Plan } from "@/lib/plan";
 import {
@@ -310,6 +311,18 @@ export function ResidencyTrackerCard({
           tone={riskTone(activeRisk)}
           className="mt-1.5 h-2"
         />
+
+        {plan === "pro" && activeCountry?.thresholdDate && (
+          <div className="mt-2 flex items-center justify-between gap-2 rounded-md border border-border bg-muted/30 px-3 py-2 text-xs">
+            <span className="flex items-center gap-2 font-medium">
+              <CalendarRange className="size-3.5 text-muted-foreground" />
+              {ui.residencyThresholdDate}
+            </span>
+            <span className="tabular-nums">
+              {formatDate(activeCountry.thresholdDate, language)}
+            </span>
+          </div>
+        )}
       </div>
 
       {plan === "pro" ? (
@@ -327,6 +340,9 @@ export function ResidencyTrackerCard({
               {ui.residencyProTeaser}
             </p>
           </div>
+          <p className="mt-1.5 text-[11px] leading-relaxed text-muted-foreground">
+            {ui.residencyThresholdTeaser}
+          </p>
           <Button
             variant="outline"
             size="sm"

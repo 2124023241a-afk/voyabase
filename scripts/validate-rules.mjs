@@ -1,0 +1,221 @@
+import { readFileSync } from "node:fs";
+
+const VISA_TYPES = new Set([
+  "visa-free",
+  "tourist",
+  "digital-nomad",
+  "work",
+  "e-visa",
+  "other",
+]);
+
+const TAX_KINDS = new Set(["quarterly-payment", "filing-window"]);
+const KNOWN_REGIONS = new Set(["us", "eu", "jp"]);
+const TAX_WINDOWS = new Set(["calendar-year", "rolling-365", "spt"]);
+
+const errors = [];
+
+function fail(message) {
+  errors.push(message);
+}
+
+function isDate(value) {
+  return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value);
+}
+
+function isUrl(value) {
+  if (typeof value !== "string") return false;
+  try {
+    const url = new URL(value);
+    return url.protocol === "http:" || url.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+function isPositiveInteger(value) {
+  return Number.isInteger(value) && value > 0;
+}
+
+function loadJson(path) {
+  try {
+    return JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
+  } catch (error) {
+    fail(`${path}: cannot parse JSON: ${error.message}`);
+    return null;
+  }
+}
+
+function validateVisaRules(file) {
+  const data = loadJson(file);
+  if (!data) return;
+  if (!isDate(data.updatedAt)) fail(`${file}: updatedAt must be YYYY-MM-DD`);
+  if (typeof data.disclaimer !== "string" || data.disclaimer.length === 0) {
+    fail(`${file}: disclaimer is required`);
+  }
+  if (!Array.isArray(data.countries) || data.countries.length === 0) {
+    fail(`${file}: countries must be a non-empty array`);
+    return;
+  }
+
+  const codes = new Set();
+  for (const country of data.countries) {
+    const code = country.countryCode;
+    if (typeof code !== "string" || !/^[A-Z]{2}$/.test(code)) {
+      fail(`${file}: ${country.countryName ?? "country"} has invalid countryCode`);
+    } else if (codes.has(code)) {
+      fail(`${file}: duplicate countryCode ${code}`);
+    } else {
+      codes.add(code);
+    }
+    if (typeof country.countryName !== "string" || !country.countryName.trim()) {
+      fail(`${file}: ${code} is missing countryName`);
+    }
+    if (!isUrl(country.sourceUrl)) {
+      fail(`${file}: ${code} has invalid sourceUrl`);
+    }
+    if (!Array.isArray(country.rules) || country.rules.length === 0) {
+      fail(`${file}: ${code} must have at least one rule`);
+      continue;
+    }
+
+    const types = new Set();
+    for (const rule of country.rules) {
+      if (!VISA_TYPES.has(rule.visaType)) {
+        fail(`${file}: ${code} has unknown visaType ${rule.visaType}`);
+      } else if (types.has(rule.visaType)) {
+        fail(`${file}: ${code} has duplicate visaType ${rule.visaType}`);
+      } else {
+        types.add(rule.visaType);
+      }
+      if (!isPositiveInteger(rule.maxDays)) {
+        fail(`${file}: ${code} ${rule.visaType} maxDays must be a positive integer`);
+      }
+    }
+  }
+}
+
+function validateDeadline(file, region, deadline, index) {
+  const label = `${file}: ${region} deadline ${index + 1}`;
+  if (typeof deadline.id !== "string" || !deadline.id.trim()) {
+    fail(`${label} must have an id`);
+  }
+  if (!TAX_KINDS.has(deadline.kind)) {
+    fail(`${label} has unknown kind ${deadline.kind}`);
+  }
+  if (!Number.isInteger(deadline.yearOffset)) {
+    fail(`${label} yearOffset must be an integer`);
+  }
+  if (!Number.isInteger(deadline.month) || deadline.month < 1 || deadline.month > 12) {
+    fail(`${label} month must be between 1 and 12`);
+  }
+  if (!Number.isInteger(deadline.day) || deadline.day < 1 || deadline.day > 31) {
+    fail(`${label} day must be between 1 and 31`);
+  }
+  if (deadline.kind === "filing-window") {
+    for (const edge of ["windowStart", "windowEnd"]) {
+      const window = deadline[edge];
+      if (
+        !window ||
+        !Number.isInteger(window.yearOffset) ||
+        !Number.isInteger(window.month) ||
+        window.month < 1 ||
+        window.month > 12 ||
+        !Number.isInteger(window.day) ||
+        window.day < 1 ||
+        window.day > 31
+      ) {
+        fail(`${label} ${edge} must have valid yearOffset/month/day`);
+      }
+    }
+  }
+}
+
+function validateTaxRules(file) {
+  const data = loadJson(file);
+  if (!data) return;
+  if (!isDate(data.updatedAt)) fail(`${file}: updatedAt must be YYYY-MM-DD`);
+  if (typeof data.disclaimer !== "string" || data.disclaimer.length === 0) {
+    fail(`${file}: disclaimer is required`);
+  }
+  if (Array.isArray(data.countries)) {
+    const codes = new Set();
+    for (const country of data.countries) {
+      const code = country.countryCode;
+      if (typeof code !== "string" || !/^[A-Z]{2}$/.test(code)) {
+        fail(`${file}: tax country has invalid countryCode`);
+      } else if (codes.has(code)) {
+        fail(`${file}: duplicate tax countryCode ${code}`);
+      } else {
+        codes.add(code);
+      }
+      if (typeof country.countryName !== "string" || !country.countryName.trim()) {
+        fail(`${file}: ${code} is missing countryName`);
+      }
+      if (!isPositiveInteger(country.thresholdDays)) {
+        fail(`${file}: ${code} thresholdDays must be a positive integer`);
+      }
+      if (!isUrl(country.sourceUrl)) {
+        fail(`${file}: ${code} has invalid sourceUrl`);
+      }
+      if (country.window !== undefined && !TAX_WINDOWS.has(country.window)) {
+        fail(`${file}: ${code} has unknown window ${country.window}`);
+      }
+      if (country.taxYearStart !== undefined) {
+        const start = country.taxYearStart;
+        if (
+          !Number.isInteger(start?.month) ||
+          start.month < 1 ||
+          start.month > 12 ||
+          !Number.isInteger(start?.day) ||
+          start.day < 1 ||
+          start.day > 31
+        ) {
+          fail(`${file}: ${code} taxYearStart must have valid month/day`);
+        }
+      }
+    }
+  }
+  if (!Array.isArray(data.regions) || data.regions.length === 0) {
+    fail(`${file}: regions must be a non-empty array`);
+    return;
+  }
+
+  const regions = new Set();
+  for (const regionData of data.regions) {
+    const region = regionData.region;
+    if (!KNOWN_REGIONS.has(region)) {
+      fail(`${file}: unknown region ${region}`);
+    } else if (regions.has(region)) {
+      fail(`${file}: duplicate region ${region}`);
+    } else {
+      regions.add(region);
+    }
+    if (!isUrl(regionData.sourceUrl)) {
+      fail(`${file}: ${region} has invalid sourceUrl`);
+    }
+    if (!Array.isArray(regionData.deadlines) || regionData.deadlines.length === 0) {
+      fail(`${file}: ${region} must have at least one deadline`);
+      continue;
+    }
+    const ids = new Set();
+    regionData.deadlines.forEach((deadline, index) => {
+      if (ids.has(deadline.id)) {
+        fail(`${file}: ${region} has duplicate deadline id ${deadline.id}`);
+      }
+      ids.add(deadline.id);
+      validateDeadline(file, region, deadline, index);
+    });
+  }
+}
+
+validateVisaRules("../src/data/visa-rules.json");
+validateTaxRules("../src/data/tax-rules.json");
+
+if (errors.length > 0) {
+  console.error("Rule data validation failed:");
+  for (const error of errors) console.error(`  - ${error}`);
+  process.exit(1);
+}
+
+console.log("Rule data validation passed.");

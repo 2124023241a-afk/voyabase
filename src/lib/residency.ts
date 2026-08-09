@@ -1,12 +1,21 @@
 import type { Stay } from "./types";
 import { daysBetween } from "./stay-utils";
 import { addDaysToDate } from "./residency-dates";
+import taxRulesJson from "../data/tax-rules.json";
+import { projectedThresholdDate } from "./travel-days";
 
 export type ResidencyRisk = "clear" | "watch" | "risk";
+export type CountryResidencyWindow =
+  | "calendar-year"
+  | "rolling-365"
+  | "spt";
 
 export interface CountryResidencyRule {
   days: number;
   note?: string;
+  taxYearStart?: { month: number; day: number };
+  window?: CountryResidencyWindow;
+  sourceUrl?: string;
 }
 
 export interface ResidencyCountrySummary {
@@ -18,6 +27,10 @@ export interface ResidencyCountrySummary {
   thresholdDays: number | null;
   thresholdPercent: number | null;
   projectedThresholdPercent: number | null;
+  thresholdDate: string | null;
+  taxYearStart?: { month: number; day: number };
+  ruleWindow: CountryResidencyWindow;
+  sourceUrl?: string;
 }
 
 export interface ResidencyAnalysis {
@@ -36,33 +49,40 @@ export const RESIDENCY_WINDOW_DAYS = 365;
 export const RESIDENCY_WATCH_RATIO = 0.7;
 export const RESIDENCY_RISK_RATIO = 0.9;
 
-export const COUNTRY_RESIDENCY_RULES: Record<string, CountryResidencyRule> = {
-  TH: { days: 180, note: "Thailand uses 180 days under the 2024 long-stay rule" },
-  PT: { days: 183, note: "Portugal also applies 120+ days / 12-month tests" },
-  US: { days: 183, note: "US applies the substantial presence test" },
-  JP: { days: 183 },
-  ES: { days: 183 },
-  IT: { days: 183 },
-  DE: { days: 183 },
-  FR: { days: 183 },
-  NL: { days: 183 },
-  GB: { days: 183 },
-  IE: { days: 183 },
-  MX: { days: 183 },
-  CO: { days: 183 },
-  BR: { days: 183 },
-  TR: { days: 183 },
-  AE: { days: 183 },
-  SG: { days: 183 },
-  MY: { days: 182 },
-  ID: { days: 183 },
-  VN: { days: 183 },
-  KH: { days: 183 },
-  KR: { days: 183 },
-  AU: { days: 183 },
-  NZ: { days: 183 },
-  CA: { days: 183 },
-};
+interface TaxCountryRuleEntry {
+  countryCode: string;
+  thresholdDays: number;
+  taxYearStart?: { month: number; day: number };
+  window?: CountryResidencyWindow;
+  sourceUrl: string;
+  note?: string;
+}
+
+interface TaxRulesFile {
+  version: number;
+  updatedAt: string;
+  disclaimer: string;
+  countries: TaxCountryRuleEntry[];
+  regions: unknown[];
+}
+
+const taxRules = taxRulesJson as TaxRulesFile;
+
+export const COUNTRY_RESIDENCY_RULES: Record<
+  string,
+  CountryResidencyRule
+> = Object.fromEntries(
+  taxRules.countries.map((country) => [
+    country.countryCode,
+    {
+      days: country.thresholdDays,
+      note: country.note,
+      taxYearStart: country.taxYearStart,
+      window: country.window ?? "rolling-365",
+      sourceUrl: country.sourceUrl,
+    },
+  ]),
+);
 
 export const DEFAULT_RESIDENCY_THRESHOLD_DAYS = 183;
 
@@ -183,6 +203,12 @@ export function analyzeResidency(
         currentDays + upcomingDays > 0
           ? ((currentDays + upcomingDays) / thresholdDays) * 100
           : null;
+      const thresholdDate = projectedThresholdDate(
+        stays,
+        today,
+        countryCode,
+        rule.days,
+      );
 
       return {
         countryCode,
@@ -193,6 +219,10 @@ export function analyzeResidency(
         thresholdDays,
         thresholdPercent,
         projectedThresholdPercent,
+        thresholdDate,
+        taxYearStart: rule.taxYearStart,
+        ruleWindow: rule.window ?? "rolling-365",
+        sourceUrl: rule.sourceUrl,
       };
     })
     .sort(

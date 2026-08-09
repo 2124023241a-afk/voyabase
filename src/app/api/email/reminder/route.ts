@@ -10,6 +10,14 @@ const MAX_TEXT_LENGTH = 10_000;
 
 const emailAttempts = new Map<string, number[]>();
 
+function looksLikePlaceholder(value: string): boolean {
+  return (
+    value.includes("[your-domain]") ||
+    value.includes("example.com") ||
+    value.includes("nomad-os.app")
+  );
+}
+
 function allowEmail(key: string): boolean {
   const now = Date.now();
   const recent = (emailAttempts.get(key) ?? []).filter(
@@ -26,6 +34,13 @@ export async function POST(request: Request) {
   if (!apiKey) {
     return NextResponse.json(
       { ok: false, code: "EMAIL_NOT_CONFIGURED" },
+      { status: 501 },
+    );
+  }
+  const from = process.env.EMAIL_FROM;
+  if (!from || looksLikePlaceholder(from)) {
+    return NextResponse.json(
+      { ok: false, code: "EMAIL_FROM_NOT_CONFIGURED" },
       { status: 501 },
     );
   }
@@ -68,7 +83,7 @@ export async function POST(request: Request) {
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      from: process.env.EMAIL_FROM ?? "Nomad OS <reminders@nomad-os.app>",
+      from,
       to: body.to,
       subject: body.subject,
       text: body.text,

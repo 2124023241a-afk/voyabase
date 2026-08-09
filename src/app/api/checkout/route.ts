@@ -2,8 +2,26 @@ import { NextResponse } from "next/server";
 
 import { getAuthedUser } from "@/lib/server-auth";
 import { stripeClient } from "@/lib/stripe";
+import { buildCheckoutUrl } from "@/lib/creem";
 
 export async function POST(request: Request) {
+  const creemCheckout =
+    process.env.CREEM_CHECKOUT_PRO ||
+    process.env.NEXT_PUBLIC_CREEM_CHECKOUT_PRO;
+  if (creemCheckout) {
+    const user = await getAuthedUser(request);
+    if (!user) {
+      return NextResponse.json(
+        { ok: false, code: "UNAUTHORIZED" },
+        { status: 401 },
+      );
+    }
+    const url = buildCheckoutUrl(creemCheckout, {
+      userId: user.id,
+    });
+    return NextResponse.json({ ok: true, url });
+  }
+
   const stripe = stripeClient();
   const priceId = process.env.NEXT_PUBLIC_STRIPE_PRO_PRICE_ID;
   if (!stripe || !priceId) {

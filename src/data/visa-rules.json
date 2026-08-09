@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "updatedAt": "2026-08-07",
+  "version": 2,
+  "updatedAt": "2026-08-08",
   "disclaimer": "Visa rules are informational only and change frequently. Verify with official government sources before travel.",
   "countries": [
     {
@@ -183,6 +183,99 @@
       "countryCode": "AR",
       "countryName": "Argentina",
       "sourceUrl": "https://www.argentina.gob.ar/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "AE",
+      "countryName": "United Arab Emirates",
+      "sourceUrl": "https://icp.gov.ae/en/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 30 },
+        { "visaType": "tourist", "maxDays": 30 }
+      ]
+    },
+    {
+      "countryCode": "TR",
+      "countryName": "Türkiye",
+      "sourceUrl": "https://www.evisa.gov.tr/en/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 },
+        { "visaType": "e-visa", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "CO",
+      "countryName": "Colombia",
+      "sourceUrl": "https://www.cancilleria.gov.co/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "IE",
+      "countryName": "Ireland",
+      "sourceUrl": "https://www.ireland.ie/en/visas/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "NZ",
+      "countryName": "New Zealand",
+      "sourceUrl": "https://www.immigration.govt.nz/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "KH",
+      "countryName": "Cambodia",
+      "sourceUrl": "https://www.evisa.gov.kh/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 30 },
+        { "visaType": "tourist", "maxDays": 30 },
+        { "visaType": "e-visa", "maxDays": 30 }
+      ]
+    },
+    {
+      "countryCode": "CL",
+      "countryName": "Chile",
+      "sourceUrl": "https://www.chile.gob.cl/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "CR",
+      "countryName": "Costa Rica",
+      "sourceUrl": "https://www.migracion.go.cr/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "EG",
+      "countryName": "Egypt",
+      "sourceUrl": "https://visa2egypt.gov.eg/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 30 },
+        { "visaType": "tourist", "maxDays": 30 },
+        { "visaType": "e-visa", "maxDays": 30 }
+      ]
+    },
+    {
+      "countryCode": "ZA",
+      "countryName": "South Africa",
+      "sourceUrl": "https://www.dha.gov.za/",
       "rules": [
         { "visaType": "visa-free", "maxDays": 90 },
         { "visaType": "tourist", "maxDays": 90 }

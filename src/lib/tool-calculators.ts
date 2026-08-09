@@ -1,5 +1,10 @@
 import { addDaysToDate } from "./residency-dates";
 import { daysBetween } from "./stay-utils";
+import {
+  coveredDaysInWindow,
+  FEIE_MIN_DAYS,
+  FEIE_WINDOW_DAYS,
+} from "./travel-days";
 
 export interface ToolStayInput {
   id: string;
@@ -23,6 +28,24 @@ export interface SchengenToolResult {
   remainingDays: number;
   percent: number;
   exceeds: boolean;
+}
+
+export interface FeieStayInput {
+  id: string;
+  startDate: string;
+  endDate: string;
+  inUS: boolean;
+}
+
+export interface FeieToolResult {
+  bestWindowStart: string | null;
+  bestWindowEnd: string | null;
+  bestDays: number;
+  currentWindowDays: number;
+  daysRemaining: number;
+  progressPercent: number;
+  projectedCompletionDate: string | null;
+  qualified: boolean;
 }
 
 export const TAX_RESIDENCY_COUNTRIES = [
@@ -119,5 +142,60 @@ export function schengenToolResult(
     remainingDays: 90 - usedDays,
     percent: (usedDays / 90) * 100,
     exceeds: usedDays >= 90,
+  };
+}
+
+export function feieToolResult(
+  stays: FeieStayInput[],
+  today: string,
+): FeieToolResult {
+  const abroad = stays.filter((stay) => !stay.inUS);
+
+  let bestDays = 0;
+  let bestWindowStart: string | null = null;
+  let bestWindowEnd: string | null = null;
+  for (let offset = 0; offset < FEIE_WINDOW_DAYS; offset++) {
+    const end = addDaysToDate(today, -(FEIE_WINDOW_DAYS - 1) + offset);
+    const start = addDaysToDate(end, -(FEIE_WINDOW_DAYS - 1));
+    const days = coveredDaysInWindow(abroad, start, end);
+    if (days > bestDays) {
+      bestDays = days;
+      bestWindowStart = start;
+      bestWindowEnd = end;
+    }
+  }
+
+  const currentWindowStart = addDaysToDate(today, -(FEIE_WINDOW_DAYS - 1));
+  const currentWindowDays = coveredDaysInWindow(
+    abroad.filter((stay) => stay.startDate <= today),
+    currentWindowStart,
+    today,
+  );
+
+  let projectedCompletionDate: string | null = null;
+  const lastStayEnd = stays.reduce(
+    (latest, stay) => (stay.endDate > latest ? stay.endDate : latest),
+    today,
+  );
+  const horizon = addDaysToDate(lastStayEnd, FEIE_WINDOW_DAYS);
+  const horizonDays = daysBetween(today, horizon);
+  for (let offset = 0; offset <= horizonDays; offset++) {
+    const end = addDaysToDate(today, offset);
+    const start = addDaysToDate(end, -(FEIE_WINDOW_DAYS - 1));
+    if (coveredDaysInWindow(abroad, start, end) >= FEIE_MIN_DAYS) {
+      projectedCompletionDate = end;
+      break;
+    }
+  }
+
+  return {
+    bestWindowStart,
+    bestWindowEnd,
+    bestDays,
+    currentWindowDays,
+    daysRemaining: Math.max(0, FEIE_MIN_DAYS - bestDays),
+    progressPercent: Math.min(100, (bestDays / FEIE_MIN_DAYS) * 100),
+    projectedCompletionDate,
+    qualified: bestDays >= FEIE_MIN_DAYS,
   };
 }

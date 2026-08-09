@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 
+import { track } from "@/lib/analytics";
 import { createSupabaseClient } from "@/lib/supabase";
 
 export function useSupabaseAuth() {
@@ -31,6 +32,9 @@ export function useSupabaseAuth() {
       email,
       options: { emailRedirectTo: window.location.origin },
     });
+    if (!error) {
+      track("signup_magic_link_sent", { email });
+    }
     return { ok: !error, code: error ? "SIGN_IN_FAILED" : "OK" };
   }
 

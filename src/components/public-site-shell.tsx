@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Compass, Wrench } from "lucide-react";
+import { Compass, Handshake, Wrench } from "lucide-react";
 
 import type { Language } from "@/lib/types";
 import { messages } from "@/lib/i18n";
@@ -36,6 +36,13 @@ export function PublicSiteShell({
               className="rounded-md px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
               {ui.pricing}
+            </Link>
+            <Link
+              href="/partners"
+              className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            >
+              <Handshake className="size-3.5" />
+              {ui.navPartners}
             </Link>
             <Link
               href="/"

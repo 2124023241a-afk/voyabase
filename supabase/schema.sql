@@ -1,14 +1,31 @@
 create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   plan text not null default 'free' check (plan in ('free', 'pro')),
+  provider text not null default 'stripe',
   stripe_customer_id text,
   stripe_subscription_id text,
+  creem_subscription_id text,
+  creem_customer_id text,
+  creem_product_id text,
   updated_at timestamptz not null default now()
 );
 
 create unique index if not exists profiles_stripe_customer_id_key
   on public.profiles (stripe_customer_id)
   where stripe_customer_id is not null;
+
+create unique index if not exists profiles_creem_subscription_id_key
+  on public.profiles (creem_subscription_id)
+  where creem_subscription_id is not null;
+
+alter table public.profiles
+  add column if not exists provider text not null default 'stripe';
+alter table public.profiles
+  add column if not exists creem_subscription_id text;
+alter table public.profiles
+  add column if not exists creem_customer_id text;
+alter table public.profiles
+  add column if not exists creem_product_id text;
 
 alter table public.profiles enable row level security;
 
@@ -17,7 +34,7 @@ create policy "profiles select own"
   to authenticated
   using (auth.uid() = id);
 
--- Plan changes are made only by the Stripe webhook through the service role.
+-- Plan changes are made only by the billing webhook through the service role.
 -- Authenticated users can read their profile but must not change their own plan.
 
 create or replace function public.handle_new_user()
@@ -70,3 +87,15 @@ create table if not exists public.stripe_events (
 );
 
 alter table public.stripe_events enable row level security;
+
+create table if not exists public.privacy_requests (
+  id uuid primary key default gen_random_uuid(),
+  email text not null,
+  request_type text not null,
+  details text,
+  status text not null default 'new',
+  created_at timestamptz not null default now(),
+  resolved_at timestamptz
+);
+
+alter table public.privacy_requests enable row level security;

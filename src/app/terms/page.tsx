@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PublicSiteShell } from "@/components/public-site-shell";
 import { ToolLanguageSwitch } from "@/components/tool-language-switch";
 import { messages } from "@/lib/i18n";
+import { siteConfig } from "@/lib/site-config";
 import type { Language } from "@/lib/types";
 
 export default async function TermsPage({
@@ -14,6 +15,7 @@ export default async function TermsPage({
   const language: Language =
     params.lang === "zh" || params.lang === "ja" ? params.lang : "en";
   const ui = messages(language);
+  const config = siteConfig();
 
   return (
     <PublicSiteShell language={language}>
@@ -32,6 +34,18 @@ export default async function TermsPage({
           <p>{ui.legalTermsBody2}</p>
           <p>{ui.legalTermsBody3}</p>
           <p>{ui.legalTermsBody4}</p>
+          <p>{ui.legalTermsBody5}</p>
+          <div className="rounded-md border border-border bg-muted/30 p-4">
+            <p className="font-medium">{ui.legalController}</p>
+            <p className="mt-1 text-muted-foreground">{config.legalEntity}</p>
+            <p className="mt-3 font-medium">{ui.legalContact}</p>
+            <a
+              href={`mailto:${config.supportEmail}`}
+              className="mt-1 inline-block text-foreground underline"
+            >
+              {config.supportEmail}
+            </a>
+          </div>
         </div>
         <Link
           href="/"

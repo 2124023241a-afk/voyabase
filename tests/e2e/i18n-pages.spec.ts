@@ -29,6 +29,28 @@ test("pricing and compare pages localize with the lang query", async ({
   await expect(page.getByText("网络质量").first()).toBeVisible();
 });
 
+test("partners page localizes with the lang query", async ({ page }) => {
+  await page.goto("/partners?lang=zh");
+  await expect(
+    page.getByRole("heading", {
+      name: "为长途旅行精选的服务生态",
+      level: 1,
+    }),
+  ).toBeVisible();
+  await expect(page.getByText("Wise", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("城市研究").first()).toBeVisible();
+  await expect(page.getByText("打开工作台")).toBeVisible();
+
+  await page.goto("/partners?lang=ja");
+  await expect(
+    page.getByRole("heading", {
+      name: "長旅のためのパートナーエコシステム",
+      level: 1,
+    }),
+  ).toBeVisible();
+  await expect(page.getByText("パートナー", { exact: true }).first()).toBeVisible();
+});
+
 test("not-found page follows the saved language", async ({ page }) => {
   await page.goto("/");
   await page.evaluate(() => {

@@ -5,16 +5,21 @@ import {
   CalendarDays,
   Compass,
   MapPin,
-  Pencil,
-  Plus,
-  Trash2,
-  Wrench,
 } from "lucide-react";
-import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
+import { ActiveBudgetCard } from "@/components/dashboard/active-budget-card";
+import { DashboardAlerts } from "@/components/dashboard/dashboard-alerts";
+import { NextStayCard } from "@/components/dashboard/next-stay-card";
+import { OnboardingCard } from "@/components/dashboard/onboarding-card";
+import { StatCard } from "@/components/dashboard/stat-card";
+import { StayTable } from "@/components/dashboard/stay-table";
+import { ToolsStrip } from "@/components/dashboard/tools-strip";
+import { FeieCard } from "@/components/feie-card";
+import { ProValueCard } from "@/components/pro-value-card";
 import { StayFormDialog } from "@/components/stay-form-dialog";
 import { TransactionFormDialog } from "@/components/transaction-form-dialog";
+import { UpgradeDialog } from "@/components/upgrade-dialog";
 import { FinanceReport } from "@/components/finance-report";
 import { ItineraryTimeline } from "@/components/itinerary-timeline";
 import { LocationGuidePanel } from "@/components/location-guide-panel";
@@ -31,35 +36,22 @@ import { RunwayCard } from "@/components/runway-card";
 import { TravelYearCard } from "@/components/travel-year-card";
 import { TodayOverview } from "@/components/today-overview";
 import { TransactionsSection } from "@/components/transactions-section";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
 import { useNomadData } from "@/hooks/use-nomad-data";
+import { track } from "@/lib/analytics";
 import { calculateBudgetSummary } from "@/lib/budget";
 import { backupFileName, serializeBackup } from "@/lib/backup";
 import type { NomadState } from "@/lib/data-store";
-import { formatDate, formatMoney } from "@/lib/format";
-import {
-  statusLabel,
-  visaTypeLabel,
-} from "@/lib/i18n";
-import {
-  countryName,
-  displayPlace,
-  localizeCityName,
-} from "@/lib/localize";
+import { formatDate } from "@/lib/format";
+import { displayPlace, localizeCityName } from "@/lib/localize";
 import { calculateVisaDaysLeft } from "@/lib/visa";
 import { complianceScore } from "@/lib/compliance";
 import { nextTaxDeadline } from "@/lib/regional";
 import {
   dashboardSummary,
   daysUntilEnd,
-  daysUntilStart,
   deriveAlerts,
-  stayDurationDays,
   stayStatus,
 } from "@/lib/stay-utils";
-import { cn } from "@/lib/utils";
 import type {
   DerivedAlert,
   Settings,
@@ -68,56 +60,6 @@ import type {
 } from "@/lib/types";
 
 const ONBOARDING_KEY = "nomad-os:onboarding-dismissed:v1";
-
-function StatCard({
-  icon,
-  label,
-  value,
-  hint,
-  tone = "default",
-}: {
-  icon: React.ReactNode;
-  label: string;
-  value: string;
-  hint?: string;
-  tone?: "default" | "active" | "warning" | "critical";
-}) {
-  const toneClasses = {
-    active: "border-emerald-200 bg-emerald-50 text-emerald-700",
-    warning: "border-amber-200 bg-amber-50 text-amber-700",
-    critical: "border-red-200 bg-red-50 text-red-700",
-    default: "border-border bg-muted text-muted-foreground",
-  } as const;
-
-  return (
-    <div className="flex items-start gap-3 rounded-md border border-border bg-card p-4 shadow-card transition-colors hover:border-border/80">
-      <div
-        className={cn(
-          "flex size-9 shrink-0 items-center justify-center rounded-md border",
-          toneClasses[tone],
-        )}
-      >
-        {icon}
-      </div>
-      <div className="min-w-0">
-        <p className="text-xs font-medium text-muted-foreground">{label}</p>
-        <p className="mt-1 truncate text-lg font-semibold text-foreground tabular-nums">
-          {value}
-        </p>
-        {hint && <p className="mt-0.5 truncate text-xs text-muted-foreground">{hint}</p>}
-      </div>
-    </div>
-  );
-}
-
-function statusVariant(stay: Stay, today: string) {
-  const status = stayStatus(stay, today);
-  return status === "active"
-    ? ("active" as const)
-    : status === "upcoming"
-      ? ("upcoming" as const)
-      : ("ended" as const);
-}
 
 export function StayDashboard() {
   const {
@@ -143,6 +85,7 @@ export function StayDashboard() {
   const [editingTransaction, setEditingTransaction] =
     useState<Transaction | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [upgradeOpen, setUpgradeOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<
     | { kind: "stay"; stay: Stay }
     | { kind: "transaction"; transaction: Transaction }
@@ -156,7 +99,9 @@ export function StayDashboard() {
         window.localStorage.getItem(ONBOARDING_KEY) === "1",
       );
       const params = new URLSearchParams(window.location.search);
-      if (params.get("new") === "1") {
+      if (params.get("checkout") === "success") {
+        track("checkout_completed");
+      } else if (params.get("new") === "1") {
         setEditingStay(null);
         setDialogOpen(true);
       } else if (params.get("tx") === "1") {
@@ -286,7 +231,22 @@ export function StayDashboard() {
         ? ui.visaExpiring
         : ui.noAlerts;
 
+  const transactionsPanel = (
+    <TransactionsSection
+      transactions={state?.transactions ?? []}
+      stays={state?.stays ?? []}
+      language={language}
+      onAdd={() => openNewTransaction()}
+      onDelete={handleDeleteTransaction}
+      onEdit={openEditTransaction}
+      resultCount={state?.transactions.length ?? 0}
+    />
+  );
+
   async function handleSave(stay: Stay) {
+    track(editingStay ? "stay_updated" : "stay_created", {
+      stay_id: stay.id,
+    });
     await store.saveStay(stay);
     await reload();
     setDialogOpen(false);
@@ -298,6 +258,10 @@ export function StayDashboard() {
   }
 
   async function handleSaveTransaction(transaction: Transaction) {
+    track(editingTransaction ? "transaction_updated" : "transaction_added", {
+      transaction_id: transaction.id,
+      stay_id: transaction.stayId,
+    });
     await store.saveTransaction(transaction);
     await reload();
     setTransactionDialogOpen(false);
@@ -344,6 +308,15 @@ export function StayDashboard() {
     await reload();
   }
 
+  async function handleDeleteAccount() {
+    if (!accessToken) return false;
+    const response = await fetch("/api/account/delete", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${accessToken}` },
+    });
+    return response.ok;
+  }
+
   async function handleSendReminderEmail(
     to: string,
     subject: string,
@@ -370,6 +343,11 @@ export function StayDashboard() {
   function openNewStay() {
     setEditingStay(null);
     setDialogOpen(true);
+  }
+
+  function openUpgrade() {
+    track("open_pricing");
+    setUpgradeOpen(true);
   }
 
   function openEditStay(stay: Stay) {
@@ -424,86 +402,17 @@ export function StayDashboard() {
         </div>
 
         {!onboardingDismissed && (
-          <section className="mb-6 rounded-md border border-border bg-card p-4 shadow-card">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h2 className="text-sm font-semibold">{ui.getStarted}</h2>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {ui.getStartedHint}
-                </p>
-              </div>
-              <Button variant="outline" size="sm" onClick={dismissOnboarding}>
-                {ui.gotIt}
-              </Button>
-            </div>
-
-            <ol className="mt-4 grid gap-3 sm:grid-cols-3">
-              <li className="flex gap-3">
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-foreground text-xs font-semibold text-background">
-                  1
-                </span>
-                <div>
-                  <p className="text-sm font-medium">{ui.stepCreateStay}</p>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    {ui.stepCreateStayDesc}
-                  </p>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="mt-2"
-                    onClick={openNewStay}
-                  >
-                    <Plus className="size-4" />
-                    {ui.newStay}
-                  </Button>
-                </div>
-              </li>
-              <li className="flex gap-3">
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-foreground text-xs font-semibold text-background">
-                  2
-                </span>
-                <div>
-                  <p className="text-sm font-medium">{ui.stepAddTransaction}</p>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    {ui.stepAddTransactionDesc}
-                  </p>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="mt-2"
-                    onClick={() => openNewTransaction()}
-                  >
-                    <Plus className="size-4" />
-                    {ui.newTransaction}
-                  </Button>
-                </div>
-              </li>
-              <li className="flex gap-3">
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-foreground text-xs font-semibold text-background">
-                  3
-                </span>
-                <div>
-                  <p className="text-sm font-medium">{ui.stepCheckAlerts}</p>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    {ui.stepCheckAlertsDesc}
-                  </p>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="mt-2"
-                    onClick={() =>
-                      document
-                        .getElementById("alerts")
-                        ?.scrollIntoView({ behavior: "smooth" })
-                    }
-                  >
-                    <BellRing className="size-4" />
-                    {ui.alerts}
-                  </Button>
-                </div>
-              </li>
-            </ol>
-          </section>
+          <OnboardingCard
+            ui={ui}
+            onNewStay={openNewStay}
+            onNewTransaction={() => openNewTransaction()}
+            onScrollToAlerts={() =>
+              document
+                .getElementById("alerts")
+                ?.scrollIntoView({ behavior: "smooth" })
+            }
+            onDismiss={dismissOnboarding}
+          />
         )}
 
         <TodayOverview
@@ -517,14 +426,6 @@ export function StayDashboard() {
           onNewStay={openNewStay}
           onNewTransaction={() => openNewTransaction()}
         />
-
-        {guideStay && (
-          <LocationGuidePanel
-            stay={guideStay}
-            language={language}
-            context={guideContext}
-          />
-        )}
 
         <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <StatCard
@@ -568,39 +469,16 @@ export function StayDashboard() {
           />
         </section>
 
-        <section className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-md border border-border bg-card p-4 shadow-card">
-          <div className="flex items-center gap-3">
-            <div className="flex size-9 items-center justify-center rounded-md border border-teal-200 bg-teal-50 text-teal-700">
-              <Wrench className="size-4" />
-            </div>
-            <div>
-              <p className="text-sm font-semibold">{ui.toolsTitle}</p>
-              <p className="mt-0.5 text-xs text-muted-foreground">
-                {ui.toolsHint}
-              </p>
-            </div>
+        {plan !== "pro" && (
+          <div className="mt-4">
+            <ProValueCard
+              ui={ui}
+              onUpgrade={openUpgrade}
+            />
           </div>
-          <div className="flex flex-wrap gap-2">
-            <Link
-              href="/tools/tax-residency"
-              className="inline-flex h-8 items-center rounded-md border border-input bg-card px-3 text-xs font-medium text-foreground transition-colors hover:bg-muted"
-            >
-              {ui.toolsResidency}
-            </Link>
-            <Link
-              href="/tools/schengen"
-              className="inline-flex h-8 items-center rounded-md border border-input bg-card px-3 text-xs font-medium text-foreground transition-colors hover:bg-muted"
-            >
-              {ui.toolsSchengen}
-            </Link>
-            <Link
-              href="/compare"
-              className="inline-flex h-8 items-center rounded-md border border-input bg-card px-3 text-xs font-medium text-foreground transition-colors hover:bg-muted"
-            >
-              {ui.compareTitle}
-            </Link>
-          </div>
-        </section>
+        )}
+
+        <ToolsStrip ui={ui} />
 
         <ItineraryTimeline
           stays={state.stays}
@@ -613,182 +491,58 @@ export function StayDashboard() {
           onAddTransaction={(stayId) => openNewTransaction(stayId)}
         />
 
-        <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
           <div className="min-w-0 space-y-6">
-            <section className="rounded-md border border-border bg-card shadow-card">
-            <div className="flex items-center justify-between border-b border-border px-4 py-3">
-              <h2 className="text-sm font-semibold">{ui.allStays}</h2>
-              <span className="text-xs text-muted-foreground">
-                {sortedStays.length} · {ui.current}
-              </span>
-            </div>
+            <StayTable
+              ui={ui}
+              language={language}
+              stays={sortedStays}
+              today={today}
+              budgetSummaries={budgetSummaries}
+              visaDaysLeftOf={visaDaysLeftOf}
+              onNewStay={openNewStay}
+              onEditStay={openEditStay}
+              onDeleteStay={(stay) => void handleDelete(stay)}
+            />
 
-            {sortedStays.length === 0 ? (
-              <div className="flex flex-col items-center gap-3 px-6 py-16 text-center">
-                <div className="flex size-12 items-center justify-center rounded-md border border-emerald-200 bg-emerald-50 text-emerald-700">
-                  <MapPin className="size-5" />
-                </div>
-                <div>
-                  <p className="text-sm font-semibold">{ui.noStays}</p>
-                  <p className="mx-auto mt-1 max-w-xs text-xs text-muted-foreground">
-                    {ui.emptyStaysHint}
-                  </p>
-                </div>
-                <Button onClick={openNewStay}>
-                  <Plus className="size-4" />
-                  {ui.createFirstStay}
-                </Button>
+            {usdRates ? (
+              <div className="grid gap-6 xl:grid-cols-2">
+                {transactionsPanel}
+                <FinanceReport
+                  transactions={state.transactions}
+                  stays={state.stays}
+                  today={today}
+                  defaultCurrency={state.settings.defaultCurrency}
+                  rates={usdRates}
+                  plan={plan}
+                  language={language}
+                  onUpgrade={upgrade}
+                  customerEmail={state.settings.reminderEmail}
+                  accessToken={accessToken}
+                />
               </div>
             ) : (
-              <div>
-                <div className="hidden grid-cols-[minmax(110px,1.5fr)_minmax(130px,1.3fr)_84px_100px_104px_72px] gap-3 border-b border-border bg-muted/50 px-4 py-2 text-xs font-medium text-muted-foreground md:grid">
-                  <span>{ui.cityCountry}</span>
-                  <span>{ui.period}</span>
-                  <span>{ui.status}</span>
-                  <span>{ui.visa}</span>
-                  <span>{ui.budget}</span>
-                  <span className="text-right">{ui.actions}</span>
-                </div>
-
-                <ul className="divide-y divide-border">
-                  {sortedStays.map((stay) => {
-                    const status = stayStatus(stay, today);
-                    const endDays = daysUntilEnd(stay, today);
-                    const duration = stayDurationDays(stay);
-                    const budgetSummary = budgetSummaries.get(stay.id);
-                    const visaDaysLeft = visaDaysLeftOf(stay);
-                    const visaAtRisk =
-                      status !== "ended" && visaDaysLeft <= 14;
-
-                    return (
-                      <li
-                        key={stay.id}
-                        className="grid gap-3 px-4 py-3.5 md:grid-cols-[minmax(110px,1.5fr)_minmax(130px,1.3fr)_84px_100px_104px_72px] md:items-center md:gap-3 md:px-4"
-                      >
-                        <div className="min-w-0">
-                          <p className="truncate text-sm font-semibold">
-                            {localizeCityName(stay.city, language)}
-                          </p>
-                          <p className="truncate text-xs text-muted-foreground">
-                            {countryName(stay.countryCode, language)} ·{" "}
-                            {stay.countryCode}
-                          </p>
-                        </div>
-
-                        <div className="min-w-0 text-sm">
-                          <p className="truncate">
-                            {formatDate(stay.startDate, language)} –{" "}
-                            {formatDate(stay.endDate, language)}
-                          </p>
-                          <p className="mt-0.5 text-xs text-muted-foreground">
-                            {duration} {ui.nights}
-                            {status === "active" &&
-                              ` · ${endDays} ${ui.days} ${ui.endsIn}`}
-                            {status === "upcoming" &&
-                              ` · ${daysUntilStart(stay, today)} ${ui.days} ${ui.startsIn}`}
-                            {status === "ended" &&
-                              ` · ${Math.abs(endDays)} ${ui.days} ${ui.endedAgo}`}
-                          </p>
-                        </div>
-
-                        <div>
-                          <Badge variant={statusVariant(stay, today)}>
-                            {statusLabel(language, status)}
-                          </Badge>
-                        </div>
-
-                        <div className="min-w-0 text-sm">
-                          <p className="truncate">
-                            {visaTypeLabel(language, stay.visaType)}
-                          </p>
-                          <p
-                            className={cn(
-                              "mt-0.5 text-xs",
-                              visaAtRisk
-                                ? "font-medium text-amber-700"
-                                : "text-muted-foreground",
-                            )}
-                          >
-                            {status === "ended"
-                              ? ui.noVisaDays
-                              : `${visaDaysLeft} ${ui.days}`}
-                          </p>
-                        </div>
-
-                        <div className="min-w-0">
-                          <p className="truncate text-sm font-medium tabular-nums">
-                            {formatMoney(
-                              stay.budgetAmount,
-                              stay.budgetCurrency,
-                              language,
-                            )}
-                          </p>
-                          {budgetSummary && budgetSummary.spent > 0 && (
-                            <Progress
-                              value={budgetSummary.ratio * 100}
-                              tone={
-                                budgetSummary.ratio >= 1
-                                  ? "critical"
-                                  : "positive"
-                              }
-                              className="mt-1 h-1 w-24"
-                            />
-                          )}
-                        </div>
-
-                        <div className="flex items-center justify-start gap-1 md:justify-end">
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            onClick={() => openEditStay(stay)}
-                            title={ui.editStay}
-                            aria-label={ui.editStay}
-                          >
-                            <Pencil className="size-4" />
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            onClick={() => handleDelete(stay)}
-                            title={ui.deleteStay}
-                            aria-label={ui.deleteStay}
-                            className="text-destructive hover:text-destructive"
-                          >
-                            <Trash2 className="size-4" />
-                          </Button>
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
+              transactionsPanel
             )}
-          </section>
 
-            <TransactionsSection
-              transactions={state.transactions}
-              stays={state.stays}
-              language={language}
-              onAdd={() => openNewTransaction()}
-              onDelete={handleDeleteTransaction}
-              onEdit={openEditTransaction}
-              resultCount={state.transactions.length}
-            />
-
-            {usdRates && (
-              <FinanceReport
-                transactions={state.transactions}
-                stays={state.stays}
-                today={today}
-                defaultCurrency={state.settings.defaultCurrency}
-                rates={usdRates}
-              plan={plan}
-              language={language}
-              onUpgrade={upgrade}
-              customerEmail={state.settings.reminderEmail}
-              accessToken={accessToken}
-            />
-            )}
+            <div className="grid gap-4 sm:grid-cols-2">
+              {summary.activeStay && activeBudgetSummary && (
+                <ActiveBudgetCard
+                  ui={ui}
+                  language={language}
+                  stay={summary.activeStay}
+                  summary={activeBudgetSummary}
+                />
+              )}
+              {summary.nextStay && (
+                <NextStayCard
+                  ui={ui}
+                  language={language}
+                  stay={summary.nextStay}
+                  today={today}
+                />
+              )}
+            </div>
           </div>
 
           <aside className="space-y-4">
@@ -797,9 +551,31 @@ export function StayDashboard() {
               language={language}
               today={today}
               plan={plan}
-              onUpgrade={upgrade}
+              onUpgrade={openUpgrade}
             />
 
+            <FeieCard
+              stays={state.stays}
+              language={language}
+              today={today}
+              plan={plan}
+              onUpgrade={openUpgrade}
+            />
+          </aside>
+        </div>
+
+        <section className="mt-6 grid gap-4 md:grid-cols-2">
+          <div className="space-y-4">
+            <DashboardAlerts
+              ui={ui}
+              language={language}
+              alerts={allAlerts}
+              stayById={stayById}
+            />
+            <ComplianceScoreCard
+              result={complianceResult}
+              language={language}
+            />
             {usdRates && (
               <RunwayCard
                 transactions={state.transactions}
@@ -809,20 +585,9 @@ export function StayDashboard() {
                 today={today}
               />
             )}
+          </div>
 
-            <TravelYearCard
-              stays={state.stays}
-              language={language}
-              today={today}
-              plan={plan}
-              onUpgrade={upgrade}
-            />
-
-            <ComplianceScoreCard
-              result={complianceResult}
-              language={language}
-            />
-
+          <div className="space-y-4">
             <RemindersCard
               key={state.settings.reminderEmail ?? "no-email"}
               region={state.settings.region}
@@ -833,156 +598,25 @@ export function StayDashboard() {
               reminderEmail={state.settings.reminderEmail}
               onSendEmail={handleSendReminderEmail}
             />
+            <TravelYearCard
+              stays={state.stays}
+              language={language}
+              today={today}
+              plan={plan}
+              onUpgrade={openUpgrade}
+            />
+          </div>
+        </section>
 
-            {summary.activeStay && activeBudgetSummary && (
-              <section className="rounded-md border border-border bg-card p-4 shadow-card">
-                <p className="text-xs font-medium text-muted-foreground">
-                  {ui.financeOverview}
-                </p>
-                <p className="mt-1 truncate text-sm font-semibold">
-                  {displayPlace(summary.activeStay, language)}
-                </p>
-
-                <div className="mt-3 space-y-1.5">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-muted-foreground">
-                      {ui.budgetProgress}
-                    </span>
-                    <span className="font-medium">
-                      {Math.round(activeBudgetSummary.ratio * 100)}%
-                    </span>
-                  </div>
-                  <Progress
-                    value={activeBudgetSummary.ratio * 100}
-                    tone={
-                      activeBudgetSummary.ratio >= 1
-                        ? "critical"
-                        : "positive"
-                    }
-                    className="h-2"
-                  />
-                </div>
-
-                <dl className="mt-3 space-y-1.5 text-sm">
-                  <div className="flex items-center justify-between gap-2">
-                    <dt className="text-muted-foreground">{ui.spent}</dt>
-                    <dd className="font-medium">
-                      {formatMoney(
-                        activeBudgetSummary.spent,
-                        summary.activeStay.budgetCurrency,
-                        language,
-                      )}
-                    </dd>
-                  </div>
-                  <div className="flex items-center justify-between gap-2">
-                    <dt className="text-muted-foreground">{ui.remaining}</dt>
-                    <dd
-                      className={cn(
-                        "font-medium",
-                        activeBudgetSummary.ratio >= 1
-                          ? "text-destructive"
-                          : "text-emerald-700",
-                      )}
-                    >
-                      {formatMoney(
-                        summary.activeStay.budgetAmount -
-                          activeBudgetSummary.spent,
-                        summary.activeStay.budgetCurrency,
-                        language,
-                      )}
-                    </dd>
-                  </div>
-                  <div className="flex items-center justify-between gap-2 border-t border-border pt-1.5">
-                    <dt className="text-muted-foreground">{ui.net}</dt>
-                    <dd className="font-medium">
-                      {formatMoney(
-                        activeBudgetSummary.net,
-                        summary.activeStay.budgetCurrency,
-                        language,
-                      )}
-                    </dd>
-                  </div>
-                </dl>
-              </section>
-            )}
-
-            <section
-              id="alerts"
-              className="rounded-md border border-border bg-card shadow-card"
-            >
-              <div className="border-b border-border px-4 py-3">
-                <h2 className="text-sm font-semibold">{ui.alerts}</h2>
-              </div>
-              <div className="space-y-2 p-3">
-                {allAlerts.length === 0 ? (
-                  <p className="px-1 py-2 text-sm text-muted-foreground">
-                    {ui.noAlerts}
-                  </p>
-                ) : (
-                  allAlerts.map((alert) => {
-                    const stay = stayById.get(alert.stayId);
-                    if (!stay) return null;
-                    return (
-                      <div
-                        key={alert.id}
-                        className={cn(
-                          "rounded-md border px-3 py-2.5",
-                          alert.severity === "critical"
-                            ? "border-red-200 bg-red-50/60"
-                            : "border-amber-200 bg-amber-50/60",
-                        )}
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <p className="text-sm font-medium text-foreground">
-                            {localizeCityName(stay.city, language)}
-                          </p>
-                          <Badge
-                            variant={
-                              alert.severity === "critical"
-                                ? "critical"
-                                : "warning"
-                            }
-                          >
-                            {alert.days} {ui.days}
-                          </Badge>
-                        </div>
-                        <p className="mt-1 text-xs text-muted-foreground">
-                          {alert.kind === "budget-over"
-                            ? `${ui.overBudget} · ${alert.days}%`
-                            : alert.kind === "visa-expiring"
-                              ? `${ui.visaExpiring} · ${ui.visaRemaining} ${alert.days} ${ui.days}`
-                              : `${ui.stayEnding} · ${alert.days} ${ui.days} ${ui.endsIn}`}
-                        </p>
-                      </div>
-                    );
-                  })
-                )}
-              </div>
-            </section>
-
-            {summary.nextStay && (
-              <section className="rounded-md border border-border bg-card p-4 shadow-card">
-                <p className="text-xs font-medium text-muted-foreground">
-                  {ui.nextStay}
-                </p>
-                <div className="mt-2 flex items-center gap-3">
-                  <div className="flex size-9 items-center justify-center rounded-md border border-sky-200 bg-sky-50 text-sky-700">
-                    <CalendarDays className="size-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold">
-                      {displayPlace(summary.nextStay, language)}
-                    </p>
-                    <p className="truncate text-xs text-muted-foreground">
-                      {daysUntilStart(summary.nextStay, today)} {ui.days}{" "}
-                      {ui.startsIn}
-                    </p>
-                  </div>
-                </div>
-              </section>
-            )}
-          </aside>
-        </div>
+        {guideStay && (
+          <div className="mt-6">
+            <LocationGuidePanel
+              stay={guideStay}
+              language={language}
+              context={guideContext}
+            />
+          </div>
+        )}
       </main>
 
       <ComplianceFooter language={language} />
@@ -1029,6 +663,8 @@ export function StayDashboard() {
           onSave={handleSaveSettings}
           onExportBackup={handleExportBackup}
           onRestoreBackup={handleRestoreBackup}
+          deleteAccountEnabled={Boolean(accessToken)}
+          onDeleteAccount={handleDeleteAccount}
           language={language}
         />
       )}
@@ -1055,6 +691,19 @@ export function StayDashboard() {
         }
         language={language}
         onConfirm={() => void confirmDelete()}
+      />
+
+      <UpgradeDialog
+        open={upgradeOpen}
+        onOpenChange={setUpgradeOpen}
+        language={language}
+        checkoutEnabled={Boolean(
+          process.env.NEXT_PUBLIC_STRIPE_PRO_PRICE_ID ||
+            process.env.NEXT_PUBLIC_CREEM_CHECKOUT_PRO,
+        )}
+        accessToken={accessToken}
+        customerEmail={state.settings.reminderEmail}
+        onDemoUpgrade={upgrade}
       />
     </div>
   );

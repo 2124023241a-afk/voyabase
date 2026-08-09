@@ -2,7 +2,9 @@ import Link from "next/link";
 
 import { PublicSiteShell } from "@/components/public-site-shell";
 import { ToolLanguageSwitch } from "@/components/tool-language-switch";
+import { PrivacyRequestForm } from "@/components/privacy-request-form";
 import { messages } from "@/lib/i18n";
+import { siteConfig } from "@/lib/site-config";
 import type { Language } from "@/lib/types";
 
 export default async function PrivacyPage({
@@ -14,6 +16,7 @@ export default async function PrivacyPage({
   const language: Language =
     params.lang === "zh" || params.lang === "ja" ? params.lang : "en";
   const ui = messages(language);
+  const config = siteConfig();
 
   return (
     <PublicSiteShell language={language}>
@@ -31,6 +34,27 @@ export default async function PrivacyPage({
           <p>{ui.legalPrivacyBody1}</p>
           <p>{ui.legalPrivacyBody2}</p>
           <p>{ui.legalPrivacyBody3}</p>
+          <p>{ui.legalPrivacyBody4}</p>
+          <p>{ui.legalPrivacyBody5}</p>
+          <div className="rounded-md border border-border bg-muted/30 p-4">
+            <p className="font-medium">{ui.legalController}</p>
+            <p className="mt-1 text-muted-foreground">{config.legalEntity}</p>
+            <p className="mt-3 font-medium">{ui.legalContact}</p>
+            <a
+              href={`mailto:${config.supportEmail}`}
+              className="mt-1 inline-block text-foreground underline"
+            >
+              {config.supportEmail}
+            </a>
+            <p className="mt-3 font-medium">{ui.legalDomain}</p>
+            <a
+              href={config.appUrl}
+              className="mt-1 inline-block text-foreground underline"
+            >
+              {config.appUrl}
+            </a>
+          </div>
+          <PrivacyRequestForm language={language} supportEmail={config.supportEmail} />
         </div>
         <Link
           href="/"

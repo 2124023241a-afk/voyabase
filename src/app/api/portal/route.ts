@@ -3,6 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 
 import { getAuthedUser } from "@/lib/server-auth";
 import { stripeClient } from "@/lib/stripe";
+import { creemPortalUrl } from "@/lib/creem";
 
 export async function POST(request: Request) {
   const stripe = stripeClient();
@@ -26,9 +27,12 @@ export async function POST(request: Request) {
   const admin = createClient(url, serviceKey);
   const { data: profile } = await admin
     .from("profiles")
-    .select("stripe_customer_id")
+    .select("provider, stripe_customer_id, creem_subscription_id")
     .eq("id", user.id)
     .maybeSingle();
+  if (profile?.provider === "creem" || profile?.creem_subscription_id) {
+    return NextResponse.json({ ok: true, url: creemPortalUrl() });
+  }
   if (!profile?.stripe_customer_id) {
     return NextResponse.json(
       { ok: false, code: "NO_SUBSCRIPTION" },

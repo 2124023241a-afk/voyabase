@@ -40,7 +40,10 @@ function tiersFor(ui: ReturnType<typeof messages>) {
       icon: Crown,
       features: [
         ui.proFeatureUnlimited,
+        ui.proFeatureActualDays,
+        ui.proFeatureThresholdDate,
         ui.proFeatureResidency,
+        ui.proFeatureFeie,
         ui.proFeatureTravel,
         ui.proFeatureCsv,
         ui.proFeatureReports,

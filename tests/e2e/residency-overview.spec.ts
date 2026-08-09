@@ -10,7 +10,8 @@ test("dashboard shows residency radar, travel year and Pro unlock", async ({
     .filter({ hasText: "Tax residency slider" });
   const travel = page
     .locator("section")
-    .filter({ hasText: "Travel year" });
+    .filter({ hasText: "Travel year" })
+    .last();
 
   await expect(residency).toBeVisible();
   await expect(residency.getByText("Next 365 days")).toBeVisible();
@@ -21,6 +22,10 @@ test("dashboard shows residency radar, travel year and Pro unlock", async ({
   await expect(travel.getByText("Nights abroad")).toBeVisible();
 
   await residency.getByRole("button", { name: "Unlock with Pro" }).click();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Demo upgrade" })
+    .click();
   await expect(residency.getByText("Country breakdown")).toBeVisible();
   await expect(residency.getByText("Thailand").first()).toBeVisible();
   await expect(residency.getByText("Japan").first()).toBeVisible();
