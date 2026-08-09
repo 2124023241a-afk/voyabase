@@ -3,12 +3,14 @@
 ## Current shape
 
 - Next.js 16 + React 19 + TypeScript + Tailwind CSS, client-side app under `src/app`.
-- All data lives in `localStorage` behind `DataStore` (`src/lib/data-store.ts`).
+- All data lives in `localStorage` behind `DataStore`
+  (`src/lib/data-store/index.ts`).
 - Core domain logic is pure functions with unit tests:
   - visa rules, stays, alerts
   - currency conversion and budget
   - monthly reports, invoices, CSV export
   - tax deadlines and regional templates
+  - travel day counts, projected residency trigger dates, FEIE 12-month windows
   - timezone mapping
   - city guide lookup and localization
   - bank CSV parsing and auto-categorization
@@ -24,6 +26,11 @@ State and entities carry `updatedAt` timestamps. When both local storage and
 Supabase have data, `mergeStates()` merges stays, transactions and settings by
 id and picks the newer version instead of overwriting either side. Deleted
 entities are recorded as tombstones so an older device cannot resurrect them.
+
+`SupabaseDataStore` batches rapid local writes into a single remote flush and
+uses the remote `updated_at` as an optimistic concurrency guard. If another
+device changed the state between read and write, the push retries against the
+newest snapshot instead of silently overwriting it.
 
 To move to Supabase later:
 
@@ -84,14 +91,18 @@ migration step; keep reading old values until the next upgrade.
 
 - Visa and tax numbers are derived from `src/data/visa-rules.json` and
   `src/data/tax-rules.json` and are labeled as informational, not legal/tax
-  advice. The disclaimer is rendered in English, Japanese and Chinese on every
-  module.
+  advice. The tax rules file now carries country-level thresholds, tax-year
+  starts and rule windows; the disclaimer is rendered in English, Japanese and
+  Chinese on every module.
 - Dates are stored as `YYYY-MM-DD` and converted to the display timezone only
   at render time.
 - Every amount is rendered with its currency code; reports always show the
   conversion base and date.
 - CSV imports mark `source: "csv"` and store an `importKey` so re-imports skip
   duplicates instead of creating false revenue/expense rows.
+- Visa and tax rule JSON is validated automatically by
+  `npm run validate:rules` in CI, covering country codes, rule types, date
+  shapes, deadlines and source URLs.
 - Core calculations (visa days, conversion, budget, reports, tax deadlines,
   CSV parsing) are covered by unit tests so behavior changes are visible in CI.
 
@@ -165,7 +176,9 @@ live with accounts, sync and payments:
 - Reminder email is rate-limited per user (5/hour).
 - Stripe webhooks use an event-idempotency table and handle subscription
   created/updated/deleted events.
-- `next.config.ts` adds CSP and standard security headers.
+- `src/proxy.ts` issues a per-request nonce, and pages are dynamically rendered
+  so `script-src` can stay strict in production without `unsafe-inline` or
+  `unsafe-eval`; SRI adds integrity hashes to external bundles.
 
 ## Upgrade and maintenance workflow
 

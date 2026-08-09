@@ -8,6 +8,7 @@ twice.
 
 Product requirements and roadmap live in [PRD.md](PRD.md).
 Production launch steps live in [docs/LAUNCH.md](docs/LAUNCH.md).
+Final launch runbook: [docs/GO-LIVE.md](docs/GO-LIVE.md).
 
 ## Features
 
@@ -24,6 +25,11 @@ Production launch steps live in [docs/LAUNCH.md](docs/LAUNCH.md).
   country against common 180/182/183-day thresholds, including projected risk
   from planned stays. Free shows the top country; Pro unlocks the full country
   breakdown.
+- **Actual vs planned days:** tracked and planned days are counted separately
+  per country, and Pro projects the earliest date planned travel could push you
+  past a residency threshold.
+- **FEIE 330 tracker:** actual days outside the US in any 12-month window,
+  with a projected qualification date on Pro.
 - **Travel year overview:** countries visited, nights abroad, cities, and
   upcoming destinations for the current year.
 - **Timezone awareness:** stays map to IANA timezones; reminders and reports
@@ -42,7 +48,8 @@ Production launch steps live in [docs/LAUNCH.md](docs/LAUNCH.md).
 - **Now-feel data:** city pages show a heat trend, next-7-day forecast and
   live weather; the share report can be downloaded as a PNG share card.
 - **Data pipeline:** `npm run validate:data` checks all city guides and
-  metadata in CI; weather goes through a cached server proxy.
+  metadata, and `npm run validate:rules` validates visa and tax rule JSON;
+  weather goes through a cached server proxy.
 - **Travel profile:** `/traveler` builds a personal profile with city
   footprints, year route, stats and a downloadable share card.
 - **Reliability:** an error boundary catches render failures, and the service
@@ -57,16 +64,18 @@ Production launch steps live in [docs/LAUNCH.md](docs/LAUNCH.md).
   integration points are already in place.
 - **Pricing page:** `/pricing` presents Free, Pro and Team tiers with a clear
   upgrade path.
-- **Free SEO tools:** `/tools/tax-residency` and `/tools/schengen` are public,
-  no-signup calculators that funnel visitors into the workbench. A shareable
-  annual travel report lives at `/share/year`.
+- **Free SEO tools:** `/tools/tax-residency`, `/tools/schengen` and
+  `/tools/feie` are public, no-signup calculators that funnel visitors into
+  the workbench. A shareable annual travel report lives at `/share/year`.
 - **Financial runway:** `/tools/runway` estimates how long savings last from
   monthly spending and income; the dashboard card uses real transactions.
+- **Partner ecosystem:** `/partners` presents curated money, insurance, city
+  research and housing partners in English, Chinese and Japanese.
 
 ## Architecture
 
 All data lives behind the `DataStore` interface in
-[`src/lib/data-store.ts`](src/lib/data-store.ts). UI components and hooks only
+[`src/lib/data-store/`](src/lib/data-store/index.ts). UI components and hooks only
 call `getState()`, the save/delete methods, and `subscribe()`. The default
 implementation persists to `localStorage`; a `SupabaseDataStore` with the same
 interface is ready to be enabled by setting `NEXT_PUBLIC_SUPABASE_URL` and
@@ -91,14 +100,15 @@ offline and seeds sample stays and transactions on first launch.
 ## Checks
 
 ```bash
-npm test          # 99 unit tests for domain logic
+npm test          # 117 unit tests for domain logic
 npm run lint
 npm run typecheck
 npm run validate:data
+npm run validate:rules
 npm run build
 npm run test:e2e  # Playwright suite (starts a dev server on port 3012)
 npm run security  # npm audit with high severity threshold
-npm run check:production  # validates required production env vars
+npm run check:production  # Creem-first or Stripe-first production env check
 ```
 
 ## Services
@@ -107,8 +117,23 @@ Copy `.env.example` to `.env.local` and fill in only the services you want to
 enable:
 
 - **Supabase:** email magic link login and `user_state` cloud sync.
-- **Stripe:** real Pro subscriptions, webhook handling, and Customer Portal.
+- **Creem:** personal-stage Pro checkout, webhook handling, and customer portal
+  (recommended before company setup).
+- **Stripe:** real Pro subscriptions after company setup, webhook handling, and
+  Customer Portal.
 - **Resend:** visa, tax, and budget reminder emails.
+
+GDPR/CCPA operations, subprocessors, retention, and the data-request workflow
+are documented in `docs/compliance/privacy-ops.md`. Users can submit data
+requests from `/privacy`, and a cookie notice explains essential-cookie use on
+first visit.
+
+Privacy-friendly analytics (Plausible or Umami) is opt-in: no analytics script
+loads until the visitor accepts the cookie notice. Set
+`NEXT_PUBLIC_ANALYTICS_PROVIDER` and the matching domain variables to enable it.
+
+The payment loop for Creem/Stripe is documented and repeatable in
+[docs/PAYMENT-TEST.md](docs/PAYMENT-TEST.md).
 
 API routes that touch payments, plans, or email require a Supabase access
 token. Reminder email is rate-limited per user, CSV exports neutralize
@@ -121,9 +146,13 @@ Without these keys the app remains fully functional in local mode.
 1. Push this repository to GitHub.
 2. Import it into Vercel; Next.js is detected automatically.
 3. Set `NEXT_PUBLIC_APP_URL` to the production URL.
-4. Add Supabase, Stripe, and Resend keys when accounts and payments go live.
-5. For Stripe, configure the webhook `POST https://<your-app>/api/stripe/webhook`
-   with the `checkout.session.completed` event.
+4. Add Supabase, Creem or Stripe, and Resend keys when accounts and payments go
+   live. Set `NEXT_PUBLIC_CREEM_CHECKOUT_PRO` to use Creem for personal-stage
+   selling.
+5. Register the active billing webhook: Creem at
+   `POST https://<your-app>/api/webhooks/creem`, Stripe at
+   `POST https://<your-app>/api/stripe/webhook` with the
+   `checkout.session.completed` event.
 
 ## Compliance disclaimer
 

@@ -14,8 +14,13 @@ compliance, and dependency risks stay visible instead of accumulating silently.
 
 ### Visa and tax rules
 
+- [ ] Run `npm run validate:rules` and confirm no rule JSON regressions.
 - [ ] Re-check `src/data/visa-rules.json` against official government sources.
 - [ ] Re-check `src/data/tax-rules.json` against official tax authorities.
+- [ ] Re-check country threshold days, tax-year starts and rule windows in the
+  `countries` section of `src/data/tax-rules.json`.
+- [ ] Re-check the FEIE 330-day calculation assumptions against current IRS
+  guidance.
 - [ ] Update `updatedAt` on every changed rule.
 - [ ] Keep the disclaimer accurate: information only, not legal or tax advice.
 
@@ -46,4 +51,4 @@ compliance, and dependency risks stay visible instead of accumulating silently.
 Product/engineering owner is responsible for scheduling the quarterly review
 and recording the review date and findings in this file.
 
-Last review: 2026-08-07
+Last review: 2026-08-08
