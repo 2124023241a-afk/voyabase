@@ -38,6 +38,37 @@ yarn-error.log*
 .env.local
 .env.*
 !.env.example
+.env.development
+.env.production
+.env.test
+.env.*.local
+
+# local logs and scratch files
+*.log
+*.log.*
+*.tmp
+*.bak
+.next-dev-*.log
+
+# local tooling
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/html-report/
+
+# vitest
+/coverage/
+
+# ts build info
+*.tsbuildinfo
+next-env.d.ts
 
 # vercel
 .vercel

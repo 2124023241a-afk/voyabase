@@ -10,6 +10,14 @@ Product requirements and roadmap live in [PRD.md](PRD.md).
 Production launch steps live in [docs/LAUNCH.md](docs/LAUNCH.md).
 Final launch runbook: [docs/GO-LIVE.md](docs/GO-LIVE.md).
 
+## Development & maintenance
+
+- Local setup, quality gates, and commit guidance: [CONTRIBUTING.md](CONTRIBUTING.md)
+- Environment variables: copy `.env.example` to `.env.local`, then fill in
+  production values. Never commit `.env.local`.
+- Security reporting: [SECURITY.md](SECURITY.md)
+- License: [LICENSE](LICENSE)
+
 ## Features
 
 - **Stay timeline:** active, upcoming, and ended stays with remaining days,
