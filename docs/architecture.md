@@ -22,6 +22,18 @@ Components never read `localStorage` directly. They call `getState()`, `saveStay
 `saveTransaction()`, `deleteStay()`, `deleteTransaction()`, `saveSettings()` and
 `subscribe()`.
 
+The team stage adds `saveOrganization()`, `saveTeamMember()` and
+`deleteTeamMember()` with the same local-first behavior. `organization` and
+`teamMembers` live inside the `NomadState` JSON blob so cloud sync keeps working
+without new Postgres tables. In local demo mode, each team member carries a
+reported stay snapshot; a real deployment can replace those snapshots with
+read-only reads of each member's own `user_state`.
+
+For signed-in Employer Mode, the app also exposes `/api/team/*` routes backed
+by `organizations`, `organization_members` and `organization_invites`. The
+owner reads only the fields each member selected through the consent endpoint,
+and `buildMemberSnapshot()` strips all financial fields before returning data.
+
 State and entities carry `updatedAt` timestamps. When both local storage and
 Supabase have data, `mergeStates()` merges stays, transactions and settings by
 id and picks the newer version instead of overwriting either side. Deleted
@@ -177,8 +189,9 @@ live with accounts, sync and payments:
 - Stripe webhooks use an event-idempotency table and handle subscription
   created/updated/deleted events.
 - `src/proxy.ts` issues a per-request nonce, and pages are dynamically rendered
-  so `script-src` can stay strict in production without `unsafe-inline` or
-  `unsafe-eval`; SRI adds integrity hashes to external bundles.
+  so `script-src` can stay strict in production without `unsafe-eval`; SRI adds
+  integrity hashes to external bundles. Inline styles remain allowed because
+  Radix UI and canvas-based share cards set element styles at runtime.
 
 ## Upgrade and maintenance workflow
 

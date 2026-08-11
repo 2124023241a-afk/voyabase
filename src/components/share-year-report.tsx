@@ -10,9 +10,10 @@ import {
   MapPin,
   MoonStar,
 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { messages, type UiText } from "@/lib/i18n";
+import { STORAGE_KEY } from "@/lib/data-store/local";
 import { countryName, localizeCityName } from "@/lib/localize";
 import { daysBetween } from "@/lib/stay-utils";
 import type { Language, Stay } from "@/lib/types";
@@ -22,35 +23,35 @@ interface ShareYearReportProps {
 }
 
 export function ShareYearReport({ language }: ShareYearReportProps) {
-  const [activeLanguage] = useState<Language>(() => {
-    if (typeof window === "undefined") return language;
-    try {
-      const raw = window.localStorage.getItem("nomad-os:state:v3");
-      if (!raw) return language;
-      const state = JSON.parse(raw) as {
-        settings?: { language?: Language };
-      };
-      const saved = state.settings?.language;
-      return saved === "en" || saved === "ja" || saved === "zh"
-        ? saved
-        : language;
-    } catch {
-      return language;
-    }
-  });
+  const [activeLanguage, setActiveLanguage] =
+    useState<Language>(language);
   const ui = messages(activeLanguage);
-  const [stays] = useState<Stay[] | null>(() => {
-    if (typeof window === "undefined") return null;
-    try {
-      const raw = window.localStorage.getItem("nomad-os:state:v3");
-      if (!raw) return [];
-      const state = JSON.parse(raw) as { stays?: Stay[] };
-      return state.stays ?? [];
-    } catch {
-      return [];
-    }
-  });
+  const [stays, setStays] = useState<Stay[] | null>(null);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const state = JSON.parse(raw) as {
+            settings?: { language?: Language };
+            stays?: Stay[];
+          };
+          const saved = state.settings?.language;
+          if (saved === "en" || saved === "ja" || saved === "zh") {
+            setActiveLanguage(saved);
+          }
+          setStays(state.stays ?? []);
+        } else {
+          setStays([]);
+        }
+      } catch {
+        setStays([]);
+      }
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [language]);
 
   const report = useMemo(() => {
     if (!stays) return null;

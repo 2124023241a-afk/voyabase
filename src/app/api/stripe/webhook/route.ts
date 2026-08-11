@@ -40,6 +40,39 @@ export async function POST(request: Request) {
   if (event.type === "checkout.session.completed") {
     const session = event.data.object as Stripe.Checkout.Session;
     const userId = session.metadata?.userId ?? session.client_reference_id;
+    const organizationId = session.metadata?.organizationId;
+    if (session.metadata?.mode === "employer" && organizationId && userId) {
+      const { error: orgError } = await admin
+        .from("organizations")
+        .update({
+          billing_plan: "employer",
+          stripe_customer_id:
+            typeof session.customer === "string"
+              ? session.customer
+              : null,
+          stripe_subscription_id:
+            typeof session.subscription === "string"
+              ? session.subscription
+              : null,
+          updated_at: new Date().toISOString(),
+        })
+        .eq("id", organizationId);
+      if (orgError) {
+        return NextResponse.json({ ok: false }, { status: 500 });
+      }
+      await admin.from("profiles").upsert({
+        id: userId,
+        plan: "pro",
+        stripe_customer_id:
+          typeof session.customer === "string" ? session.customer : null,
+        stripe_subscription_id:
+          typeof session.subscription === "string"
+            ? session.subscription
+            : null,
+        updated_at: new Date().toISOString(),
+      });
+      return NextResponse.json({ ok: true });
+    }
     if (userId) {
       await admin.from("profiles").upsert({
         id: userId,
@@ -73,6 +106,26 @@ export async function POST(request: Request) {
       })
       .eq("stripe_customer_id", customerId);
     if (error) {
+      return NextResponse.json({ ok: false }, { status: 500 });
+    }
+
+    const organizationFields = {
+      billing_plan: isActive ? "employer" : "free",
+      stripe_subscription_id: subscription.id,
+      updated_at: new Date().toISOString(),
+    };
+    const { error: orgError } = await admin
+      .from("organizations")
+      .update(organizationFields)
+      .eq("stripe_subscription_id", subscription.id);
+    if (orgError) {
+      return NextResponse.json({ ok: false }, { status: 500 });
+    }
+    const { error: orgByCustomerError } = await admin
+      .from("organizations")
+      .update(organizationFields)
+      .eq("stripe_customer_id", customerId);
+    if (orgByCustomerError) {
       return NextResponse.json({ ok: false }, { status: 500 });
     }
   }

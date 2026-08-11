@@ -12,6 +12,7 @@ import {
   Plus,
   Search,
   Settings,
+  Users,
   Wallet,
   Wrench,
 } from "lucide-react";
@@ -60,6 +61,10 @@ export function AppHeader({
     { href: "/tools", label: ui.navTools, icon: Wrench },
     { href: "/cities", label: ui.navCities, icon: BarChart3 },
   ];
+  const modeLinks = [
+    { href: "/", label: ui.navPersonal, icon: Compass },
+    { href: "/team", label: ui.navTeam, icon: Users },
+  ];
   const [commandOpen, setCommandOpen] = useState(false);
 
   useEffect(() => {
@@ -74,14 +79,14 @@ export function AppHeader({
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/90 shadow-[0_1px_0_rgb(25_25_24/0.02)] backdrop-blur supports-[backdrop-filter]:bg-background/80">
-      <div className="mx-auto flex h-14 w-full max-w-7xl items-center justify-between gap-3 px-4">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/90 shadow-[0_1px_0_rgb(16_21_19/0.02)] backdrop-blur supports-[backdrop-filter]:bg-background/80">
+      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-3 px-4">
         <div className="flex min-w-0 items-center gap-2.5">
           <Link href="/" className="flex min-w-0 items-center gap-2.5">
             <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-foreground text-background shadow-card">
               <Compass className="size-4" />
             </div>
-            <div className="min-w-0">
+            <div className="w-32 min-w-0">
               <p className="truncate text-sm font-semibold leading-tight">
                 Nomad OS
               </p>
@@ -90,7 +95,29 @@ export function AppHeader({
               </p>
             </div>
           </Link>
-          <nav className="ml-3 hidden items-center gap-1 sm:flex">
+          <div className="ml-3 hidden items-center gap-0.5 rounded-md border border-border bg-card p-1 shadow-sm md:flex">
+            {modeLinks.map((mode) => {
+              const active =
+                mode.href === "/"
+                  ? !pathname.startsWith("/team")
+                  : pathname.startsWith(mode.href);
+              return (
+                <Link
+                  key={mode.href}
+                  href={mode.href}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "inline-flex min-w-20 items-center justify-center gap-1.5 whitespace-nowrap rounded px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
+                    active && "bg-foreground text-background",
+                  )}
+                >
+                  <mode.icon className="size-3.5" />
+                  {mode.label}
+                </Link>
+              );
+            })}
+          </div>
+          <nav className="ml-3 hidden items-center gap-1 md:flex">
             {links.map((link) => {
               const active =
                 link.href === "/"
@@ -102,7 +129,7 @@ export function AppHeader({
                   href={link.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
+                    "inline-flex min-w-16 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
                     active &&
                       "bg-accent text-accent-foreground",
                   )}
@@ -121,7 +148,7 @@ export function AppHeader({
             size="sm"
             onClick={() => setCommandOpen(true)}
             title={`${ui.commandHint} (⌘K)`}
-            className="hidden gap-2 sm:inline-flex"
+            className="hidden w-44 gap-2 sm:inline-flex"
           >
             <Search className="size-4" />
             <span className="text-xs">{ui.commandHint}</span>
@@ -143,7 +170,7 @@ export function AppHeader({
               size="icon"
               onClick={onNewStay}
               title={ui.newStay}
-              className="sm:w-auto sm:px-3"
+              className="sm:min-w-28 sm:justify-center sm:px-3"
             >
               <Plus className="size-4" />
               <span className="hidden sm:inline">{ui.newStay}</span>
@@ -164,11 +191,11 @@ export function AppHeader({
             variant="outline"
             size="sm"
             onClick={onToggleLanguage}
-            className="min-w-16"
+            className="w-9 px-0 sm:w-auto sm:min-w-24 sm:px-3"
             title={nextLanguageTitle}
           >
             <Languages className="size-4" />
-            <span>{nextLanguageLabel}</span>
+            <span className="hidden sm:inline">{nextLanguageLabel}</span>
           </Button>
         </div>
       </div>

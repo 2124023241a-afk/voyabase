@@ -23,6 +23,7 @@ import {
   type RankedCity,
 } from "@/lib/city-scores";
 import { messages } from "@/lib/i18n";
+import { STORAGE_KEY } from "@/lib/data-store/local";
 import { citySlug } from "@/lib/location-guides";
 import {
   countryName,
@@ -64,7 +65,7 @@ export function CityRankings({ language }: CityRankingsProps) {
   useEffect(() => {
     const timer = window.setTimeout(() => {
       try {
-        const raw = window.localStorage.getItem("nomad-os:state:v3");
+        const raw = window.localStorage.getItem(STORAGE_KEY);
         if (!raw) return;
         const state = JSON.parse(raw) as {
           stays?: { city?: string }[];

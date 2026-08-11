@@ -40,4 +40,47 @@ describe("Supabase schema guardrails", () => {
       /create policy "user_state insert own"\s+on public\.user_state for insert\s+to authenticated/i,
     );
   });
+
+  it("adds employer tables with owner-scoped RLS", () => {
+    expect(schema).toMatch(
+      /create table if not exists public\.organizations/,
+    );
+    expect(schema).toMatch(
+      /create table if not exists public\.organization_members/,
+    );
+    expect(schema).toMatch(
+      /create table if not exists public\.organization_invites/,
+    );
+    expect(schema).toMatch(
+      /create policy "organization_members select own"/,
+    );
+    expect(schema).toMatch(
+      /create policy "organization_invites select org for owner"/,
+    );
+  });
+
+  it("keeps organizations billing plan server-side only", () => {
+    expect(
+      schema.match(
+        /create policy[^;]+on public\.organizations for update[^;]*;/gi,
+      ),
+    ).toBeNull();
+    expect(schema).not.toMatch(
+      /grant update on public\.organizations to authenticated/i,
+    );
+    expect(schema).toMatch(
+      /billing_plan in \('free', 'pro', 'employer'\)/,
+    );
+  });
+
+  it("does not let members edit their own membership rows directly", () => {
+    expect(
+      schema.match(
+        /create policy[^;]+on public\.organization_members for update[^;]*;/gi,
+      ),
+    ).toBeNull();
+    expect(schema).not.toMatch(
+      /grant update on public\.organization_members to authenticated/i,
+    );
+  });
 });

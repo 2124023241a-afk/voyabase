@@ -51,7 +51,7 @@ export default async function ToolsPage({
       <div className="mt-10 grid gap-4 md:grid-cols-2">
         <Link
           href={`/tools/tax-residency?lang=${language}`}
-          className="group rounded-md border border-border bg-card p-6 shadow-card transition-colors hover:border-foreground/30"
+          className="group flex min-h-72 flex-col rounded-md border border-border bg-card p-6 shadow-card transition-colors hover:border-foreground/30"
         >
           <div className="flex size-10 items-center justify-center rounded-md border border-emerald-200 bg-emerald-50 text-emerald-700">
             <Landmark className="size-5" />
@@ -59,17 +59,17 @@ export default async function ToolsPage({
           <h2 className="mt-4 text-base font-semibold">
             {ui.toolsResidency}
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
             {ui.toolsResidencyDesc}
           </p>
-          <span className="mt-4 inline-block text-xs font-medium text-foreground underline-offset-4 group-hover:underline">
+          <span className="mt-auto inline-block pt-4 text-xs font-medium text-foreground underline-offset-4 group-hover:underline">
             {ui.toolsOpen}
           </span>
         </Link>
 
         <Link
           href={`/tools/schengen?lang=${language}`}
-          className="group rounded-md border border-border bg-card p-6 shadow-card transition-colors hover:border-foreground/30"
+          className="group flex min-h-72 flex-col rounded-md border border-border bg-card p-6 shadow-card transition-colors hover:border-foreground/30"
         >
           <div className="flex size-10 items-center justify-center rounded-md border border-sky-200 bg-sky-50 text-sky-700">
             <Globe className="size-5" />
@@ -77,26 +77,26 @@ export default async function ToolsPage({
           <h2 className="mt-4 text-base font-semibold">
             {ui.toolsSchengen}
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
             {ui.toolsSchengenDesc}
           </p>
-          <span className="mt-4 inline-block text-xs font-medium text-foreground underline-offset-4 group-hover:underline">
+          <span className="mt-auto inline-block pt-4 text-xs font-medium text-foreground underline-offset-4 group-hover:underline">
             {ui.toolsOpen}
           </span>
         </Link>
 
         <Link
           href={`/tools/feie?lang=${language}`}
-          className="group rounded-md border border-border bg-card p-6 shadow-card transition-colors hover:border-foreground/30"
+          className="group flex min-h-72 flex-col rounded-md border border-border bg-card p-6 shadow-card transition-colors hover:border-foreground/30"
         >
           <div className="flex size-10 items-center justify-center rounded-md border border-indigo-200 bg-indigo-50 text-indigo-700">
             <Plane className="size-5" />
           </div>
           <h2 className="mt-4 text-base font-semibold">{ui.toolsFeie}</h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
             {ui.toolsFeieDesc}
           </p>
-          <span className="mt-4 inline-block text-xs font-medium text-foreground underline-offset-4 group-hover:underline">
+          <span className="mt-auto inline-block pt-4 text-xs font-medium text-foreground underline-offset-4 group-hover:underline">
             {ui.toolsOpen}
           </span>
         </Link>

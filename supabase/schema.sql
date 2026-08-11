@@ -99,3 +99,106 @@ create table if not exists public.privacy_requests (
 );
 
 alter table public.privacy_requests enable row level security;
+
+create table if not exists public.organizations (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  owner_id uuid not null references auth.users(id) on delete cascade,
+  billing_plan text not null default 'free'
+    check (billing_plan in ('free', 'pro', 'employer')),
+  monthly_price_per_seat numeric not null default 19,
+  stripe_customer_id text,
+  stripe_subscription_id text,
+  creem_customer_id text,
+  creem_subscription_id text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+alter table public.organizations enable row level security;
+
+create policy "organizations select owner"
+  on public.organizations for select
+  to authenticated
+  using (owner_id = auth.uid());
+
+create table if not exists public.organization_members (
+  id uuid primary key default gen_random_uuid(),
+  organization_id uuid not null references public.organizations(id) on delete cascade,
+  user_id uuid references auth.users(id) on delete cascade,
+  email text not null,
+  name text not null default '',
+  role text not null default 'member'
+    check (role in ('owner', 'member')),
+  status text not null default 'invited'
+    check (status in ('invited', 'active')),
+  shared_fields jsonb not null default '[]',
+  timezone text not null default 'UTC',
+  region text not null default 'global',
+  working_days jsonb not null default '[1,2,3,4,5]',
+  working_hours_start text not null default '09:00',
+  working_hours_end text not null default '18:00',
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (organization_id, user_id)
+);
+
+alter table public.organization_members enable row level security;
+
+create policy "organization_members select own"
+  on public.organization_members for select
+  to authenticated
+  using (user_id = auth.uid());
+
+create policy "organization_members select org for owner"
+  on public.organization_members for select
+  to authenticated
+  using (
+    exists (
+      select 1
+      from public.organizations
+      where organizations.id = organization_members.organization_id
+        and organizations.owner_id = auth.uid()
+    )
+  );
+
+create table if not exists public.organization_invites (
+  id uuid primary key default gen_random_uuid(),
+  organization_id uuid not null references public.organizations(id) on delete cascade,
+  email text not null,
+  token text not null unique,
+  status text not null default 'pending'
+    check (status in ('pending', 'accepted', 'revoked')),
+  expires_at timestamptz not null,
+  created_at timestamptz not null default now()
+);
+
+alter table public.organization_invites enable row level security;
+
+create policy "organization_invites select org for owner"
+  on public.organization_invites for select
+  to authenticated
+  using (
+    exists (
+      select 1
+      from public.organizations
+      where organizations.id = organization_invites.organization_id
+        and organizations.owner_id = auth.uid()
+    )
+  );
+
+create policy "organization_invites insert org for owner"
+  on public.organization_invites for insert
+  to authenticated
+  with check (
+    exists (
+      select 1
+      from public.organizations
+      where organizations.id = organization_invites.organization_id
+        and organizations.owner_id = auth.uid()
+    )
+  );
+
+grant select on public.organizations to authenticated;
+grant select on public.organization_members to authenticated;
+grant select, insert on public.organization_invites to authenticated;

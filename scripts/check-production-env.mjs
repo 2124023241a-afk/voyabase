@@ -15,6 +15,8 @@ const CREEM_REQUIRED = [
   "CREEM_PRO_PRODUCT_IDS",
 ];
 
+const CREEM_EMPLOYER_REQUIRED = ["CREEM_EMPLOYER_PRODUCT_IDS"];
+
 const STRIPE_REQUIRED = [
   "STRIPE_SECRET_KEY",
   "NEXT_PUBLIC_STRIPE_PRO_PRICE_ID",
@@ -43,6 +45,14 @@ export function checkProductionEnv(env = process.env) {
     }
   } else {
     for (const key of STRIPE_REQUIRED) {
+      if (!env[key]) missing.push(key);
+    }
+  }
+  if (
+    env.CREEM_CHECKOUT_EMPLOYER ||
+    env.NEXT_PUBLIC_CREEM_CHECKOUT_EMPLOYER
+  ) {
+    for (const key of CREEM_EMPLOYER_REQUIRED) {
       if (!env[key]) missing.push(key);
     }
   }

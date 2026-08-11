@@ -71,6 +71,15 @@ Final launch runbook: [docs/GO-LIVE.md](docs/GO-LIVE.md).
   monthly spending and income; the dashboard card uses real transactions.
 - **Partner ecosystem:** `/partners` presents curated money, insurance, city
   research and housing partners in English, Chinese and Japanese.
+- **Employer workspace:** `/team` aggregates member timezones, current
+  location, visa days left and tax deadlines into a read-only compliance
+  dashboard, with per-member billing estimates and self-contained availability
+  links at `/availability/[token]`. This stage is a local demo until Supabase
+  invitations and per-seat billing are configured.
+- **Dual mode:** signed-out users stay in Personal Mode with local-first data.
+  Signed-in users can create an organization, invite members through
+  `/invite/[token]`, and read only the compliance fields each member explicitly
+  shares. Financial details, notes and private reports are never exposed.
 
 ## Architecture
 
@@ -100,7 +109,7 @@ offline and seeds sample stays and transactions on first launch.
 ## Checks
 
 ```bash
-npm test          # 117 unit tests for domain logic
+npm test          # 171 unit tests for domain logic
 npm run lint
 npm run typecheck
 npm run validate:data

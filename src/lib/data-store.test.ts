@@ -171,4 +171,93 @@ describe("mergeStates", () => {
 
     expect(mergeStates(local, remote).stays).toHaveLength(0);
   });
+
+  it("merges team members and keeps the newer organization", () => {
+    const local = state({
+      updatedAt: "2026-08-07T08:00:00.000Z",
+      organization: {
+        id: "org-1",
+        name: "Local Co",
+        ownerEmail: "owner@example.com",
+        billingPlan: "demo",
+        monthlyPricePerSeat: 9,
+        updatedAt: "2026-08-07T08:00:00.000Z",
+      },
+      teamMembers: [
+        {
+          id: "member-1",
+          organizationId: "org-1",
+          name: "Local Aiko",
+          email: "aiko@example.com",
+          role: "member",
+          status: "active",
+          timezone: "Asia/Tokyo",
+          region: "jp",
+          workingDays: [1, 2, 3, 4, 5],
+          workingHoursStart: "09:00",
+          workingHoursEnd: "18:00",
+          stays: [],
+          updatedAt: "2026-08-07T08:00:00.000Z",
+        },
+      ],
+    });
+    const remote = state({
+      updatedAt: "2026-08-07T09:00:00.000Z",
+      organization: {
+        id: "org-1",
+        name: "Remote Co",
+        ownerEmail: "owner@example.com",
+        billingPlan: "employer",
+        monthlyPricePerSeat: 12,
+        updatedAt: "2026-08-07T09:00:00.000Z",
+      },
+      teamMembers: [
+        {
+          id: "member-1",
+          organizationId: "org-1",
+          name: "Remote Aiko",
+          email: "aiko@example.com",
+          role: "member",
+          status: "active",
+          timezone: "Asia/Tokyo",
+          region: "jp",
+          workingDays: [1, 2, 3, 4, 5],
+          workingHoursStart: "09:00",
+          workingHoursEnd: "18:00",
+          stays: [],
+          updatedAt: "2026-08-07T09:00:00.000Z",
+        },
+      ],
+    });
+
+    const merged = mergeStates(local, remote);
+    expect(merged.organization?.name).toBe("Remote Co");
+    expect(merged.teamMembers?.[0].name).toBe("Remote Aiko");
+  });
+
+  it("honors team member tombstones", () => {
+    const local = state({
+      deletedMemberIds: ["member-removed"],
+    });
+    const remote = state({
+      teamMembers: [
+        {
+          id: "member-removed",
+          organizationId: "org-1",
+          name: "Should not return",
+          email: "gone@example.com",
+          role: "member",
+          status: "active",
+          timezone: "UTC",
+          region: "global",
+          workingDays: [1, 2, 3, 4, 5],
+          workingHoursStart: "09:00",
+          workingHoursEnd: "17:00",
+          stays: [],
+        },
+      ],
+    });
+
+    expect(mergeStates(local, remote).teamMembers).toEqual([]);
+  });
 });

@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-import type { Settings, Stay, Transaction } from "../types";
+import type {
+  Organization,
+  Settings,
+  Stay,
+  TeamMember,
+  Transaction,
+} from "../types";
 import { SupabaseDataStore } from "./supabase";
 import type { DataStore, NomadState } from "./types";
 
@@ -101,6 +107,33 @@ class MemoryStore implements DataStore {
       ...settings,
       updatedAt: new Date().toISOString(),
     };
+  }
+
+  async saveOrganization(organization: Organization): Promise<void> {
+    this.state.organization = {
+      ...organization,
+      updatedAt: new Date().toISOString(),
+    };
+  }
+
+  async saveTeamMember(member: TeamMember): Promise<void> {
+    const saved = { ...member, updatedAt: new Date().toISOString() };
+    this.state.teamMembers = [
+      ...(this.state.teamMembers ?? []).filter(
+        (item) => item.id !== saved.id,
+      ),
+      saved,
+    ];
+  }
+
+  async deleteTeamMember(id: string): Promise<void> {
+    this.state.teamMembers = (this.state.teamMembers ?? []).filter(
+      (item) => item.id !== id,
+    );
+    this.state.deletedMemberIds = [
+      ...(this.state.deletedMemberIds ?? []),
+      id,
+    ];
   }
 
   subscribe(listener: () => void): () => void {

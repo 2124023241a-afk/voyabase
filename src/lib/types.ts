@@ -64,6 +64,51 @@ export interface Settings {
   updatedAt?: string;
 }
 
+export type TeamMemberRole = "owner" | "member";
+export type TeamMemberStatus = "active" | "invited";
+export type SharedField =
+  | "timezone"
+  | "region"
+  | "stays"
+  | "visa"
+  | "tax"
+  | "availability";
+
+export interface ShareConsent {
+  sharedFields: SharedField[];
+  updatedAt: string;
+}
+
+export interface Organization {
+  id: string;
+  name: string;
+  ownerEmail: string;
+  billingPlan: "demo" | "employer";
+  monthlyPricePerSeat: number;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface TeamMember {
+  id: string;
+  organizationId: string;
+  userId?: string;
+  name: string;
+  email: string;
+  role: TeamMemberRole;
+  status: TeamMemberStatus;
+  timezone: string;
+  region: Region;
+  workingDays: number[];
+  workingHoursStart: string;
+  workingHoursEnd: string;
+  stays: Stay[];
+  consent?: ShareConsent;
+  shareToken?: string;
+  updatedAt?: string;
+  sample?: boolean;
+}
+
 export type StayStatus = "active" | "upcoming" | "ended";
 export type AlertKind = "stay-ending" | "visa-expiring" | "budget-over";
 export type AlertSeverity = "critical" | "warning";

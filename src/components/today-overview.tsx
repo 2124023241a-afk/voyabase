@@ -56,14 +56,16 @@ export function TodayOverview({
         : ui.complianceRisk;
 
   return (
-    <section className="mb-6">
+    <section className="mb-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <div className="flex size-9 items-center justify-center rounded-md border border-border bg-muted text-muted-foreground">
+          <div className="flex size-10 items-center justify-center rounded-lg border border-border bg-card text-foreground shadow-card">
             <CalendarDays className="size-4" />
           </div>
           <div>
-            <p className="text-sm font-semibold">{ui.todayOverview}</p>
+            <p className="text-base font-semibold tracking-tight">
+              {ui.todayOverview}
+            </p>
             <p className="mt-0.5 text-xs text-muted-foreground">
               {formatDate(today, language)} · {displayTimezone}
             </p>
@@ -82,8 +84,8 @@ export function TodayOverview({
         </Badge>
       </div>
 
-      <div className="mt-4 grid gap-4 md:grid-cols-3">
-        <div className="rounded-md border border-border bg-card p-4 shadow-card">
+      <div className="mt-5 grid gap-4 md:grid-cols-3">
+        <div className="card-interactive min-h-44 rounded-lg border border-border bg-card p-5 shadow-card">
           <p className="text-xs font-medium text-muted-foreground">
             {ui.activeNow}
           </p>
@@ -124,7 +126,7 @@ export function TodayOverview({
           )}
         </div>
 
-        <div className="rounded-md border border-border bg-card p-4 shadow-card">
+        <div className="card-interactive min-h-44 rounded-lg border border-border bg-card p-5 shadow-card">
           <div className="flex items-center gap-2">
             {compliance.level === "good" ? (
               <ShieldCheck className="size-4 text-emerald-600" />
@@ -137,7 +139,7 @@ export function TodayOverview({
               {ui.complianceScore}
             </p>
           </div>
-          <p className="mt-2 text-2xl font-semibold tabular-nums">
+          <p className="mt-2 text-3xl font-semibold tracking-tight tabular-nums">
             {compliance.score}
           </p>
           <Progress
@@ -158,11 +160,11 @@ export function TodayOverview({
           </p>
         </div>
 
-        <div className="rounded-md border border-border bg-card p-4 shadow-card">
+        <div className="card-interactive min-h-44 rounded-lg border border-border bg-card p-5 shadow-card">
           <p className="text-xs font-medium text-muted-foreground">
             {ui.quickActions}
           </p>
-          <div className="mt-3 flex flex-col items-start gap-2">
+          <div className="mt-3 flex flex-col items-stretch gap-2">
             <Button variant="outline" size="sm" onClick={onNewStay}>
               <Plus className="size-4" />
               {ui.newStay}
@@ -173,7 +175,7 @@ export function TodayOverview({
             </Button>
             <Link
               href="/finance"
-              className="inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium text-foreground hover:bg-muted"
+              className="inline-flex h-8 items-center justify-center gap-2 whitespace-nowrap rounded-md px-3 text-xs font-medium text-foreground hover:bg-muted"
             >
               <Wallet className="size-4" />
               {ui.openFinance}

@@ -1,6 +1,12 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-import type { Settings, Stay, Transaction } from "../types";
+import type {
+  Organization,
+  Settings,
+  Stay,
+  TeamMember,
+  Transaction,
+} from "../types";
 import { LocalStorageDataStore, migrateState } from "./local";
 import { mergeStates } from "./merge";
 import type { DataStore, NomadState } from "./types";
@@ -144,6 +150,21 @@ export class SupabaseDataStore implements DataStore {
 
   async saveSettings(settings: Settings): Promise<void> {
     await this.local.saveSettings(settings);
+    this.enqueuePush();
+  }
+
+  async saveOrganization(organization: Organization): Promise<void> {
+    await this.local.saveOrganization(organization);
+    this.enqueuePush();
+  }
+
+  async saveTeamMember(member: TeamMember): Promise<void> {
+    await this.local.saveTeamMember(member);
+    this.enqueuePush();
+  }
+
+  async deleteTeamMember(id: string): Promise<void> {
+    await this.local.deleteTeamMember(id);
     this.enqueuePush();
   }
 

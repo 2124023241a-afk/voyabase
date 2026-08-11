@@ -6,7 +6,7 @@ import {
   TrendingDown,
   TrendingUp,
 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
@@ -39,10 +39,18 @@ export function RunwayCard({
   today,
 }: RunwayCardProps) {
   const ui = messages(language);
-  const [savings, setSavings] = useState(() => {
-    if (typeof window === "undefined") return "";
-    return window.localStorage.getItem(SAVINGS_KEY) ?? "";
-  });
+  const [savings, setSavings] = useState("");
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      try {
+        setSavings(window.localStorage.getItem(SAVINGS_KEY) ?? "");
+      } catch {
+        // Keep the empty state when local storage is unavailable.
+      }
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const result = useMemo(
     () =>

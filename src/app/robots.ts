@@ -10,6 +10,8 @@ export default function robots(): MetadataRoute.Robots {
         "/api/",
         "/finance",
         "/itinerary",
+        "/team",
+        "/availability/",
         "/print/",
         "/share/year",
         "/traveler",

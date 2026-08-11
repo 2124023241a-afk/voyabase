@@ -3,12 +3,13 @@
 import { Component, type ReactNode } from "react";
 
 import { messages } from "@/lib/i18n";
+import { STORAGE_KEY } from "@/lib/data-store/local";
 import type { Language } from "@/lib/types";
 
 function languageFromStorage(): Language {
   if (typeof window === "undefined") return "en";
   try {
-    const raw = window.localStorage.getItem("nomad-os:state:v3");
+    const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return "en";
     const state = JSON.parse(raw) as {
       settings?: { language?: Language };
@@ -22,17 +23,21 @@ function languageFromStorage(): Language {
 
 export class ErrorBoundary extends Component<
   { children: ReactNode },
-  { hasError: boolean }
+  { hasError: boolean; language: Language }
 > {
-  state = { hasError: false };
+  state = { hasError: false, language: "en" as Language };
 
   static getDerivedStateFromError() {
     return { hasError: true };
   }
 
+  componentDidMount() {
+    this.setState({ language: languageFromStorage() });
+  }
+
   render() {
     if (!this.state.hasError) return this.props.children;
-    const ui = messages(languageFromStorage());
+    const ui = messages(this.state.language);
     return (
       <main className="flex min-h-dvh flex-col items-center justify-center bg-background px-4 text-center text-foreground">
         <p className="text-xs font-medium text-muted-foreground">500</p>

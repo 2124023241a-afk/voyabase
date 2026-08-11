@@ -23,7 +23,7 @@ test("exports a backup and gracefully handles unconfigured email", async ({
   await page.reload();
   await expect(page.getByText("Stays Workbench")).toBeVisible();
 
-  await page.getByRole("button", { name: "Settings", exact: true }).click();
+  await page.goto("/?settings=1");
   await expect(
     page.getByText("Data backup", { exact: true }),
   ).toBeVisible();

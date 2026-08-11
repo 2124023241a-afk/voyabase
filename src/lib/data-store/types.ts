@@ -1,15 +1,24 @@
-import type { Settings, Stay, Transaction } from "../types";
+import type {
+  Organization,
+  Settings,
+  Stay,
+  TeamMember,
+  Transaction,
+} from "../types";
 
-export const SCHEMA_VERSION = 4;
+export const SCHEMA_VERSION = 6;
 
 export interface NomadState {
   version: number;
   stays: Stay[];
   transactions: Transaction[];
   settings: Settings;
+  organization?: Organization;
+  teamMembers?: TeamMember[];
   updatedAt?: string;
   deletedStayIds?: string[];
   deletedTransactionIds?: string[];
+  deletedMemberIds?: string[];
 }
 
 export interface DataStore {
@@ -20,6 +29,9 @@ export interface DataStore {
   saveTransaction(transaction: Transaction): Promise<void>;
   deleteTransaction(id: string): Promise<void>;
   saveSettings(settings: Settings): Promise<void>;
+  saveOrganization(organization: Organization): Promise<void>;
+  saveTeamMember(member: TeamMember): Promise<void>;
+  deleteTeamMember(id: string): Promise<void>;
   subscribe(listener: () => void): () => void;
 }
 

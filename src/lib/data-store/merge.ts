@@ -1,4 +1,5 @@
 import type { NomadState } from "./types";
+import type { Organization, TeamMember } from "../types";
 
 export function maxTimestamp(
   a: string | undefined,
@@ -29,6 +30,15 @@ function mergeById<T extends { id: string; updatedAt?: string }>(
   return Array.from(merged.values());
 }
 
+function mergeOrganization(
+  local: Organization | undefined,
+  remote: Organization | undefined,
+): Organization | undefined {
+  if (!local) return remote;
+  if (!remote) return local;
+  return pickNewer(local, remote);
+}
+
 export function mergeStates(local: NomadState, remote: NomadState): NomadState {
   const localSettingsTime = local.settings.updatedAt ?? "";
   const remoteSettingsTime = remote.settings.updatedAt ?? "";
@@ -49,18 +59,34 @@ export function mergeStates(local: NomadState, remote: NomadState): NomadState {
       ...(remote.deletedTransactionIds ?? []),
     ]),
   );
+  const deletedMemberIds = Array.from(
+    new Set([
+      ...(local.deletedMemberIds ?? []),
+      ...(remote.deletedMemberIds ?? []),
+    ]),
+  );
+  const teamMembers: TeamMember[] = mergeById(
+    local.teamMembers ?? [],
+    remote.teamMembers ?? [],
+  ).filter((member) => !deletedMemberIds.includes(member.id));
 
   return {
     version: Math.max(local.version, remote.version),
     updatedAt: maxTimestamp(local.updatedAt, remote.updatedAt),
     deletedStayIds,
     deletedTransactionIds,
+    deletedMemberIds,
     stays: mergeById(local.stays, remote.stays).filter(
       (stay) => !deletedStayIds.includes(stay.id),
     ),
     transactions: mergeById(local.transactions, remote.transactions).filter(
       (transaction) => !deletedTransactionIds.includes(transaction.id),
     ),
+    organization: mergeOrganization(
+      local.organization,
+      remote.organization,
+    ),
+    teamMembers,
     settings: newerSettings,
   };
 }

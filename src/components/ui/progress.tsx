@@ -36,7 +36,10 @@ export function Progress({
       className={cn("overflow-hidden rounded-full bg-muted", className)}
     >
       <div
-        className={cn("h-full rounded-full", barClass)}
+        className={cn(
+          "h-full rounded-full transition-[width] duration-300 ease-out",
+          barClass,
+        )}
         style={{ width: `${clamped}%` }}
       />
     </div>

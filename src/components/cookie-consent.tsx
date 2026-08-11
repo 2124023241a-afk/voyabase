@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Cookie } from "lucide-react";
 
@@ -10,11 +10,12 @@ import {
   track,
 } from "@/lib/analytics";
 import { messages } from "@/lib/i18n";
+import { STORAGE_KEY } from "@/lib/data-store/local";
 import type { Language } from "@/lib/types";
 
 function readLanguage(): Language {
   try {
-    const raw = window.localStorage.getItem("nomad-os:state:v3");
+    const raw = window.localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as {
         settings?: { language?: Language };
@@ -39,19 +40,26 @@ function readConsent(): boolean {
   }
 }
 
-function subscribeConsent(callback: () => void) {
-  window.addEventListener("storage", callback);
-  return () => window.removeEventListener("storage", callback);
-}
-
 export function CookieConsent() {
-  const ui = messages(readLanguage());
-  const hasConsent = useSyncExternalStore(
-    subscribeConsent,
-    readConsent,
-    () => false,
-  );
+  const [mounted, setMounted] = useState(false);
+  const [language, setLanguage] = useState<Language>("en");
+  const [hasConsent, setHasConsent] = useState(false);
   const [dismissed, setDismissed] = useState(false);
+  const ui = messages(language);
+
+  useEffect(() => {
+    const listener = () => setHasConsent(readConsent());
+    window.addEventListener("storage", listener);
+    const timer = window.setTimeout(() => {
+      setLanguage(readLanguage());
+      setHasConsent(readConsent());
+      setMounted(true);
+    }, 0);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("storage", listener);
+    };
+  }, []);
 
   function accept() {
     try {
@@ -73,10 +81,10 @@ export function CookieConsent() {
     setDismissed(true);
   }
 
-  if (hasConsent || dismissed) return null;
+  if (!mounted || hasConsent || dismissed) return null;
 
   return (
-    <div className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-xl rounded-lg border border-border bg-card p-4 shadow-card">
+    <div className="fixed inset-x-4 bottom-4 z-30 mx-auto max-w-xl rounded-lg border border-border bg-card p-4 shadow-card">
       <div className="flex items-start gap-3">
         <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-accent">
           <Cookie className="size-4 text-accent-foreground" />
@@ -98,14 +106,14 @@ export function CookieConsent() {
           <button
             type="button"
             onClick={decline}
-            className="rounded-md border border-input px-3 py-1.5 text-xs font-medium text-muted-foreground hover:bg-muted"
+            className="whitespace-nowrap rounded-md border border-input px-3 py-1.5 text-xs font-medium text-muted-foreground hover:bg-muted"
           >
             {ui.cookieConsentDecline}
           </button>
           <button
             type="button"
             onClick={accept}
-            className="rounded-md bg-foreground px-3 py-1.5 text-xs font-medium text-background"
+            className="whitespace-nowrap rounded-md bg-foreground px-3 py-1.5 text-xs font-medium text-background"
           >
             {ui.cookieConsentAccept}
           </button>

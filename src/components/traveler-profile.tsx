@@ -8,9 +8,10 @@ import {
   MapPin,
   MoonStar,
 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { messages, type UiText } from "@/lib/i18n";
+import { STORAGE_KEY } from "@/lib/data-store/local";
 import { countryName, localizeCityName } from "@/lib/localize";
 import { daysBetween } from "@/lib/stay-utils";
 import type { Language, Stay } from "@/lib/types";
@@ -18,36 +19,35 @@ import type { Language, Stay } from "@/lib/types";
 const PROFILE_KEY = "nomad-os:profile:v1";
 
 export function TravelerProfile() {
-  const [language] = useState<Language>(() => {
-    if (typeof window === "undefined") return "en";
-    try {
-      const raw = window.localStorage.getItem("nomad-os:state:v3");
-      if (!raw) return "en";
-      const state = JSON.parse(raw) as {
-        settings?: { language?: Language };
-      };
-      const saved = state.settings?.language;
-      return saved === "en" || saved === "ja" || saved === "zh" ? saved : "en";
-    } catch {
-      return "en";
-    }
-  });
-  const [stays] = useState<Stay[] | null>(() => {
-    if (typeof window === "undefined") return null;
-    try {
-      const raw = window.localStorage.getItem("nomad-os:state:v3");
-      if (!raw) return [];
-      const state = JSON.parse(raw) as { stays?: Stay[] };
-      return state.stays ?? [];
-    } catch {
-      return [];
-    }
-  });
-  const [name, setName] = useState(() => {
-    if (typeof window === "undefined") return "";
-    return window.localStorage.getItem(PROFILE_KEY) ?? "";
-  });
+  const [language, setLanguage] = useState<Language>("en");
+  const [stays, setStays] = useState<Stay[] | null>(null);
+  const [name, setName] = useState("");
   const ui = messages(language);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const state = JSON.parse(raw) as {
+            settings?: { language?: Language };
+            stays?: Stay[];
+          };
+          const saved = state.settings?.language;
+          if (saved === "en" || saved === "ja" || saved === "zh") {
+            setLanguage(saved);
+          }
+          setStays(state.stays ?? []);
+        } else {
+          setStays([]);
+        }
+        setName(window.localStorage.getItem(PROFILE_KEY) ?? "");
+      } catch {
+        setStays([]);
+      }
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const report = useMemo(() => {
     if (!stays) return null;

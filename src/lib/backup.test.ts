@@ -17,6 +17,29 @@ const state: NomadState = {
     language: "en",
     region: "global",
   },
+  organization: {
+    id: "org-1",
+    name: "Nomad OS Team",
+    ownerEmail: "owner@example.com",
+    billingPlan: "demo",
+    monthlyPricePerSeat: 9,
+  },
+  teamMembers: [
+    {
+      id: "member-1",
+      organizationId: "org-1",
+      name: "Aiko",
+      email: "aiko@example.com",
+      role: "member",
+      status: "active",
+      timezone: "Asia/Tokyo",
+      region: "jp",
+      workingDays: [1, 2, 3, 4, 5],
+      workingHoursStart: "09:00",
+      workingHoursEnd: "18:00",
+      stays: [],
+    },
+  ],
 };
 
 describe("backup utilities", () => {

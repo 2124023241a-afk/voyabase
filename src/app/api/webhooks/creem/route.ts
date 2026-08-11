@@ -4,7 +4,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 
-import { isCreemProduct, verifyCreemWebhook } from "@/lib/creem";
+import {
+  isCreemEmployerProduct,
+  isCreemProduct,
+  verifyCreemWebhook,
+} from "@/lib/creem";
 
 interface CreemEvent {
   id: string;
@@ -57,12 +61,92 @@ async function activateProfile(
   });
 }
 
+async function updateOrganizationPlan(
+  admin: any,
+  organizationId: string,
+  plan: "free" | "employer",
+) {
+  const { error } = await admin
+    .from("organizations")
+    .update({
+      billing_plan: plan,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", organizationId);
+  if (error) throw error;
+}
+
+async function activateEmployer(
+  admin: any,
+  obj: Record<string, any>,
+) {
+  const metadata = metadataOf(obj);
+  const userId = metadata.userId;
+  const organizationId = metadata.organizationId;
+  if (!userId || !organizationId) return;
+
+  const productId = productIdOf(obj);
+  if (productId && !isCreemEmployerProduct(productId)) return;
+
+  const subscription = obj.subscription || obj;
+  const { error: organizationError } = await admin
+    .from("organizations")
+    .update({
+      billing_plan: "employer",
+      creem_subscription_id: subscription?.id || null,
+      creem_customer_id: obj.customer?.id || null,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", organizationId);
+  if (organizationError) throw organizationError;
+  await updateProfile(admin, userId, {
+    plan: "pro",
+    provider: "creem",
+    creem_subscription_id: subscription?.id || null,
+    creem_customer_id: obj.customer?.id || null,
+    creem_product_id: productId || null,
+  });
+}
+
+async function downgradeOrganizationByProvider(
+  admin: any,
+  obj: Record<string, any>,
+) {
+  const subscriptionId = obj.subscription?.id;
+  const customerId = obj.customer?.id;
+  if (subscriptionId) {
+    const { error } = await admin
+      .from("organizations")
+      .update({
+        billing_plan: "free",
+        updated_at: new Date().toISOString(),
+      })
+      .eq("creem_subscription_id", subscriptionId);
+    if (error) throw error;
+  }
+  if (customerId) {
+    const { error } = await admin
+      .from("organizations")
+      .update({
+        billing_plan: "free",
+        updated_at: new Date().toISOString(),
+      })
+      .eq("creem_customer_id", customerId);
+    if (error) throw error;
+  }
+}
+
 async function deactivateProfile(
   admin: any,
   obj: Record<string, any>,
   plan = "free",
 ) {
   const metadata = metadataOf(obj);
+  const organizationId = metadata.organizationId;
+  if (metadata.mode === "employer" && organizationId) {
+    await updateOrganizationPlan(admin, organizationId, "free");
+  }
+  await downgradeOrganizationByProvider(admin, obj);
   const userId = metadata.userId;
   if (!userId) {
     const customerId = obj.customer?.id;
@@ -117,7 +201,11 @@ export async function POST(req: NextRequest) {
       case "checkout.completed":
       case "subscription.active":
       case "subscription.paid":
-        await activateProfile(admin, event.object);
+        if (metadataOf(event.object).mode === "employer") {
+          await activateEmployer(admin, event.object);
+        } else {
+          await activateProfile(admin, event.object);
+        }
         break;
       case "subscription.canceled":
       case "subscription.expired":

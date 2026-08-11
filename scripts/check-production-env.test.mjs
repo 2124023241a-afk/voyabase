@@ -24,6 +24,21 @@ describe("checkProductionEnv", () => {
     expect(result.missing).toEqual([]);
   });
 
+  it("requires employer product ids when employer checkout is configured", () => {
+    const result = checkProductionEnv({
+      ...baseEnv,
+      NEXT_PUBLIC_CREEM_CHECKOUT_PRO: "https://creem.io/payment/prod_123",
+      CREEM_API_KEY: "creem-key",
+      CREEM_WEBHOOK_SECRET: "whsec",
+      CREEM_PRO_PRODUCT_IDS: "prod_123,prod_456",
+      NEXT_PUBLIC_CREEM_CHECKOUT_EMPLOYER:
+        "https://creem.io/payment/prod_employer",
+    });
+
+    expect(result.ok).toBe(false);
+    expect(result.missing).toContain("CREEM_EMPLOYER_PRODUCT_IDS");
+  });
+
   it("passes in Stripe mode when all Stripe variables are present", () => {
     const result = checkProductionEnv({
       ...baseEnv,

@@ -1,4 +1,11 @@
-import type { Language, Settings, Stay, Transaction } from "../types";
+import type {
+  Language,
+  Organization,
+  Settings,
+  Stay,
+  TeamMember,
+  Transaction,
+} from "../types";
 import {
   SCHEMA_VERSION,
   type DataStore,
@@ -90,12 +97,22 @@ export function seedState(): NomadState {
       region: "global",
     },
   };
+  const { organization, teamMembers } = seedTeam();
 
   return {
     ...seed,
     updatedAt: SEED_UPDATED_AT,
     deletedStayIds: [],
     deletedTransactionIds: [],
+    deletedMemberIds: [],
+    organization: {
+      ...organization,
+      updatedAt: SEED_UPDATED_AT,
+    },
+    teamMembers: teamMembers.map((member) => ({
+      ...member,
+      updatedAt: SEED_UPDATED_AT,
+    })),
     stays: seed.stays.map((stay) => ({
       ...stay,
       updatedAt: SEED_UPDATED_AT,
@@ -109,6 +126,162 @@ export function seedState(): NomadState {
       updatedAt: SEED_UPDATED_AT,
     },
   };
+}
+
+export function seedTeam(): {
+  organization: Organization;
+  teamMembers: TeamMember[];
+} {
+  const organization: Organization = {
+    id: "org-local",
+    name: "Nomad OS Team",
+    ownerEmail: "you@example.com",
+    billingPlan: "demo",
+    monthlyPricePerSeat: 19,
+  };
+
+  const teamMembers: TeamMember[] = [
+    {
+      id: "member-owner",
+      organizationId: "org-local",
+      name: "You",
+      email: "you@example.com",
+      role: "owner",
+      status: "active",
+      timezone: "Asia/Shanghai",
+      region: "global",
+      workingDays: [1, 2, 3, 4, 5],
+      workingHoursStart: "09:00",
+      workingHoursEnd: "18:00",
+      stays: [],
+      consent: {
+        sharedFields: ["timezone", "region"],
+        updatedAt: SEED_UPDATED_AT,
+      },
+      sample: true,
+    },
+    {
+      id: "member-aiko",
+      organizationId: "org-local",
+      name: "Aiko Tanaka",
+      email: "aiko@example.com",
+      role: "member",
+      status: "active",
+      timezone: "Asia/Tokyo",
+      region: "jp",
+      workingDays: [1, 2, 3, 4, 5],
+      workingHoursStart: "09:00",
+      workingHoursEnd: "18:00",
+      stays: [
+        {
+          id: "team-stay-aiko",
+          city: "Tokyo",
+          country: "Japan",
+          countryCode: "JP",
+          startDate: "2026-07-20",
+          endDate: "2026-08-25",
+          visaType: "work",
+          visaDaysLeft: 15,
+          budgetCurrency: "JPY",
+          budgetAmount: 0,
+          notes: "",
+          sample: true,
+        },
+      ],
+      consent: {
+        sharedFields: [
+          "timezone",
+          "region",
+          "stays",
+          "visa",
+          "tax",
+          "availability",
+        ],
+        updatedAt: SEED_UPDATED_AT,
+      },
+      shareToken: "aiko-tanaka",
+      sample: true,
+    },
+    {
+      id: "member-marcus",
+      organizationId: "org-local",
+      name: "Marcus Silva",
+      email: "marcus@example.com",
+      role: "member",
+      status: "active",
+      timezone: "Europe/Lisbon",
+      region: "eu",
+      workingDays: [1, 2, 3, 4, 5],
+      workingHoursStart: "09:00",
+      workingHoursEnd: "18:00",
+      stays: [
+        {
+          id: "team-stay-marcus",
+          city: "Lisbon",
+          country: "Portugal",
+          countryCode: "PT",
+          startDate: "2026-09-01",
+          endDate: "2026-10-15",
+          visaType: "digital-nomad",
+          visaDaysLeft: 45,
+          budgetCurrency: "EUR",
+          budgetAmount: 0,
+          notes: "",
+          sample: true,
+        },
+      ],
+      consent: {
+        sharedFields: [
+          "timezone",
+          "region",
+          "stays",
+          "visa",
+          "tax",
+          "availability",
+        ],
+        updatedAt: SEED_UPDATED_AT,
+      },
+      shareToken: "marcus-silva",
+      sample: true,
+    },
+    {
+      id: "member-nora",
+      organizationId: "org-local",
+      name: "Nora Chen",
+      email: "nora@example.com",
+      role: "member",
+      status: "invited",
+      timezone: "Asia/Bangkok",
+      region: "global",
+      workingDays: [1, 2, 3, 4, 5],
+      workingHoursStart: "10:00",
+      workingHoursEnd: "19:00",
+      stays: [
+        {
+          id: "team-stay-nora",
+          city: "Chiang Mai",
+          country: "Thailand",
+          countryCode: "TH",
+          startDate: "2026-08-01",
+          endDate: "2026-09-10",
+          visaType: "visa-free",
+          visaDaysLeft: 7,
+          budgetCurrency: "THB",
+          budgetAmount: 0,
+          notes: "",
+          sample: true,
+        },
+      ],
+      consent: {
+        sharedFields: ["timezone", "region", "stays", "visa", "tax"],
+        updatedAt: SEED_UPDATED_AT,
+      },
+      shareToken: "nora-chen",
+      sample: true,
+    },
+  ];
+
+  return { organization, teamMembers };
 }
 
 type LocalizedPlace = { city: string; country: string };
@@ -164,6 +337,8 @@ export function migrateState(state: NomadState): NomadState {
     version = SCHEMA_VERSION;
   }
   const now = new Date().toISOString();
+  const team = seedTeam();
+  const organizationId = state.organization?.id ?? team.organization.id;
   const language = state.settings.language;
   const settings: Settings = {
     defaultCurrency: state.settings.defaultCurrency,
@@ -177,8 +352,41 @@ export function migrateState(state: NomadState): NomadState {
     ...state,
     version,
     updatedAt: state.updatedAt ?? now,
+    organization: state.organization
+      ? {
+          ...team.organization,
+          ...state.organization,
+          updatedAt: state.organization.updatedAt ?? now,
+        }
+      : {
+          ...team.organization,
+          updatedAt: now,
+        },
+    teamMembers: (state.teamMembers?.length
+      ? state.teamMembers
+      : team.teamMembers
+    ).map((member) => {
+      const consent = member.consent ?? {
+        sharedFields: [
+          "timezone",
+          "region",
+          "stays",
+          "visa",
+          "tax",
+          "availability",
+        ] as const,
+        updatedAt: now,
+      };
+      return {
+        ...member,
+        organizationId: member.organizationId ?? organizationId,
+        consent,
+        updatedAt: member.updatedAt ?? now,
+      };
+    }),
     deletedStayIds: state.deletedStayIds ?? [],
     deletedTransactionIds: state.deletedTransactionIds ?? [],
+    deletedMemberIds: state.deletedMemberIds ?? [],
     settings,
     stays: state.stays.map((stay) => {
       const place = SAMPLE_PLACES[stay.id]?.[language];
@@ -329,6 +537,47 @@ export class LocalStorageDataStore implements DataStore {
       ...settings,
       updatedAt: new Date().toISOString(),
     };
+    this.write(state);
+  }
+
+  async saveOrganization(organization: Organization): Promise<void> {
+    const state = this.load();
+    state.organization = {
+      ...organization,
+      updatedAt: new Date().toISOString(),
+    };
+    this.write(state);
+  }
+
+  async saveTeamMember(member: TeamMember): Promise<void> {
+    const state = this.load();
+    const nextMember = {
+      ...member,
+      updatedAt: new Date().toISOString(),
+    };
+    state.deletedMemberIds = (state.deletedMemberIds ?? []).filter(
+      (id) => id !== member.id,
+    );
+    const index =
+      state.teamMembers?.findIndex((item) => item.id === member.id) ?? -1;
+    if (index >= 0) {
+      const members = state.teamMembers ?? [];
+      members[index] = nextMember;
+      state.teamMembers = members;
+    } else {
+      state.teamMembers = [...(state.teamMembers ?? []), nextMember];
+    }
+    this.write(state);
+  }
+
+  async deleteTeamMember(id: string): Promise<void> {
+    const state = this.load();
+    state.deletedMemberIds = Array.from(
+      new Set([...(state.deletedMemberIds ?? []), id]),
+    );
+    state.teamMembers = (state.teamMembers ?? []).filter(
+      (member) => member.id !== id,
+    );
     this.write(state);
   }
 

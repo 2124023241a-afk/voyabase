@@ -49,6 +49,7 @@ export function AccountControl({ language }: { language: Language }) {
         variant="outline"
         size="sm"
         onClick={() => void signOut()}
+        className="sm:min-w-24 sm:justify-center"
         title={ui.signOut}
       >
         <LogOut className="size-4" />
@@ -62,7 +63,7 @@ export function AccountControl({ language }: { language: Language }) {
       <Button
         variant="outline"
         size="icon"
-        className="sm:w-auto sm:px-3"
+        className="sm:min-w-24 sm:justify-center sm:px-3"
         onClick={() => setOpen(true)}
         title={ui.signIn}
       >

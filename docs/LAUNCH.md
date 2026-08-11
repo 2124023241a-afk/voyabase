@@ -97,6 +97,27 @@ Events: checkout.session.completed, customer.subscription.created,
 4. `POST /api/portal` opens Stripe Customer Portal for signed-in users with a
    `stripe_customer_id`.
 
+## 4.5 Employer Mode
+
+1. Create an Employer 5-seat product in Creem (or a matching Stripe price) and
+   set:
+
+```bash
+CREEM_EMPLOYER_PRODUCT_IDS=prod_employer_monthly,prod_employer_annual
+NEXT_PUBLIC_CREEM_CHECKOUT_EMPLOYER=https://creem.io/payment/prod_employer
+```
+
+2. Employer checkout sends `metadata[mode]=employer` and
+   `metadata[organizationId]`. The Creem webhook upgrades
+   `organizations.billing_plan` to `employer` and keeps the owner's
+   `profiles.plan` at `pro`.
+3. Signed-in owners manage organizations through `/team`; members accept
+   invites at `/invite/[token]` and choose shared fields. The owner only
+   receives the fields returned by
+   `GET /api/team/organizations/[id]/members/[memberId]/snapshot`.
+4. Apply `supabase/schema.sql` to create `organizations`,
+   `organization_members` and `organization_invites` with RLS.
+
 ## 5. Resend (optional)
 
 ```bash

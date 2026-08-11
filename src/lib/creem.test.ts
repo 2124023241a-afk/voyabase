@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   buildCheckoutUrl,
   isCreemConfigured,
+  isCreemEmployerProduct,
   isCreemProduct,
   verifyCreemWebhook,
 } from "./creem";
@@ -33,6 +34,13 @@ describe("creem helpers", () => {
     expect(isCreemProduct("prod_1")).toBe(true);
     expect(isCreemProduct("prod_2")).toBe(true);
     expect(isCreemProduct("prod_3")).toBe(false);
+  });
+
+  it("separates personal and employer product ids", () => {
+    vi.stubEnv("CREEM_EMPLOYER_PRODUCT_IDS", "prod_employer_monthly");
+    expect(isCreemEmployerProduct("prod_employer_monthly")).toBe(true);
+    expect(isCreemEmployerProduct("prod_personal")).toBe(false);
+    expect(isCreemProduct("prod_personal")).toBe(true);
   });
 
   it("verifies webhook signatures with a constant-time comparison", () => {

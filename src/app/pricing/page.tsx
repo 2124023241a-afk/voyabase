@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Compass, Crown, Rocket, Users } from "lucide-react";
+import { Check, Compass, Crown, Rocket, Users } from "lucide-react";
 
 import { PublicSiteShell } from "@/components/public-site-shell";
 import { ToolLanguageSwitch } from "@/components/tool-language-switch";
@@ -66,8 +66,8 @@ function tiersFor(ui: ReturnType<typeof messages>) {
         ui.teamFeatureInvites,
         ui.teamFeatureBilling,
       ],
-      cta: ui.pricingComingSoon,
-      href: "#",
+      cta: ui.pricingTeamCta,
+      href: "/team",
       highlighted: false,
     },
   ];
@@ -108,7 +108,7 @@ export default async function PricingPage({
             className={
               tier.highlighted
                 ? "rounded-lg border-2 border-primary bg-card p-5 shadow-card"
-                : "rounded-lg border border-border bg-card p-5"
+                : "rounded-lg border border-border bg-card p-6 shadow-card"
             }
           >
             <div className="flex items-center justify-between gap-2">
@@ -130,13 +130,13 @@ export default async function PricingPage({
               {tier.period}
             </p>
 
-            <ul className="mt-4 space-y-2 text-sm">
-              {tier.features.map((feature) => (
-                <li key={feature} className="flex items-start gap-2">
-                  <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-foreground" />
+              <ul className="mt-5 space-y-2.5 text-sm">
+                {tier.features.map((feature) => (
+                  <li key={feature} className="flex items-start gap-2">
+                    <Check className="mt-0.5 size-4 shrink-0 text-emerald-700" />
                   {feature}
-                </li>
-              ))}
+                  </li>
+                ))}
             </ul>
 
             <Link
@@ -145,7 +145,7 @@ export default async function PricingPage({
                 tier.highlighted
                   ? "mt-5 inline-flex h-9 w-full items-center justify-center gap-2 rounded-md bg-foreground px-4 text-sm font-medium text-background transition-transform active:scale-[0.98]"
                   : tier.id === "team"
-                    ? "mt-5 inline-flex h-9 w-full cursor-not-allowed items-center justify-center gap-2 rounded-md border border-input px-4 text-sm font-medium text-muted-foreground"
+                    ? "mt-5 inline-flex h-9 w-full items-center justify-center gap-2 rounded-md border border-input bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted"
                     : "mt-5 inline-flex h-9 w-full items-center justify-center gap-2 rounded-md border border-input bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted"
               }
             >

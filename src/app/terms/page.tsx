@@ -35,6 +35,7 @@ export default async function TermsPage({
           <p>{ui.legalTermsBody3}</p>
           <p>{ui.legalTermsBody4}</p>
           <p>{ui.legalTermsBody5}</p>
+          <p>{ui.legalTermsBody6}</p>
           <div className="rounded-md border border-border bg-muted/30 p-4">
             <p className="font-medium">{ui.legalController}</p>
             <p className="mt-1 text-muted-foreground">{config.legalEntity}</p>

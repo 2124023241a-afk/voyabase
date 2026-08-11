@@ -23,6 +23,7 @@ all localized pages.
 |---|---|---|---|
 | Workbench data | stays, transactions, settings | provide the core product | contract |
 | Account | email, auth identity | sign-in, plan sync | contract |
+| Organization | org name, members, invites, shared-field consent | employer compliance coordination | contract, consent |
 | Billing | order email, plan, subscription IDs | entitlement enforcement | contract, legal obligation |
 | City/weather | requested locations | public tools | legitimate interest |
 | Technical | server logs, IP, user agent | security, debugging | legitimate interest |
@@ -32,6 +33,10 @@ all localized pages.
 - Default: all user data stays in the browser (localStorage) and never leaves
   the device.
 - Signed-in mode: data syncs to Supabase in the region you select (US or EU).
+- Employer mode: organizations, memberships, invites and shared-field consent
+  are stored in Supabase. Personal stays and transactions stay in the member's
+  own `user_state` and are only exposed to employers through the member's
+  chosen shared-field snapshot.
 - Financial and visa calculations are derived locally; the app is a planning
   tool, not tax or legal advice.
 
@@ -81,3 +86,29 @@ row is inserted. Notification failure never blocks the request.
   individuals without undue delay; follow applicable US state breach-notification
   laws.
 - Review: document root cause and preventive measures.
+
+## 8. Organization data
+
+### 8.1 Minimal sharing
+
+Employers can only read the fields a member has explicitly shared:
+timezone, region, current and planned stays, visa days left, tax deadlines and
+availability. The snapshot endpoint never returns `transactions`,
+`budgetAmount`, `notes`, `description` or private reports.
+
+### 8.2 Consent lifecycle
+
+- Members update shared fields through `/api/team/members/[id]/consent`.
+- Revoking a field removes it from the next owner snapshot response.
+- Leaving or being removed from an organization deletes the membership row and
+  stops snapshot access immediately.
+- Invites expire after 7 days and can be revoked by the owner.
+
+### 8.3 Export and deletion
+
+- Owner data exports include the organization and member authorizations they
+  own, but never another member's personal workbench data.
+- Deleting a member account removes their memberships and invites through the
+  `on delete cascade` relationships.
+- Deleting an owner account removes the organization, its members and invites
+  through the same cascade rules.

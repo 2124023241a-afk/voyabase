@@ -2,7 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BarChart3, Compass, Map, Wallet, Wrench } from "lucide-react";
+import {
+  BarChart3,
+  Compass,
+  Map,
+  Users,
+  Wallet,
+  Wrench,
+} from "lucide-react";
 
 import { messages } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -15,13 +22,14 @@ export function MobileNav({ language }: { language: Language }) {
     { href: "/", label: ui.navOverview, icon: Compass },
     { href: "/finance", label: ui.navFinance, icon: Wallet },
     { href: "/itinerary", label: ui.navItinerary, icon: Map },
+    { href: "/team", label: ui.navTeam, icon: Users },
     { href: "/tools", label: ui.navTools, icon: Wrench },
     { href: "/cities", label: ui.navCities, icon: BarChart3 },
   ];
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 backdrop-blur md:hidden">
-      <div className="grid grid-cols-5">
+    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_-20px_rgb(0_0_0/0.25)] backdrop-blur md:hidden">
+      <div className="grid grid-cols-6">
         {items.map((item) => {
           const active =
             item.href === "/"
@@ -32,7 +40,7 @@ export function MobileNav({ language }: { language: Language }) {
               key={item.href}
               href={item.href}
               className={cn(
-                "relative flex flex-col items-center gap-1 py-2.5 text-[11px] font-medium text-muted-foreground transition-colors",
+                "relative flex flex-col items-center gap-1 whitespace-nowrap py-2.5 text-[11px] font-medium text-muted-foreground transition-[background-color,color] duration-150",
                 active && "bg-accent text-accent-foreground",
               )}
             >

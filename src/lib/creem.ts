@@ -7,7 +7,9 @@ export function isCreemConfigured(): boolean {
   return Boolean(
     process.env.CREEM_API_KEY ||
       process.env.CREEM_CHECKOUT_PRO ||
-      process.env.NEXT_PUBLIC_CREEM_CHECKOUT_PRO,
+      process.env.NEXT_PUBLIC_CREEM_CHECKOUT_PRO ||
+      process.env.CREEM_CHECKOUT_EMPLOYER ||
+      process.env.NEXT_PUBLIC_CREEM_CHECKOUT_EMPLOYER,
   );
 }
 
@@ -48,6 +50,14 @@ export function verifyCreemWebhook(
 
 export function isCreemProduct(productId: string): boolean {
   const allowed = (process.env.CREEM_PRO_PRODUCT_IDS || "")
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+  return allowed.length === 0 || allowed.includes(productId);
+}
+
+export function isCreemEmployerProduct(productId: string): boolean {
+  const allowed = (process.env.CREEM_EMPLOYER_PRODUCT_IDS || "")
     .split(",")
     .map((item) => item.trim())
     .filter(Boolean);

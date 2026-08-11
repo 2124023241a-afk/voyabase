@@ -50,10 +50,7 @@ test("buttons and dialogs keep the layout stable", async ({ page }) => {
     .click();
   await page.getByText("Stays Workbench").waitFor({ state: "visible" });
 
-  await page
-    .locator("header")
-    .getByRole("button", { name: "New stay", exact: true })
-    .click();
+  await page.goto("/?new=1");
   await page.locator('[role="dialog"]').waitFor({ state: "visible" });
   expect(await mainMetrics(page)).toEqual(baseline);
   const dialogBaseline = await dialogMetrics(page);
@@ -72,10 +69,7 @@ test("buttons and dialogs keep the layout stable", async ({ page }) => {
   await page.getByRole("button", { name: "Cancel", exact: true }).click();
   await page.locator('[role="dialog"]').waitFor({ state: "hidden" });
 
-  await page
-    .locator("header")
-    .getByRole("button", { name: "Settings", exact: true })
-    .click();
+  await page.goto("/?settings=1");
   await page.locator('[role="dialog"]').waitFor({ state: "visible" });
   expect(await mainMetrics(page)).toEqual(baseline);
   await page.getByRole("button", { name: "Cancel", exact: true }).click();

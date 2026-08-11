@@ -31,5 +31,11 @@ export function parseBackup(text: string): NomadState {
     stays: parsed.stays,
     transactions: parsed.transactions,
     settings: parsed.settings,
+    organization: parsed.organization,
+    teamMembers: parsed.teamMembers,
+    updatedAt: parsed.updatedAt,
+    deletedStayIds: parsed.deletedStayIds,
+    deletedTransactionIds: parsed.deletedTransactionIds,
+    deletedMemberIds: parsed.deletedMemberIds,
   };
 }

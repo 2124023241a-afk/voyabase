@@ -124,7 +124,7 @@ function CityCard({
   const ui = messages(language);
 
   return (
-    <section className="rounded-md border border-border bg-card p-5 shadow-card">
+    <section className="flex min-h-full flex-col rounded-md border border-border bg-card p-5 shadow-card">
       <div className="flex items-start justify-between gap-2">
         <div>
           <h2 className="text-base font-semibold">
@@ -145,7 +145,7 @@ function CityCard({
         </Button>
       </div>
 
-      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+      <p className="mt-3 line-clamp-3 min-h-[4.5rem] text-sm leading-relaxed text-muted-foreground">
         {city.summary[language]}
       </p>
 
@@ -194,7 +194,7 @@ function StatRow({
       <span className="mt-0.5 shrink-0 text-muted-foreground">{icon}</span>
       <div className="min-w-0">
         <p className="text-xs font-medium">{label}</p>
-        <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
+        <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
           {value}
         </p>
       </div>

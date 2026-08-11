@@ -50,16 +50,18 @@ export function StayTable({
   onDeleteStay: (stay: Stay) => void;
 }) {
   return (
-    <section className="rounded-md border border-border bg-card shadow-card">
-      <div className="flex items-center justify-between border-b border-border px-4 py-3">
-        <h2 className="text-sm font-semibold">{ui.allStays}</h2>
-        <span className="text-xs text-muted-foreground">
+    <section className="overflow-hidden rounded-lg border border-border bg-card shadow-card">
+      <div className="flex items-center justify-between border-b border-border bg-card/80 px-5 py-4">
+        <h2 className="text-base font-semibold tracking-tight">
+          {ui.allStays}
+        </h2>
+        <span className="rounded-md border border-border bg-muted/50 px-2 py-1 text-xs font-medium text-muted-foreground tabular-nums">
           {stays.length} · {ui.current}
         </span>
       </div>
 
       {stays.length === 0 ? (
-        <div className="flex flex-col items-center gap-3 px-6 py-16 text-center">
+        <div className="flex flex-col items-center gap-3 px-6 py-20 text-center">
           <div className="flex size-12 items-center justify-center rounded-md border border-emerald-200 bg-emerald-50 text-emerald-700">
             <MapPin className="size-5" />
           </div>
@@ -76,7 +78,7 @@ export function StayTable({
         </div>
       ) : (
         <div>
-          <div className="hidden grid-cols-[minmax(110px,1.5fr)_minmax(130px,1.3fr)_84px_100px_104px_72px] gap-3 border-b border-border bg-muted/50 px-4 py-2 text-xs font-medium text-muted-foreground md:grid">
+          <div className="hidden grid-cols-[minmax(110px,1.5fr)_minmax(130px,1.3fr)_84px_100px_104px_72px] gap-3 border-b border-border bg-muted/60 px-5 py-2.5 text-xs font-medium text-muted-foreground md:grid">
             <span>{ui.cityCountry}</span>
             <span>{ui.period}</span>
             <span>{ui.status}</span>
@@ -97,7 +99,7 @@ export function StayTable({
               return (
                 <li
                   key={stay.id}
-                  className="grid gap-3 px-4 py-3.5 md:grid-cols-[minmax(110px,1.5fr)_minmax(130px,1.3fr)_84px_100px_104px_72px] md:items-center md:gap-3 md:px-4"
+                  className="grid gap-3 px-5 py-4 transition-colors hover:bg-muted/30 md:grid-cols-[minmax(110px,1.5fr)_minmax(130px,1.3fr)_84px_100px_104px_72px] md:items-center md:gap-3"
                 >
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold">

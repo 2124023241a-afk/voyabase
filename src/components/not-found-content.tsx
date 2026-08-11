@@ -1,14 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { messages } from "@/lib/i18n";
+import { STORAGE_KEY } from "@/lib/data-store/local";
 import type { Language } from "@/lib/types";
 
 function languageFromStorage(): Language {
   if (typeof window === "undefined") return "zh";
   try {
-    const raw = window.localStorage.getItem("nomad-os:state:v3");
+    const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return "zh";
     const state = JSON.parse(raw) as {
       settings?: { language?: Language };
@@ -23,8 +24,15 @@ function languageFromStorage(): Language {
 }
 
 export function NotFoundContent() {
-  const [language] = useState<Language>(languageFromStorage);
+  const [language, setLanguage] = useState<Language>("zh");
   const ui = messages(language);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setLanguage(languageFromStorage());
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   return (
     <>
@@ -40,6 +48,12 @@ export function NotFoundContent() {
 }
 
 export function NotFoundBackLabel() {
-  const [language] = useState<Language>(languageFromStorage);
+  const [language, setLanguage] = useState<Language>("zh");
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setLanguage(languageFromStorage());
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
   return <>{messages(language).notFoundBack}</>;
 }

@@ -36,6 +36,7 @@ export default async function PrivacyPage({
           <p>{ui.legalPrivacyBody3}</p>
           <p>{ui.legalPrivacyBody4}</p>
           <p>{ui.legalPrivacyBody5}</p>
+          <p>{ui.legalPrivacyBody6}</p>
           <div className="rounded-md border border-border bg-muted/30 p-4">
             <p className="font-medium">{ui.legalController}</p>
             <p className="mt-1 text-muted-foreground">{config.legalEntity}</p>

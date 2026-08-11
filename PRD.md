@@ -186,7 +186,7 @@ Nomad OS 是面向数字游民和远程工作者的“数字游民操作系统�
 
 ### 5.7 数据模型
 
-当前 `NomadState` schema 版本为 3，结构：
+当前 `NomadState` schema 版本为 6，结构：
 
 ```ts
 interface NomadState {
@@ -194,6 +194,8 @@ interface NomadState {
   stays: Stay[];
   transactions: Transaction[];
   settings: Settings;
+  organization?: Organization;
+  teamMembers?: TeamMember[];
 }
 ```
 
@@ -289,11 +291,11 @@ Supabase 预留表：
 
 ### 阶段三：雇主版（P1）
 
-- [ ] 组织与成员管理
-- [ ] 合规看板
-- [ ] 税务日历
-- [ ] 成员可约时间分享链接
-- [ ] 按成员数计费
+- [x] 组织与成员管理（本地演示）
+- [x] 合规看板（本地演示 + Supabase API）
+- [x] 税务日历（本地演示 + Supabase API）
+- [x] 成员可约时间分享链接（本地演示 + Supabase API）
+- [x] 按成员数计费（Employer checkout 接入，真实产品待配置）
 
 ### 阶段四：规则数据化与增长（P2）
 
@@ -317,8 +319,8 @@ npm run security
 
 当前基线：
 
-- 117 个单元测试
-- 28 个 Playwright E2E
+- 171 个单元测试
+- 38 个 Playwright E2E
 
 发布前必须通过全部检查，且 `npm audit` 无可修复的高危漏洞。
 

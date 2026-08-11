@@ -24,7 +24,7 @@ test("first stay, transaction, Pro upgrade, CSV export and PDF report", async ({
   await expect(page.getByText("停留工作台")).toBeVisible();
   await expect(page.getByText("快速开始")).toBeVisible();
 
-  await page.locator("header").getByRole("button", { name: "新建停留" }).click();
+  await page.getByRole("button", { name: "新建停留" }).first().click();
   await page.locator("#stay-city").fill("测试城市");
   await page.locator("#stay-country").fill("泰国");
   await page.locator("#stay-country-code").fill("TH");
@@ -36,7 +36,7 @@ test("first stay, transaction, Pro upgrade, CSV export and PDF report", async ({
 
   await page.goto("/finance");
   await expect(
-    page.getByRole("heading", { name: "财务", exact: true }),
+    page.getByRole("heading", { name: "财务" }).first(),
   ).toBeVisible();
   await page
     .locator("section")

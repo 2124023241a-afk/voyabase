@@ -107,9 +107,9 @@ export function FinanceView({ initialQuery }: { initialQuery: string }) {
         stays={state.stays}
         transactions={state.transactions}
       />
-      <main className="mx-auto w-full max-w-7xl px-4 py-6">
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-          <h1 className="text-2xl font-semibold tracking-tight">
+      <main className="mx-auto w-full max-w-7xl px-4 py-8">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+          <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">
             {ui.navFinance}
           </h1>
           <div>
@@ -129,7 +129,7 @@ export function FinanceView({ initialQuery }: { initialQuery: string }) {
           </div>
         </div>
 
-        <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
           <div className="min-w-0 space-y-6">
             <TransactionFilterBar
               filters={filters}

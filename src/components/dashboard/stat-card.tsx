@@ -21,10 +21,10 @@ export function StatCard({
   } as const;
 
   return (
-    <div className="flex items-start gap-3 rounded-md border border-border bg-card p-4 shadow-card transition-colors hover:border-border/80">
+    <div className="card-interactive flex min-h-24 items-start gap-3.5 rounded-lg border border-border bg-card p-5 shadow-card">
       <div
         className={cn(
-          "flex size-9 shrink-0 items-center justify-center rounded-md border",
+          "flex size-10 shrink-0 items-center justify-center rounded-lg border",
           toneClasses[tone],
         )}
       >
@@ -32,7 +32,7 @@ export function StatCard({
       </div>
       <div className="min-w-0">
         <p className="text-xs font-medium text-muted-foreground">{label}</p>
-        <p className="mt-1 truncate text-lg font-semibold text-foreground tabular-nums">
+        <p className="mt-1 truncate text-xl font-semibold tracking-tight text-foreground tabular-nums">
           {value}
         </p>
         {hint && (

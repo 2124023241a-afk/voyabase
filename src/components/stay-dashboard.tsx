@@ -382,16 +382,14 @@ export function StayDashboard() {
         language={language}
         displayTimezone={state.settings.displayTimezone}
         onToggleLanguage={toggleLanguage}
-        onNewStay={openNewStay}
-        onOpenSettings={() => setSettingsOpen(true)}
         stays={state.stays}
         transactions={state.transactions}
       />
 
-      <main className="mx-auto w-full max-w-7xl px-4 py-6">
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+      <main className="mx-auto w-full max-w-7xl px-4 py-8">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+            <h1 className="text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
               {ui.workbench}
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
@@ -427,7 +425,7 @@ export function StayDashboard() {
           onNewTransaction={() => openNewTransaction()}
         />
 
-        <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <StatCard
             icon={<MapPin className="size-4" />}
             label={ui.activeNow}
@@ -470,7 +468,7 @@ export function StayDashboard() {
         </section>
 
         {plan !== "pro" && (
-          <div className="mt-4">
+          <div className="mt-6">
             <ProValueCard
               ui={ui}
               onUpgrade={openUpgrade}
@@ -491,7 +489,7 @@ export function StayDashboard() {
           onAddTransaction={(stayId) => openNewTransaction(stayId)}
         />
 
-        <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
           <div className="min-w-0 space-y-6">
             <StayTable
               ui={ui}
@@ -564,7 +562,7 @@ export function StayDashboard() {
           </aside>
         </div>
 
-        <section className="mt-6 grid gap-4 md:grid-cols-2">
+        <section className="mt-8 grid gap-4 md:grid-cols-2">
           <div className="space-y-4">
             <DashboardAlerts
               ui={ui}
