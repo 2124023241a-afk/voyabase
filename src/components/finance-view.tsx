@@ -40,7 +40,7 @@ export function FinanceView({ initialQuery }: { initialQuery: string }) {
     language,
     ui,
     today,
-    toggleLanguage,
+    selectLanguage,
   } = useNomadData();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
@@ -103,7 +103,7 @@ export function FinanceView({ initialQuery }: { initialQuery: string }) {
       <AppHeader
         language={language}
         displayTimezone={state.settings.displayTimezone}
-        onToggleLanguage={toggleLanguage}
+        onSelectLanguage={selectLanguage}
         stays={state.stays}
         transactions={state.transactions}
       />

@@ -109,13 +109,14 @@ export function useNomadData() {
     ? todayInTimezone(state.settings.displayTimezone, clock)
     : "";
 
-  const toggleLanguage = useCallback(async () => {
-    if (!state) return;
-    const next: Language =
-      language === "zh" ? "en" : language === "en" ? "ja" : "zh";
-    await store.saveSettings({ ...state.settings, language: next });
-    await reload();
-  }, [language, reload, state, store]);
+  const selectLanguage = useCallback(
+    async (next: Language) => {
+      if (!state || next === language) return;
+      await store.saveSettings({ ...state.settings, language: next });
+      await reload();
+    },
+    [language, reload, state, store],
+  );
 
   const upgrade = useCallback(() => {
     if (createSupabaseClient()) return;
@@ -135,6 +136,6 @@ export function useNomadData() {
     language,
     ui,
     today,
-    toggleLanguage,
+    selectLanguage,
   };
 }

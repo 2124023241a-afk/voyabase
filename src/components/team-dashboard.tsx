@@ -60,7 +60,7 @@ export function TeamDashboard() {
     language,
     ui,
     today,
-    toggleLanguage,
+    selectLanguage,
   } = useNomadData();
   const [formOpen, setFormOpen] = useState(false);
   const [editingMember, setEditingMember] = useState<TeamMember | null>(null);
@@ -110,7 +110,7 @@ export function TeamDashboard() {
         <AppHeader
           language={language}
           displayTimezone={state.settings.displayTimezone}
-          onToggleLanguage={toggleLanguage}
+          onSelectLanguage={selectLanguage}
           stays={state.stays}
           transactions={state.transactions}
         />
@@ -184,7 +184,7 @@ export function TeamDashboard() {
       <AppHeader
         language={language}
         displayTimezone={state.settings.displayTimezone}
-        onToggleLanguage={toggleLanguage}
+        onSelectLanguage={selectLanguage}
         stays={state.stays}
         transactions={state.transactions}
       />

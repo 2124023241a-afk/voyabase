@@ -7,7 +7,6 @@ import {
   BarChart3,
   Clock,
   Compass,
-  Languages,
   Map,
   Plus,
   Search,
@@ -28,7 +27,7 @@ import { cn } from "@/lib/utils";
 interface AppHeaderProps {
   language: Language;
   displayTimezone: string;
-  onToggleLanguage: () => void;
+  onSelectLanguage: (language: Language) => void;
   onNewStay?: () => void;
   onOpenSettings?: () => void;
   stays?: Stay[];
@@ -38,7 +37,7 @@ interface AppHeaderProps {
 export function AppHeader({
   language,
   displayTimezone,
-  onToggleLanguage,
+  onSelectLanguage,
   onNewStay,
   onOpenSettings,
   stays = [],
@@ -46,14 +45,11 @@ export function AppHeader({
 }: AppHeaderProps) {
   const ui = messages(language);
   const pathname = usePathname();
-  const nextLanguageLabel =
-    language === "zh" ? "EN" : language === "en" ? "日本語" : "中文";
-  const nextLanguageTitle =
-    language === "zh"
-      ? ui.switchToEnglish
-      : language === "en"
-        ? ui.switchToJapanese
-        : ui.switchToChinese;
+  const languageOptions: Array<{ value: Language; label: string; title: string }> = [
+    { value: "zh", label: "中文", title: ui.switchToChinese },
+    { value: "en", label: "EN", title: ui.switchToEnglish },
+    { value: "ja", label: "日本語", title: ui.switchToJapanese },
+  ];
   const links = [
     { href: "/", label: ui.navOverview, icon: Compass },
     { href: "/finance", label: ui.navFinance, icon: Wallet },
@@ -95,7 +91,7 @@ export function AppHeader({
               </p>
             </div>
           </Link>
-          <div className="ml-3 hidden items-center gap-0.5 rounded-md border border-border bg-card p-1 shadow-sm md:flex">
+          <div className="ml-3 hidden items-center gap-0.5 rounded-md border border-border bg-card p-1 shadow-sm lg:flex">
             {modeLinks.map((mode) => {
               const active =
                 mode.href === "/"
@@ -117,7 +113,7 @@ export function AppHeader({
               );
             })}
           </div>
-          <nav className="ml-3 hidden items-center gap-1 md:flex">
+          <nav className="ml-3 hidden items-center gap-1 xl:flex">
             {links.map((link) => {
               const active =
                 link.href === "/"
@@ -148,7 +144,7 @@ export function AppHeader({
             size="sm"
             onClick={() => setCommandOpen(true)}
             title={`${ui.commandHint} (⌘K)`}
-            className="hidden w-44 gap-2 sm:inline-flex"
+            className="hidden w-36 gap-2 lg:inline-flex"
           >
             <Search className="size-4" />
             <span className="text-xs">{ui.commandHint}</span>
@@ -157,7 +153,7 @@ export function AppHeader({
             </kbd>
           </Button>
           <AccountControl language={language} />
-          <div className="hidden items-center gap-1.5 rounded-md border border-border bg-muted px-2.5 py-1.5 text-xs text-muted-foreground sm:flex">
+          <div className="hidden items-center gap-1.5 rounded-md border border-border bg-muted px-2.5 py-1.5 text-xs text-muted-foreground xl:flex">
             <Clock className="size-3.5" />
             <span className="hidden md:inline">
               {formatTimezoneOffset(displayTimezone)}
@@ -187,16 +183,30 @@ export function AppHeader({
               <Settings className="size-4" />
             </Button>
           )}
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={onToggleLanguage}
-            className="w-9 px-0 sm:w-auto sm:min-w-24 sm:px-3"
-            title={nextLanguageTitle}
+          <div
+            className="flex items-center rounded-md border border-border bg-muted p-1"
+            role="group"
+            aria-label="Language"
           >
-            <Languages className="size-4" />
-            <span className="hidden sm:inline">{nextLanguageLabel}</span>
-          </Button>
+            {languageOptions.map((option) => (
+              <button
+                key={option.value}
+                type="button"
+                onClick={() => onSelectLanguage(option.value)}
+                disabled={option.value === language}
+                title={option.title}
+                aria-pressed={option.value === language}
+                className={cn(
+                  "min-w-9 rounded px-2 py-1.5 text-xs font-medium transition-colors",
+                  option.value === language
+                    ? "bg-foreground text-background shadow-sm"
+                    : "text-muted-foreground hover:bg-background hover:text-foreground",
+                )}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
       {commandOpen && (

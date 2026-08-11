@@ -1,7 +1,7 @@
 import { zh } from "./zh";
 
 export const ja: Record<keyof typeof zh, string> = {
-  appSubtitle: "デジタルノマド OS",
+  appSubtitle: "トラベルオペレーティングベース",
   workbench: "滞在ワークベンチ",
   today: "今日",
   timezone: "タイムゾーン",

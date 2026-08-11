@@ -28,7 +28,7 @@ export function MobileNav({ language }: { language: Language }) {
   ];
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_-20px_rgb(0_0_0/0.25)] backdrop-blur md:hidden">
+    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_-20px_rgb(0_0_0/0.25)] backdrop-blur xl:hidden">
       <div className="grid grid-cols-6">
         {items.map((item) => {
           const active =

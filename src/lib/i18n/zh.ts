@@ -1,5 +1,5 @@
 export const zh = {
-  appSubtitle: "数字游民操作系统",
+  appSubtitle: "漫居 · 旅行操作系统",
   workbench: "停留工作台",
   today: "今天",
   timezone: "时区",

@@ -28,7 +28,7 @@ export default function ItineraryPage() {
     language,
     ui,
     today,
-    toggleLanguage,
+    selectLanguage,
   } = useNomadData();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [transactionStayId, setTransactionStayId] = useState<string | null>(
@@ -65,7 +65,7 @@ export default function ItineraryPage() {
       <AppHeader
         language={language}
         displayTimezone={state.settings.displayTimezone}
-        onToggleLanguage={toggleLanguage}
+        onSelectLanguage={selectLanguage}
         stays={state.stays}
         transactions={state.transactions}
       />

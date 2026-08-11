@@ -74,7 +74,7 @@ export function StayDashboard() {
     language,
     ui,
     today,
-    toggleLanguage,
+    selectLanguage,
   } = useNomadData();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingStay, setEditingStay] = useState<Stay | null>(null);
@@ -381,7 +381,7 @@ export function StayDashboard() {
       <AppHeader
         language={language}
         displayTimezone={state.settings.displayTimezone}
-        onToggleLanguage={toggleLanguage}
+        onSelectLanguage={selectLanguage}
         stays={state.stays}
         transactions={state.transactions}
       />
