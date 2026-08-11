@@ -44,6 +44,7 @@ test("share year report shows the empty state and app header links to tools", as
   await expect(page.getByText("No travel data to show yet.")).toBeVisible();
 
   await page.goto("/");
+  await page.setViewportSize({ width: 1536, height: 900 });
   await page
     .locator("header")
     .getByRole("link", { name: "Tools", exact: true })

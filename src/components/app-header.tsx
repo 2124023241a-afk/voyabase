@@ -77,16 +77,16 @@ export function AppHeader({
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 shadow-[0_1px_0_rgb(16_21_19/0.02)] backdrop-blur supports-[backdrop-filter]:bg-background/80">
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-3 px-4">
-        <div className="flex min-w-0 items-center gap-2.5">
+        <div className="flex min-w-0 flex-1 items-center gap-2.5">
           <Link href="/" className="flex min-w-0 items-center gap-2.5">
             <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-foreground text-background shadow-card">
               <Compass className="size-4" />
             </div>
-            <div className="w-32 min-w-0">
+            <div className="w-28 shrink-0 sm:w-32">
               <p className="truncate text-sm font-semibold leading-tight">
                 Voyabase
               </p>
-              <p className="truncate text-xs text-muted-foreground">
+              <p className="hidden truncate text-xs text-muted-foreground sm:block">
                 {ui.appSubtitle}
               </p>
             </div>
@@ -113,7 +113,7 @@ export function AppHeader({
               );
             })}
           </div>
-          <nav className="ml-3 hidden items-center gap-1 xl:flex">
+          <nav className="ml-3 hidden min-w-0 items-center gap-1 overflow-hidden 2xl:flex">
             {links.map((link) => {
               const active =
                 link.href === "/"
