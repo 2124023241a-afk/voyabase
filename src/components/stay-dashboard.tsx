@@ -59,7 +59,7 @@ import type {
   Transaction,
 } from "@/lib/types";
 
-const ONBOARDING_KEY = "nomad-os:onboarding-dismissed:v1";
+const ONBOARDING_KEY = "voyabase:onboarding-dismissed:v1";
 
 export function StayDashboard() {
   const {

@@ -6,7 +6,7 @@ import { ToolLanguageSwitch } from "@/components/tool-language-switch";
 import { messages } from "@/lib/i18n";
 
 export const metadata: Metadata = {
-  title: "183-Day Tax Residency Calculator | Nomad OS",
+  title: "183-Day Tax Residency Calculator | Voyabase",
   description:
     "Check your cumulative days in Thailand, Portugal, Spain, Mexico, Japan and 20+ countries. Free 365-day rolling tax residency calculator for digital nomads.",
 };

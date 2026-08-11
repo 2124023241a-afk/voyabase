@@ -1,6 +1,6 @@
 # Compliance & Dependency Review
 
-This document defines the recurring review process for Nomad OS so legal,
+This document defines the recurring review process for Voyabase so legal,
 compliance, and dependency risks stay visible instead of accumulating silently.
 
 ## Cadence

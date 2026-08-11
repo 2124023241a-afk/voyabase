@@ -55,7 +55,7 @@ test("share year report can download a share image", async ({ page }) => {
   await page.goto("/");
   await page.evaluate(() => {
     localStorage.setItem(
-      "nomad-os:state:v3",
+      "voyabase:state:v3",
       JSON.stringify({
         stays: [
           {
@@ -81,7 +81,7 @@ test("share year report can download a share image", async ({ page }) => {
   const downloadPromise = page.waitForEvent("download");
   await page.getByRole("button", { name: "Download image" }).click();
   const download = await downloadPromise;
-  expect(download.suggestedFilename()).toContain("nomad-os-");
+  expect(download.suggestedFilename()).toContain("voyabase-");
   expect(download.suggestedFilename()).toContain(".png");
 });
 
@@ -89,7 +89,7 @@ test("traveler profile shows a name and empty state", async ({ page }) => {
   await page.goto("/");
   await page.evaluate(() => {
     localStorage.setItem(
-      "nomad-os:state:v3",
+      "voyabase:state:v3",
       JSON.stringify({
         stays: [],
         transactions: [],

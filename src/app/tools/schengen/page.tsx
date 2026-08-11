@@ -6,7 +6,7 @@ import { ToolLanguageSwitch } from "@/components/tool-language-switch";
 import { messages } from "@/lib/i18n";
 
 export const metadata: Metadata = {
-  title: "Schengen 90/180 Calculator | Nomad OS",
+  title: "Schengen 90/180 Calculator | Voyabase",
   description:
     "Count days inside any 180-day rolling window and see how many Schengen visa-free days remain. Free calculator for digital nomads.",
 };

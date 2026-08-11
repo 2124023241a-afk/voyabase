@@ -151,7 +151,7 @@ export function ShareYearReport({ language }: ShareYearReportProps) {
     if (!dataUrl) return;
     const anchor = document.createElement("a");
     anchor.href = dataUrl;
-    anchor.download = `nomad-os-${report.year}.png`;
+    anchor.download = `voyabase-${report.year}.png`;
     anchor.click();
   }
 
@@ -412,7 +412,7 @@ function drawShareCard(
 
   ctx.fillStyle = "#99f6e4";
   ctx.font = "20px sans-serif";
-  ctx.fillText("Nomad OS", 72, 748);
+  ctx.fillText("Voyabase", 72, 748);
   return canvas.toDataURL("image/png");
 }
 

@@ -12,7 +12,8 @@ import {
   type NomadState,
 } from "./types";
 
-export const STORAGE_KEY = "nomad-os:state:v3";
+export const STORAGE_KEY = "voyabase:state:v3";
+const LEGACY_STORAGE_KEY = "nomad-os:state:v3";
 const SEED_UPDATED_AT = "2026-08-07T00:00:00.000Z";
 
 export function seedState(): NomadState {
@@ -134,7 +135,7 @@ export function seedTeam(): {
 } {
   const organization: Organization = {
     id: "org-local",
-    name: "Nomad OS Team",
+    name: "Voyabase Team",
     ownerEmail: "you@example.com",
     billingPlan: "demo",
     monthlyPricePerSeat: 19,
@@ -416,10 +417,16 @@ export class LocalStorageDataStore implements DataStore {
 
   private readPersisted(): NomadState | null {
     if (typeof window === "undefined") return null;
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw =
+      window.localStorage.getItem(STORAGE_KEY) ??
+      window.localStorage.getItem(LEGACY_STORAGE_KEY);
     if (!raw) return null;
     try {
-      return migrateState(JSON.parse(raw) as NomadState);
+      const state = migrateState(JSON.parse(raw) as NomadState);
+      if (window.localStorage.getItem(STORAGE_KEY) === null) {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+      return state;
     } catch {
       return null;
     }

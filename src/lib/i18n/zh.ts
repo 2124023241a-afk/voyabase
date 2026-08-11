@@ -166,7 +166,7 @@ export const zh = {
   navPartners: "合作伙伴",
   partnersTitle: "为长途旅行精选的服务生态",
   partnersSubtitle:
-    "Nomad OS 精选在换汇、保险、城市研究和中短期住宿上真正经得起移动生活考验的服务，帮助你把钱、健康与住处安排得更稳。",
+    "Voyabase 精选在换汇、保险、城市研究和中短期住宿上真正经得起移动生活考验的服务，帮助你把钱、健康与住处安排得更稳。",
   partnerCategoryMoney: "换汇与多币种",
   partnerCategoryInsurance: "旅行保险",
   partnerCategoryResearch: "城市研究",
@@ -181,7 +181,7 @@ export const zh = {
     "用成本、网络和季节数据判断下一站，避免凭感觉移动。",
   partnersCtaTitle: "让一个系统记住你的停留、预算与提醒",
   partnersCtaDesc:
-    "创建停留后，Nomad OS 会自动推导签证倒计时、预算使用和当地时区。",
+    "创建停留后，Voyabase 会自动推导签证倒计时、预算使用和当地时区。",
   partnersCtaOpen: "打开工作台",
   categoryAccommodation: "住宿",
   categoryFood: "餐饮",
@@ -408,7 +408,7 @@ export const zh = {
   teamOrganizationName: "组织名称",
   teamOrganizationEmail: "所有者邮箱",
   teamMembersTitle: "成员管理",
-  teamMembersHint: "成员保留自己的 Nomad OS 数据，组织只读聚合展示。当前版本为本地演示，接入 Supabase 后可走真实邀请。",
+  teamMembersHint: "成员保留自己的 Voyabase 数据，组织只读聚合展示。当前版本为本地演示，接入 Supabase 后可走真实邀请。",
   teamMember: "成员",
   teamAddMember: "邀请成员",
   teamEditMember: "编辑成员",
@@ -504,7 +504,7 @@ export const zh = {
   availabilityTimezone: "时区",
   availabilityLocation: "当前位置",
   availabilityInvalid: "可约链接无效或已过期。",
-  availabilityBack: "返回 Nomad OS",
+  availabilityBack: "返回 Voyabase",
   notFoundTitle: "页面不存在",
   notFoundDesc: "这个页面不存在或已经移动。",
   notFoundBack: "返回工作台",
@@ -512,7 +512,7 @@ export const zh = {
   legalTermsTitle: "服务条款",
   legalUpdated: "最后更新：2026 年 8 月",
   legalPrivacyBody1:
-    "Nomad OS 会将你的停留、交易和设置存储在浏览器中；登录后，还会存储在你的 Supabase 项目中。我们不会出售你的数据。",
+    "Voyabase 会将你的停留、交易和设置存储在浏览器中；登录后，还会存储在你的 Supabase 项目中。我们不会出售你的数据。",
   legalPrivacyBody2:
     "支付处理和订阅管理由 Creem 或 Stripe 完成。我们不会存储你的银行卡号。邮件提醒只在你配置服务后通过 Resend 发送。",
   legalPrivacyBody3:
@@ -524,7 +524,7 @@ export const zh = {
   legalPrivacyBody6:
     "雇主版：组织、成员邀请和共享字段授权存储在 Supabase。成员自行控制共享哪些合规字段（时区、地区、停留地、签证剩余天数、税务截止日、可约时间），预算、交易金额、笔记和私人报告永远不会共享。共享字段可随时修改或撤销，撤销后雇主端立即不再显示。",
   legalTermsBody1:
-    "Nomad OS 是规划工具，不是持牌税务顾问、移民律师或会计师事务所。",
+    "Voyabase 是规划工具，不是持牌税务顾问、移民律师或会计师事务所。",
   legalTermsBody2:
     "你有责任通过各国官方机构核实签证资格、报税要求与截止日期。",
   legalTermsBody3:
@@ -557,7 +557,7 @@ export const zh = {
   privacyRequestOther: "其他隐私请求",
   cookieConsentTitle: "我们尊重你的隐私",
   cookieConsentBody:
-    "Nomad OS 会将你的数据保存在浏览器中；登录后，还会保存在你的 Supabase 项目中。我们仅使用必要的会话 Cookie，默认不启用第三方跟踪。",
+    "Voyabase 会将你的数据保存在浏览器中；登录后，还会保存在你的 Supabase 项目中。我们仅使用必要的会话 Cookie，默认不启用第三方跟踪。",
   cookieConsentPrivacy: "隐私政策",
   cookieConsentAccept: "接受",
   cookieConsentDecline: "拒绝",

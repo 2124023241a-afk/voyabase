@@ -1,4 +1,4 @@
-# Nomad OS Launch Guide
+# Voyabase Launch Guide
 
 This guide takes the local-first workbench from a working codebase to a paid,
 production deployment. Account steps that need a real provider account are
@@ -122,7 +122,7 @@ NEXT_PUBLIC_CREEM_CHECKOUT_EMPLOYER=https://creem.io/payment/prod_employer
 
 ```bash
 RESEND_API_KEY=re_...
-EMAIL_FROM=Nomad OS <reminders@<your-domain>>
+EMAIL_FROM=Voyabase <reminders@<your-domain>>
 PRIVACY_REQUESTS_NOTIFY_EMAIL=support@<your-domain>
 ```
 

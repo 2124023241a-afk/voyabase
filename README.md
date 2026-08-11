@@ -1,6 +1,6 @@
-# Nomad OS
+# Voyabase
 
-Nomad OS is a local-first workbench for digital nomads. A stay is the single
+Voyabase is a local-first workbench for digital nomads. A stay is the single
 source of truth: city, country, dates, visa type, budget, and linked
 transactions. Visa compliance, multi-currency finance, timezone-aware
 collaboration, and reminders are derived from stays instead of being entered
@@ -165,6 +165,6 @@ Without these keys the app remains fully functional in local mode.
 
 ## Compliance disclaimer
 
-Visa and tax information shown by Nomad OS is for research and planning only
+Visa and tax information shown by Voyabase is for research and planning only
 and does not constitute legal, tax, or immigration advice. Always verify
 current rules with official government sources before travel or filing.

@@ -17,7 +17,7 @@ test("first stay, transaction, Pro upgrade, CSV export and PDF report", async ({
   await page.goto("/");
   await page.evaluate((emptyState) => {
     localStorage.clear();
-    localStorage.setItem("nomad-os:state:v3", emptyState);
+    localStorage.setItem("voyabase:state:v3", emptyState);
   }, EMPTY_STATE);
   await page.reload();
 
@@ -57,7 +57,7 @@ test("first stay, transaction, Pro upgrade, CSV export and PDF report", async ({
   const downloadPromise = page.waitForEvent("download");
   await page.getByRole("button", { name: "导出 CSV" }).click();
   const download = await downloadPromise;
-  expect(download.suggestedFilename()).toContain("nomad-os-2026-08.csv");
+  expect(download.suggestedFilename()).toContain("voyabase-2026-08.csv");
 
   const popupPromise = page.waitForEvent("popup");
   await page.getByRole("button", { name: "PDF 报告" }).click();

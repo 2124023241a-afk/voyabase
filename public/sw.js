@@ -1,4 +1,4 @@
-const CACHE_NAME = "nomad-os-v1";
+const CACHE_NAME = "voyabase-v1";
 const APP_SHELL = [
   "/",
   "/pricing",

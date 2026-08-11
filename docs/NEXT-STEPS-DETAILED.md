@@ -1,4 +1,4 @@
-# Nomad OS 上线执行手册
+# Voyabase 上线执行手册
 
 本手册按步骤展开，每一步都写明操作入口、具体命令、需要填写的值，以及完成标准。
 
@@ -51,7 +51,7 @@ npm run build
 1. 打开 https://supabase.com。
 2. 注册账号，进入 Dashboard。
 3. 点击 New Project。
-4. 填写项目名称，例如 `nomad-os`。
+4. 填写项目名称，例如 `voyabase`。
 5. 设置数据库密码并保存。
 6. Region 选择欧盟区域，例如 `eu-central-1`。
 7. 等待项目创建完成。
@@ -309,7 +309,7 @@ POST https://<your-domain>/api/stripe/webhook
 
 ```text
 RESEND_API_KEY=re_...
-EMAIL_FROM=Nomad OS <reminders@<your-domain>>
+EMAIL_FROM=Voyabase <reminders@<your-domain>>
 PRIVACY_REQUESTS_NOTIFY_EMAIL=support@<your-domain>
 NEXT_PUBLIC_SUPPORT_EMAIL=support@<your-domain>
 NEXT_PUBLIC_LEGAL_ENTITY=<真实主体名称>

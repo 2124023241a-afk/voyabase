@@ -1,4 +1,4 @@
-# Nomad OS Payment Test
+# Voyabase Payment Test
 
 This document is the reproducible test script for the Pro subscription loop.
 It uses placeholder values only; replace them with real project values and

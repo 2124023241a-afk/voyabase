@@ -21,7 +21,7 @@ import type {
   Transaction,
 } from "@/lib/types";
 
-const SAVINGS_KEY = "nomad-os:runway-savings:v1";
+const SAVINGS_KEY = "voyabase:runway-savings:v1";
 
 interface RunwayCardProps {
   transactions: Transaction[];

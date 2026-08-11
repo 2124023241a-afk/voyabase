@@ -1,8 +1,9 @@
-export const CONSENT_KEY = "nomad-os-cookie-consent";
+export const CONSENT_KEY = "voyabase-cookie-consent";
+const LEGACY_CONSENT_KEY = "nomad-os-cookie-consent";
 
 declare global {
   interface Window {
-    __nomadAnalyticsEnabled?: boolean;
+    __voyabaseAnalyticsEnabled?: boolean;
     plausible?: (
       event: string,
       options?: { props?: Record<string, string | number | boolean> },
@@ -13,7 +14,10 @@ declare global {
 function consentValue(): string | null {
   if (typeof window === "undefined") return null;
   try {
-    return window.localStorage.getItem(CONSENT_KEY);
+    return (
+      window.localStorage.getItem(CONSENT_KEY) ??
+      window.localStorage.getItem(LEGACY_CONSENT_KEY)
+    );
   } catch {
     return null;
   }
@@ -30,12 +34,12 @@ function analyticsProvider(): string {
 export function enableAnalytics(): void {
   if (typeof window === "undefined") return;
   const provider = analyticsProvider();
-  if (!provider || window.__nomadAnalyticsEnabled) return;
-  if (document.getElementById("nomad-analytics")) return;
-  window.__nomadAnalyticsEnabled = true;
+  if (!provider || window.__voyabaseAnalyticsEnabled) return;
+  if (document.getElementById("voyabase-analytics")) return;
+  window.__voyabaseAnalyticsEnabled = true;
 
   const script = document.createElement("script");
-  script.id = "nomad-analytics";
+  script.id = "voyabase-analytics";
   script.async = true;
   script.defer = true;
   const nonce = document

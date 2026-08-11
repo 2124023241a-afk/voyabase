@@ -1,4 +1,4 @@
-# Nomad OS 上线执行清单
+# Voyabase 上线执行清单
 
 配合 [LAUNCH.md](./LAUNCH.md) 和 [GO-LIVE.md](./GO-LIVE.md) 使用。代码侧已完成
 的项标记 `[x]`，需要真实账号或域名才能完成的项标记 `[ ]` 并列出 TODO。

@@ -1,4 +1,4 @@
-# Nomad OS · Architecture, Compliance & Cost Notes
+# Voyabase · Architecture, Compliance & Cost Notes
 
 ## Current shape
 

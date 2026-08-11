@@ -46,7 +46,7 @@ export function RemindersCard({
 
   function digestText(): string {
     const lines = [
-      `Nomad OS · ${ui.appSubtitle}`,
+      `Voyabase · ${ui.appSubtitle}`,
       `${ui.today}: ${formatDate(today, language)} (${displayTimezone})`,
     ];
     if (deadline) {
@@ -86,7 +86,7 @@ export function RemindersCard({
     setSending(true);
     const result = await onSendEmail(
       email.trim(),
-      `Nomad OS · ${ui.taxReminders}`,
+      `Voyabase · ${ui.taxReminders}`,
       digestText(),
     );
     setSending(false);

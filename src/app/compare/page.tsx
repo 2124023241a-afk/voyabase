@@ -6,7 +6,7 @@ import { ToolLanguageSwitch } from "@/components/tool-language-switch";
 import type { Language } from "@/lib/types";
 
 export const metadata: Metadata = {
-  title: "Nomad City Comparison | Nomad OS",
+  title: "Nomad City Comparison | Voyabase",
   description:
     "Compare Chiang Mai, Lisbon, Tokyo, Bangkok, Canggu, Mexico City, Bogotá, George Town and Istanbul across cost, internet, season and monthly budget.",
 };

@@ -7,7 +7,7 @@ import { messages } from "@/lib/i18n";
 import type { Language } from "@/lib/types";
 
 export const metadata: Metadata = {
-  title: "Financial Runway Calculator for Digital Nomads | Nomad OS",
+  title: "Financial Runway Calculator for Digital Nomads | Voyabase",
   description:
     "Calculate how long your savings last based on monthly spending. Free financial runway tool for digital nomads.",
 };

@@ -15,7 +15,7 @@ import { ToolLanguageSwitch } from "@/components/tool-language-switch";
 import { messages } from "@/lib/i18n";
 
 export const metadata: Metadata = {
-  title: "Digital Nomad Tools - Visa and Tax Calculators | Nomad OS",
+  title: "Digital Nomad Tools - Visa and Tax Calculators | Voyabase",
   description:
     "Free 183-day tax residency calculator and Schengen 90/180 visa calculator for digital nomads. Instant results, no sign-up required.",
 };

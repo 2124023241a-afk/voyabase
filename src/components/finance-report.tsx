@@ -103,7 +103,7 @@ export function FinanceReport({
       return;
     }
     const csv = transactionsToCsv(monthTransactions, stays, language);
-    downloadCsv(csv, `nomad-os-${yearMonth}.csv`);
+    downloadCsv(csv, `voyabase-${yearMonth}.csv`);
   }
 
   function handlePdf() {

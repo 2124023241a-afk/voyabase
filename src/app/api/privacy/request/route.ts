@@ -18,7 +18,7 @@ function looksLikePlaceholder(value: string): boolean {
   return (
     value.includes("[your-domain]") ||
     value.includes("example.com") ||
-    value.includes("nomad-os.app")
+    value.includes("voyabase.app")
   );
 }
 
@@ -112,7 +112,7 @@ export async function POST(request: Request) {
       body: JSON.stringify({
         from,
         to: notifyTo,
-        subject: `Nomad OS privacy request ${data.id}`,
+        subject: `Voyabase privacy request ${data.id}`,
         text: [
           `Reference: ${data.id}`,
           `Email: ${email}`,

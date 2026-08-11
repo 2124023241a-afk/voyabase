@@ -1,4 +1,4 @@
-# Nomad OS Privacy Operations
+# Voyabase Privacy Operations
 
 Last updated: 2026-08-09
 

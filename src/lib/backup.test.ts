@@ -19,7 +19,7 @@ const state: NomadState = {
   },
   organization: {
     id: "org-1",
-    name: "Nomad OS Team",
+    name: "Voyabase Team",
     ownerEmail: "owner@example.com",
     billingPlan: "demo",
     monthlyPricePerSeat: 9,
@@ -50,7 +50,7 @@ describe("backup utilities", () => {
   });
 
   it("generates a dated backup filename", () => {
-    expect(backupFileName()).toMatch(/^nomad-os-backup-\d{4}-\d{2}-\d{2}\.json$/);
+    expect(backupFileName()).toMatch(/^voyabase-backup-\d{4}-\d{2}-\d{2}\.json$/);
   });
 
   it("rejects malformed backup files", () => {

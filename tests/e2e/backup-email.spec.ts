@@ -7,7 +7,7 @@ test("exports a backup and gracefully handles unconfigured email", async ({
   await page.evaluate(() => {
     localStorage.clear();
     localStorage.setItem(
-      "nomad-os:state:v3",
+      "voyabase:state:v3",
       JSON.stringify({
         stays: [],
         transactions: [],
@@ -32,7 +32,7 @@ test("exports a backup and gracefully handles unconfigured email", async ({
   await page.getByRole("button", { name: "Export backup" }).click();
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toMatch(
-    /^nomad-os-backup-\d{4}-\d{2}-\d{2}\.json$/,
+    /^voyabase-backup-\d{4}-\d{2}-\d{2}\.json$/,
   );
 
   await page.locator("#settings-reminder-email").fill("test@example.com");

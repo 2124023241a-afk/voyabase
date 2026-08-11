@@ -88,7 +88,7 @@ export function AppHeader({
             </div>
             <div className="w-32 min-w-0">
               <p className="truncate text-sm font-semibold leading-tight">
-                Nomad OS
+                Voyabase
               </p>
               <p className="truncate text-xs text-muted-foreground">
                 {ui.appSubtitle}

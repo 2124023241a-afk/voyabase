@@ -55,7 +55,7 @@ function MonthlyPrintView() {
         <div className="rounded-md border border-border bg-white p-6 shadow-sm print:rounded-none print:border-0 print:p-0 print:shadow-none">
           <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border pb-4">
             <div>
-              <p className="text-lg font-semibold">Nomad OS</p>
+              <p className="text-lg font-semibold">Voyabase</p>
               <p className="mt-0.5 text-sm text-muted-foreground">
                 {ui.monthlyReportTitle} · {month}
               </p>
@@ -163,7 +163,7 @@ function MonthlyPrintView() {
           )}
 
           <p className="mt-8 border-t border-border pt-3 text-xs text-muted-foreground">
-            Nomad OS · {now.getFullYear()}-{String(now.getMonth() + 1).padStart(2, "0")}
+            Voyabase · {now.getFullYear()}-{String(now.getMonth() + 1).padStart(2, "0")}
           </p>
         </div>
       </div>

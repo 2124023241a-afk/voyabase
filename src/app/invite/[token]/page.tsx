@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import { InviteView } from "@/components/invite-view";
 
 export const metadata: Metadata = {
-  title: "Join organization · Nomad OS",
+  title: "Join organization · Voyabase",
   description:
-    "Choose which compliance fields to share with your employer on Nomad OS.",
+    "Choose which compliance fields to share with your employer on Voyabase.",
 };
 
 interface InvitePageProps {

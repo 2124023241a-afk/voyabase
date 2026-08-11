@@ -10,7 +10,7 @@ test("imports a bank CSV with auto categorization", async ({ page }) => {
   await page.evaluate(() => {
     localStorage.clear();
     localStorage.setItem(
-      "nomad-os:state:v3",
+      "voyabase:state:v3",
       JSON.stringify({
         stays: [
           {
@@ -56,7 +56,7 @@ test("imports a bank CSV with auto categorization", async ({ page }) => {
   ).toBeVisible();
   await expect(page.getByText("Transport", { exact: true })).toBeVisible();
   const importedCount = await page.evaluate(() => {
-    const raw = localStorage.getItem("nomad-os:state:v3");
+    const raw = localStorage.getItem("voyabase:state:v3");
     return raw ? (JSON.parse(raw) as { transactions: unknown[] }).transactions.length : 0;
   });
   expect(importedCount).toBe(2);

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { checkProductionEnv } from "./check-production-env.mjs";
 
 const baseEnv = {
-  NEXT_PUBLIC_APP_URL: "https://nomad-os.example.com",
+  NEXT_PUBLIC_APP_URL: "https://voyabase.example.com",
   NEXT_PUBLIC_SUPABASE_URL: "https://example.supabase.co",
   NEXT_PUBLIC_SUPABASE_ANON_KEY: "anon-key",
   SUPABASE_SERVICE_ROLE_KEY: "service-key",

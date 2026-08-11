@@ -8,7 +8,7 @@ import { messages } from "@/lib/i18n";
 import type { Language } from "@/lib/types";
 
 export const metadata: Metadata = {
-  title: "Pricing · Nomad OS",
+  title: "Pricing · Voyabase",
   description:
     "Free local-first tools for digital nomads, Pro for unlimited stays, finance exports and compliance reminders.",
 };

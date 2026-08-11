@@ -9,7 +9,7 @@ test("cookie consent hides and persists after accepting", async ({ page }) => {
 
   await expect(accept).toBeHidden();
   expect(
-    await page.evaluate(() => localStorage.getItem("nomad-os-cookie-consent")),
+    await page.evaluate(() => localStorage.getItem("voyabase-cookie-consent")),
   ).toBe("accepted");
 });
 
@@ -18,7 +18,7 @@ test("previously accepted consent does not leave an inert banner", async ({
 }) => {
   const context = await browser.newContext();
   await context.addInitScript(() => {
-    localStorage.setItem("nomad-os-cookie-consent", "accepted");
+    localStorage.setItem("voyabase-cookie-consent", "accepted");
   });
   const page = await context.newPage();
   await page.goto("/");

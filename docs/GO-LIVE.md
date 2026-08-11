@@ -1,4 +1,4 @@
-# Nomad OS Go-Live Checklist
+# Voyabase Go-Live Checklist
 
 Use this as the final pre-launch runbook. Every value below is a TODO; fill in
 real domains, emails and keys only in the deployment environment, never in git.

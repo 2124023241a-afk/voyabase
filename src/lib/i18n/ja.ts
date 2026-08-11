@@ -170,7 +170,7 @@ export const ja: Record<keyof typeof zh, string> = {
   navPartners: "パートナー",
   partnersTitle: "長旅のためのパートナーエコシステム",
   partnersSubtitle:
-    "Nomad OSは、送金・保険・都市リサーチ・中長期滞在に役立つ、国境を越えても頼れるサービスを選んでいます。",
+    "Voyabaseは、送金・保険・都市リサーチ・中長期滞在に役立つ、国境を越えても頼れるサービスを選んでいます。",
   partnerCategoryMoney: "送金・多通貨",
   partnerCategoryInsurance: "旅行保険",
   partnerCategoryResearch: "都市リサーチ",
@@ -423,7 +423,7 @@ export const ja: Record<keyof typeof zh, string> = {
   teamOrganizationEmail: "所有者メール",
   teamMembersTitle: "メンバー管理",
   teamMembersHint:
-    "メンバーは各自のNomad OSデータを保持し、組織は集約ビューを読み取るだけです。Supabase招待を設定するまではローカルデモです。",
+    "メンバーは各自のVoyabaseデータを保持し、組織は集約ビューを読み取るだけです。Supabase招待を設定するまではローカルデモです。",
   teamMember: "メンバー",
   teamAddMember: "メンバーを招待",
   teamEditMember: "メンバーを編集",
@@ -531,7 +531,7 @@ export const ja: Record<keyof typeof zh, string> = {
   availabilityTimezone: "タイムゾーン",
   availabilityLocation: "現在地",
   availabilityInvalid: "この空き状況リンクは無効または期限切れです。",
-  availabilityBack: "Nomad OSに戻る",
+  availabilityBack: "Voyabaseに戻る",
   notFoundTitle: "ページが見つかりません",
   notFoundDesc: "このページは存在しないか、移動しました。",
   notFoundBack: "ワークベンチへ戻る",
@@ -539,7 +539,7 @@ export const ja: Record<keyof typeof zh, string> = {
   legalTermsTitle: "利用規約",
   legalUpdated: "最終更新：2026年8月",
   legalPrivacyBody1:
-    "Nomad OSは滞在・取引・設定をブラウザに保存し、サインイン時はSupabaseプロジェクトにも保存します。データを販売することはありません。",
+    "Voyabaseは滞在・取引・設定をブラウザに保存し、サインイン時はSupabaseプロジェクトにも保存します。データを販売することはありません。",
   legalPrivacyBody2:
     "決済処理とサブスクリプション管理はCreemまたはStripeが行います。カード番号は保存しません。メール通知はサービス設定時のみResend経由で送信されます。",
   legalPrivacyBody3:
@@ -551,7 +551,7 @@ export const ja: Record<keyof typeof zh, string> = {
   legalPrivacyBody6:
     "雇用主アカウント：組織、メンバー招待、共有フィールドの同意はSupabaseに保存されます。メンバーは共有するコンプライアンスフィールド（タイムゾーン、地域、滞在、ビザ残り日数、税務期限、空き状況）を選択できます。予算、取引金額、メモ、プライベートレポートは共有されません。同意はいつでも変更・撤回でき、撤回したフィールドは雇用主側から直ちに消えます。",
   legalTermsBody1:
-    "Nomad OSは計画ツールであり、税理士・移民弁護士・会計事務所ではありません。",
+    "Voyabaseは計画ツールであり、税理士・移民弁護士・会計事務所ではありません。",
   legalTermsBody2:
     "ビザ資格・納税要件・期限の確認は、各国の公式機関で行う責任が利用者にあります。",
   legalTermsBody3:
@@ -586,7 +586,7 @@ export const ja: Record<keyof typeof zh, string> = {
   privacyRequestOther: "その他のプライバシーリクエスト",
   cookieConsentTitle: "プライバシーを尊重します",
   cookieConsentBody:
-    "Nomad OSはデータをブラウザに保存し、ログイン後はSupabaseプロジェクトにも保存します。必要なセッションCookieのみを使用し、デフォルトでは第三者トラッキングを行いません。",
+    "Voyabaseはデータをブラウザに保存し、ログイン後はSupabaseプロジェクトにも保存します。必要なセッションCookieのみを使用し、デフォルトでは第三者トラッキングを行いません。",
   cookieConsentPrivacy: "プライバシーポリシー",
   cookieConsentAccept: "同意",
   cookieConsentDecline: "拒否",

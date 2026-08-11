@@ -13,7 +13,7 @@ export function serializeBackup(state: NomadState): string {
 
 export function backupFileName(): string {
   const today = new Date().toISOString().slice(0, 10);
-  return `nomad-os-backup-${today}.json`;
+  return `voyabase-backup-${today}.json`;
 }
 
 export function parseBackup(text: string): NomadState {

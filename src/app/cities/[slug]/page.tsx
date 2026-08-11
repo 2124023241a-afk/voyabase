@@ -18,9 +18,9 @@ export async function generateMetadata({
 }: CityPageProps): Promise<Metadata> {
   const { slug } = await params;
   const found = findCityBySlug(slug);
-  if (!found) return { title: "City guide | Nomad OS" };
+  if (!found) return { title: "City guide | Voyabase" };
   return {
-    title: `${found.city} Digital Nomad Guide | Nomad OS`,
+    title: `${found.city} Digital Nomad Guide | Voyabase`,
     description: `Cost, internet, safety, season, visa and live weather for ${found.city}, ${countryName(found.countryCode, "en")}.`,
   };
 }

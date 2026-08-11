@@ -1,4 +1,4 @@
-# Nomad OS 下一步执行计划
+# Voyabase 下一步执行计划
 
 当前产品功能代码已完成，剩余工作主要是真实环境配置、支付闭环、部署与上线验证。按以下顺序执行。
 
@@ -92,7 +92,7 @@ POST https://<your-domain>/api/stripe/webhook
 
 ```text
 RESEND_API_KEY=re_...
-EMAIL_FROM=Nomad OS <reminders@<your-domain>>
+EMAIL_FROM=Voyabase <reminders@<your-domain>>
 PRIVACY_REQUESTS_NOTIFY_EMAIL=support@<your-domain>
 NEXT_PUBLIC_SUPPORT_EMAIL=support@<your-domain>
 NEXT_PUBLIC_LEGAL_ENTITY=<真实主体名称>

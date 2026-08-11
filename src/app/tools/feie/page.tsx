@@ -6,7 +6,7 @@ import { ToolLanguageSwitch } from "@/components/tool-language-switch";
 import { messages } from "@/lib/i18n";
 
 export const metadata: Metadata = {
-  title: "FEIE 330-Day Calculator | Nomad OS",
+  title: "FEIE 330-Day Calculator | Voyabase",
   description:
     "Check any 12-month window against the 330-day physical presence test for the US foreign earned income exclusion. Free calculator for US digital nomads.",
 };

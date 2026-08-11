@@ -21,7 +21,7 @@ export function PublicSiteShell({
             <div className="flex size-8 items-center justify-center rounded-md bg-foreground text-background">
               <Compass className="size-4" />
             </div>
-            <span className="text-sm font-semibold">Nomad OS</span>
+            <span className="text-sm font-semibold">Voyabase</span>
           </Link>
           <nav className="flex items-center gap-1">
             <Link

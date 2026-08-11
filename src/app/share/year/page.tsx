@@ -4,9 +4,9 @@ import { PublicSiteShell } from "@/components/public-site-shell";
 import { ShareYearReport } from "@/components/share-year-report";
 
 export const metadata: Metadata = {
-  title: "Travel Year in Review | Nomad OS",
+  title: "Travel Year in Review | Voyabase",
   description:
-    "A shareable snapshot of countries visited, nights abroad and top destinations from your Nomad OS workbench.",
+    "A shareable snapshot of countries visited, nights abroad and top destinations from your Voyabase workbench.",
 };
 
 export default function ShareYearPage() {

@@ -16,7 +16,7 @@ import { countryName, localizeCityName } from "@/lib/localize";
 import { daysBetween } from "@/lib/stay-utils";
 import type { Language, Stay } from "@/lib/types";
 
-const PROFILE_KEY = "nomad-os:profile:v1";
+const PROFILE_KEY = "voyabase:profile:v1";
 
 export function TravelerProfile() {
   const [language, setLanguage] = useState<Language>("en");
@@ -128,7 +128,7 @@ export function TravelerProfile() {
     if (!dataUrl) return;
     const anchor = document.createElement("a");
     anchor.href = dataUrl;
-    anchor.download = `nomad-os-traveler-${report.year}.png`;
+    anchor.download = `voyabase-traveler-${report.year}.png`;
     anchor.click();
   }
 
@@ -337,7 +337,7 @@ function drawProfileCard(
 
   ctx.fillStyle = "#99f6e4";
   ctx.font = "20px sans-serif";
-  ctx.fillText("Nomad OS", 72, 748);
+  ctx.fillText("Voyabase", 72, 748);
   return canvas.toDataURL("image/png");
 }
 

@@ -24,7 +24,7 @@ function looksLikePlaceholder(value: string): boolean {
   return (
     value.includes("[your-domain]") ||
     value.includes("example.com") ||
-    value.includes("nomad-os.app")
+    value.includes("voyabase.app")
   );
 }
 
@@ -46,7 +46,7 @@ async function sendInviteEmail(
       body: JSON.stringify({
         from,
         to: email,
-        subject: `Join ${organizationName} on Nomad OS`,
+        subject: `Join ${organizationName} on Voyabase`,
         text: `You have been invited to ${organizationName}.\n\nOpen this link to choose what to share: ${inviteUrl}`,
       }),
     });

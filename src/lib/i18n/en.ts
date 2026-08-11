@@ -1,7 +1,7 @@
 import { zh } from "./zh";
 
 export const en: Record<keyof typeof zh, string> = {
-  appSubtitle: "Digital Nomad OS",
+  appSubtitle: "Travel Operating Base",
   workbench: "Stays Workbench",
   today: "Today",
   timezone: "Timezone",
@@ -57,7 +57,7 @@ export const en: Record<keyof typeof zh, string> = {
   current: "Current",
   language: "Language",
   switchToEnglish: "Switch to English",
-  switchToChinese: "切换到中文",
+  switchToChinese: "Switch to Chinese",
   switchToJapanese: "Switch to Japanese",
   todayIn: "Today (timezone)",
   duration: "Duration",
@@ -172,7 +172,7 @@ export const en: Record<keyof typeof zh, string> = {
   navPartners: "Partners",
   partnersTitle: "A partner ecosystem for long-term travel",
   partnersSubtitle:
-    "Nomad OS curates services that hold up across borders: money, insurance, city research and mid-term housing.",
+    "Voyabase curates services that hold up across borders: money, insurance, city research and mid-term housing.",
   partnerCategoryMoney: "Money & FX",
   partnerCategoryInsurance: "Travel insurance",
   partnerCategoryResearch: "City research",
@@ -187,7 +187,7 @@ export const en: Record<keyof typeof zh, string> = {
     "Cost, internet and season data to choose the next destination with confidence.",
   partnersCtaTitle: "Let one system track stays, budget and reminders",
   partnersCtaDesc:
-    "Create a stay and Nomad OS derives visa countdowns, budget usage and local time automatically.",
+    "Create a stay and Voyabase derives visa countdowns, budget usage and local time automatically.",
   partnersCtaOpen: "Open the workbench",
   categoryAccommodation: "Accommodation",
   categoryFood: "Food",
@@ -433,7 +433,7 @@ export const en: Record<keyof typeof zh, string> = {
   teamOrganizationEmail: "Owner email",
   teamMembersTitle: "Member management",
   teamMembersHint:
-    "Members keep their own Nomad OS data; the organization only reads an aggregate view. This is a local demo until Supabase invitations are configured.",
+    "Members keep their own Voyabase data; the organization only reads an aggregate view. This is a local demo until Supabase invitations are configured.",
   teamMember: "Member",
   teamAddMember: "Invite member",
   teamEditMember: "Edit member",
@@ -542,7 +542,7 @@ export const en: Record<keyof typeof zh, string> = {
   availabilityTimezone: "Timezone",
   availabilityLocation: "Current location",
   availabilityInvalid: "This availability link is invalid or expired.",
-  availabilityBack: "Back to Nomad OS",
+  availabilityBack: "Back to Voyabase",
   notFoundTitle: "Page not found",
   notFoundDesc: "This page does not exist or has moved.",
   notFoundBack: "Back to workbench",
@@ -550,7 +550,7 @@ export const en: Record<keyof typeof zh, string> = {
   legalTermsTitle: "Terms of Service",
   legalUpdated: "Last updated: August 2026",
   legalPrivacyBody1:
-    "Nomad OS stores your stays, transactions and settings in your browser and, when you sign in, in your Supabase project. We do not sell your data.",
+    "Voyabase stores your stays, transactions and settings in your browser and, when you sign in, in your Supabase project. We do not sell your data.",
   legalPrivacyBody2:
     "Payment processing and subscription management are handled by Creem or Stripe. We never store your card number. Email reminders are sent through Resend only when you configure the service.",
   legalPrivacyBody3:
@@ -562,7 +562,7 @@ export const en: Record<keyof typeof zh, string> = {
   legalPrivacyBody6:
     "Employer accounts: organizations, member invitations and shared-field consents are stored in Supabase. Members choose which compliance fields (timezone, region, stays, visa days, tax deadlines, availability) are shared. Budget, transactions, notes and private reports are never shared. Consent can be changed or revoked at any time, and revoked fields disappear from employer views.",
   legalTermsBody1:
-    "Nomad OS is a planning tool. It is not a licensed tax advisor, immigration lawyer, or accounting firm.",
+    "Voyabase is a planning tool. It is not a licensed tax advisor, immigration lawyer, or accounting firm.",
   legalTermsBody2:
     "You are responsible for verifying visa eligibility, tax filing requirements and deadlines with official authorities in each country.",
   legalTermsBody3:
@@ -598,7 +598,7 @@ export const en: Record<keyof typeof zh, string> = {
   privacyRequestOther: "Other privacy request",
   cookieConsentTitle: "We respect your privacy",
   cookieConsentBody:
-    "Nomad OS stores your data in your browser and, when you sign in, in your Supabase project. We use only essential session cookies and no third-party tracking.",
+    "Voyabase stores your data in your browser and, when you sign in, in your Supabase project. We use only essential session cookies and no third-party tracking.",
   cookieConsentPrivacy: "Privacy Policy",
   cookieConsentAccept: "Accept",
   cookieConsentDecline: "Decline",

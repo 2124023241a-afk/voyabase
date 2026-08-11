@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { AvailabilityView } from "@/components/availability-view";
 
 export const metadata: Metadata = {
-  title: "Availability · Nomad OS",
+  title: "Availability · Voyabase",
   description:
     "Check a remote team member's working hours in their local timezone.",
 };

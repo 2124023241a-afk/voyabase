@@ -55,7 +55,7 @@ test("not-found page follows the saved language", async ({ page }) => {
   await page.goto("/");
   await page.evaluate(() => {
     localStorage.setItem(
-      "nomad-os:state:v3",
+      "voyabase:state:v3",
       JSON.stringify({
         stays: [],
         transactions: [],

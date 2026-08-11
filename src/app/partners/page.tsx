@@ -17,7 +17,7 @@ import { PARTNERS } from "@/lib/partners";
 import type { Language } from "@/lib/types";
 
 export const metadata: Metadata = {
-  title: "Partners - Nomad OS",
+  title: "Partners - Voyabase",
   description:
     "Curated services for digital nomads: money, insurance, city research and mid-term housing.",
 };

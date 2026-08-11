@@ -6,7 +6,7 @@ import { ToolLanguageSwitch } from "@/components/tool-language-switch";
 import type { Language } from "@/lib/types";
 
 export const metadata: Metadata = {
-  title: "Digital Nomad City Rankings | Nomad OS",
+  title: "Digital Nomad City Rankings | Voyabase",
   description:
     "Compare cities for digital nomads by cost, internet speed, safety and season with live weather and air quality.",
 };

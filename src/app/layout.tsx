@@ -9,14 +9,14 @@ import { CookieConsent } from "@/components/cookie-consent";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Nomad OS · Digital Nomad OS",
+  title: "Voyabase | Travel Operating Base",
   description:
-    "Digital nomad operating system. Stays, visa compliance, multi-currency finance and timezone-aware collaboration in one workbench.",
+    "Your travel operating base. Stays, visa compliance, multi-currency finance and timezone-aware collaboration in one workbench.",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Nomad OS",
+    title: "Voyabase",
   },
 };
 

@@ -18,7 +18,7 @@ test("US region shows tax reminders and finance partners", async ({ page }) => {
   await page.evaluate(
     (state) => {
       localStorage.clear();
-      localStorage.setItem("nomad-os:state:v3", state);
+      localStorage.setItem("voyabase:state:v3", state);
     },
     stateWith("us", "en"),
   );
@@ -42,7 +42,7 @@ test("Japan region switches UI to Japanese and shows filing window", async ({
   await page.evaluate(
     (state) => {
       localStorage.clear();
-      localStorage.setItem("nomad-os:state:v3", state);
+      localStorage.setItem("voyabase:state:v3", state);
     },
     stateWith("jp", "ja"),
   );
