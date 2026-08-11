@@ -197,7 +197,7 @@ export function AppHeader({
                 title={option.title}
                 aria-pressed={option.value === language}
                 className={cn(
-                  "min-w-9 rounded px-2 py-1.5 text-xs font-medium transition-colors",
+                  "whitespace-nowrap rounded px-2.5 py-1.5 text-xs font-medium transition-colors",
                   option.value === language
                     ? "bg-foreground text-background shadow-sm"
                     : "text-muted-foreground hover:bg-background hover:text-foreground",

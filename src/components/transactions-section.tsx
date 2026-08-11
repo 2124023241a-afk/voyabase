@@ -82,9 +82,9 @@ export function TransactionsSection({
             return (
               <li
                 key={transaction.id}
-                className="flex items-center justify-between gap-3 px-4 py-3"
+                className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-3 sm:flex-nowrap sm:items-center"
               >
-                <div className="flex min-w-0 items-center gap-3">
+                <div className="flex min-w-0 flex-1 basis-52 items-center gap-3">
                   <div
                     className={cn(
                       "flex size-8 shrink-0 items-center justify-center rounded-md border",
@@ -125,7 +125,7 @@ export function TransactionsSection({
                     </p>
                   </div>
                 </div>
-                <div className="flex shrink-0 items-center gap-2">
+                <div className="flex shrink-0 items-center gap-2 sm:ml-auto">
                   <p
                     className={cn(
                       "text-sm font-semibold tabular-nums",
