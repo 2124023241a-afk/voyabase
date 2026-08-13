@@ -29,6 +29,7 @@ alter table public.profiles
 
 alter table public.profiles enable row level security;
 
+drop policy if exists "profiles select own" on public.profiles;
 create policy "profiles select own"
   on public.profiles for select
   to authenticated
@@ -62,16 +63,19 @@ create table if not exists public.user_state (
 
 alter table public.user_state enable row level security;
 
+drop policy if exists "user_state select own" on public.user_state;
 create policy "user_state select own"
   on public.user_state for select
   to authenticated
   using (auth.uid() = user_id);
 
+drop policy if exists "user_state insert own" on public.user_state;
 create policy "user_state insert own"
   on public.user_state for insert
   to authenticated
   with check (auth.uid() = user_id);
 
+drop policy if exists "user_state update own" on public.user_state;
 create policy "user_state update own"
   on public.user_state for update
   to authenticated
@@ -117,6 +121,7 @@ create table if not exists public.organizations (
 
 alter table public.organizations enable row level security;
 
+drop policy if exists "organizations select owner" on public.organizations;
 create policy "organizations select owner"
   on public.organizations for select
   to authenticated
@@ -145,11 +150,13 @@ create table if not exists public.organization_members (
 
 alter table public.organization_members enable row level security;
 
+drop policy if exists "organization_members select own" on public.organization_members;
 create policy "organization_members select own"
   on public.organization_members for select
   to authenticated
   using (user_id = auth.uid());
 
+drop policy if exists "organization_members select org for owner" on public.organization_members;
 create policy "organization_members select org for owner"
   on public.organization_members for select
   to authenticated
@@ -175,6 +182,7 @@ create table if not exists public.organization_invites (
 
 alter table public.organization_invites enable row level security;
 
+drop policy if exists "organization_invites select org for owner" on public.organization_invites;
 create policy "organization_invites select org for owner"
   on public.organization_invites for select
   to authenticated
@@ -187,6 +195,7 @@ create policy "organization_invites select org for owner"
     )
   );
 
+drop policy if exists "organization_invites insert org for owner" on public.organization_invites;
 create policy "organization_invites insert org for owner"
   on public.organization_invites for insert
   to authenticated
