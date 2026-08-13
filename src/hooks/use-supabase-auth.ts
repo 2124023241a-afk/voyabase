@@ -26,7 +26,14 @@ export function useSupabaseAuth() {
     return () => subscription.subscription.unsubscribe();
   }, [client]);
 
-  async function signInWithEmail(email: string) {
+  async function signInWithEmail(email: string): Promise<
+    | { ok: true; code: "OK" }
+    | {
+        ok: false;
+        code: "NOT_CONFIGURED" | "RATE_LIMITED" | "SIGN_IN_FAILED";
+        message?: string;
+      }
+  > {
     if (!client) return { ok: false, code: "NOT_CONFIGURED" };
     const { error } = await client.auth.signInWithOtp({
       email,
@@ -34,8 +41,13 @@ export function useSupabaseAuth() {
     });
     if (!error) {
       track("signup_magic_link_sent", { email });
+      return { ok: true, code: "OK" };
     }
-    return { ok: !error, code: error ? "SIGN_IN_FAILED" : "OK" };
+    const message = error.message || "";
+    if (/rate limit/i.test(message)) {
+      return { ok: false, code: "RATE_LIMITED", message };
+    }
+    return { ok: false, code: "SIGN_IN_FAILED", message };
   }
 
   async function signOut() {

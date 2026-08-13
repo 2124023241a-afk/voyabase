@@ -250,6 +250,8 @@ export const ja: Record<keyof typeof zh, string> = {
   sendMagicLink: "ログインリンクを送信",
   checkEmail: "ログインリンクを送信しました。メールをご確認ください。",
   authNotConfigured: "アカウントサービスが設定されていません",
+  authRateLimited: "送信が多すぎます。60秒後に再度お試しください。",
+  authSendFailed: "送信できませんでした。しばらくしてから再度お試しください。",
   account: "アカウント",
   privacyPolicy: "プライバシー",
   termsOfService: "利用規約",

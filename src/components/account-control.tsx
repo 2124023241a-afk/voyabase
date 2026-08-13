@@ -24,8 +24,14 @@ export function AccountControl({ language }: { language: Language }) {
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<
-    "idle" | "sending" | "sent" | "failed" | "not-configured"
+    | "idle"
+    | "sending"
+    | "sent"
+    | "failed"
+    | "rate-limited"
+    | "not-configured"
   >("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
   async function handleSend() {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -38,8 +44,11 @@ export function AccountControl({ language }: { language: Language }) {
       setStatus("sent");
     } else if (result.code === "NOT_CONFIGURED") {
       setStatus("not-configured");
+    } else if (result.code === "RATE_LIMITED") {
+      setStatus("rate-limited");
     } else {
       setStatus("failed");
+      setErrorMessage(result.message || "");
     }
   }
 
@@ -85,6 +94,7 @@ export function AccountControl({ language }: { language: Language }) {
               value={email}
               onChange={(event) => {
                 setEmail(event.target.value);
+                setErrorMessage("");
                 setStatus("idle");
               }}
               placeholder="you@example.com"
@@ -96,7 +106,12 @@ export function AccountControl({ language }: { language: Language }) {
                 </p>
               )}
               {status === "failed" && (
-                <p className="text-destructive">{ui.authEmail}</p>
+                <p className="text-destructive">
+                  {errorMessage || ui.authSendFailed}
+                </p>
+              )}
+              {status === "rate-limited" && (
+                <p className="text-destructive">{ui.authRateLimited}</p>
               )}
               {status === "not-configured" && (
                 <p className="text-muted-foreground">

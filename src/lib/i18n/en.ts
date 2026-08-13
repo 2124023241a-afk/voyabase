@@ -252,6 +252,8 @@ export const en: Record<keyof typeof zh, string> = {
   sendMagicLink: "Send magic link",
   checkEmail: "Magic link sent. Check your inbox.",
   authNotConfigured: "Account service not configured",
+  authRateLimited: "Too many requests. Wait 60 seconds and try again.",
+  authSendFailed: "Could not send the link. Try again shortly.",
   account: "Account",
   privacyPolicy: "Privacy",
   termsOfService: "Terms",

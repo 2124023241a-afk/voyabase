@@ -245,6 +245,8 @@ export const zh = {
   sendMagicLink: "发送登录链接",
   checkEmail: "登录链接已发送，请查收邮箱",
   authNotConfigured: "尚未配置账号服务",
+  authRateLimited: "发送过于频繁，请等待 60 秒后再试",
+  authSendFailed: "发送失败，请稍后重试",
   account: "账号",
   privacyPolicy: "隐私政策",
   termsOfService: "服务条款",
