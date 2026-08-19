@@ -34,6 +34,14 @@ For UI changes, also run the Playwright suite:
 npm run test:e2e
 ```
 
+## Save after development
+
+End each development session by saving the work so it can be optimized, fixed,
+or ported to another platform later: commit each completed unit, keep docs in
+sync with behavior, and keep secrets out of the repository. Line endings are
+normalized to LF by `.gitattributes` so moving between operating systems does
+not produce whitespace-only diffs.
+
 ## Guidelines
 
 - Keep changes scoped to the module or page they affect.
