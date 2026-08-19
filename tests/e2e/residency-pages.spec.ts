@@ -40,6 +40,32 @@ test("tax residency tool shows the radar preview and country index", async ({
   ).toBeVisible();
 });
 
+test("residency calculator captures an email for deadline reminders", async ({
+  page,
+}) => {
+  await page.goto("/residency/pt");
+  await expect(
+    page.getByText("Deadline reminder", { exact: true }),
+  ).toBeVisible();
+  await expect(page.getByText("Estimated threshold date")).toBeVisible();
+
+  await page.route("**/api/reminder", (route) =>
+    route.fulfill({ json: { ok: true } }),
+  );
+
+  await page.getByLabel("Email").fill("not-an-email");
+  await page.getByRole("button", { name: "Get reminder" }).click();
+  await expect(
+    page.getByText("Enter a valid email address."),
+  ).toBeVisible();
+
+  await page.getByLabel("Email").fill("nomad@example.com");
+  await page.getByRole("button", { name: "Get reminder" }).click();
+  await expect(
+    page.getByText("You're set. We'll email you before the threshold date."),
+  ).toBeVisible();
+});
+
 test("sitemap lists residency country routes", async ({ page }) => {
   const response = await page.goto("/sitemap.xml");
   expect(response?.status()).toBe(200);

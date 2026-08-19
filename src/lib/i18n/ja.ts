@@ -309,6 +309,17 @@ export const ja: Record<keyof typeof zh, string> = {
     "直近365日間の期間で、滞在済み・予定と基準を比較します。",
   toolProReminderHint:
     "Proなら国をワークベンチに保存し、日数が増えると通知します。",
+  reminderLeadTitle: "期限リマインダー",
+  reminderLeadHint:
+    "この国で居住基準に達する前に、1通メールでお知らせします。",
+  reminderEmailLabel: "メール",
+  reminderSubmit: "通知を受け取る",
+  reminderSuccess: "保存しました。基準日の前に通知します。",
+  reminderError: "保存できませんでした。もう一度お試しください。",
+  reminderInvalidEmail: "有効なメールアドレスを入力してください。",
+  reminderPrivacy:
+    "期限リマインダーのみに使用します。いつでも解除できます。",
+  reminderProjectedDate: "基準到達の見込み日",
   feieCardTitle: "FEIE 330",
   feieHint:
     "任意の12ヶ月間に米国外で実際に過ごした日数を集計し、330日の資格進捗を確認します。",

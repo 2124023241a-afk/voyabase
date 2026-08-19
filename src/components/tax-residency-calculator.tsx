@@ -6,6 +6,7 @@ import {
   Crown,
   Landmark,
   Lock,
+  Mail,
   Plus,
   Trash2,
 } from "lucide-react";
@@ -16,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { ResidencyTimeline } from "@/components/residency-timeline";
 import { track } from "@/lib/analytics";
+import { formatDate } from "@/lib/format";
 import { messages } from "@/lib/i18n";
 import { countryName } from "@/lib/localize";
 import { readPlan, type Plan } from "@/lib/plan";
@@ -58,12 +60,48 @@ export function TaxResidencyCalculator({
   const [stays, setStays] = useState<ToolStayInput[]>([
     { id: "stay-1", startDate: "2026-01-01", endDate: "2026-02-01" },
   ]);
+  const [reminderEmail, setReminderEmail] = useState("");
+  const [reminderStatus, setReminderStatus] = useState<
+    "idle" | "submitting" | "done" | "error"
+  >("idle");
+  const [reminderError, setReminderError] = useState("");
 
   const result = useMemo(
     () => taxResidencyToolResult(countryCode, stays, today),
     [countryCode, stays, today],
   );
   const windowStart = useMemo(() => addDaysToDate(today, -364), [today]);
+  const reminderTargetDate = useMemo(
+    () => addDaysToDate(today, Math.max(1, result?.remainingDays ?? 183)),
+    [result?.remainingDays, today],
+  );
+
+  async function submitReminder() {
+    if (!result) return;
+    const email = reminderEmail.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setReminderError(ui.reminderInvalidEmail);
+      setReminderStatus("error");
+      return;
+    }
+    setReminderStatus("submitting");
+    const response = await fetch("/api/reminder", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email,
+        countryCode,
+        targetDate: reminderTargetDate,
+      }),
+    }).catch(() => null);
+    if (response?.ok) {
+      setReminderStatus("done");
+      track("reminder_signup", { tool: "tax-residency", country: countryCode });
+    } else {
+      setReminderError(ui.reminderError);
+      setReminderStatus("error");
+    }
+  }
 
   function updateStay(
     id: string,
@@ -307,6 +345,72 @@ export function TaxResidencyCalculator({
           <p className="mt-4 text-sm text-muted-foreground">
             {ui.toolNoStays}
           </p>
+        )}
+
+        {result && (
+          <div className="mt-5 rounded-md border border-border bg-muted/30 p-3">
+            <div className="flex items-start gap-2">
+              <Mail className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
+              <div>
+                <p className="text-xs font-medium text-foreground">
+                  {ui.reminderLeadTitle}
+                </p>
+                <p className="mt-0.5 text-[11px] leading-relaxed text-muted-foreground">
+                  {ui.reminderLeadHint}
+                </p>
+                <p className="mt-1 text-[11px] text-muted-foreground">
+                  {ui.reminderProjectedDate}:{" "}
+                  <span className="font-medium tabular-nums text-foreground">
+                    {formatDate(reminderTargetDate, language)}
+                  </span>
+                </p>
+              </div>
+            </div>
+
+            {reminderStatus === "done" ? (
+              <p className="mt-2 text-xs font-medium text-emerald-700">
+                {ui.reminderSuccess}
+              </p>
+            ) : (
+              <form
+                className="mt-2 flex flex-col gap-2 sm:flex-row"
+                noValidate
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  void submitReminder();
+                }}
+              >
+                <label
+                  className="sr-only"
+                  htmlFor="reminder-email"
+                >
+                  {ui.reminderEmailLabel}
+                </label>
+                <input
+                  id="reminder-email"
+                  type="email"
+                  value={reminderEmail}
+                  onChange={(event) => setReminderEmail(event.target.value)}
+                  placeholder={ui.reminderEmailLabel}
+                  disabled={reminderStatus === "submitting"}
+                  className="h-9 min-w-0 flex-1 rounded-md border border-input bg-card px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                />
+                <Button
+                  type="submit"
+                  size="sm"
+                  disabled={reminderStatus === "submitting"}
+                >
+                  {ui.reminderSubmit}
+                </Button>
+              </form>
+            )}
+            {reminderStatus === "error" && (
+              <p className="mt-2 text-xs text-destructive">{reminderError}</p>
+            )}
+            <p className="mt-2 text-[10px] leading-relaxed text-muted-foreground">
+              {ui.reminderPrivacy}
+            </p>
+          </div>
         )}
 
         <Button

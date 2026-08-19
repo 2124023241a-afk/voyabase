@@ -311,6 +311,18 @@ export const en: Record<keyof typeof zh, string> = {
     "Tracked and planned stays vs the threshold over the rolling 365-day window.",
   toolProReminderHint:
     "Pro saves this country to your workbench and reminds you as your days add up.",
+  reminderLeadTitle: "Deadline reminder",
+  reminderLeadHint:
+    "Get one email before you reach the tax residency threshold in this country.",
+  reminderEmailLabel: "Email",
+  reminderSubmit: "Get reminder",
+  reminderSuccess:
+    "You're set. We'll email you before the threshold date.",
+  reminderError: "Could not save your email. Try again.",
+  reminderInvalidEmail: "Enter a valid email address.",
+  reminderPrivacy:
+    "Only used for deadline reminders. Unsubscribe anytime.",
+  reminderProjectedDate: "Estimated threshold date",
   feieCardTitle: "FEIE 330",
   feieHint:
     "Track actual days outside the US in any 12-month window and your progress toward the 330-day qualification.",

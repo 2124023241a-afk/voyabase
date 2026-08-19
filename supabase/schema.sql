@@ -227,3 +227,20 @@ create policy "organization_invites insert org for owner"
 grant select on public.organizations to authenticated;
 grant select on public.organization_members to authenticated;
 grant select, insert on public.organization_invites to authenticated;
+
+create table if not exists public.reminder_leads (
+  id uuid primary key default gen_random_uuid(),
+  email text not null,
+  country_code text not null,
+  target_date date,
+  lead_days integer not null default 30,
+  source text not null default 'tax-residency',
+  unsub_token text not null unique default gen_random_uuid(),
+  last_reminded_at timestamptz,
+  created_at timestamptz not null default now(),
+  unique (email, country_code)
+);
+
+-- Leads are written and read only by the reminder endpoints through the
+-- service role, never by anon or authenticated clients.
+alter table public.reminder_leads enable row level security;

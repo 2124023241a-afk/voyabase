@@ -65,11 +65,18 @@
     Pro value (multi-country tracking, trigger dates, reminders) is shown
     before signup. The timeline is shared with the dashboard radar via a
     reusable `ResidencyTimeline` component.
+- Email capture rounds out the funnel: the calculator now offers a deadline
+  reminder (`reminder_leads` table in `supabase/schema.sql`), registered via
+  the public rate-limited `POST /api/reminder` endpoint, with a token-based
+  unsubscribe and a `GET /api/cron/reminders` cron (guarded by `CRON_SECRET`)
+  that emails subscribers 30 days before their estimated threshold date via
+  Resend when configured. Everything degrades gracefully when Supabase or
+  Resend are not configured.
 
 ## Quality gates
 
-- `npm test`: 186 unit tests
-- `npm run test:e2e`: 47 Playwright tests
+- `npm test`: 204 unit tests
+- `npm run test:e2e`: 48 Playwright tests
 - `npm run lint`, `npm run typecheck`, `npm run build`
 - `npm run validate:data`, `npm run validate:rules`
 - `npm run security`
