@@ -3,9 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CalendarRange, ExternalLink, Landmark } from "lucide-react";
 
+import { PageHeading } from "@/components/page-heading";
 import { PublicSiteShell } from "@/components/public-site-shell";
 import { TaxResidencyCalculator } from "@/components/tax-residency-calculator";
-import { ToolLanguageSwitch } from "@/components/tool-language-switch";
 import { messages } from "@/lib/i18n";
 import { countryName } from "@/lib/localize";
 import { residencyRuleForCountry } from "@/lib/residency";
@@ -61,23 +61,13 @@ export default async function ResidencyCountryPage({
 
   return (
     <PublicSiteShell language={language}>
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div className="max-w-2xl">
-          <p className="text-xs font-medium text-muted-foreground">
-            {ui.navTools}
-          </p>
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight">
-            {displayName} · {ui.residencyTitle}
-          </h1>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            {ui.toolsResidencyDesc}
-          </p>
-        </div>
-        <ToolLanguageSwitch
-          language={language}
-          path={`/residency/${residencyCountrySlug(country.code)}`}
-        />
-      </div>
+      <PageHeading
+        language={language}
+        path={`/residency/${residencyCountrySlug(country.code)}`}
+        label={ui.navTools}
+        title={`${displayName} · ${ui.residencyTitle}`}
+        description={ui.toolsResidencyDesc}
+      />
 
       <section className="mt-8 grid gap-3 sm:grid-cols-2">
         <div className="rounded-md border border-border bg-card p-4 shadow-card">

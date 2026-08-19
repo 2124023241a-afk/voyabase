@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
+import { PageHeading } from "@/components/page-heading";
 import { PublicSiteShell } from "@/components/public-site-shell";
 import { RunwayCalculator } from "@/components/runway-calculator";
-import { ToolLanguageSwitch } from "@/components/tool-language-switch";
 import { messages } from "@/lib/i18n";
 import type { Language } from "@/lib/types";
 
@@ -24,20 +24,13 @@ export default async function RunwayPage({
 
   return (
     <PublicSiteShell language={language}>
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div className="max-w-2xl">
-          <p className="text-xs font-medium text-muted-foreground">
-            {ui.navTools}
-          </p>
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight">
-            {ui.runwayTitle}
-          </h1>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            {ui.runwayHint}
-          </p>
-        </div>
-        <ToolLanguageSwitch language={language} path="/tools/runway" />
-      </div>
+      <PageHeading
+        language={language}
+        path="/tools/runway"
+        label={ui.navTools}
+        title={ui.runwayTitle}
+        description={ui.runwayHint}
+      />
 
       <div className="mt-10">
         <RunwayCalculator

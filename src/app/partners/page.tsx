@@ -10,8 +10,8 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
+import { PageHeading } from "@/components/page-heading";
 import { PublicSiteShell } from "@/components/public-site-shell";
-import { ToolLanguageSwitch } from "@/components/tool-language-switch";
 import { messages } from "@/lib/i18n";
 import { PARTNERS } from "@/lib/partners";
 import type { Language } from "@/lib/types";
@@ -66,20 +66,13 @@ export default async function PartnersPage({
 
   return (
     <PublicSiteShell language={language}>
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div className="max-w-2xl">
-          <p className="text-xs font-medium text-muted-foreground">
-            {ui.navPartners}
-          </p>
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight">
-            {ui.partnersTitle}
-          </h1>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            {ui.partnersSubtitle}
-          </p>
-        </div>
-        <ToolLanguageSwitch language={language} path="/partners" />
-      </div>
+      <PageHeading
+        language={language}
+        path="/partners"
+        label={ui.navPartners}
+        title={ui.partnersTitle}
+        description={ui.partnersSubtitle}
+      />
 
       <div className="mt-10 grid gap-4 md:grid-cols-2">
         {PARTNERS.map((partner) => {

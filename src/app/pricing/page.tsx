@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Check, Compass, Crown, Rocket, Users } from "lucide-react";
 
 import { PublicSiteShell } from "@/components/public-site-shell";
-import { ToolLanguageSwitch } from "@/components/tool-language-switch";
+import { PageHeading } from "@/components/page-heading";
 import { messages } from "@/lib/i18n";
 import type { Language } from "@/lib/types";
 
@@ -86,20 +86,13 @@ export default async function PricingPage({
 
   return (
     <PublicSiteShell language={language}>
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div className="max-w-2xl">
-          <p className="text-xs font-medium text-muted-foreground">
-            {ui.pricing}
-          </p>
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight">
-            {ui.pricingTitle}
-          </h1>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            {ui.pricingSubtitle}
-          </p>
-        </div>
-        <ToolLanguageSwitch language={language} path="/pricing" />
-      </div>
+      <PageHeading
+        language={language}
+        path="/pricing"
+        label={ui.pricing}
+        title={ui.pricingTitle}
+        description={ui.pricingSubtitle}
+      />
 
       <div className="mt-10 grid gap-4 md:grid-cols-3">
         {tiers.map((tier) => (

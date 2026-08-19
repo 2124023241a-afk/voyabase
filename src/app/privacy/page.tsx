@@ -1,8 +1,8 @@
 import Link from "next/link";
 
-import { PublicSiteShell } from "@/components/public-site-shell";
-import { ToolLanguageSwitch } from "@/components/tool-language-switch";
+import { PageHeading } from "@/components/page-heading";
 import { PrivacyRequestForm } from "@/components/privacy-request-form";
+import { PublicSiteShell } from "@/components/public-site-shell";
 import { messages } from "@/lib/i18n";
 import { siteConfig } from "@/lib/site-config";
 import type { Language } from "@/lib/types";
@@ -21,15 +21,13 @@ export default async function PrivacyPage({
   return (
     <PublicSiteShell language={language}>
       <div className="mx-auto w-full max-w-3xl">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h1 className="text-xl font-semibold">{ui.legalPrivacyTitle}</h1>
-            <p className="mt-2 text-sm text-muted-foreground">
-              {ui.legalUpdated}
-            </p>
-          </div>
-          <ToolLanguageSwitch language={language} path="/privacy" />
-        </div>
+        <PageHeading
+          language={language}
+          path="/privacy"
+          title={ui.legalPrivacyTitle}
+          titleClassName="text-xl font-semibold"
+          description={ui.legalUpdated}
+        />
         <div className="mt-6 space-y-4 text-sm leading-6">
           <p>{ui.legalPrivacyBody1}</p>
           <p>{ui.legalPrivacyBody2}</p>

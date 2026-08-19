@@ -1,7 +1,7 @@
 import Link from "next/link";
 
+import { PageHeading } from "@/components/page-heading";
 import { PublicSiteShell } from "@/components/public-site-shell";
-import { ToolLanguageSwitch } from "@/components/tool-language-switch";
 import { messages } from "@/lib/i18n";
 import { siteConfig } from "@/lib/site-config";
 import type { Language } from "@/lib/types";
@@ -20,15 +20,13 @@ export default async function TermsPage({
   return (
     <PublicSiteShell language={language}>
       <div className="mx-auto w-full max-w-3xl">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h1 className="text-xl font-semibold">{ui.legalTermsTitle}</h1>
-            <p className="mt-2 text-sm text-muted-foreground">
-              {ui.legalUpdated}
-            </p>
-          </div>
-          <ToolLanguageSwitch language={language} path="/terms" />
-        </div>
+        <PageHeading
+          language={language}
+          path="/terms"
+          title={ui.legalTermsTitle}
+          titleClassName="text-xl font-semibold"
+          description={ui.legalUpdated}
+        />
         <div className="mt-6 space-y-4 text-sm leading-6">
           <p>{ui.legalTermsBody1}</p>
           <p>{ui.legalTermsBody2}</p>

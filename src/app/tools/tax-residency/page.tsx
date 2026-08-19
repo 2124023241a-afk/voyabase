@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 import { CountryResidencyIndex } from "@/components/country-residency-index";
+import { PageHeading } from "@/components/page-heading";
 import { PublicSiteShell } from "@/components/public-site-shell";
 import { TaxResidencyCalculator } from "@/components/tax-residency-calculator";
-import { ToolLanguageSwitch } from "@/components/tool-language-switch";
 import { messages } from "@/lib/i18n";
 
 export const metadata: Metadata = {
@@ -24,23 +24,13 @@ export default async function TaxResidencyPage({
 
   return (
     <PublicSiteShell language={language}>
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div className="max-w-2xl">
-          <p className="text-xs font-medium text-muted-foreground">
-            {ui.navTools}
-          </p>
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight">
-            {ui.residencyTitle}
-          </h1>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            {ui.toolsResidencyDesc}
-          </p>
-        </div>
-        <ToolLanguageSwitch
-          language={language}
-          path="/tools/tax-residency"
-        />
-      </div>
+      <PageHeading
+        language={language}
+        path="/tools/tax-residency"
+        label={ui.navTools}
+        title={ui.residencyTitle}
+        description={ui.toolsResidencyDesc}
+      />
 
       <div className="mt-10">
         <TaxResidencyCalculator language={language} />
