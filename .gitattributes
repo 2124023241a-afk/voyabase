@@ -1,0 +1,17 @@
+# Normalize line endings across platforms so moving between
+# Windows / macOS / Linux does not produce whitespace-only diffs.
+* text=auto eol=lf
+
+# Binary assets must never be normalized.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.avif binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.eot binary
