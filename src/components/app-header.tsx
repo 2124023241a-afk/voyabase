@@ -114,11 +114,11 @@ export function AppHeader({
             <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-foreground text-background shadow-card">
               <Compass className="size-4" />
             </div>
-            <div className="flex min-w-0 items-baseline gap-1.5">
-              <span className="text-sm font-semibold leading-tight">
+            <div className="flex-none">
+              <span className="block text-sm font-semibold leading-tight">
                 Voyabase
               </span>
-              <span className="hidden whitespace-nowrap text-xs text-muted-foreground sm:inline">
+              <span className="hidden whitespace-nowrap text-xs text-muted-foreground lg:block 2xl:hidden">
                 {ui.appSubtitle}
               </span>
             </div>
