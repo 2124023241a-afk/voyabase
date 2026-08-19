@@ -7,6 +7,7 @@ import { Progress } from "@/components/ui/progress";
 import type { BudgetSummary } from "@/lib/budget";
 import { formatDate, formatMoney } from "@/lib/format";
 import { messages, statusLabel } from "@/lib/i18n";
+import { useLiveClock } from "@/lib/live-clock";
 import { displayPlace } from "@/lib/localize";
 import { daysUntilEnd, stayStatus } from "@/lib/stay-utils";
 import { formatTimeInTimezone, timezoneForStay } from "@/lib/timezone";
@@ -23,7 +24,6 @@ interface ItineraryTimelineProps {
   today: string;
   displayTimezone: string;
   language: Language;
-  clock: Date;
   onAddTransaction: (stayId: string) => void;
 }
 
@@ -34,10 +34,10 @@ export function ItineraryTimeline({
   today,
   displayTimezone,
   language,
-  clock,
   onAddTransaction,
 }: ItineraryTimelineProps) {
   const ui = messages(language);
+  const clock = useLiveClock();
   const sorted = useMemo(
     () =>
       [...stays].sort((a, b) =>

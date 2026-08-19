@@ -98,16 +98,27 @@ export function CityDetail({ slug, language }: CityDetailProps) {
     router.push("/");
   }
 
+  const guide = useMemo(
+    () =>
+      getLocationGuide(
+        {
+          city: found?.city ?? "",
+          countryCode: found?.countryCode ?? "",
+        },
+        language,
+      ),
+    [found?.city, found?.countryCode, language],
+  );
+  const ranked = useMemo(
+    () => rankCities(getCityRankInputs(), new Date().getMonth() + 1),
+    [],
+  );
+
   if (!found) {
     return <p className="text-sm text-muted-foreground">{ui.cityNotPublished}</p>;
   }
 
-  const guide = getLocationGuide(
-    { city: found.city, countryCode: found.countryCode },
-    language,
-  );
   const coordinates = getCityCoordinates(found.city);
-  const ranked = rankCities(getCityRankInputs(), new Date().getMonth() + 1);
   const current = ranked.find((city) => city.city === found.city);
   const related = ranked
     .filter((city) => city.city !== found.city)

@@ -18,6 +18,7 @@ import { Progress } from "@/components/ui/progress";
 import type { ComplianceScoreResult } from "@/lib/compliance";
 import { formatDate } from "@/lib/format";
 import { messages } from "@/lib/i18n";
+import { useLiveClock } from "@/lib/live-clock";
 import { displayPlace } from "@/lib/localize";
 import { daysUntilEnd } from "@/lib/stay-utils";
 import { formatTimeInTimezone, timezoneForStay } from "@/lib/timezone";
@@ -30,7 +31,6 @@ interface TodayOverviewProps {
   today: string;
   displayTimezone: string;
   language: Language;
-  clock: Date;
   compliance: ComplianceScoreResult;
   onNewStay: () => void;
   onNewTransaction: () => void;
@@ -42,12 +42,12 @@ export function TodayOverview({
   today,
   displayTimezone,
   language,
-  clock,
   compliance,
   onNewStay,
   onNewTransaction,
 }: TodayOverviewProps) {
   const ui = messages(language);
+  const clock = useLiveClock();
   const levelLabel =
     compliance.level === "good"
       ? ui.complianceGood

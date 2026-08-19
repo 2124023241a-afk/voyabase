@@ -62,7 +62,21 @@ export function FinanceView({ initialQuery }: { initialQuery: string }) {
     [state],
   );
 
-  if (!state || !usdRates) {
+  const currentMonth = today.slice(0, 7);
+  const monthReport = useMemo(
+    () =>
+      state && usdRates
+        ? buildMonthReport(
+            state.transactions,
+            currentMonth,
+            state.settings.defaultCurrency,
+            usdRates,
+          )
+        : null,
+    [state, currentMonth, usdRates],
+  );
+
+  if (!state || !usdRates || !monthReport) {
     return <LoadingScreen />;
   }
 
@@ -92,13 +106,6 @@ export function FinanceView({ initialQuery }: { initialQuery: string }) {
     setImportOpen(false);
   }
 
-  const currentMonth = today.slice(0, 7);
-  const monthReport = buildMonthReport(
-    state.transactions,
-    currentMonth,
-    state.settings.defaultCurrency,
-    usdRates,
-  );
   return (
     <div className="min-h-screen bg-background pb-16 text-foreground md:pb-0">
       <AppHeader

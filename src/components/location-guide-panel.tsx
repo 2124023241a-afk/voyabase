@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import {
   BedDouble,
   Bus,
@@ -47,7 +48,7 @@ export function LocationGuidePanel({
   context?: "current" | "next" | "recent";
 }) {
   const ui = messages(language);
-  const guide = getLocationGuide(stay, language);
+  const guide = useMemo(() => getLocationGuide(stay, language), [stay, language]);
 
   return (
     <section className="rounded-md border border-border bg-card shadow-card">

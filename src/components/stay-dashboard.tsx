@@ -91,7 +91,6 @@ export function StayDashboard() {
     upgrade,
     syncStatus,
     accessToken,
-    clock,
     language,
     ui,
     today,
@@ -453,7 +452,6 @@ export function StayDashboard() {
           today={today}
           displayTimezone={state.settings.displayTimezone}
           language={language}
-          clock={clock}
           compliance={complianceResult}
           onNewStay={openNewStay}
           onNewTransaction={() => openNewTransaction()}
@@ -519,7 +517,6 @@ export function StayDashboard() {
           today={today}
           displayTimezone={state.settings.displayTimezone}
           language={language}
-          clock={clock}
           onAddTransaction={(stayId) => openNewTransaction(stayId)}
         />
 

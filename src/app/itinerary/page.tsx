@@ -13,6 +13,7 @@ import { calculateBudgetSummary } from "@/lib/budget";
 import { formatDate } from "@/lib/format";
 import { daysUntilEnd, dashboardSummary } from "@/lib/stay-utils";
 import { formatTimeInTimezone, timezoneForStay } from "@/lib/timezone";
+import { useLiveClock } from "@/lib/live-clock";
 import { calculateVisaDaysLeft } from "@/lib/visa";
 import { useNomadData } from "@/hooks/use-nomad-data";
 import type { Transaction } from "@/lib/types";
@@ -24,13 +25,13 @@ export default function ItineraryPage() {
     reload,
     usdRates,
     plan,
-    clock,
     syncStatus,
     language,
     ui,
     today,
     selectLanguage,
   } = useNomadData();
+  const clock = useLiveClock();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [transactionStayId, setTransactionStayId] = useState<string | null>(
     null,
@@ -46,6 +47,13 @@ export default function ItineraryPage() {
     );
   }, [state, usdRates]);
 
+  const summary = useMemo(
+    () => (state ? dashboardSummary(state.stays, today) : null),
+    [state, today],
+  );
+  const activeStay = summary?.activeStay ?? null;
+  const nextStay = summary?.nextStay ?? null;
+
   if (!state || !usdRates) {
     return <LoadingScreen />;
   }
@@ -56,10 +64,6 @@ export default function ItineraryPage() {
     setDialogOpen(false);
     setTransactionStayId(null);
   }
-
-  const summary = dashboardSummary(state.stays, today);
-  const activeStay = summary.activeStay;
-  const nextStay = summary.nextStay;
 
   return (
     <div className="min-h-screen bg-background pb-16 text-foreground md:pb-0">
@@ -90,7 +94,6 @@ export default function ItineraryPage() {
             today={today}
             displayTimezone={state.settings.displayTimezone}
             language={language}
-            clock={clock}
             onAddTransaction={(stayId) => {
               setTransactionStayId(stayId);
               setDialogOpen(true);

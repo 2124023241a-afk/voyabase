@@ -28,10 +28,22 @@ import { messages } from "@/lib/i18n";
 import type { Language, Stay, Transaction } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
+type SyncStatus = "local" | "syncing" | "synced" | "offline";
+
+const SYNC_META: Record<
+  SyncStatus,
+  { icon: typeof Cloud; tone: string }
+> = {
+  local: { icon: Cloud, tone: "text-muted-foreground" },
+  syncing: { icon: RefreshCw, tone: "text-amber-600" },
+  synced: { icon: CheckCircle2, tone: "text-emerald-600" },
+  offline: { icon: CloudOff, tone: "text-destructive" },
+};
+
 interface AppHeaderProps {
   language: Language;
   displayTimezone: string;
-  syncStatus?: "local" | "syncing" | "synced" | "offline";
+  syncStatus?: SyncStatus;
   onSelectLanguage: (language: Language) => void;
   onNewStay?: () => void;
   onOpenSettings?: () => void;
@@ -67,29 +79,15 @@ export function AppHeader({
     { href: "/", label: ui.navPersonal, icon: Compass },
     { href: "/team", label: ui.navTeam, icon: Users },
   ];
-  const syncMeta = syncStatus
-    ? {
-        local: {
-          icon: Cloud,
-          label: ui.syncLocalOnly,
-          tone: "text-muted-foreground",
-        },
-        syncing: {
-          icon: RefreshCw,
-          label: ui.syncSyncing,
-          tone: "text-amber-600",
-        },
-        synced: {
-          icon: CheckCircle2,
-          label: ui.syncSynced,
-          tone: "text-emerald-600",
-        },
-        offline: {
-          icon: CloudOff,
-          label: ui.syncOffline,
-          tone: "text-destructive",
-        },
-      }[syncStatus]
+  const syncMeta = syncStatus ? SYNC_META[syncStatus] : null;
+  const syncLabel = syncStatus
+    ? syncStatus === "local"
+      ? ui.syncLocalOnly
+      : syncStatus === "syncing"
+        ? ui.syncSyncing
+        : syncStatus === "synced"
+          ? ui.syncSynced
+          : ui.syncOffline
     : null;
   const [commandOpen, setCommandOpen] = useState(false);
 
@@ -183,10 +181,12 @@ export function AppHeader({
             </kbd>
           </Button>
           <AccountControl language={language} />
-          {syncMeta && (
+          {syncMeta && syncLabel && (
             <div
               className="hidden items-center gap-1.5 rounded-md border border-border bg-muted px-2.5 py-1.5 text-xs text-muted-foreground md:flex"
-              title={syncMeta.label}
+              title={syncLabel}
+              role="status"
+              aria-live="polite"
             >
               <syncMeta.icon
                 className={cn(
@@ -195,7 +195,7 @@ export function AppHeader({
                   syncStatus === "syncing" && "animate-spin",
                 )}
               />
-              <span>{syncMeta.label}</span>
+              <span>{syncLabel}</span>
             </div>
           )}
           <div className="hidden items-center gap-1.5 rounded-md border border-border bg-muted px-2.5 py-1.5 text-xs text-muted-foreground xl:flex">
@@ -211,6 +211,7 @@ export function AppHeader({
               size="icon"
               onClick={onNewStay}
               title={ui.newStay}
+              aria-label={ui.newStay}
               className="sm:min-w-28 sm:justify-center sm:px-3"
             >
               <Plus className="size-4" />

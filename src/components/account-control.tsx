@@ -75,6 +75,7 @@ export function AccountControl({ language }: { language: Language }) {
         className="sm:min-w-24 sm:justify-center sm:px-3"
         onClick={() => setOpen(true)}
         title={ui.signIn}
+        aria-label={ui.signIn}
       >
         <LogIn className="size-4" />
         <span className="hidden sm:inline">{ui.signIn}</span>
@@ -99,7 +100,7 @@ export function AccountControl({ language }: { language: Language }) {
               }}
               placeholder="you@example.com"
             />
-            <div className="min-h-4 text-xs">
+            <div className="min-h-4 text-xs" aria-live="polite">
               {status === "sent" && (
                 <p className="font-medium text-emerald-700">
                   {ui.checkEmail}

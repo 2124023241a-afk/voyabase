@@ -287,8 +287,12 @@ export function MemberFormDialog({
           </div>
 
           <div className="grid gap-2 sm:col-span-2">
-            <Label>{ui.teamWorkingDays}</Label>
-            <div className="flex flex-wrap gap-2">
+            <Label id="team-working-days">{ui.teamWorkingDays}</Label>
+            <div
+              className="flex flex-wrap gap-2"
+              role="group"
+              aria-labelledby="team-working-days"
+            >
               {WEEKDAY_OPTIONS.map((day) => (
                 <button
                   key={day}

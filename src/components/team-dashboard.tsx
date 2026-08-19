@@ -25,6 +25,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useNomadData } from "@/hooks/use-nomad-data";
+import { useLiveClock } from "@/lib/live-clock";
 import { formatDate } from "@/lib/format";
 import { statusLabel } from "@/lib/i18n";
 import { daysBetween } from "@/lib/stay-utils";
@@ -37,13 +38,20 @@ import {
 } from "@/lib/team";
 import type { Language, Region, TeamMember } from "@/lib/types";
 
+const weekdayFormatters = new Map<Language, Intl.DateTimeFormat>();
+
 function weekdayLabel(language: Language, day: number): string {
-  const locale =
-    language === "zh" ? "zh-CN" : language === "ja" ? "ja-JP" : "en-US";
-  return new Intl.DateTimeFormat(locale, {
-    weekday: "short",
-    timeZone: "UTC",
-  }).format(new Date(Date.UTC(2026, 7, 9 + day)));
+  let formatter = weekdayFormatters.get(language);
+  if (!formatter) {
+    const locale =
+      language === "zh" ? "zh-CN" : language === "ja" ? "ja-JP" : "en-US";
+    formatter = new Intl.DateTimeFormat(locale, {
+      weekday: "short",
+      timeZone: "UTC",
+    });
+    weekdayFormatters.set(language, formatter);
+  }
+  return formatter.format(new Date(Date.UTC(2026, 7, 9 + day)));
 }
 
 function workingDaysLabel(language: Language, days: number[]): string {
@@ -56,13 +64,13 @@ export function TeamDashboard() {
     state,
     reload,
     accessToken,
-    clock,
     syncStatus,
     language,
     ui,
     today,
     selectLanguage,
   } = useNomadData();
+  const clock = useLiveClock();
   const [formOpen, setFormOpen] = useState(false);
   const [editingMember, setEditingMember] = useState<TeamMember | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<TeamMember | null>(null);

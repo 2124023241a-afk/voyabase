@@ -113,6 +113,7 @@ export function PrivacyRequestForm({
         value={details}
         onChange={(event) => setDetails(event.target.value)}
         placeholder={ui.privacyFormDetailsPlaceholder}
+        aria-label={ui.privacyFormDetailsPlaceholder}
         rows={3}
         className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
       />

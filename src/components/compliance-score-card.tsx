@@ -1,5 +1,3 @@
-"use client";
-
 import { ShieldAlert, ShieldCheck, TriangleAlert } from "lucide-react";
 
 import { Progress } from "@/components/ui/progress";

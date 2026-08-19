@@ -8,17 +8,21 @@ import { LoadingScreen } from "@/components/loading-screen";
 import { PublicSiteShell } from "@/components/public-site-shell";
 import { Badge } from "@/components/ui/badge";
 import { useNomadData } from "@/hooks/use-nomad-data";
+import { useLiveClock } from "@/lib/live-clock";
 import { teamAvailability, type SharedMemberProfile } from "@/lib/team";
 
+const weekdayFormatter = new Intl.DateTimeFormat("en-US", {
+  weekday: "short",
+  timeZone: "UTC",
+});
+
 function weekdayLabel(day: number): string {
-  return new Intl.DateTimeFormat("en-US", {
-    weekday: "short",
-    timeZone: "UTC",
-  }).format(new Date(Date.UTC(2026, 7, 9 + day)));
+  return weekdayFormatter.format(new Date(Date.UTC(2026, 7, 9 + day)));
 }
 
 export function AvailabilityView({ token }: { token: string }) {
-  const { state, language, ui, clock } = useNomadData();
+  const { state, language, ui } = useNomadData();
+  const clock = useLiveClock();
   const visitorTimezone = useMemo(
     () =>
       typeof Intl !== "undefined" &&

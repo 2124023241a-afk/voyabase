@@ -52,6 +52,7 @@ export function TransactionFilterBar({
               onChange({ ...filters, query: event.target.value })
             }
             placeholder={ui.searchTransactions}
+            aria-label={ui.searchTransactions}
             className="pl-8"
           />
         </div>

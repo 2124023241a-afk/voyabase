@@ -19,11 +19,25 @@
 - The header now surfaces sync state (local, syncing, synced, offline), a
   trust detail borrowed from local-first products like Actual Budget and
   Obsidian.
+- A render optimization pass removed the 60-second global clock tick that
+  re-rendered the whole tree: live time now comes from a scoped
+  `LiveClockProvider`/`useLiveClock` consumed only by the components that show
+  it, `today` is derived synchronously from state, Intl formatters are cached,
+  and hot paths use `useMemo`. Two presentational components dropped `"use
+  client"`.
+- An accessibility pass made the command palette a labeled modal (proper
+  `aria-modal`, sr-only title, labeled input), gave search/textarea inputs
+  labels, added `aria-live`/`role="status"` for sign-in and sync states,
+  labeled icon-only buttons, grouped the working-days toggle, and fixed
+  placeholder contrast.
+- `addDaysToDate` now returns the input unchanged instead of throwing
+  `RangeError` when handed an invalid date, so a bad value can no longer take
+  down the whole page via the error boundary.
 
 ## Quality gates
 
-- `npm test`: 173 unit tests
-- `npm run test:e2e`: 39 Playwright tests
+- `npm test`: 185 unit tests
+- `npm run test:e2e`: 44 Playwright tests
 - `npm run lint`, `npm run typecheck`, `npm run build`
 - `npm run validate:data`, `npm run validate:rules`
 - `npm run security`

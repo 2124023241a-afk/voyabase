@@ -19,6 +19,7 @@ import {
   Dialog,
   DialogClose,
   DialogContent,
+  DialogTitle,
 } from "@/components/ui/dialog";
 import { categoryLabel, messages } from "@/lib/i18n";
 import type { Language, Stay, Transaction } from "@/lib/types";
@@ -79,6 +80,7 @@ export function CommandMenu({
   return (
     <Dialog open onOpenChange={onOpenChange}>
       <DialogContent className="p-0" hideCloseButton>
+        <DialogTitle className="sr-only">{ui.commandSearch}</DialogTitle>
         <Command
           className="overflow-hidden rounded-md bg-popover text-popover-foreground"
           shouldFilter={false}
@@ -89,6 +91,7 @@ export function CommandMenu({
               value={query}
               onValueChange={setQuery}
               placeholder={ui.commandSearch}
+              aria-label={ui.commandSearch}
               className="h-12 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
             />
           </div>

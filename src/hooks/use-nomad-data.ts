@@ -24,7 +24,6 @@ export function useNomadData() {
   const [usdRates, setUsdRates] = useState<UsdRateTable | null>(null);
   const [plan, setPlan] = useState<Plan>(() => readPlan());
   const [accessToken, setAccessToken] = useState<string | null>(null);
-  const [clock, setClock] = useState(() => new Date());
 
   const reload = useCallback(async () => {
     const next = await store.getState();
@@ -40,11 +39,9 @@ export function useNomadData() {
       }
     });
     const unsubscribe = store.subscribe(reload);
-    const interval = window.setInterval(() => setClock(new Date()), 60_000);
     return () => {
       cancelled = true;
       unsubscribe();
-      window.clearInterval(interval);
     };
   }, [store, reload]);
 
@@ -120,7 +117,7 @@ export function useNomadData() {
   const language: Language = state?.settings.language ?? "zh";
   const ui = messages(language);
   const today = state
-    ? todayInTimezone(state.settings.displayTimezone, clock)
+    ? todayInTimezone(state.settings.displayTimezone, new Date())
     : "";
 
   const selectLanguage = useCallback(
@@ -146,7 +143,6 @@ export function useNomadData() {
     upgrade,
     syncStatus,
     accessToken,
-    clock,
     language,
     ui,
     today,
