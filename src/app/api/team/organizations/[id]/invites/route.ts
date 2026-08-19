@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { readJson } from "@/lib/http-security";
 import { getAuthedUser } from "@/lib/server-auth";
 import {
   requireOrganizationOwner,
@@ -100,7 +101,7 @@ export async function POST(request: Request, { params }: RouteContext) {
     );
   }
 
-  const body = (await request.json()) as {
+  const body = (await readJson(request)) as {
     email?: string;
     name?: string;
     timezone?: string;
@@ -108,7 +109,13 @@ export async function POST(request: Request, { params }: RouteContext) {
     workingDays?: number[];
     workingHoursStart?: string;
     workingHoursEnd?: string;
-  };
+  } | null;
+  if (!body) {
+    return NextResponse.json(
+      { ok: false, code: "INVALID_BODY" },
+      { status: 400 },
+    );
+  }
   const email = body.email?.trim().toLowerCase();
   if (!email || !EMAIL_PATTERN.test(email)) {
     return NextResponse.json(

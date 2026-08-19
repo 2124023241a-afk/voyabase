@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { clientIp, rateLimit } from "@/lib/http-security";
 import type { ForecastDay, CityWeather } from "@/lib/weather";
 
 interface CacheEntry {
@@ -55,9 +56,23 @@ function parseForecast(payload: unknown): ForecastDay[] {
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
+  const ip = clientIp(request);
+  if (!rateLimit(`weather:${ip || "unknown"}`, 120, 60_000)) {
+    return NextResponse.json(
+      { ok: false, code: "RATE_LIMITED" },
+      { status: 429 },
+    );
+  }
+  const hasLat = url.searchParams.has("lat");
+  const hasLon = url.searchParams.has("lon");
   const latitude = Number(url.searchParams.get("lat"));
   const longitude = Number(url.searchParams.get("lon"));
-  if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
+  if (
+    !hasLat ||
+    !hasLon ||
+    !Number.isFinite(latitude) ||
+    !Number.isFinite(longitude)
+  ) {
     return NextResponse.json(
       { ok: false, code: "INVALID_COORDINATES" },
       { status: 400 },

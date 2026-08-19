@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { readJson } from "@/lib/http-security";
 import { getAuthedUser } from "@/lib/server-auth";
 import {
   requireMemberOwnership,
@@ -35,7 +36,13 @@ export async function POST(request: Request, { params }: RouteContext) {
     );
   }
 
-  const body = (await request.json()) as { sharedFields?: unknown };
+  const body = (await readJson(request)) as { sharedFields?: unknown } | null;
+  if (!body) {
+    return NextResponse.json(
+      { ok: false, code: "INVALID_BODY" },
+      { status: 400 },
+    );
+  }
   const sharedFields = normalizeSharedFields(body.sharedFields);
   const { error } = await admin
     .from("organization_members")

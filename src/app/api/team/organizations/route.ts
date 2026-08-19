@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { readJson } from "@/lib/http-security";
 import { getAuthedUser } from "@/lib/server-auth";
 import {
   organizationFromRow,
@@ -24,10 +25,16 @@ export async function POST(request: Request) {
     );
   }
 
-  const body = (await request.json()) as {
+  const body = (await readJson(request)) as {
     name?: string;
     email?: string;
-  };
+  } | null;
+  if (!body) {
+    return NextResponse.json(
+      { ok: false, code: "INVALID_BODY" },
+      { status: 400 },
+    );
+  }
   const name = body.name?.trim();
   if (!name || name.length > 120) {
     return NextResponse.json(

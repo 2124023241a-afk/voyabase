@@ -53,7 +53,7 @@ export function isCreemProduct(productId: string): boolean {
     .split(",")
     .map((item) => item.trim())
     .filter(Boolean);
-  return allowed.length === 0 || allowed.includes(productId);
+  return allowed.includes(productId);
 }
 
 export function isCreemEmployerProduct(productId: string): boolean {
@@ -61,5 +61,5 @@ export function isCreemEmployerProduct(productId: string): boolean {
     .split(",")
     .map((item) => item.trim())
     .filter(Boolean);
-  return allowed.length === 0 || allowed.includes(productId);
+  return allowed.includes(productId);
 }

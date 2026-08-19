@@ -68,9 +68,18 @@ export async function GET(request: Request, { params }: RouteContext) {
     });
   }
 
+  const { data: ownerRow } = await admin
+    .from("organization_members")
+    .select("email")
+    .eq("organization_id", id)
+    .eq("role", "owner")
+    .maybeSingle();
   return NextResponse.json({
     ok: true,
-    organization: organizationFromRow(org as TeamOrgRow),
+    organization: organizationFromRow(
+      org as TeamOrgRow,
+      ownerRow?.email ?? "",
+    ),
     members: [teamMemberFromRow(membership as TeamMemberRow)],
   });
 }

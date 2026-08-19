@@ -24,6 +24,17 @@ export function useNomadData() {
   const [usdRates, setUsdRates] = useState<UsdRateTable | null>(null);
   const [plan, setPlan] = useState<Plan>(() => readPlan());
   const [accessToken, setAccessToken] = useState<string | null>(null);
+  const [dayKey, setDayKey] = useState("");
+
+  useEffect(() => {
+    if (!state) return;
+    const timezone = state.settings.displayTimezone;
+    const id = window.setInterval(() => {
+      const next = todayInTimezone(timezone, new Date());
+      setDayKey((current) => (current === next ? current : next));
+    }, 30_000);
+    return () => window.clearInterval(id);
+  }, [state]);
 
   const reload = useCallback(async () => {
     const next = await store.getState();
@@ -117,7 +128,7 @@ export function useNomadData() {
   const language: Language = state?.settings.language ?? "zh";
   const ui = messages(language);
   const today = state
-    ? todayInTimezone(state.settings.displayTimezone, new Date())
+    ? dayKey || todayInTimezone(state.settings.displayTimezone, new Date())
     : "";
 
   const selectLanguage = useCallback(

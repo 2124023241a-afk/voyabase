@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { readJson } from "@/lib/http-security";
 import { getAuthedUser } from "@/lib/server-auth";
 import {
   teamAdminClient,
@@ -59,10 +60,16 @@ export async function POST(request: Request, { params }: RouteContext) {
     );
   }
 
-  const body = (await request.json()) as {
+  const body = (await readJson(request)) as {
     sharedFields?: unknown;
     name?: string;
-  };
+  } | null;
+  if (!body) {
+    return NextResponse.json(
+      { ok: false, code: "INVALID_BODY" },
+      { status: 400 },
+    );
+  }
   const sharedFields = normalizeSharedFields(body.sharedFields);
 
   const { error: inviteUpdateError } = await admin
@@ -84,7 +91,7 @@ export async function POST(request: Request, { params }: RouteContext) {
     .maybeSingle();
   const memberFields = {
     user_id: user.id,
-    name: body.name?.trim() || inviteRow.email.split("@")[0],
+    name: (body.name?.trim() || inviteRow.email.split("@")[0]).slice(0, 120),
     status: "active",
     shared_fields: sharedFields,
   };

@@ -32,49 +32,60 @@ export async function POST(request: Request) {
     const session = event.data.object as Stripe.Checkout.Session;
     const userId = session.metadata?.userId ?? session.client_reference_id;
     const organizationId = session.metadata?.organizationId;
+    const expectedPrice =
+      session.metadata?.mode === "employer"
+        ? process.env.NEXT_PUBLIC_STRIPE_EMPLOYER_PRICE_ID
+        : process.env.NEXT_PUBLIC_STRIPE_PRO_PRICE_ID;
+    const paid = session.payment_status === "paid";
+    const priceMatches =
+      !expectedPrice || session.metadata?.priceId === expectedPrice;
     if (session.metadata?.mode === "employer" && organizationId && userId) {
-      const { error: orgError } = await admin
-        .from("organizations")
-        .update({
-          billing_plan: "employer",
+      if (paid && priceMatches) {
+        const { error: orgError } = await admin
+          .from("organizations")
+          .update({
+            billing_plan: "employer",
+            stripe_customer_id:
+              typeof session.customer === "string"
+                ? session.customer
+                : null,
+            stripe_subscription_id:
+              typeof session.subscription === "string"
+                ? session.subscription
+                : null,
+            updated_at: new Date().toISOString(),
+          })
+          .eq("id", organizationId);
+        if (orgError) {
+          return NextResponse.json({ ok: false }, { status: 500 });
+        }
+        await admin.from("profiles").upsert({
+          id: userId,
+          plan: "pro",
           stripe_customer_id:
-            typeof session.customer === "string"
-              ? session.customer
-              : null,
+            typeof session.customer === "string" ? session.customer : null,
           stripe_subscription_id:
             typeof session.subscription === "string"
               ? session.subscription
               : null,
           updated_at: new Date().toISOString(),
-        })
-        .eq("id", organizationId);
-      if (orgError) {
-        return NextResponse.json({ ok: false }, { status: 500 });
+        });
       }
-      await admin.from("profiles").upsert({
-        id: userId,
-        plan: "pro",
-        stripe_customer_id:
-          typeof session.customer === "string" ? session.customer : null,
-        stripe_subscription_id:
-          typeof session.subscription === "string"
-            ? session.subscription
-            : null,
-        updated_at: new Date().toISOString(),
-      });
     }
-    if (userId) {
-      await admin.from("profiles").upsert({
-        id: userId,
-        plan: "pro",
-        stripe_customer_id:
-          typeof session.customer === "string" ? session.customer : null,
-        stripe_subscription_id:
-          typeof session.subscription === "string"
-            ? session.subscription
-            : null,
-        updated_at: new Date().toISOString(),
-      });
+    if (userId && session.metadata?.mode !== "employer") {
+      if (paid && priceMatches) {
+        await admin.from("profiles").upsert({
+          id: userId,
+          plan: "pro",
+          stripe_customer_id:
+            typeof session.customer === "string" ? session.customer : null,
+          stripe_subscription_id:
+            typeof session.subscription === "string"
+              ? session.subscription
+              : null,
+          updated_at: new Date().toISOString(),
+        });
+      }
     }
   }
 

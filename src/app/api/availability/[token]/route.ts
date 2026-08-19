@@ -46,16 +46,19 @@ export async function GET(request: Request, { params }: RouteContext) {
   }
 
   const member = teamMemberFromRow(data as TeamMemberRow);
-  return NextResponse.json({
-    ok: true,
-    profile: {
-      id: member.id,
-      name: member.name,
-      timezone: member.timezone,
-      region: member.region,
-      workingDays: member.workingDays,
-      workingHoursStart: member.workingHoursStart,
-      workingHoursEnd: member.workingHoursEnd,
+  return NextResponse.json(
+    {
+      ok: true,
+      profile: {
+        id: member.id,
+        name: member.name,
+        timezone: member.timezone,
+        region: member.region,
+        workingDays: member.workingDays,
+        workingHoursStart: member.workingHoursStart,
+        workingHoursEnd: member.workingHoursEnd,
+      },
     },
-  });
+    { headers: { "Cache-Control": "no-store" } },
+  );
 }

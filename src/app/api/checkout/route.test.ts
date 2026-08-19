@@ -106,7 +106,7 @@ describe("POST /api/checkout", () => {
         mode: "subscription",
         line_items: [{ price: "price_123", quantity: 1 }],
         client_reference_id: "user-1",
-        metadata: { userId: "user-1" },
+        metadata: { userId: "user-1", priceId: "price_123" },
         success_url: "https://app.example.com/?checkout=success",
         cancel_url: "https://app.example.com/?checkout=cancel",
       }),

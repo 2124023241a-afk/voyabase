@@ -62,7 +62,7 @@ export function MemberFormDialog({
   organizationId,
 }: MemberFormDialogProps) {
   const ui = messages(language);
-  const existingStay = initial?.stays[0];
+  const existingStay = initial?.stays?.[0];
   const [name, setName] = useState(initial?.name ?? "");
   const [email, setEmail] = useState(initial?.email ?? "");
   const [role, setRole] = useState<TeamMemberRole>(initial?.role ?? "member");

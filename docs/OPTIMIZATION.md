@@ -33,10 +33,30 @@
 - `addDaysToDate` now returns the input unchanged instead of throwing
   `RangeError` when handed an invalid date, so a bad value can no longer take
   down the whole page via the error boundary.
+- A hardening pass closed the remaining audit findings:
+  - Creem checkout product allowlists are now fail-closed (an unconfigured or
+    unknown product id is rejected) and the webhook requires `productId`.
+  - Stripe webhooks only grant Pro after `payment_status === "paid"` and a
+    price that matches the configured PRO/employer price id, stamped into the
+    session metadata at checkout.
+  - Supabase clients are a module singleton (previously every render created a
+    fresh `GoTrueClient`), and all `localStorage` reads/writes go through
+    `safeGet`/`safeSet` so privacy mode or quota errors cannot crash the app.
+  - `todayInTimezone` falls back to UTC instead of throwing on an invalid
+    timezone, and `today` now rolls over at midnight via a date-key tick.
+  - `/api/weather` is rate-limited per IP and requires explicit lat/lon;
+    malformed JSON bodies are rejected with 400 across API routes; the
+    availability endpoint is marked `Cache-Control: no-store`.
+  - Team sharing: timezone consent no longer leaks working hours, invitee email
+    is only disclosed to the invitee, joined-org listings show the real owner
+    email, and invite names are length-bounded.
+  - CSP gains `upgrade-insecure-requests` and `worker-src`, the ⌘K palette is
+    suppressed while a modal dialog is open, and the service worker caches its
+    app shell per-entry so one failing asset can no longer block install.
 
 ## Quality gates
 
-- `npm test`: 185 unit tests
+- `npm test`: 186 unit tests
 - `npm run test:e2e`: 44 Playwright tests
 - `npm run lint`, `npm run typecheck`, `npm run build`
 - `npm run validate:data`, `npm run validate:rules`

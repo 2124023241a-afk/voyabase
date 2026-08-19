@@ -70,7 +70,7 @@ export function AvailabilityView({ token }: { token: string }) {
   }
 
   const profile: SharedMemberProfile | null = member ?? remoteProfile;
-  const location = member?.stays[0]
+  const location = member?.stays?.[0]
     ? `${member.stays[0].city}, ${member.stays[0].country}`
     : remoteProfile?.location;
 

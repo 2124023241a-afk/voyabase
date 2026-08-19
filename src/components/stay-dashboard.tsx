@@ -47,6 +47,7 @@ import {
 } from "@/lib/tool-import";
 import { formatDate } from "@/lib/format";
 import { displayPlace, localizeCityName } from "@/lib/localize";
+import { safeGet, safeSet } from "@/lib/storage";
 import { calculateVisaDaysLeft } from "@/lib/visa";
 import { complianceScore } from "@/lib/compliance";
 import { nextTaxDeadline } from "@/lib/regional";
@@ -115,8 +116,8 @@ export function StayDashboard() {
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      setOnboardingDismissed(
-        window.localStorage.getItem(ONBOARDING_KEY) === "1",
+setOnboardingDismissed(
+        safeGet(ONBOARDING_KEY) === "1",
       );
       const pending = takePendingStay();
       if (pending) {
@@ -400,7 +401,7 @@ export function StayDashboard() {
   }
 
   function dismissOnboarding() {
-    window.localStorage.setItem(ONBOARDING_KEY, "1");
+    safeSet(ONBOARDING_KEY, "1");
     setOnboardingDismissed(true);
   }
 

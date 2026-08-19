@@ -40,7 +40,12 @@ describe("creem helpers", () => {
     vi.stubEnv("CREEM_EMPLOYER_PRODUCT_IDS", "prod_employer_monthly");
     expect(isCreemEmployerProduct("prod_employer_monthly")).toBe(true);
     expect(isCreemEmployerProduct("prod_personal")).toBe(false);
-    expect(isCreemProduct("prod_personal")).toBe(true);
+    expect(isCreemProduct("prod_personal")).toBe(false);
+  });
+
+  it("rejects every product when no allowlist is configured", () => {
+    expect(isCreemProduct("prod_1")).toBe(false);
+    expect(isCreemEmployerProduct("prod_1")).toBe(false);
   });
 
   it("verifies webhook signatures with a constant-time comparison", () => {

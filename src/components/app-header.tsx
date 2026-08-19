@@ -93,7 +93,11 @@ export function AppHeader({
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+      if (
+        (event.metaKey || event.ctrlKey) &&
+        event.key.toLowerCase() === "k" &&
+        !document.querySelector('[role="dialog"]')
+      ) {
         event.preventDefault();
         setCommandOpen((open) => !open);
       }

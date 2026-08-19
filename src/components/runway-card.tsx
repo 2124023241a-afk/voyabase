@@ -13,6 +13,7 @@ import { Progress } from "@/components/ui/progress";
 import type { UsdRateTable } from "@/lib/finance";
 import { formatDate, formatMoney } from "@/lib/format";
 import { messages } from "@/lib/i18n";
+import { safeGet, safeSet } from "@/lib/storage";
 import { calculateRunway } from "@/lib/runway";
 import { cn } from "@/lib/utils";
 import type {
@@ -43,11 +44,7 @@ export function RunwayCard({
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      try {
-        setSavings(window.localStorage.getItem(SAVINGS_KEY) ?? "");
-      } catch {
-        // Keep the empty state when local storage is unavailable.
-      }
+      setSavings(safeGet(SAVINGS_KEY) ?? "");
     }, 0);
     return () => window.clearTimeout(timer);
   }, []);
@@ -75,7 +72,7 @@ export function RunwayCard({
 
   function handleSavingsChange(value: string) {
     setSavings(value);
-    window.localStorage.setItem(SAVINGS_KEY, value);
+    safeSet(SAVINGS_KEY, value);
   }
 
   return (

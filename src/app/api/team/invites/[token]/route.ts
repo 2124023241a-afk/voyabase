@@ -77,7 +77,10 @@ export async function GET(request: Request, { params }: RouteContext) {
       ownerEmail,
     },
     invite: {
-      email: inviteRow.email,
+      email:
+        inviteRow.email.toLowerCase() === (user.email ?? "").toLowerCase()
+          ? inviteRow.email
+          : "",
       expiresAt: inviteRow.expires_at,
     },
   });

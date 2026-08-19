@@ -49,7 +49,7 @@ async function activateProfile(
   if (!userId) return;
 
   const productId = productIdOf(obj);
-  if (productId && !isCreemProduct(productId)) return;
+  if (!productId || !isCreemProduct(productId)) return;
 
   const subscription = obj.subscription || obj;
   await updateProfile(admin, userId, {
@@ -86,7 +86,7 @@ async function activateEmployer(
   if (!userId || !organizationId) return;
 
   const productId = productIdOf(obj);
-  if (productId && !isCreemEmployerProduct(productId)) return;
+  if (!productId || !isCreemEmployerProduct(productId)) return;
 
   const subscription = obj.subscription || obj;
   const { error: organizationError } = await admin

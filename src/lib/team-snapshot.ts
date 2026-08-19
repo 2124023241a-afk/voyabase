@@ -86,11 +86,8 @@ export function buildMemberSnapshot({
   const effectiveRegion = region ?? member.region;
   const effectiveToday = today ?? todayInTimezone(effectiveTimezone, now);
 
-  if (has("timezone") || has("availability")) {
+  if (has("timezone")) {
     snapshot.timezone = effectiveTimezone;
-    snapshot.workingDays = member.workingDays;
-    snapshot.workingHoursStart = member.workingHoursStart;
-    snapshot.workingHoursEnd = member.workingHoursEnd;
   }
   if (has("region")) {
     snapshot.region = effectiveRegion;
@@ -109,6 +106,9 @@ export function buildMemberSnapshot({
     snapshot.availability = availability.available
       ? "available"
       : "unavailable";
+    snapshot.workingDays = member.workingDays;
+    snapshot.workingHoursStart = member.workingHoursStart;
+    snapshot.workingHoursEnd = member.workingHoursEnd;
   }
 
   return snapshot;

@@ -43,12 +43,27 @@ export async function GET(request: Request) {
     ...(ownedOrgs ?? []),
     ...(joinedOrgs ?? []),
   ] as TeamOrgRow[];
+  const orgIds = [...new Set(orgRows.map((org) => org.id))];
+  const { data: ownerRows } =
+    orgIds.length > 0
+      ? await admin
+          .from("organization_members")
+          .select("organization_id, email")
+          .in("organization_id", orgIds)
+          .eq("role", "owner")
+      : { data: [] };
+  const ownerEmailByOrg = new Map(
+    (ownerRows ?? []).map((row) => [
+      row.organization_id as string,
+      row.email as string,
+    ]),
+  );
   const orgs = orgRows
     .filter(
       (org, index) =>
         orgRows.findIndex((item) => item.id === org.id) === index,
     )
-    .map((org) => organizationFromRow(org, user.email));
+    .map((org) => organizationFromRow(org, ownerEmailByOrg.get(org.id) ?? ""));
 
   return NextResponse.json({
     ok: true,

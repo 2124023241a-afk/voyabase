@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { buildCheckoutUrl } from "@/lib/creem";
+import { readJson } from "@/lib/http-security";
 import { getAuthedUser } from "@/lib/server-auth";
 import { stripeClient } from "@/lib/stripe";
 import {
@@ -23,10 +24,16 @@ export async function POST(request: Request) {
       { status: 401 },
     );
   }
-  const body = (await request.json()) as {
+  const body = (await readJson(request)) as {
     organizationId?: string;
     email?: string;
-  };
+  } | null;
+  if (!body) {
+    return NextResponse.json(
+      { ok: false, code: "INVALID_BODY" },
+      { status: 400 },
+    );
+  }
   if (!body.organizationId) {
     return NextResponse.json(
       { ok: false, code: "ORGANIZATION_REQUIRED" },
@@ -78,6 +85,7 @@ export async function POST(request: Request) {
       userId: user.id,
       mode: "employer",
       organizationId: body.organizationId,
+      priceId,
     },
     success_url: `${origin}/team?checkout=success`,
     cancel_url: `${origin}/team?checkout=cancel`,

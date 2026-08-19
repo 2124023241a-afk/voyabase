@@ -6,6 +6,7 @@ import type {
   TeamMember,
   Transaction,
 } from "../types";
+import { safeGet, safeSet } from "../storage";
 import {
   SCHEMA_VERSION,
   type DataStore,
@@ -417,14 +418,12 @@ export class LocalStorageDataStore implements DataStore {
 
   private readPersisted(): NomadState | null {
     if (typeof window === "undefined") return null;
-    const raw =
-      window.localStorage.getItem(STORAGE_KEY) ??
-      window.localStorage.getItem(LEGACY_STORAGE_KEY);
-    if (!raw) return null;
     try {
+      const raw = safeGet(STORAGE_KEY) ?? safeGet(LEGACY_STORAGE_KEY);
+      if (!raw) return null;
       const state = migrateState(JSON.parse(raw) as NomadState);
-      if (window.localStorage.getItem(STORAGE_KEY) === null) {
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (safeGet(STORAGE_KEY) === null) {
+        safeSet(STORAGE_KEY, JSON.stringify(state));
       }
       return state;
     } catch {
@@ -439,7 +438,7 @@ export class LocalStorageDataStore implements DataStore {
   private write(state: NomadState) {
     if (typeof window === "undefined") return;
     state.updatedAt = new Date().toISOString();
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    safeSet(STORAGE_KEY, JSON.stringify(state));
     this.listeners.forEach((listener) => listener());
   }
 

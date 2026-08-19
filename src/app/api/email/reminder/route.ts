@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { readJson } from "@/lib/http-security";
 import { getAuthedUser } from "@/lib/server-auth";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -60,10 +61,13 @@ export async function POST(request: Request) {
     );
   }
 
-  const body = (await request.json()) as {
+  const body = (await readJson(request)) as {
     subject?: string;
     text?: string;
-  };
+  } | null;
+  if (!body) {
+    return NextResponse.json({ ok: false }, { status: 400 });
+  }
   const to = (user.email ?? "").trim().toLowerCase();
   if (
     !to ||

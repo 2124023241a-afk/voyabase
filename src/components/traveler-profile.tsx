@@ -11,6 +11,7 @@ import {
 import { useEffect, useMemo, useState } from "react";
 
 import { messages, type UiText } from "@/lib/i18n";
+import { safeGet, safeSet } from "@/lib/storage";
 import { STORAGE_KEY } from "@/lib/data-store/local";
 import { countryName, localizeCityName } from "@/lib/localize";
 import { daysBetween } from "@/lib/stay-utils";
@@ -27,7 +28,7 @@ export function TravelerProfile() {
   useEffect(() => {
     const timer = window.setTimeout(() => {
       try {
-        const raw = window.localStorage.getItem(STORAGE_KEY);
+        const raw = safeGet(STORAGE_KEY);
         if (raw) {
           const state = JSON.parse(raw) as {
             settings?: { language?: Language };
@@ -41,7 +42,7 @@ export function TravelerProfile() {
         } else {
           setStays([]);
         }
-        setName(window.localStorage.getItem(PROFILE_KEY) ?? "");
+        setName(safeGet(PROFILE_KEY) ?? "");
       } catch {
         setStays([]);
       }
@@ -119,7 +120,7 @@ export function TravelerProfile() {
 
   function handleNameChange(value: string) {
     setName(value);
-    window.localStorage.setItem(PROFILE_KEY, value);
+    safeSet(PROFILE_KEY, value);
   }
 
   function handleDownloadImage() {

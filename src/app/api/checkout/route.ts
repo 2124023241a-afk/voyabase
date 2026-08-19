@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
 
+import { buildCheckoutUrl } from "@/lib/creem";
+import { readJson } from "@/lib/http-security";
 import { getAuthedUser } from "@/lib/server-auth";
 import { stripeClient } from "@/lib/stripe";
-import { buildCheckoutUrl } from "@/lib/creem";
 
 export async function POST(request: Request) {
   const creemCheckout =
@@ -39,7 +40,13 @@ export async function POST(request: Request) {
     );
   }
 
-  const body = (await request.json()) as { email?: string };
+  const body = (await readJson(request)) as { email?: string } | null;
+  if (!body) {
+    return NextResponse.json(
+      { ok: false, code: "INVALID_BODY" },
+      { status: 400 },
+    );
+  }
   const origin =
     process.env.NEXT_PUBLIC_APP_URL ?? new URL(request.url).origin;
   const session = await stripe.checkout.sessions.create({
@@ -47,7 +54,7 @@ export async function POST(request: Request) {
     line_items: [{ price: priceId, quantity: 1 }],
     customer_email: body.email || user.email || undefined,
     client_reference_id: user.id,
-    metadata: { userId: user.id },
+    metadata: { userId: user.id, priceId },
     success_url: `${origin}/?checkout=success`,
     cancel_url: `${origin}/?checkout=cancel`,
   });
