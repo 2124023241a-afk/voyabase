@@ -1,16 +1,28 @@
 import { NextResponse } from "next/server";
 
+import { clientIp, rateLimit } from "@/lib/http-security";
 import {
   teamAdminClient,
   teamMemberFromRow,
   type TeamMemberRow,
 } from "@/lib/team-admin";
 
+const IP_LIMIT = 60;
+const IP_WINDOW_MS = 10 * 60 * 1000;
+
 interface RouteContext {
   params: Promise<{ token: string }>;
 }
 
 export async function GET(request: Request, { params }: RouteContext) {
+  const ip = clientIp(request);
+  if (ip && !rateLimit(`availability:${ip}`, IP_LIMIT, IP_WINDOW_MS)) {
+    return NextResponse.json(
+      { ok: false, code: "RATE_LIMITED" },
+      { status: 429 },
+    );
+  }
+
   const admin = teamAdminClient();
   if (!admin) {
     return NextResponse.json(

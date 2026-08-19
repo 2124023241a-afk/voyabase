@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 
+import { clientIp, rateLimit } from "@/lib/http-security";
+
 const REQUEST_TYPES = new Set([
   "access",
   "rectification",
@@ -12,7 +14,8 @@ const REQUEST_TYPES = new Set([
   "other",
 ]);
 
-const recentRequests = new Map<string, { count: number; start: number }>();
+const IP_LIMIT = 5;
+const IP_WINDOW_MS = 60 * 1000;
 
 function looksLikePlaceholder(value: string): boolean {
   return (
@@ -22,23 +25,6 @@ function looksLikePlaceholder(value: string): boolean {
   );
 }
 
-function isRateLimited(ip: string): boolean {
-  const now = Date.now();
-  const current = recentRequests.get(ip) || { count: 0, start: now };
-  if (now - current.start > 60_000) {
-    current.count = 0;
-    current.start = now;
-  }
-  current.count += 1;
-  recentRequests.set(ip, current);
-  if (recentRequests.size > 10_000) {
-    for (const [key, value] of recentRequests) {
-      if (now - value.start > 60_000) recentRequests.delete(key);
-    }
-  }
-  return current.count > 5;
-}
-
 export async function POST(request: Request) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -46,10 +32,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false }, { status: 503 });
   }
 
-  const ip =
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    "unknown";
-  if (isRateLimited(ip)) {
+  const ip = clientIp(request);
+  if (ip && !rateLimit(`privacy:${ip}`, IP_LIMIT, IP_WINDOW_MS)) {
     return NextResponse.json(
       { ok: false, code: "RATE_LIMITED" },
       { status: 429 },
