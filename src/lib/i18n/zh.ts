@@ -286,6 +286,19 @@ export const zh = {
   residencyThresholdDate: "预计触发",
   residencyThresholdTeaser:
     "Pro 会按你的计划推演最早可能触发居住门槛的日期。",
+  residencyRuleWindow: "居住判定窗口",
+  residencyWindowRolling: "滚动 365 天",
+  residencyCountryFacts: "国家资料",
+  residencySource: "来源",
+  residencyHowItWorks: "怎么算",
+  residencyHowItWorksDesc:
+    "填入你在该国的停留日期。系统统计过去 365 天累计天数，并与居住门槛比较。",
+  residencyOpenTool: "打开完整计算器",
+  residencyCountryPages: "按国家的居住计算器",
+  residencyAllCountries: "一个计算器覆盖所有国家，各有各的门槛。",
+  toolRadarPreviewTitle: "你的居住时间轴",
+  toolRadarPreviewHint: "在滚动 365 天窗口内，对比已停留/计划行程与门槛。",
+  toolProReminderHint: "Pro 会把这个国家存进工作台，并在天数累积时提醒你。",
   feieCardTitle: "FEIE 330",
   feieHint:
     "测算你在任意 12 个月窗口内、美国境外的真实停留天数，评估 330 天资格进度。",

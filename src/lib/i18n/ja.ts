@@ -293,6 +293,22 @@ export const ja: Record<keyof typeof zh, string> = {
   residencyThresholdDate: "基準到達の予測日",
   residencyThresholdTeaser:
     "Proでは、計画中の滞在が居住基準に達する可能性が最も早い日を予測します。",
+  residencyRuleWindow: "居住判定の期間",
+  residencyWindowRolling: "直近365日",
+  residencyCountryFacts: "国の基本情報",
+  residencySource: "出典",
+  residencyHowItWorks: "計算の仕組み",
+  residencyHowItWorksDesc:
+    "この国での滞在予定を入力すると、直近365日間の滞在日数が居住基準と比較されます。",
+  residencyOpenTool: "フル計算機を開く",
+  residencyCountryPages: "国別の居住計算機",
+  residencyAllCountries:
+    "すべての国を1つの計算機で、基準は国ごとに異なります。",
+  toolRadarPreviewTitle: "あなたの居住タイムライン",
+  toolRadarPreviewHint:
+    "直近365日間の期間で、滞在済み・予定と基準を比較します。",
+  toolProReminderHint:
+    "Proなら国をワークベンチに保存し、日数が増えると通知します。",
   feieCardTitle: "FEIE 330",
   feieHint:
     "任意の12ヶ月間に米国外で実際に過ごした日数を集計し、330日の資格進捗を確認します。",

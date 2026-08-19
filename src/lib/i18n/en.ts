@@ -295,6 +295,22 @@ export const en: Record<keyof typeof zh, string> = {
   residencyThresholdDate: "Projected trigger",
   residencyThresholdTeaser:
     "Pro projects the earliest date your planned stays could trigger a residency threshold.",
+  residencyRuleWindow: "Residency window",
+  residencyWindowRolling: "Rolling 365 days",
+  residencyCountryFacts: "Country facts",
+  residencySource: "Source",
+  residencyHowItWorks: "How it works",
+  residencyHowItWorksDesc:
+    "Enter your stays in or around this country. Days are counted over the last 365 days and compared with the residency threshold.",
+  residencyOpenTool: "Open the full calculator",
+  residencyCountryPages: "Residency calculators by country",
+  residencyAllCountries:
+    "One calculator for every country, with its own threshold.",
+  toolRadarPreviewTitle: "Your residency timeline",
+  toolRadarPreviewHint:
+    "Tracked and planned stays vs the threshold over the rolling 365-day window.",
+  toolProReminderHint:
+    "Pro saves this country to your workbench and reminds you as your days add up.",
   feieCardTitle: "FEIE 330",
   feieHint:
     "Track actual days outside the US in any 12-month window and your progress toward the 330-day qualification.",

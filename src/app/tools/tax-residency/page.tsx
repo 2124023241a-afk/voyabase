@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { CountryResidencyIndex } from "@/components/country-residency-index";
 import { PublicSiteShell } from "@/components/public-site-shell";
 import { TaxResidencyCalculator } from "@/components/tax-residency-calculator";
 import { ToolLanguageSwitch } from "@/components/tool-language-switch";
@@ -44,6 +45,8 @@ export default async function TaxResidencyPage({
       <div className="mt-10">
         <TaxResidencyCalculator language={language} />
       </div>
+
+      <CountryResidencyIndex language={language} />
     </PublicSiteShell>
   );
 }

@@ -2,6 +2,10 @@ import type { MetadataRoute } from "next";
 
 import { getCitySnapshots } from "@/lib/location-guides";
 import { citySlug } from "@/lib/location-guides";
+import {
+  residencyCountrySlug,
+  TAX_RESIDENCY_COUNTRIES,
+} from "@/lib/tool-calculators";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl =
@@ -21,10 +25,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/traveler",
     "/privacy",
     "/terms",
+    "/residency",
   ];
 
   const cityRoutes = getCitySnapshots().map((city) => ({
     url: `${baseUrl}/cities/${citySlug(city.city)}`,
+    lastModified: new Date(),
+    changeFrequency: "weekly" as const,
+    priority: 0.8,
+  }));
+
+  const residencyRoutes = TAX_RESIDENCY_COUNTRIES.map((country) => ({
+    url: `${baseUrl}/residency/${residencyCountrySlug(country.code)}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,
     priority: 0.8,
@@ -38,5 +50,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: route === "" ? 1 : 0.7,
     })),
     ...cityRoutes,
+    ...residencyRoutes,
   ];
 }

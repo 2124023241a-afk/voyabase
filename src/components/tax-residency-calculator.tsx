@@ -3,7 +3,9 @@
 import { useRouter } from "next/navigation";
 import {
   CalendarRange,
+  Crown,
   Landmark,
+  Lock,
   Plus,
   Trash2,
 } from "lucide-react";
@@ -12,9 +14,12 @@ import { useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { ResidencyTimeline } from "@/components/residency-timeline";
 import { track } from "@/lib/analytics";
 import { messages } from "@/lib/i18n";
 import { countryName } from "@/lib/localize";
+import { readPlan, type Plan } from "@/lib/plan";
+import { addDaysToDate } from "@/lib/residency-dates";
 import { savePendingStay } from "@/lib/tool-import";
 import {
   TAX_RESIDENCY_COUNTRIES,
@@ -27,6 +32,7 @@ import type { Language } from "@/lib/types";
 
 interface TaxResidencyCalculatorProps {
   language: Language;
+  initialCountryCode?: string;
 }
 
 function riskLabel(
@@ -40,11 +46,15 @@ function riskLabel(
 
 export function TaxResidencyCalculator({
   language,
+  initialCountryCode,
 }: TaxResidencyCalculatorProps) {
   const router = useRouter();
   const ui = messages(language);
+  const [plan] = useState<Plan>(() => readPlan());
   const [today] = useState(() => todayInTimezone("UTC"));
-  const [countryCode, setCountryCode] = useState("TH");
+  const [countryCode, setCountryCode] = useState(
+    initialCountryCode ?? "TH",
+  );
   const [stays, setStays] = useState<ToolStayInput[]>([
     { id: "stay-1", startDate: "2026-01-01", endDate: "2026-02-01" },
   ]);
@@ -53,6 +63,7 @@ export function TaxResidencyCalculator({
     () => taxResidencyToolResult(countryCode, stays, today),
     [countryCode, stays, today],
   );
+  const windowStart = useMemo(() => addDaysToDate(today, -364), [today]);
 
   function updateStay(
     id: string,
@@ -272,6 +283,25 @@ export function TaxResidencyCalculator({
             <p className="mt-2 text-right text-xs tabular-nums text-muted-foreground">
               {Math.round(result.percent)}%
             </p>
+
+            <div className="mt-4">
+              <p className="text-xs font-medium text-muted-foreground">
+                {ui.toolRadarPreviewTitle}
+              </p>
+              <ResidencyTimeline
+                stays={stays.filter(
+                  (stay) => stay.startDate && stay.endDate,
+                )}
+                windowStart={windowStart}
+                today={today}
+                thresholdDays={result.thresholdDays}
+                risk={result.risk}
+                ui={ui}
+              />
+              <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
+                {ui.toolRadarPreviewHint}
+              </p>
+            </div>
           </>
         ) : (
           <p className="mt-4 text-sm text-muted-foreground">
@@ -285,6 +315,26 @@ export function TaxResidencyCalculator({
         >
           {ui.toolSaveToWorkbench}
         </Button>
+
+        {plan !== "pro" && (
+          <div className="mt-3 rounded-md border border-dashed border-border p-3">
+            <div className="flex items-start gap-2">
+              <Lock className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                {ui.toolProReminderHint}
+              </p>
+            </div>
+            <Button
+              variant="outline"
+              size="sm"
+              className="mt-2 w-full whitespace-normal leading-4"
+              onClick={() => router.push("/pricing")}
+            >
+              <Crown className="size-4" />
+              {ui.residencyUpgradeCta}
+            </Button>
+          </div>
+        )}
       </section>
     </div>
   );

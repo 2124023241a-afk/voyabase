@@ -76,6 +76,27 @@ export const TAX_RESIDENCY_COUNTRIES = [
   { code: "NZ", name: "New Zealand", threshold: 183 },
 ] as const;
 
+export function residencyCountrySlug(countryCode: string): string {
+  return countryCode.toLowerCase();
+}
+
+export function residencyCountryFromSlug(slug: string): {
+  code: string;
+  name: string;
+  threshold: number;
+} | null {
+  const code = slug.toUpperCase();
+  const country = TAX_RESIDENCY_COUNTRIES.find(
+    (item) => item.code === code,
+  );
+  if (!country) return null;
+  return {
+    code: country.code,
+    name: country.name,
+    threshold: country.threshold,
+  };
+}
+
 function nightsBetween(from: string, to: string): number {
   return Math.max(0, daysBetween(from, to) + 1);
 }

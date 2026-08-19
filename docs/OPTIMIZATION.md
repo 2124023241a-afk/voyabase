@@ -53,11 +53,23 @@
   - CSP gains `upgrade-insecure-requests` and `worker-src`, the ⌘K palette is
     suppressed while a modal dialog is open, and the service worker caches its
     app shell per-entry so one failing asset can no longer block install.
+- A growth pass turned the tax-residency tool into an SEO funnel:
+  - New `/residency` index and `/residency/{country}` pages for all 25
+    countries, each statically generated with country-specific metadata, a
+    facts card (threshold, rolling window, source) and the calculator
+    pre-seeded to that country; all routes are in the sitemap and linked from
+    `/tools/tax-residency`.
+  - The calculator now renders a live residency timeline (tracked vs planned
+    stays against the threshold over the rolling 365-day window) and, for
+    non-Pro visitors, a "Unlock with Pro" CTA that routes to `/pricing` — the
+    Pro value (multi-country tracking, trigger dates, reminders) is shown
+    before signup. The timeline is shared with the dashboard radar via a
+    reusable `ResidencyTimeline` component.
 
 ## Quality gates
 
 - `npm test`: 186 unit tests
-- `npm run test:e2e`: 44 Playwright tests
+- `npm run test:e2e`: 47 Playwright tests
 - `npm run lint`, `npm run typecheck`, `npm run build`
 - `npm run validate:data`, `npm run validate:rules`
 - `npm run security`
