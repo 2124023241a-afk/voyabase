@@ -150,6 +150,22 @@ create table if not exists public.organization_members (
 
 alter table public.organization_members enable row level security;
 
+alter table public.organization_members
+  add column if not exists share_token text;
+
+update public.organization_members
+  set share_token = gen_random_uuid()
+  where share_token is null;
+
+alter table public.organization_members
+  alter column share_token set default gen_random_uuid();
+
+alter table public.organization_members
+  alter column share_token set not null;
+
+create unique index if not exists organization_members_share_token_key
+  on public.organization_members (share_token);
+
 drop policy if exists "organization_members select own" on public.organization_members;
 create policy "organization_members select own"
   on public.organization_members for select

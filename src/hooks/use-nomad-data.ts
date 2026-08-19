@@ -17,11 +17,12 @@ import type { Language } from "@/lib/types";
 export function useNomadData() {
   const [store] = useState<StoreWithSync>(() => createDataStore());
   const supabase = useState(() => createSupabaseClient())[0];
+  const [syncStatus, setSyncStatus] = useState<
+    "local" | "syncing" | "synced" | "offline"
+  >("local");
   const [state, setState] = useState<NomadState | null>(null);
   const [usdRates, setUsdRates] = useState<UsdRateTable | null>(null);
-  const [plan, setPlan] = useState<Plan>(() =>
-    createSupabaseClient() ? "free" : readPlan(),
-  );
+  const [plan, setPlan] = useState<Plan>(() => readPlan());
   const [accessToken, setAccessToken] = useState<string | null>(null);
   const [clock, setClock] = useState(() => new Date());
 
@@ -51,12 +52,23 @@ export function useNomadData() {
     if (!supabase) return;
     void supabase.auth.getSession().then(({ data }) => {
       setAccessToken(data.session?.access_token ?? null);
+      if (data.session) {
+        setSyncStatus("syncing");
+        void (async () => {
+          const ok = store.syncRemote ? await store.syncRemote() : true;
+          setSyncStatus(ok ? "synced" : "offline");
+        })();
+      } else {
+        setSyncStatus("local");
+      }
     });
     const { data: subscription } = supabase.auth.onAuthStateChange(
       async (_event, session) => {
         setAccessToken(session?.access_token ?? null);
         if (session) {
-          if (store.syncRemote) await store.syncRemote();
+          setSyncStatus("syncing");
+          const ok = store.syncRemote ? await store.syncRemote() : true;
+          setSyncStatus(ok ? "synced" : "offline");
           const response = await fetch("/api/plan", {
             headers: {
               Authorization: `Bearer ${session.access_token}`,
@@ -87,6 +99,8 @@ export function useNomadData() {
             writePlan("pro");
             setPlan("pro");
           }
+        } else {
+          setSyncStatus("local");
         }
       },
     );
@@ -119,7 +133,6 @@ export function useNomadData() {
   );
 
   const upgrade = useCallback(() => {
-    if (createSupabaseClient()) return;
     writePlan("pro");
     setPlan("pro");
   }, []);
@@ -131,6 +144,7 @@ export function useNomadData() {
     usdRates,
     plan,
     upgrade,
+    syncStatus,
     accessToken,
     clock,
     language,

@@ -9,18 +9,15 @@ import { createSupabaseClient } from "@/lib/supabase";
 export function useSupabaseAuth() {
   const client = useMemo(() => createSupabaseClient(), []);
   const [user, setUser] = useState<User | null>(null);
-  const [ready, setReady] = useState(!client);
 
   useEffect(() => {
     if (!client) return;
-    void client.auth.getUser().then(({ data }) => {
-      setUser(data.user ?? null);
-      setReady(true);
+    void client.auth.getSession().then(({ data }) => {
+      setUser(data.session?.user ?? null);
     });
     const { data: subscription } = client.auth.onAuthStateChange(
       (_event, session) => {
         setUser(session?.user ?? null);
-        setReady(true);
       },
     );
     return () => subscription.subscription.unsubscribe();
@@ -54,5 +51,5 @@ export function useSupabaseAuth() {
     await client?.auth.signOut();
   }
 
-  return { client, user, ready, signInWithEmail, signOut };
+  return { client, user, signInWithEmail, signOut };
 }

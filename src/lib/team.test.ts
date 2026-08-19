@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  decodeMemberShareToken,
-  encodeMemberShareToken,
+  createMemberShareToken,
   teamAvailability,
   teamBilling,
   teamComplianceRows,
@@ -147,16 +146,17 @@ describe("teamAvailability", () => {
 });
 
 describe("member share token", () => {
-  it("round-trips a member into a self-contained share token", () => {
-    const encoded = encodeMemberShareToken(member());
-    const decoded = decodeMemberShareToken(encoded);
+  it("generates opaque, unguessable share tokens", () => {
+    const first = createMemberShareToken();
+    const second = createMemberShareToken();
 
-    expect(decoded?.name).toBe("Aiko");
-    expect(decoded?.timezone).toBe("Asia/Tokyo");
-    expect(decoded?.location).toBe("Tokyo, Japan");
+    expect(first).not.toBe(second);
+    expect(first.length).toBeGreaterThanOrEqual(16);
   });
 
-  it("returns null for invalid tokens", () => {
-    expect(decodeMemberShareToken("not-a-token")).toBeNull();
+  it("does not embed member data in the share token", () => {
+    const token = createMemberShareToken();
+    expect(token).not.toContain("Aiko");
+    expect(token).not.toContain("Asia/Tokyo");
   });
 });

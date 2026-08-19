@@ -251,53 +251,22 @@ export function teamAvailability(
   };
 }
 
-function btoaSafe(value: string): string {
-  return btoa(encodeURIComponent(value))
-    .replace(/\+/g, "-")
-    .replace(/\//g, "_")
-    .replace(/=+$/g, "");
-}
-
-function atobSafe(value: string): string {
-  const base64 = value.replace(/-/g, "+").replace(/_/g, "/");
-  const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, "=");
-  return decodeURIComponent(atob(padded));
-}
-
-export function encodeMemberShareToken(
-  member: TeamMember,
-): string {
-  const location = member.stays[0]
-    ? `${member.stays[0].city}, ${member.stays[0].country}`
-    : undefined;
-  const payload: SharedMemberProfile = {
-    id: member.id,
-    name: member.name,
-    email: member.email,
-    timezone: member.timezone,
-    region: member.region,
-    workingDays: member.workingDays,
-    workingHoursStart: member.workingHoursStart,
-    workingHoursEnd: member.workingHoursEnd,
-    location,
-  };
-  return btoaSafe(JSON.stringify(payload));
-}
-
-export function decodeMemberShareToken(
-  token: string,
-): SharedMemberProfile | null {
-  try {
-    const parsed = JSON.parse(atobSafe(token)) as SharedMemberProfile;
-    if (
-      typeof parsed.name !== "string" ||
-      typeof parsed.timezone !== "string" ||
-      !Array.isArray(parsed.workingDays)
-    ) {
-      return null;
-    }
-    return parsed;
-  } catch {
-    return null;
+export function createMemberShareToken(): string {
+  if (
+    typeof crypto !== "undefined" &&
+    typeof crypto.randomUUID === "function"
+  ) {
+    return crypto.randomUUID();
   }
+  const bytes = new Uint8Array(16);
+  if (typeof crypto !== "undefined" && typeof crypto.getRandomValues === "function") {
+    crypto.getRandomValues(bytes);
+  } else {
+    for (let index = 0; index < bytes.length; index += 1) {
+      bytes[index] = Math.floor(Math.random() * 256);
+    }
+  }
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join(
+    "",
+  );
 }

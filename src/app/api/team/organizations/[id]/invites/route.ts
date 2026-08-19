@@ -16,6 +16,21 @@ import {
 } from "@/lib/team-invites";
 import type { Region } from "@/lib/types";
 
+const INVITE_RATE_LIMIT = 20;
+const INVITE_WINDOW_MS = 60 * 60 * 1000;
+const inviteAttempts = new Map<string, number[]>();
+
+function allowInvite(key: string): boolean {
+  const now = Date.now();
+  const recent = (inviteAttempts.get(key) ?? []).filter(
+    (timestamp) => now - timestamp < INVITE_WINDOW_MS,
+  );
+  if (recent.length >= INVITE_RATE_LIMIT) return false;
+  recent.push(now);
+  inviteAttempts.set(key, recent);
+  return true;
+}
+
 interface RouteContext {
   params: Promise<{ id: string }>;
 }
@@ -76,6 +91,12 @@ export async function POST(request: Request, { params }: RouteContext) {
     return NextResponse.json(
       { ok: false, code: "FORBIDDEN" },
       { status: 403 },
+    );
+  }
+  if (!allowInvite(`${user.id}:${id}`)) {
+    return NextResponse.json(
+      { ok: false, code: "INVITE_RATE_LIMITED" },
+      { status: 429 },
     );
   }
 
@@ -179,7 +200,7 @@ export async function POST(request: Request, { params }: RouteContext) {
   }
 
   const origin =
-    process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3010";
+    process.env.NEXT_PUBLIC_APP_URL ?? new URL(request.url).origin;
   const inviteUrl = `${origin}/invite/${encodeURIComponent(token)}`;
   void sendInviteEmail(email, inviteUrl, org.name);
   return NextResponse.json({

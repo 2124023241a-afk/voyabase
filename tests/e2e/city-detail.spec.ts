@@ -30,6 +30,18 @@ test("city detail localizes and rankings link to it", async ({ page }) => {
   ).toBeVisible({ timeout: 20_000 });
 });
 
+test("city detail can start a planned stay in the workbench", async ({
+  page,
+}) => {
+  await page.goto("/cities/chiang-mai");
+  await page.getByRole("button", { name: "Plan a stay here" }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(
+    page.getByRole("dialog").getByLabel("City"),
+  ).toHaveValue("Chiang Mai");
+});
+
 test("sitemap lists static and city routes", async ({ page }) => {
   const response = await page.goto("/sitemap.xml");
   expect(response?.status()).toBe(200);

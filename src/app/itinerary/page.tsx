@@ -25,6 +25,7 @@ export default function ItineraryPage() {
     usdRates,
     plan,
     clock,
+    syncStatus,
     language,
     ui,
     today,
@@ -65,6 +66,7 @@ export default function ItineraryPage() {
       <AppHeader
         language={language}
         displayTimezone={state.settings.displayTimezone}
+        syncStatus={syncStatus}
         onSelectLanguage={selectLanguage}
         stays={state.stays}
         transactions={state.transactions}

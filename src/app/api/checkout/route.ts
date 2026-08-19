@@ -40,7 +40,8 @@ export async function POST(request: Request) {
   }
 
   const body = (await request.json()) as { email?: string };
-  const origin = request.headers.get("origin") ?? process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3010";
+  const origin =
+    process.env.NEXT_PUBLIC_APP_URL ?? new URL(request.url).origin;
   const session = await stripe.checkout.sessions.create({
     mode: "subscription",
     line_items: [{ price: priceId, quantity: 1 }],

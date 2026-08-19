@@ -26,6 +26,7 @@ export interface TeamMemberRow {
   user_id?: string;
   email: string;
   name: string;
+  share_token?: string | null;
   role: TeamMemberRole;
   status: TeamMemberStatus;
   shared_fields: unknown;
@@ -133,6 +134,7 @@ export function teamMemberFromRow(row: TeamMemberRow): TeamMember {
     userId: row.user_id,
     name: row.name || row.email,
     email: row.email,
+    shareToken: row.share_token || undefined,
     role: row.role,
     status: row.status,
     timezone: row.timezone || "UTC",

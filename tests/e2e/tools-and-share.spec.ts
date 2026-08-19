@@ -22,7 +22,9 @@ test("public tools pages render calculators and link to the workbench", async ({
   ).toBeVisible();
   await expect(page.getByText("Days used")).toBeVisible();
   await expect(page.getByText("Days remaining")).toBeVisible();
-  await expect(page.getByRole("link", { name: "Save to workbench" })).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Save to workbench" }),
+  ).toBeVisible();
 
   await page.goto("/tools/schengen");
   await expect(
@@ -32,6 +34,26 @@ test("public tools pages render calculators and link to the workbench", async ({
     }),
   ).toBeVisible();
   await expect(page.getByText("30", { exact: true }).first()).toBeVisible();
+});
+
+test("calculator save actions prefill a planned stay in the workbench", async ({
+  page,
+}) => {
+  await page.goto("/tools/schengen");
+  await page.getByRole("button", { name: "Save to workbench" }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(
+    page.getByRole("dialog").getByLabel("City"),
+  ).toHaveValue("Schengen Area");
+
+  await page.goto("/tools/feie");
+  await page.getByRole("button", { name: "Save to workbench" }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(
+    page.getByRole("dialog").getByLabel("City"),
+  ).toHaveValue("Outside US");
 });
 
 test("share year report shows the empty state and app header links to tools", async ({

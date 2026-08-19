@@ -18,6 +18,16 @@ test("city rankings page renders scores and filters", async ({ page }) => {
   await expect(page.getByText("George Town").first()).toBeHidden();
 });
 
+test("city rankings cards can start a planned stay", async ({ page }) => {
+  await page.goto("/cities");
+  await page
+    .getByRole("button", { name: "Plan a stay here" })
+    .first()
+    .click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole("dialog")).toBeVisible();
+});
+
 test("city rankings localizes", async ({ page }) => {
   await page.goto("/cities?lang=zh");
   await expect(

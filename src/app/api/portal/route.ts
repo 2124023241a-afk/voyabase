@@ -41,9 +41,7 @@ export async function POST(request: Request) {
   }
 
   const origin =
-    request.headers.get("origin") ??
-    process.env.NEXT_PUBLIC_APP_URL ??
-    "http://localhost:3011";
+    process.env.NEXT_PUBLIC_APP_URL ?? new URL(request.url).origin;
   const session = await stripe.billingPortal.sessions.create({
     customer: profile.stripe_customer_id,
     return_url: `${origin}/finance`,

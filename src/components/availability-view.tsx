@@ -2,17 +2,13 @@
 
 import Link from "next/link";
 import { CalendarCheck2, Clock, MapPin } from "lucide-react";
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { LoadingScreen } from "@/components/loading-screen";
 import { PublicSiteShell } from "@/components/public-site-shell";
 import { Badge } from "@/components/ui/badge";
 import { useNomadData } from "@/hooks/use-nomad-data";
-import {
-  decodeMemberShareToken,
-  teamAvailability,
-  type SharedMemberProfile,
-} from "@/lib/team";
+import { teamAvailability, type SharedMemberProfile } from "@/lib/team";
 
 function weekdayLabel(day: number): string {
   return new Intl.DateTimeFormat("en-US", {
@@ -31,18 +27,48 @@ export function AvailabilityView({ token }: { token: string }) {
   );
   const member =
     state?.teamMembers?.find((item) => item.shareToken === token) ?? null;
-  const decoded = useMemo(
-    () => (member ? null : decodeMemberShareToken(token)),
-    [member, token],
-  );
+  const [remoteProfile, setRemoteProfile] =
+    useState<SharedMemberProfile | null>(null);
+  const [remoteStatus, setRemoteStatus] = useState<
+    "idle" | "loaded" | "error"
+  >("idle");
 
-  if (!state) return <LoadingScreen />;
+  useEffect(() => {
+    if (!state || member || remoteProfile) return;
+    let cancelled = false;
+    void fetch(`/api/availability/${encodeURIComponent(token)}`)
+      .then(async (response) => {
+        const data = (await response.json()) as {
+          ok?: boolean;
+          profile?: SharedMemberProfile;
+        };
+        if (cancelled) return;
+        if (response.ok && data.profile) {
+          setRemoteProfile(data.profile);
+          setRemoteStatus("loaded");
+        } else {
+          setRemoteStatus("error");
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setRemoteStatus("error");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [member, remoteProfile, state, token]);
 
-  const profile: SharedMemberProfile | null =
-    member ?? decoded;
+  if (
+    !state ||
+    (!member && remoteStatus !== "error" && remoteStatus !== "loaded")
+  ) {
+    return <LoadingScreen />;
+  }
+
+  const profile: SharedMemberProfile | null = member ?? remoteProfile;
   const location = member?.stays[0]
     ? `${member.stays[0].city}, ${member.stays[0].country}`
-    : decoded?.location;
+    : remoteProfile?.location;
 
   if (!profile) {
     return (

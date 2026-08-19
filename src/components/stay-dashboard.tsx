@@ -41,6 +41,10 @@ import { track } from "@/lib/analytics";
 import { calculateBudgetSummary } from "@/lib/budget";
 import { backupFileName, serializeBackup } from "@/lib/backup";
 import type { NomadState } from "@/lib/data-store";
+import {
+  takePendingStay,
+  type PendingStayImport,
+} from "@/lib/tool-import";
 import { formatDate } from "@/lib/format";
 import { displayPlace, localizeCityName } from "@/lib/localize";
 import { calculateVisaDaysLeft } from "@/lib/visa";
@@ -61,6 +65,22 @@ import type {
 
 const ONBOARDING_KEY = "voyabase:onboarding-dismissed:v1";
 
+function pendingStayToStay(pending: PendingStayImport): Stay {
+  return {
+    id: "",
+    city: pending.city ?? "",
+    country: pending.country ?? "",
+    countryCode: pending.countryCode ?? "",
+    startDate: pending.startDate ?? "",
+    endDate: pending.endDate ?? "",
+    visaType: pending.visaType ?? "tourist",
+    visaDaysLeft: pending.visaDaysLeft ?? 30,
+    budgetCurrency: pending.budgetCurrency ?? "USD",
+    budgetAmount: pending.budgetAmount ?? 0,
+    notes: pending.notes ?? "",
+  };
+}
+
 export function StayDashboard() {
   const {
     store,
@@ -69,6 +89,7 @@ export function StayDashboard() {
     usdRates,
     plan,
     upgrade,
+    syncStatus,
     accessToken,
     clock,
     language,
@@ -98,6 +119,12 @@ export function StayDashboard() {
       setOnboardingDismissed(
         window.localStorage.getItem(ONBOARDING_KEY) === "1",
       );
+      const pending = takePendingStay();
+      if (pending) {
+        setEditingStay(pendingStayToStay(pending));
+        setDialogOpen(true);
+        return;
+      }
       const params = new URLSearchParams(window.location.search);
       if (params.get("checkout") === "success") {
         track("checkout_completed");
@@ -249,8 +276,14 @@ export function StayDashboard() {
     });
     await store.saveStay(stay);
     await reload();
-    setDialogOpen(false);
-    setEditingStay(null);
+    const next = takePendingStay();
+    if (next) {
+      setEditingStay(pendingStayToStay(next));
+      setDialogOpen(true);
+    } else {
+      setDialogOpen(false);
+      setEditingStay(null);
+    }
   }
 
   async function handleDelete(stay: Stay) {
@@ -381,6 +414,7 @@ export function StayDashboard() {
       <AppHeader
         language={language}
         displayTimezone={state.settings.displayTimezone}
+        syncStatus={syncStatus}
         onSelectLanguage={selectLanguage}
         stays={state.stays}
         transactions={state.transactions}

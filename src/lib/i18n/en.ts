@@ -3,6 +3,10 @@ import { zh } from "./zh";
 export const en: Record<keyof typeof zh, string> = {
   appSubtitle: "Travel Operating Base",
   workbench: "Stays Workbench",
+  syncLocalOnly: "Local only",
+  syncSyncing: "Syncing...",
+  syncSynced: "Synced",
+  syncOffline: "Offline",
   today: "Today",
   timezone: "Timezone",
   newStay: "New stay",
@@ -125,6 +129,7 @@ export const en: Record<keyof typeof zh, string> = {
   cityGuideHint:
     "Practical local tips for your current stay. Informational only.",
   cityGuideUpdated: "Updated",
+  cityPlanStay: "Plan a stay here",
   recentStay: "Recent stay",
   localTime: "Local time",
   transactionsCount: "transactions",
@@ -390,6 +395,7 @@ export const en: Record<keyof typeof zh, string> = {
   compareHint:
     "Compare nomad-friendly cities across cost, internet, season and monthly budget.",
   compareAddCity: "Add city",
+  comparePlanAll: "Plan all cities",
   compareRemove: "Remove",
   compareSourceHint:
     "Editorial research for planning. Verify details with official sources.",

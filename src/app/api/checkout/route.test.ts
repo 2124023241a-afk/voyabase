@@ -92,6 +92,10 @@ describe("POST /api/checkout", () => {
     const response = await POST(
       new Request("http://localhost/api/checkout", {
         method: "POST",
+        headers: {
+          Origin: "https://evil.example",
+          "Content-Type": "application/json",
+        },
         body: JSON.stringify({ email: "nomad@example.com" }),
       }),
     );

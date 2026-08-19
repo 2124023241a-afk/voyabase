@@ -27,15 +27,6 @@ export async function POST(request: Request) {
   }
 
   const admin = createClient(url, serviceKey);
-  const { error: duplicateError } = await admin
-    .from("stripe_events")
-    .insert({ event_id: event.id });
-  if (duplicateError?.code === "23505") {
-    return NextResponse.json({ ok: true });
-  }
-  if (duplicateError) {
-    return NextResponse.json({ ok: false }, { status: 500 });
-  }
 
   if (event.type === "checkout.session.completed") {
     const session = event.data.object as Stripe.Checkout.Session;
@@ -71,7 +62,6 @@ export async function POST(request: Request) {
             : null,
         updated_at: new Date().toISOString(),
       });
-      return NextResponse.json({ ok: true });
     }
     if (userId) {
       await admin.from("profiles").upsert({
@@ -128,6 +118,16 @@ export async function POST(request: Request) {
     if (orgByCustomerError) {
       return NextResponse.json({ ok: false }, { status: 500 });
     }
+  }
+
+  const { error: recordError } = await admin
+    .from("stripe_events")
+    .insert({ event_id: event.id });
+  if (recordError?.code === "23505") {
+    return NextResponse.json({ ok: true });
+  }
+  if (recordError) {
+    return NextResponse.json({ ok: false }, { status: 500 });
   }
 
   return NextResponse.json({ ok: true });

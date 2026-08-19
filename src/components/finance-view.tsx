@@ -37,6 +37,7 @@ export function FinanceView({ initialQuery }: { initialQuery: string }) {
     plan,
     upgrade,
     accessToken,
+    syncStatus,
     language,
     ui,
     today,
@@ -103,6 +104,7 @@ export function FinanceView({ initialQuery }: { initialQuery: string }) {
       <AppHeader
         language={language}
         displayTimezone={state.settings.displayTimezone}
+        syncStatus={syncStatus}
         onSelectLanguage={selectLanguage}
         stays={state.stays}
         transactions={state.transactions}

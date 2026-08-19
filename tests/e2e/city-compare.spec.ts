@@ -20,3 +20,24 @@ test("city comparison page shows snapshot cards and tools page links to it", asy
     page.getByRole("heading", { name: "City comparison", level: 1 }),
   ).toBeVisible({ timeout: 20_000 });
 });
+
+test("city comparison cards can start a planned stay", async ({ page }) => {
+  await page.goto("/compare");
+  await page
+    .getByRole("button", { name: "Plan a stay here" })
+    .first()
+    .click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole("dialog")).toBeVisible();
+});
+
+test("compare page can plan all selected cities into the workbench", async ({
+  page,
+}) => {
+  await page.goto("/compare");
+  await page
+    .getByRole("button", { name: "Plan all cities" })
+    .click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole("dialog")).toBeVisible();
+});

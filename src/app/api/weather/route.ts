@@ -10,6 +10,15 @@ interface CacheEntry {
 
 const cache = new Map<string, CacheEntry>();
 const TTL_MS = 5 * 60 * 1000;
+const CACHE_MAX = 200;
+
+function setCached(key: string, entry: CacheEntry): void {
+  if (cache.size >= CACHE_MAX) {
+    const oldestKey = cache.keys().next().value;
+    if (oldestKey) cache.delete(oldestKey);
+  }
+  cache.set(key, entry);
+}
 
 async function fetchJson(url: string): Promise<unknown> {
   const response = await fetch(url, {
@@ -49,6 +58,17 @@ export async function GET(request: Request) {
   const latitude = Number(url.searchParams.get("lat"));
   const longitude = Number(url.searchParams.get("lon"));
   if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
+    return NextResponse.json(
+      { ok: false, code: "INVALID_COORDINATES" },
+      { status: 400 },
+    );
+  }
+  if (
+    latitude < -90 ||
+    latitude > 90 ||
+    longitude < -180 ||
+    longitude > 180
+  ) {
     return NextResponse.json(
       { ok: false, code: "INVALID_COORDINATES" },
       { status: 400 },
@@ -105,7 +125,7 @@ export async function GET(request: Request) {
     fetchedAt: new Date().toISOString(),
   };
 
-  cache.set(cacheKey, {
+  setCached(cacheKey, {
     weather,
     forecast,
     expiresAt: Date.now() + TTL_MS,

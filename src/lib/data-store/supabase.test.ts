@@ -215,7 +215,9 @@ function createMockClient(initial?: {
   return {
     client: {
       auth: {
-        getUser: async () => ({ data: { user: { id: "user-1" } } }),
+        getSession: async () => ({
+          data: { session: { user: { id: "user-1" } } },
+        }),
       },
       from: () => table,
     } as unknown as SupabaseClient,
@@ -269,7 +271,9 @@ describe("SupabaseDataStore", () => {
     );
     const mock = createMockClient();
     const client = {
-      auth: { getUser: async () => ({ data: { user: null } }) },
+      auth: {
+        getSession: async () => ({ data: { session: null } }),
+      },
       from: () => ({}),
     } as unknown as SupabaseClient;
     const store = new SupabaseDataStore(client, memory);
@@ -290,10 +294,10 @@ describe("SupabaseDataStore", () => {
     );
     const mock = createMockClient();
     let signedIn = false;
-    mock.client.auth.getUser = (async () => ({
-      data: { user: signedIn ? { id: "user-1" } : null },
+    mock.client.auth.getSession = (async () => ({
+      data: { session: signedIn ? { user: { id: "user-1" } } : null },
       error: null,
-    })) as unknown as typeof mock.client.auth.getUser;
+    })) as unknown as typeof mock.client.auth.getSession;
     const store = new SupabaseDataStore(mock.client, memory);
 
     await store.saveStay(
@@ -303,8 +307,38 @@ describe("SupabaseDataStore", () => {
     expect(mock.remote()).toBeNull();
 
     signedIn = true;
-    await store.syncRemote();
+    await expect(store.syncRemote()).resolves.toBe(true);
 
     expect(mock.remote()?.state.stays).toHaveLength(2);
+  });
+
+  it("falls back to local state when the remote snapshot fails", async () => {
+    const memory = new MemoryStore(
+      baseState({
+        stays: [stay("stay-1", "Local", "2026-08-07T01:00:00.000Z")],
+      }),
+    );
+    const client = {
+      auth: {
+        getSession: async () => ({
+          data: { session: { user: { id: "user-1" } } },
+        }),
+      },
+      from: () => ({
+        select: () => ({
+          eq: () => ({
+            maybeSingle: async () => {
+              throw new Error("offline");
+            },
+          }),
+        }),
+      }),
+    } as unknown as SupabaseClient;
+    const store = new SupabaseDataStore(client, memory);
+
+    const state = await store.getState();
+
+    expect(state.stays[0].city).toBe("Local");
+    await expect(store.syncRemote()).resolves.toBe(false);
   });
 });

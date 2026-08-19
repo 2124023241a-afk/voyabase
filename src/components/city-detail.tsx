@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   CalendarClock,
   CloudSun,
@@ -13,6 +14,8 @@ import {
 import { useEffect, useMemo, useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { track } from "@/lib/analytics";
 import {
   getCityCoordinates,
   getCityDataUpdatedAt,
@@ -34,6 +37,7 @@ import {
   regionLabel,
 } from "@/lib/localize";
 import { VISA_RULES } from "@/lib/visa";
+import { defaultPlanDates, savePendingStay } from "@/lib/tool-import";
 import {
   airQualityLabel,
   fetchCityForecast,
@@ -50,6 +54,7 @@ interface CityDetailProps {
 }
 
 export function CityDetail({ slug, language }: CityDetailProps) {
+  const router = useRouter();
   const ui = messages(language);
   const found = useMemo(() => findCityBySlug(slug), [slug]);
   const [weather, setWeather] = useState<CityWeather | null>(null);
@@ -68,6 +73,30 @@ export function CityDetail({ slug, language }: CityDetailProps) {
       cancelled = true;
     };
   }, [found]);
+
+  function planStayHere() {
+    if (!found) return;
+    const dates = defaultPlanDates(30);
+    const localGuide = getLocationGuide(
+      { city: found.city, countryCode: found.countryCode },
+      language,
+    );
+    savePendingStay({
+      city: found.city,
+      country:
+        localGuide.country || countryName(found.countryCode, "en"),
+      countryCode: found.countryCode,
+      ...dates,
+      visaType: "tourist",
+      budgetCurrency: "USD",
+      budgetAmount: localGuide.snapshot?.monthlyBudgetUsd ?? 0,
+      notes: localGuide.snapshot?.timezone
+        ? `Planned from city guide · ${localGuide.snapshot.timezone}`
+        : "Planned from city guide",
+    });
+    track("city_plan_stay", { city: found.city });
+    router.push("/");
+  }
 
   if (!found) {
     return <p className="text-sm text-muted-foreground">{ui.cityNotPublished}</p>;
@@ -154,6 +183,10 @@ export function CityDetail({ slug, language }: CityDetailProps) {
               {air && <Badge variant="active">{air.label}</Badge>}
             </div>
           )}
+          <Button className="w-full sm:w-auto" onClick={planStayHere}>
+            <MapPin className="size-4" />
+            {ui.cityPlanStay}
+          </Button>
         </div>
       </div>
 

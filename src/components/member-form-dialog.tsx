@@ -22,7 +22,7 @@ import {
 } from "@/components/ui/select";
 import { messages, visaTypeLabel } from "@/lib/i18n";
 import { REGIONS } from "@/lib/regional";
-import { encodeMemberShareToken } from "@/lib/team";
+import { createMemberShareToken } from "@/lib/team";
 import type {
   Language,
   Region,
@@ -186,7 +186,7 @@ export function MemberFormDialog({
     };
     const member: TeamMember = {
       ...baseMember,
-      shareToken: initial?.shareToken ?? encodeMemberShareToken(baseMember),
+      shareToken: initial?.shareToken ?? createMemberShareToken(),
     };
     void onSave(member);
   }

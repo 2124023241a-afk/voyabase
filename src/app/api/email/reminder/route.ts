@@ -61,13 +61,13 @@ export async function POST(request: Request) {
   }
 
   const body = (await request.json()) as {
-    to?: string;
     subject?: string;
     text?: string;
   };
+  const to = (user.email ?? "").trim().toLowerCase();
   if (
-    !body.to ||
-    !EMAIL_PATTERN.test(body.to) ||
+    !to ||
+    !EMAIL_PATTERN.test(to) ||
     !body.subject ||
     !body.text ||
     body.subject.length > MAX_SUBJECT_LENGTH ||
@@ -84,7 +84,7 @@ export async function POST(request: Request) {
     },
     body: JSON.stringify({
       from,
-      to: body.to,
+      to,
       subject: body.subject,
       text: body.text,
     }),

@@ -187,16 +187,6 @@ export async function POST(req: NextRequest) {
   const admin = createClient(url, serviceKey);
 
   try {
-    const { error: duplicateError } = await admin
-      .from("stripe_events")
-      .insert({ event_id: event.id });
-    if (duplicateError?.code === "23505") {
-      return NextResponse.json({ ok: true });
-    }
-    if (duplicateError) {
-      return NextResponse.json({ error: "Duplicate check failed" }, { status: 500 });
-    }
-
     switch (event.eventType) {
       case "checkout.completed":
       case "subscription.active":
@@ -214,6 +204,16 @@ export async function POST(req: NextRequest) {
       case "subscription.past_due":
         await deactivateProfile(admin, event.object);
         break;
+    }
+
+    const { error: recordError } = await admin
+      .from("stripe_events")
+      .insert({ event_id: event.id });
+    if (recordError?.code === "23505") {
+      return NextResponse.json({ ok: true });
+    }
+    if (recordError) {
+      return NextResponse.json({ error: "Duplicate check failed" }, { status: 500 });
     }
   } catch {
     return NextResponse.json({ error: "Webhook error" }, { status: 500 });

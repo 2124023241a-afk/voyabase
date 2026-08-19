@@ -5,10 +5,14 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   BarChart3,
+  CheckCircle2,
   Clock,
+  Cloud,
+  CloudOff,
   Compass,
   Map,
   Plus,
+  RefreshCw,
   Search,
   Settings,
   Users,
@@ -27,6 +31,7 @@ import { cn } from "@/lib/utils";
 interface AppHeaderProps {
   language: Language;
   displayTimezone: string;
+  syncStatus?: "local" | "syncing" | "synced" | "offline";
   onSelectLanguage: (language: Language) => void;
   onNewStay?: () => void;
   onOpenSettings?: () => void;
@@ -37,6 +42,7 @@ interface AppHeaderProps {
 export function AppHeader({
   language,
   displayTimezone,
+  syncStatus,
   onSelectLanguage,
   onNewStay,
   onOpenSettings,
@@ -61,6 +67,30 @@ export function AppHeader({
     { href: "/", label: ui.navPersonal, icon: Compass },
     { href: "/team", label: ui.navTeam, icon: Users },
   ];
+  const syncMeta = syncStatus
+    ? {
+        local: {
+          icon: Cloud,
+          label: ui.syncLocalOnly,
+          tone: "text-muted-foreground",
+        },
+        syncing: {
+          icon: RefreshCw,
+          label: ui.syncSyncing,
+          tone: "text-amber-600",
+        },
+        synced: {
+          icon: CheckCircle2,
+          label: ui.syncSynced,
+          tone: "text-emerald-600",
+        },
+        offline: {
+          icon: CloudOff,
+          label: ui.syncOffline,
+          tone: "text-destructive",
+        },
+      }[syncStatus]
+    : null;
   const [commandOpen, setCommandOpen] = useState(false);
 
   useEffect(() => {
@@ -153,6 +183,21 @@ export function AppHeader({
             </kbd>
           </Button>
           <AccountControl language={language} />
+          {syncMeta && (
+            <div
+              className="hidden items-center gap-1.5 rounded-md border border-border bg-muted px-2.5 py-1.5 text-xs text-muted-foreground md:flex"
+              title={syncMeta.label}
+            >
+              <syncMeta.icon
+                className={cn(
+                  "size-3.5",
+                  syncMeta.tone,
+                  syncStatus === "syncing" && "animate-spin",
+                )}
+              />
+              <span>{syncMeta.label}</span>
+            </div>
+          )}
           <div className="hidden items-center gap-1.5 rounded-md border border-border bg-muted px-2.5 py-1.5 text-xs text-muted-foreground xl:flex">
             <Clock className="size-3.5" />
             <span className="hidden md:inline">

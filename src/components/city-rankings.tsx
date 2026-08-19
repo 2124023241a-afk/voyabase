@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   CloudSun,
   Gauge,
+  MapPin,
   RefreshCw,
   Shield,
   Sun,
@@ -14,6 +16,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { track } from "@/lib/analytics";
 import {
   getCityCoordinates,
   getCityRankInputs,
@@ -25,6 +28,7 @@ import {
 import { messages } from "@/lib/i18n";
 import { STORAGE_KEY } from "@/lib/data-store/local";
 import { citySlug } from "@/lib/location-guides";
+import { defaultPlanDates, savePendingStay } from "@/lib/tool-import";
 import {
   countryName,
   localizeCityName,
@@ -291,9 +295,26 @@ function RankedCityCard({
   weather: CityWeather | null;
   visited: boolean;
 }) {
+  const router = useRouter();
   const ui = messages(language);
   const air = airQualityLabel(weather?.usAqi ?? null, language);
   const condition = weatherLabel(weather?.weatherCode ?? null, language);
+
+  function planCity() {
+    const dates = defaultPlanDates(30);
+    savePendingStay({
+      city: city.city,
+      country: city.country,
+      countryCode: city.countryCode,
+      ...dates,
+      visaType: "tourist",
+      budgetCurrency: "USD",
+      budgetAmount: city.monthlyBudgetUsd,
+      notes: `Planned from city rankings · ${city.bestSeason}`,
+    });
+    track("city_plan_stay", { city: city.city });
+    router.push("/");
+  }
 
   return (
     <section className="rounded-md border border-border bg-card p-5 shadow-card">
@@ -399,6 +420,11 @@ function RankedCityCard({
           {localizeSeason(city.bestSeason, language)}
         </span>
       </div>
+
+      <Button className="mt-4 w-full" onClick={planCity}>
+        <MapPin className="size-4" />
+        {ui.cityPlanStay}
+      </Button>
     </section>
   );
 }

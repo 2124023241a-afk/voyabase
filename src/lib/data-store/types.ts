@@ -36,7 +36,7 @@ export interface DataStore {
 }
 
 export type StoreWithSync = DataStore & {
-  syncRemote?: () => Promise<void>;
+  syncRemote?: () => Promise<boolean>;
   flushRemote?: () => Promise<void>;
   isRemote?: boolean;
 };

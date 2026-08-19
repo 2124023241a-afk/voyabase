@@ -3,6 +3,10 @@ import { zh } from "./zh";
 export const ja: Record<keyof typeof zh, string> = {
   appSubtitle: "トラベルオペレーティングベース",
   workbench: "滞在ワークベンチ",
+  syncLocalOnly: "ローカルのみ",
+  syncSyncing: "同期中…",
+  syncSynced: "同期済み",
+  syncOffline: "オフライン",
   today: "今日",
   timezone: "タイムゾーン",
   newStay: "新しい滞在",
@@ -124,6 +128,7 @@ export const ja: Record<keyof typeof zh, string> = {
   cityGuide: "都市ガイド",
   cityGuideHint: "現在の滞在に合わせた現地情報です。参考情報としてご利用ください。",
   cityGuideUpdated: "更新日",
+  cityPlanStay: "ここで滞在を計画",
   recentStay: "最近の滞在",
   localTime: "現地時間",
   transactionsCount: "件の取引",
@@ -381,6 +386,7 @@ export const ja: Record<keyof typeof zh, string> = {
   compareHint:
     "生活費・回線・季節・月予算などからノマド向きの都市を比較します。",
   compareAddCity: "都市を追加",
+  comparePlanAll: "すべての都市を計画",
   compareRemove: "削除",
   compareSourceHint:
     "編集部による調査参考です。詳細は公式情報で確認してください。",

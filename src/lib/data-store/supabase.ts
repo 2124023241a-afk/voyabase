@@ -28,8 +28,12 @@ export class SupabaseDataStore implements DataStore {
   ) {}
 
   private async currentUserId(): Promise<string | null> {
-    const { data } = await this.client.auth.getUser();
-    return data.user?.id ?? null;
+    try {
+      const { data } = await this.client.auth.getSession();
+      return data.session?.user.id ?? null;
+    } catch {
+      return null;
+    }
   }
 
   private async remoteSnapshot(
@@ -98,29 +102,37 @@ export class SupabaseDataStore implements DataStore {
   private async flushLoop(): Promise<void> {
     while (this.dirty) {
       this.dirty = false;
-      const userId = await this.currentUserId();
-      if (!userId) continue;
-      const state = await this.local.getState();
-      const remote = await this.remoteSnapshot(userId);
-      await this.pushState(userId, state, remote?.updatedAt);
+      try {
+        const userId = await this.currentUserId();
+        if (!userId) continue;
+        const state = await this.local.getState();
+        const remote = await this.remoteSnapshot(userId);
+        await this.pushState(userId, state, remote?.updatedAt);
+      } catch {
+        return;
+      }
     }
   }
 
   async getState(): Promise<NomadState> {
     const local = await this.local.getState();
-    const userId = await this.currentUserId();
-    if (!userId) return local;
-    const remote = await this.remoteSnapshot(userId);
-    if (!remote) {
-      await this.pushState(userId, local);
+    try {
+      const userId = await this.currentUserId();
+      if (!userId) return local;
+      const remote = await this.remoteSnapshot(userId);
+      if (!remote) {
+        await this.pushState(userId, local);
+        return local;
+      }
+      const merged = mergeStates(local, remote.state);
+      await this.local.replaceState(merged);
+      if (merged.updatedAt !== remote.state.updatedAt) {
+        await this.pushState(userId, merged, remote.updatedAt);
+      }
+      return merged;
+    } catch {
       return local;
     }
-    const merged = mergeStates(local, remote.state);
-    await this.local.replaceState(merged);
-    if (merged.updatedAt !== remote.state.updatedAt) {
-      await this.pushState(userId, merged, remote.updatedAt);
-    }
-    return merged;
   }
 
   async replaceState(state: NomadState): Promise<void> {
@@ -191,21 +203,27 @@ export class SupabaseDataStore implements DataStore {
     }
   }
 
-  async syncRemote(): Promise<void> {
-    await this.flushRemote();
-    const userId = await this.currentUserId();
-    if (!userId) return;
-    const local = await this.local.getState();
-    const remote = await this.remoteSnapshot(userId);
-    if (!remote) {
-      await this.pushState(userId, local);
-      return;
+  async syncRemote(): Promise<boolean> {
+    try {
+      await this.flushRemote();
+      const userId = await this.currentUserId();
+      if (!userId) return true;
+      const local = await this.local.getState();
+      const remote = await this.remoteSnapshot(userId);
+      if (!remote) {
+        await this.pushState(userId, local);
+        return true;
+      }
+      const merged = mergeStates(local, remote.state);
+      await this.local.replaceState(merged);
+      if (merged.updatedAt !== remote.state.updatedAt) {
+        await this.pushState(userId, merged, remote.updatedAt);
+      }
+      this.listeners.forEach((listener) => listener());
+      return true;
+    } catch {
+      // Local-first: remote failures must never block the local workbench.
+      return false;
     }
-    const merged = mergeStates(local, remote.state);
-    await this.local.replaceState(merged);
-    if (merged.updatedAt !== remote.state.updatedAt) {
-      await this.pushState(userId, merged, remote.updatedAt);
-    }
-    this.listeners.forEach((listener) => listener());
   }
 }

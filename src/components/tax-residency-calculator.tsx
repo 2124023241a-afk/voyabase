@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   CalendarRange,
   Landmark,
@@ -12,8 +12,10 @@ import { useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { track } from "@/lib/analytics";
 import { messages } from "@/lib/i18n";
 import { countryName } from "@/lib/localize";
+import { savePendingStay } from "@/lib/tool-import";
 import {
   TAX_RESIDENCY_COUNTRIES,
   taxResidencyToolResult,
@@ -39,6 +41,7 @@ function riskLabel(
 export function TaxResidencyCalculator({
   language,
 }: TaxResidencyCalculatorProps) {
+  const router = useRouter();
   const ui = messages(language);
   const [today] = useState(() => todayInTimezone("UTC"));
   const [countryCode, setCountryCode] = useState("TH");
@@ -76,6 +79,34 @@ export function TaxResidencyCalculator({
 
   function removeStay(id: string) {
     setStays((current) => current.filter((stay) => stay.id !== id));
+  }
+
+  function saveToWorkbench() {
+    const planned = stays.filter(
+      (stay) => stay.startDate && stay.endDate,
+    );
+    if (planned.length === 0) return;
+    const startDates = planned
+      .map((stay) => stay.startDate)
+      .sort();
+    const endDates = planned
+      .map((stay) => stay.endDate)
+      .sort();
+    const country = countryName(countryCode, "en");
+    savePendingStay({
+      city: country,
+      country,
+      countryCode,
+      startDate: startDates[0],
+      endDate: endDates[endDates.length - 1],
+      visaType: "tourist",
+      visaDaysLeft: 30,
+      budgetCurrency: "USD",
+      budgetAmount: 0,
+      notes: "Imported from tax residency calculator",
+    });
+    track("tool_save_workbench", { tool: "tax-residency" });
+    router.push("/");
   }
 
   return (
@@ -248,12 +279,12 @@ export function TaxResidencyCalculator({
           </p>
         )}
 
-        <Link
-          href="/"
-          className="mt-5 inline-flex h-9 w-full items-center justify-center gap-2 rounded-md bg-foreground px-4 text-sm font-medium text-background transition-transform active:scale-[0.98]"
+        <Button
+          className="mt-5 w-full"
+          onClick={saveToWorkbench}
         >
           {ui.toolSaveToWorkbench}
-        </Link>
+        </Button>
       </section>
     </div>
   );

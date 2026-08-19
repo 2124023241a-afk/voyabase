@@ -29,7 +29,7 @@ import { formatDate } from "@/lib/format";
 import { statusLabel } from "@/lib/i18n";
 import { daysBetween } from "@/lib/stay-utils";
 import {
-  encodeMemberShareToken,
+  createMemberShareToken,
   teamAvailability,
   teamBilling,
   teamComplianceRows,
@@ -57,6 +57,7 @@ export function TeamDashboard() {
     reload,
     accessToken,
     clock,
+    syncStatus,
     language,
     ui,
     today,
@@ -110,6 +111,7 @@ export function TeamDashboard() {
         <AppHeader
           language={language}
           displayTimezone={state.settings.displayTimezone}
+          syncStatus={syncStatus}
           onSelectLanguage={selectLanguage}
           stays={state.stays}
           transactions={state.transactions}
@@ -165,7 +167,7 @@ export function TeamDashboard() {
 
   async function handleCopyLink(member: TeamMember) {
     const token =
-      member.shareToken ?? encodeMemberShareToken(member);
+      member.shareToken ?? createMemberShareToken();
     const url = `${window.location.origin}/availability/${encodeURIComponent(
       token,
     )}`;
@@ -184,6 +186,7 @@ export function TeamDashboard() {
       <AppHeader
         language={language}
         displayTimezone={state.settings.displayTimezone}
+        syncStatus={syncStatus}
         onSelectLanguage={selectLanguage}
         stays={state.stays}
         transactions={state.transactions}

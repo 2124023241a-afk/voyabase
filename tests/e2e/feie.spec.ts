@@ -23,7 +23,7 @@ test("FEIE tool counts abroad days and excludes US stays", async ({
   await page.getByLabel("Location").selectOption("us");
   await expect(page.getByText("0 / 330 days")).toBeVisible();
   await expect(
-    page.getByRole("link", { name: "Save to workbench" }),
+    page.getByRole("button", { name: "Save to workbench" }),
   ).toBeVisible();
 });
 

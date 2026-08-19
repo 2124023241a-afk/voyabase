@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import {
   CalendarClock,
   Gauge,
@@ -12,7 +13,15 @@ import {
 import { useMemo, useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { track } from "@/lib/analytics";
 import { messages } from "@/lib/i18n";
+import { addDaysToDate } from "@/lib/residency-dates";
+import { todayInTimezone } from "@/lib/stay-utils";
+import {
+  defaultPlanDates,
+  savePendingStay,
+  savePendingStays,
+} from "@/lib/tool-import";
 import {
   countryName,
   localizeCityName,
@@ -26,6 +35,7 @@ interface CityCompareProps {
 }
 
 export function CityCompare({ language }: CityCompareProps) {
+  const router = useRouter();
   const ui = messages(language);
   const snapshots = useMemo(() => getCitySnapshots(), []);
   const [selected, setSelected] = useState<string[]>([
@@ -46,6 +56,29 @@ export function CityCompare({ language }: CityCompareProps) {
 
   function removeCity(cityName: string) {
     setSelected((current) => current.filter((name) => name !== cityName));
+  }
+
+  function planAllCities() {
+    if (chosen.length === 0) return;
+    const baseStart = todayInTimezone("UTC");
+    savePendingStays(
+      chosen.map((city, index) => {
+        const startDate = addDaysToDate(baseStart, index * 30);
+        return {
+          city: city.city,
+          country: city.country,
+          countryCode: city.countryCode,
+          startDate,
+          endDate: addDaysToDate(startDate, 30),
+          visaType: "tourist",
+          budgetCurrency: "USD",
+          budgetAmount: city.monthlyBudgetUsd,
+          notes: `Planned from city comparison · ${city.timezone}`,
+        };
+      }),
+    );
+    track("city_plan_all", { count: chosen.length });
+    router.push("/");
   }
 
   return (
@@ -85,6 +118,15 @@ export function CityCompare({ language }: CityCompareProps) {
             <Plus className="size-4" />
             {ui.compareAddCity}
           </Button>
+          <Button
+            variant="default"
+            size="sm"
+            onClick={planAllCities}
+            disabled={chosen.length === 0}
+          >
+            <MapPin className="size-4" />
+            {ui.comparePlanAll}
+          </Button>
         </div>
       </div>
 
@@ -121,7 +163,24 @@ function CityCard({
   language: Language;
   onRemove: () => void;
 }) {
+  const router = useRouter();
   const ui = messages(language);
+
+  function planCity() {
+    const dates = defaultPlanDates(30);
+    savePendingStay({
+      city: city.city,
+      country: city.country,
+      countryCode: city.countryCode,
+      ...dates,
+      visaType: "tourist",
+      budgetCurrency: "USD",
+      budgetAmount: city.monthlyBudgetUsd,
+      notes: `Planned from city comparison · ${city.timezone} · ${city.bestSeason}`,
+    });
+    track("city_plan_stay", { city: city.city });
+    router.push("/");
+  }
 
   return (
     <section className="flex min-h-full flex-col rounded-md border border-border bg-card p-5 shadow-card">
@@ -176,6 +235,11 @@ function CityCard({
           value={`${city.vibe[language]} · ${ui.contentRecommendedStay}: ${city.recommendedStay[language]}`}
         />
       </div>
+
+      <Button className="mt-4 w-full" onClick={planCity}>
+        <MapPin className="size-4" />
+        {ui.cityPlanStay}
+      </Button>
     </section>
   );
 }

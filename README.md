@@ -9,6 +9,7 @@ twice.
 Product requirements and roadmap live in [PRD.md](PRD.md).
 Production launch steps live in [docs/LAUNCH.md](docs/LAUNCH.md).
 Final launch runbook: [docs/GO-LIVE.md](docs/GO-LIVE.md).
+Optimization summary and next tracks: [docs/OPTIMIZATION.md](docs/OPTIMIZATION.md).
 
 ## Development & maintenance
 
@@ -53,6 +54,11 @@ Final launch runbook: [docs/GO-LIVE.md](docs/GO-LIVE.md).
 - **City detail pages:** every ranked city has a dedicated guide at
   `/cities/[city]` with score, snapshot, visa info, live weather and similar
   cities. A generated `sitemap.xml` exposes all routes to search engines.
+- **Tool-to-workbench conversion:** city guides and the visa/tax calculators
+  can prefill a new stay in the workbench, turning public research into a
+  concrete plan instead of a dead-end link.
+- **Compare to itinerary:** `/compare` can turn every selected city into a
+  sequential 30-day stay draft, then walk through them in the workbench.
 - **Now-feel data:** city pages show a heat trend, next-7-day forecast and
   live weather; the share report can be downloaded as a PNG share card.
 - **Data pipeline:** `npm run validate:data` checks all city guides and
@@ -62,6 +68,8 @@ Final launch runbook: [docs/GO-LIVE.md](docs/GO-LIVE.md).
   footprints, year route, stats and a downloadable share card.
 - **Reliability:** an error boundary catches render failures, and the service
   worker precaches key routes with stale-while-revalidate caching.
+- **Sync clarity:** the header shows whether data is local only, syncing,
+  synced, or offline, so cloud accounts never feel ambiguous.
 - **Itinerary and print:** trip planning plus a printable monthly report.
 - **Data backup:** export and restore the full state as a dated JSON file.
 - **Localization:** English, Chinese, and Japanese UI.

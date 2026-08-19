@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   CalendarClock,
   CalendarRange,
@@ -15,8 +15,10 @@ import { useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { track } from "@/lib/analytics";
 import { formatDate } from "@/lib/format";
 import { messages } from "@/lib/i18n";
+import { savePendingStay } from "@/lib/tool-import";
 import { todayInTimezone } from "@/lib/stay-utils";
 import {
   feieToolResult,
@@ -31,6 +33,7 @@ interface FeieCalculatorProps {
 }
 
 export function FeieCalculator({ language }: FeieCalculatorProps) {
+  const router = useRouter();
   const ui = messages(language);
   const [today] = useState(() => todayInTimezone("UTC"));
   const [stays, setStays] = useState<FeieStayInput[]>([
@@ -73,6 +76,24 @@ export function FeieCalculator({ language }: FeieCalculatorProps) {
 
   function removeStay(id: string) {
     setStays((current) => current.filter((stay) => stay.id !== id));
+  }
+
+  function saveToWorkbench() {
+    if (!result.bestWindowStart || !result.bestWindowEnd) return;
+    savePendingStay({
+      city: "Outside US",
+      country: "Outside US",
+      countryCode: "ZZ",
+      startDate: result.bestWindowStart,
+      endDate: result.bestWindowEnd,
+      visaType: "tourist",
+      visaDaysLeft: 30,
+      budgetCurrency: "USD",
+      budgetAmount: 0,
+      notes: "FEIE 330-day tracking window (US days excluded)",
+    });
+    track("tool_save_workbench", { tool: "feie" });
+    router.push("/");
   }
 
   return (
@@ -266,12 +287,12 @@ export function FeieCalculator({ language }: FeieCalculatorProps) {
           {ui.feieDisclaimer}
         </p>
 
-        <Link
-          href="/"
-          className="mt-4 inline-flex h-9 w-full items-center justify-center gap-2 rounded-md bg-foreground px-4 text-sm font-medium text-background transition-transform active:scale-[0.98]"
+        <Button
+          className="mt-4 w-full"
+          onClick={saveToWorkbench}
         >
           {ui.toolSaveToWorkbench}
-        </Link>
+        </Button>
       </section>
     </div>
   );
