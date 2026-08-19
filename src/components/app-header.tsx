@@ -114,7 +114,7 @@ export function AppHeader({
             <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-foreground text-background shadow-card">
               <Compass className="size-4" />
             </div>
-            <div className="w-28 shrink-0 sm:w-32">
+            <div className="min-w-0">
               <p className="truncate text-sm font-semibold leading-tight">
                 Voyabase
               </p>
