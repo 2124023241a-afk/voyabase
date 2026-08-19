@@ -114,13 +114,13 @@ export function AppHeader({
             <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-foreground text-background shadow-card">
               <Compass className="size-4" />
             </div>
-            <div className="min-w-0">
-              <p className="truncate text-sm font-semibold leading-tight">
+            <div className="flex min-w-0 items-baseline gap-1.5">
+              <span className="truncate text-sm font-semibold leading-tight">
                 Voyabase
-              </p>
-              <p className="hidden truncate text-xs text-muted-foreground sm:block">
+              </span>
+              <span className="hidden truncate text-xs text-muted-foreground sm:inline">
                 {ui.appSubtitle}
-              </p>
+              </span>
             </div>
           </Link>
           <div className="ml-3 hidden items-center gap-0.5 rounded-md border border-border bg-card p-1 shadow-sm lg:flex">
