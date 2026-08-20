@@ -14,9 +14,33 @@ const KNOWN_REGIONS = new Set(["us", "eu", "jp"]);
 const TAX_WINDOWS = new Set(["calendar-year", "rolling-365", "spt"]);
 
 const errors = [];
+const warnings = [];
+
+const STALE_AFTER_DAYS = 180;
+
+function daysSince(dateString) {
+  const then = new Date(`${dateString}T00:00:00.000Z`).getTime();
+  if (Number.isNaN(then)) return NaN;
+  return Math.floor((Date.now() - then) / 86_400_000);
+}
 
 function fail(message) {
   errors.push(message);
+}
+
+function warn(message) {
+  warnings.push(message);
+}
+
+function checkFreshness(label, dateString) {
+  if (!isDate(dateString)) {
+    fail(`${label}: lastVerified must be YYYY-MM-DD`);
+    return;
+  }
+  const elapsed = daysSince(dateString);
+  if (!Number.isNaN(elapsed) && elapsed > STALE_AFTER_DAYS) {
+    warn(`${label}: last verified ${dateString} (${elapsed} days ago)`);
+  }
 }
 
 function isDate(value) {
@@ -71,6 +95,7 @@ function validateVisaRules(file) {
     if (typeof country.countryName !== "string" || !country.countryName.trim()) {
       fail(`${file}: ${code} is missing countryName`);
     }
+    checkFreshness(`${file}: ${code}`, country.lastVerified);
     if (!isUrl(country.sourceUrl)) {
       fail(`${file}: ${code} has invalid sourceUrl`);
     }
@@ -152,6 +177,7 @@ function validateTaxRules(file) {
       if (typeof country.countryName !== "string" || !country.countryName.trim()) {
         fail(`${file}: ${code} is missing countryName`);
       }
+      checkFreshness(`${file}: ${code}`, country.lastVerified);
       if (!isPositiveInteger(country.thresholdDays)) {
         fail(`${file}: ${code} thresholdDays must be a positive integer`);
       }
@@ -194,6 +220,7 @@ function validateTaxRules(file) {
     if (!isUrl(regionData.sourceUrl)) {
       fail(`${file}: ${region} has invalid sourceUrl`);
     }
+    checkFreshness(`${file}: ${region}`, regionData.lastVerified);
     if (!Array.isArray(regionData.deadlines) || regionData.deadlines.length === 0) {
       fail(`${file}: ${region} must have at least one deadline`);
       continue;
@@ -216,6 +243,11 @@ if (errors.length > 0) {
   console.error("Rule data validation failed:");
   for (const error of errors) console.error(`  - ${error}`);
   process.exit(1);
+}
+
+if (warnings.length > 0) {
+  console.log("Rule data freshness warnings:");
+  for (const warning of warnings) console.log(`  ! ${warning}`);
 }
 
 console.log("Rule data validation passed.");

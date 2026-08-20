@@ -21,13 +21,14 @@ describe("regional templates", () => {
 });
 
 describe("tax deadlines", () => {
-  it("returns US quarterly estimated tax dates", () => {
+  it("returns US quarterly estimated tax dates and annual filing", () => {
     const deadlines = taxDeadlines("us", 2026);
     expect(deadlines.map((deadline) => deadline.date)).toEqual([
       "2026-04-15",
       "2026-06-15",
       "2026-09-15",
       "2027-01-15",
+      "2027-04-15",
     ]);
   });
 

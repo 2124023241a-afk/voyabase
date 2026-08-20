@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { CalendarClock } from "lucide-react";
 
 import { AppHeader } from "@/components/app-header";
@@ -7,19 +8,31 @@ import { ComplianceCalendar } from "@/components/compliance-calendar";
 import { ComplianceFooter } from "@/components/compliance-footer";
 import { LoadingScreen } from "@/components/loading-screen";
 import { MobileNav } from "@/components/mobile-nav";
+import { TaxChecklist } from "@/components/tax-checklist";
+import { UpgradeDialog } from "@/components/upgrade-dialog";
 import { useNomadData } from "@/hooks/use-nomad-data";
+import { track } from "@/lib/analytics";
 
 export default function CalendarPage() {
   const {
     state,
     syncStatus,
+    accessToken,
+    plan,
+    upgrade,
     language,
     ui,
     today,
     selectLanguage,
   } = useNomadData();
+  const [upgradeOpen, setUpgradeOpen] = useState(false);
 
   if (!state) return <LoadingScreen />;
+
+  function openUpgrade() {
+    track("open_pricing");
+    setUpgradeOpen(true);
+  }
 
   return (
     <div className="min-h-screen bg-background pb-16 text-foreground md:pb-0">
@@ -46,6 +59,17 @@ export default function CalendarPage() {
           </div>
         </div>
 
+        <div className="mt-6">
+          <TaxChecklist
+            stays={state.stays}
+            region={state.settings.region}
+            today={today}
+            language={language}
+            plan={plan}
+            onUpgrade={openUpgrade}
+          />
+        </div>
+
         <ComplianceCalendar
           stays={state.stays}
           region={state.settings.region}
@@ -55,6 +79,19 @@ export default function CalendarPage() {
       </main>
       <ComplianceFooter language={language} />
       <MobileNav language={language} />
+
+      <UpgradeDialog
+        open={upgradeOpen}
+        onOpenChange={setUpgradeOpen}
+        language={language}
+        checkoutEnabled={Boolean(
+          process.env.NEXT_PUBLIC_STRIPE_PRO_PRICE_ID ||
+            process.env.NEXT_PUBLIC_CREEM_CHECKOUT_PRO,
+        )}
+        accessToken={accessToken}
+        customerEmail={state.settings.reminderEmail}
+        onDemoUpgrade={upgrade}
+      />
     </div>
   );
 }

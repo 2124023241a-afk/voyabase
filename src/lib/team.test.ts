@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+﻿import { describe, expect, it } from "vitest";
 
 import {
   createMemberShareToken,
@@ -121,7 +121,7 @@ describe("teamComplianceRows", () => {
 describe("teamTaxCalendar", () => {
   it("lists member deadlines for a year sorted by date", () => {
     const events = teamTaxCalendar([member({ region: "us" })], 2026);
-    expect(events.length).toBe(4);
+    expect(events.length).toBe(5);
     expect(events[0].date).toBe("2026-04-15");
     expect(events[3].date).toBe("2027-01-15");
   });

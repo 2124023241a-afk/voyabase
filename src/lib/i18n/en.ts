@@ -709,6 +709,20 @@ export const en: Record<keyof typeof zh, string> = {
   complianceVisaExpiry: "Visa expires",
   complianceResidencyTrigger: "Residency threshold reached",
   complianceTaxDeadline: "Tax deadline",
+  taxChecklistTitle: "Tax-season checklist",
+  taxChecklistSubtitle:
+    "Quarterly payments, filing windows, FEIE progress and residency triggers for this tax year.",
+  taxChecklistDone: "done",
+  taxChecklistOf: "of",
+  taxChecklistQuarterly: "Quarterly payment",
+  taxChecklistFiling: "Annual filing",
+  taxChecklistFeie: "FEIE 330 progress",
+  taxChecklistResidency: "Residency trigger",
+  taxChecklistDue: "due",
+  taxChecklistOverdue: "overdue",
+  taxChecklistComplete: "Complete",
+  taxChecklistProTeaser:
+    "Upgrade to Pro to see every deadline and your FEIE progress.",
   dataSourcesTitle: "Data sources & freshness",
   dataSourcesSubtitle:
     "Where our visa and tax figures come from and how fresh they are.",

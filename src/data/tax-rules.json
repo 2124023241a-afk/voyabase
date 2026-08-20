@@ -7,207 +7,307 @@
       "countryCode": "TH",
       "countryName": "Thailand",
       "thresholdDays": 180,
-      "taxYearStart": { "month": 1, "day": 1 },
+      "taxYearStart": {
+        "month": 1,
+        "day": 1
+      },
       "window": "rolling-365",
       "sourceUrl": "https://www.rd.go.th/",
-      "note": "Thailand uses 180 days under the 2024 long-stay rule"
+      "note": "Thailand uses 180 days under the 2024 long-stay rule",
+      "lastVerified": "2026-08-20"
     },
     {
       "countryCode": "PT",
       "countryName": "Portugal",
       "thresholdDays": 183,
-      "taxYearStart": { "month": 1, "day": 1 },
+      "taxYearStart": {
+        "month": 1,
+        "day": 1
+      },
       "window": "rolling-365",
       "sourceUrl": "https://www.portaldasfinancas.gov.pt/",
-      "note": "Portugal also applies 120+ days / 12-month tests"
+      "note": "Portugal also applies 120+ days / 12-month tests",
+      "lastVerified": "2026-08-20"
     },
     {
       "countryCode": "US",
       "countryName": "United States",
       "thresholdDays": 183,
-      "taxYearStart": { "month": 1, "day": 1 },
+      "taxYearStart": {
+        "month": 1,
+        "day": 1
+      },
       "window": "spt",
       "sourceUrl": "https://www.irs.gov/",
-      "note": "US applies the substantial presence test with weighted prior-year days"
+      "note": "US applies the substantial presence test with weighted prior-year days",
+      "lastVerified": "2026-08-20"
     },
     {
       "countryCode": "JP",
       "countryName": "Japan",
       "thresholdDays": 183,
-      "taxYearStart": { "month": 1, "day": 1 },
+      "taxYearStart": {
+        "month": 1,
+        "day": 1
+      },
       "window": "calendar-year",
-      "sourceUrl": "https://www.nta.go.jp/"
+      "sourceUrl": "https://www.nta.go.jp/",
+      "lastVerified": "2026-08-20"
     },
     {
       "countryCode": "ES",
       "countryName": "Spain",
       "thresholdDays": 183,
-      "taxYearStart": { "month": 1, "day": 1 },
+      "taxYearStart": {
+        "month": 1,
+        "day": 1
+      },
       "window": "calendar-year",
-      "sourceUrl": "https://sede.agenciatributaria.gob.es/"
+      "sourceUrl": "https://sede.agenciatributaria.gob.es/",
+      "lastVerified": "2026-08-20"
     },
     {
       "countryCode": "IT",
       "countryName": "Italy",
       "thresholdDays": 183,
-      "taxYearStart": { "month": 1, "day": 1 },
+      "taxYearStart": {
+        "month": 1,
+        "day": 1
+      },
       "window": "calendar-year",
-      "sourceUrl": "https://www.agenziaentrate.gov.it/"
+      "sourceUrl": "https://www.agenziaentrate.gov.it/",
+      "lastVerified": "2026-08-20"
     },
     {
       "countryCode": "DE",
       "countryName": "Germany",
       "thresholdDays": 183,
-      "taxYearStart": { "month": 1, "day": 1 },
+      "taxYearStart": {
+        "month": 1,
+        "day": 1
+      },
       "window": "calendar-year",
-      "sourceUrl": "https://www.bzst.de/"
+      "sourceUrl": "https://www.bzst.de/",
+      "lastVerified": "2026-08-20"
     },
     {
       "countryCode": "FR",
       "countryName": "France",
       "thresholdDays": 183,
-      "taxYearStart": { "month": 1, "day": 1 },
+      "taxYearStart": {
+        "month": 1,
+        "day": 1
+      },
       "window": "calendar-year",
-      "sourceUrl": "https://www.impots.gouv.fr/"
+      "sourceUrl": "https://www.impots.gouv.fr/",
+      "lastVerified": "2026-08-20"
     },
     {
       "countryCode": "NL",
       "countryName": "Netherlands",
       "thresholdDays": 183,
-      "taxYearStart": { "month": 1, "day": 1 },
+      "taxYearStart": {
+        "month": 1,
+        "day": 1
+      },
       "window": "calendar-year",
-      "sourceUrl": "https://www.belastingdienst.nl/"
+      "sourceUrl": "https://www.belastingdienst.nl/",
+      "lastVerified": "2026-08-20"
     },
     {
       "countryCode": "GB",
       "countryName": "United Kingdom",
       "thresholdDays": 183,
-      "taxYearStart": { "month": 4, "day": 6 },
+      "taxYearStart": {
+        "month": 4,
+        "day": 6
+      },
       "window": "rolling-365",
       "sourceUrl": "https://www.gov.uk/",
-      "note": "UK tax year runs 6 April to 5 April"
+      "note": "UK tax year runs 6 April to 5 April",
+      "lastVerified": "2026-08-20"
     },
     {
       "countryCode": "IE",
       "countryName": "Ireland",
       "thresholdDays": 183,
-      "taxYearStart": { "month": 1, "day": 1 },
+      "taxYearStart": {
+        "month": 1,
+        "day": 1
+      },
       "window": "calendar-year",
-      "sourceUrl": "https://www.revenue.ie/"
+      "sourceUrl": "https://www.revenue.ie/",
+      "lastVerified": "2026-08-20"
     },
     {
       "countryCode": "MX",
       "countryName": "Mexico",
       "thresholdDays": 183,
-      "taxYearStart": { "month": 1, "day": 1 },
+      "taxYearStart": {
+        "month": 1,
+        "day": 1
+      },
       "window": "calendar-year",
-      "sourceUrl": "https://www.sat.gob.mx/"
+      "sourceUrl": "https://www.sat.gob.mx/",
+      "lastVerified": "2026-08-20"
     },
     {
       "countryCode": "CO",
       "countryName": "Colombia",
       "thresholdDays": 183,
-      "taxYearStart": { "month": 1, "day": 1 },
+      "taxYearStart": {
+        "month": 1,
+        "day": 1
+      },
       "window": "calendar-year",
-      "sourceUrl": "https://www.dian.gov.co/"
+      "sourceUrl": "https://www.dian.gov.co/",
+      "lastVerified": "2026-08-20"
     },
     {
       "countryCode": "BR",
       "countryName": "Brazil",
       "thresholdDays": 183,
-      "taxYearStart": { "month": 1, "day": 1 },
+      "taxYearStart": {
+        "month": 1,
+        "day": 1
+      },
       "window": "calendar-year",
-      "sourceUrl": "https://www.gov.br/receitafederal/"
+      "sourceUrl": "https://www.gov.br/receitafederal/",
+      "lastVerified": "2026-08-20"
     },
     {
       "countryCode": "TR",
       "countryName": "Türkiye",
       "thresholdDays": 183,
-      "taxYearStart": { "month": 1, "day": 1 },
+      "taxYearStart": {
+        "month": 1,
+        "day": 1
+      },
       "window": "calendar-year",
-      "sourceUrl": "https://www.gib.gov.tr/"
+      "sourceUrl": "https://www.gib.gov.tr/",
+      "lastVerified": "2026-08-20"
     },
     {
       "countryCode": "AE",
       "countryName": "United Arab Emirates",
       "thresholdDays": 183,
-      "taxYearStart": { "month": 1, "day": 1 },
+      "taxYearStart": {
+        "month": 1,
+        "day": 1
+      },
       "window": "calendar-year",
-      "sourceUrl": "https://mof.gov.ae/"
+      "sourceUrl": "https://mof.gov.ae/",
+      "lastVerified": "2026-08-20"
     },
     {
       "countryCode": "SG",
       "countryName": "Singapore",
       "thresholdDays": 183,
-      "taxYearStart": { "month": 1, "day": 1 },
+      "taxYearStart": {
+        "month": 1,
+        "day": 1
+      },
       "window": "calendar-year",
-      "sourceUrl": "https://www.iras.gov.sg/"
+      "sourceUrl": "https://www.iras.gov.sg/",
+      "lastVerified": "2026-08-20"
     },
     {
       "countryCode": "MY",
       "countryName": "Malaysia",
       "thresholdDays": 182,
-      "taxYearStart": { "month": 1, "day": 1 },
+      "taxYearStart": {
+        "month": 1,
+        "day": 1
+      },
       "window": "calendar-year",
-      "sourceUrl": "https://www.hasil.gov.my/"
+      "sourceUrl": "https://www.hasil.gov.my/",
+      "lastVerified": "2026-08-20"
     },
     {
       "countryCode": "ID",
       "countryName": "Indonesia",
       "thresholdDays": 183,
-      "taxYearStart": { "month": 1, "day": 1 },
+      "taxYearStart": {
+        "month": 1,
+        "day": 1
+      },
       "window": "calendar-year",
-      "sourceUrl": "https://www.pajak.go.id/"
+      "sourceUrl": "https://www.pajak.go.id/",
+      "lastVerified": "2026-08-20"
     },
     {
       "countryCode": "VN",
       "countryName": "Vietnam",
       "thresholdDays": 183,
-      "taxYearStart": { "month": 1, "day": 1 },
+      "taxYearStart": {
+        "month": 1,
+        "day": 1
+      },
       "window": "calendar-year",
-      "sourceUrl": "https://www.gdt.gov.vn/"
+      "sourceUrl": "https://www.gdt.gov.vn/",
+      "lastVerified": "2026-08-20"
     },
     {
       "countryCode": "KH",
       "countryName": "Cambodia",
       "thresholdDays": 183,
-      "taxYearStart": { "month": 1, "day": 1 },
+      "taxYearStart": {
+        "month": 1,
+        "day": 1
+      },
       "window": "calendar-year",
-      "sourceUrl": "https://www.tax.gov.kh/"
+      "sourceUrl": "https://www.tax.gov.kh/",
+      "lastVerified": "2026-08-20"
     },
     {
       "countryCode": "KR",
       "countryName": "South Korea",
       "thresholdDays": 183,
-      "taxYearStart": { "month": 1, "day": 1 },
+      "taxYearStart": {
+        "month": 1,
+        "day": 1
+      },
       "window": "calendar-year",
-      "sourceUrl": "https://www.nts.go.kr/"
+      "sourceUrl": "https://www.nts.go.kr/",
+      "lastVerified": "2026-08-20"
     },
     {
       "countryCode": "AU",
       "countryName": "Australia",
       "thresholdDays": 183,
-      "taxYearStart": { "month": 7, "day": 1 },
+      "taxYearStart": {
+        "month": 7,
+        "day": 1
+      },
       "window": "rolling-365",
       "sourceUrl": "https://www.ato.gov.au/",
-      "note": "Australian tax year runs 1 July to 30 June"
+      "note": "Australian tax year runs 1 July to 30 June",
+      "lastVerified": "2026-08-20"
     },
     {
       "countryCode": "NZ",
       "countryName": "New Zealand",
       "thresholdDays": 183,
-      "taxYearStart": { "month": 4, "day": 1 },
+      "taxYearStart": {
+        "month": 4,
+        "day": 1
+      },
       "window": "rolling-365",
       "sourceUrl": "https://www.ird.govt.nz/",
-      "note": "New Zealand tax year runs 1 April to 31 March"
+      "note": "New Zealand tax year runs 1 April to 31 March",
+      "lastVerified": "2026-08-20"
     },
     {
       "countryCode": "CA",
       "countryName": "Canada",
       "thresholdDays": 183,
-      "taxYearStart": { "month": 1, "day": 1 },
+      "taxYearStart": {
+        "month": 1,
+        "day": 1
+      },
       "window": "calendar-year",
-      "sourceUrl": "https://www.canada.ca/en/revenue-agency.html"
+      "sourceUrl": "https://www.canada.ca/en/revenue-agency.html",
+      "lastVerified": "2026-08-20"
     }
   ],
   "regions": [
@@ -215,11 +315,53 @@
       "region": "us",
       "sourceUrl": "https://www.irs.gov/payments",
       "deadlines": [
-        { "id": "q1", "kind": "quarterly-payment", "yearOffset": 0, "month": 4, "day": 15 },
-        { "id": "q2", "kind": "quarterly-payment", "yearOffset": 0, "month": 6, "day": 15 },
-        { "id": "q3", "kind": "quarterly-payment", "yearOffset": 0, "month": 9, "day": 15 },
-        { "id": "q4", "kind": "quarterly-payment", "yearOffset": 1, "month": 1, "day": 15 }
-      ]
+        {
+          "id": "q1",
+          "kind": "quarterly-payment",
+          "yearOffset": 0,
+          "month": 4,
+          "day": 15
+        },
+        {
+          "id": "q2",
+          "kind": "quarterly-payment",
+          "yearOffset": 0,
+          "month": 6,
+          "day": 15
+        },
+        {
+          "id": "q3",
+          "kind": "quarterly-payment",
+          "yearOffset": 0,
+          "month": 9,
+          "day": 15
+        },
+        {
+          "id": "q4",
+          "kind": "quarterly-payment",
+          "yearOffset": 1,
+          "month": 1,
+          "day": 15
+        },
+        {
+          "id": "annual-filing",
+          "kind": "filing-window",
+          "yearOffset": 1,
+          "month": 4,
+          "day": 15,
+          "windowStart": {
+            "yearOffset": 1,
+            "month": 1,
+            "day": 1
+          },
+          "windowEnd": {
+            "yearOffset": 1,
+            "month": 4,
+            "day": 15
+          }
+        }
+      ],
+      "lastVerified": "2026-08-20"
     },
     {
       "region": "jp",
@@ -231,10 +373,19 @@
           "yearOffset": 1,
           "month": 3,
           "day": 15,
-          "windowStart": { "yearOffset": 1, "month": 2, "day": 16 },
-          "windowEnd": { "yearOffset": 1, "month": 3, "day": 15 }
+          "windowStart": {
+            "yearOffset": 1,
+            "month": 2,
+            "day": 16
+          },
+          "windowEnd": {
+            "yearOffset": 1,
+            "month": 3,
+            "day": 15
+          }
         }
-      ]
+      ],
+      "lastVerified": "2026-08-20"
     },
     {
       "region": "eu",
@@ -246,10 +397,19 @@
           "yearOffset": 1,
           "month": 5,
           "day": 31,
-          "windowStart": { "yearOffset": 1, "month": 1, "day": 1 },
-          "windowEnd": { "yearOffset": 1, "month": 5, "day": 31 }
+          "windowStart": {
+            "yearOffset": 1,
+            "month": 1,
+            "day": 1
+          },
+          "windowEnd": {
+            "yearOffset": 1,
+            "month": 5,
+            "day": 31
+          }
         }
-      ]
+      ],
+      "lastVerified": "2026-08-20"
     }
   ]
 }

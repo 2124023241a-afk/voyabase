@@ -22,6 +22,7 @@ interface VisaCountryRow {
   countryCode: string;
   countryName: string;
   sourceUrl: string;
+  lastVerified?: string;
   rules: Array<{ visaType: string; maxDays: number }>;
 }
 
@@ -30,6 +31,7 @@ interface TaxCountryRow {
   countryName: string;
   thresholdDays: number;
   sourceUrl: string;
+  lastVerified?: string;
   note?: string;
 }
 
@@ -145,12 +147,13 @@ export default async function DataSourcesPage({
           {ui.dataSourcesSubtitle}
         </p>
         <div className="mt-4 overflow-x-auto rounded-md border border-border bg-card shadow-card">
-          <table className="w-full min-w-[560px] text-left text-sm">
+          <table className="w-full min-w-[640px] text-left text-sm">
             <thead className="bg-muted/40 text-xs text-muted-foreground">
               <tr>
                 <th className="px-4 py-2 font-medium">{ui.toolCountry}</th>
                 <th className="px-4 py-2 font-medium">Visa</th>
                 <th className="px-4 py-2 font-medium">Tax</th>
+                <th className="px-4 py-2 font-medium">{ui.dataUpdatedAt}</th>
                 <th className="px-4 py-2 font-medium">{ui.residencySource}</th>
               </tr>
             </thead>
@@ -159,6 +162,7 @@ export default async function DataSourcesPage({
                 const visa = visaByCode.get(code);
                 const tax = taxByCode.get(code);
                 const source = visa?.sourceUrl ?? tax?.sourceUrl;
+                const lastVerified = visa?.lastVerified ?? tax?.lastVerified;
                 return (
                   <tr key={code}>
                     <td className="px-4 py-3 font-medium">
@@ -175,6 +179,9 @@ export default async function DataSourcesPage({
                     </td>
                     <td className="px-4 py-3 tabular-nums">
                       {tax ? `${tax.thresholdDays} ${ui.days}` : "-"}
+                    </td>
+                    <td className="px-4 py-3 tabular-nums text-xs text-muted-foreground">
+                      {lastVerified ?? "-"}
                     </td>
                     <td className="px-4 py-3">
                       {source ? (

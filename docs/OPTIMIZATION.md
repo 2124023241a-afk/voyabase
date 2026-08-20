@@ -86,10 +86,18 @@
   Uruguay, Panama, Guatemala, Honduras, El Salvador, Bolivia, Paraguay,
   Dominican Republic) plus Israel and Morocco, each linked to an official
   government source and re-validated by `validate:rules`.
+- A Pro-gated tax-season checklist on the compliance calendar turns quarterly
+  payments, annual filing windows, FEIE 330 progress and residency triggers
+  into an annual readiness list with progress tracking — the retention and
+  upgrade reason for US/EU nomads. The US region now includes its April 15
+  annual filing window alongside quarterly estimates.
+- Rule data now carries a per-country `lastVerified` date; `validate:rules`
+  fails on missing/invalid dates and warns when a rule is older than 180 days,
+  and the `/data` page shows the verification date for every country.
 
 ## Quality gates
 
-- `npm test`: 210 unit tests
+- `npm test`: 214 unit tests
 - `npm run test:e2e`: 51 Playwright tests
 - `npm run lint`, `npm run typecheck`, `npm run build`
 - `npm run validate:data`, `npm run validate:rules`
