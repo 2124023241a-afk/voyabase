@@ -5,6 +5,7 @@ import {
   Copy,
   Download,
   ExternalLink,
+  HeartPulse,
   Pencil,
   ShieldAlert,
   Trash2,
@@ -30,10 +31,12 @@ import { useLiveClock } from "@/lib/live-clock";
 import { formatDate } from "@/lib/format";
 import { statusLabel } from "@/lib/i18n";
 import { daysBetween } from "@/lib/stay-utils";
+import { cn } from "@/lib/utils";
 import {
   createMemberShareToken,
   teamAvailability,
   teamBilling,
+  teamComplianceHealth,
   teamComplianceRows,
   teamTaxCalendar,
 } from "@/lib/team";
@@ -85,8 +88,15 @@ export function TeamDashboard() {
     [state?.teamMembers],
   );
   const rows = useMemo(
-    () => teamComplianceRows(members, today),
+    () =>
+      [...teamComplianceRows(members, today)].sort(
+        (a, b) => b.riskCount - a.riskCount,
+      ),
     [members, today],
+  );
+  const health = useMemo(
+    () => teamComplianceHealth(members, today, clock),
+    [clock, members, today],
   );
   const billing = useMemo(
     () => teamBilling(organization, members),
@@ -302,6 +312,92 @@ export function TeamDashboard() {
             <p className="mt-2 text-2xl font-semibold tabular-nums">
               {totalRisk}
             </p>
+          </div>
+        </section>
+
+        <section className="mt-6 rounded-md border border-border bg-card p-4 shadow-card">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <HeartPulse className="size-4 text-muted-foreground" />
+              <h2 className="text-sm font-semibold">{ui.teamHealthTitle}</h2>
+            </div>
+            <Badge
+              variant={
+                health.criticalMembers > 0
+                  ? "critical"
+                  : health.atRiskMembers > 0
+                    ? "warning"
+                    : "active"
+              }
+            >
+              {health.criticalMembers > 0
+                ? ui.teamHealthCritical
+                : health.atRiskMembers > 0
+                  ? ui.teamHealthAttention
+                  : ui.teamHealthClear}
+            </Badge>
+          </div>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-md border border-border bg-muted/30 p-3">
+              <p className="text-xs text-muted-foreground">
+                {ui.teamActiveMembers}
+              </p>
+              <p className="mt-1 text-xl font-semibold tabular-nums">
+                {health.activeMembers}
+                <span className="text-sm font-normal text-muted-foreground">
+                  {" "}
+                  / {health.totalMembers}
+                </span>
+              </p>
+            </div>
+            <div className="rounded-md border border-border bg-muted/30 p-3">
+              <p className="text-xs text-muted-foreground">
+                {ui.teamRiskCount}
+              </p>
+              <p
+                className={cn(
+                  "mt-1 text-xl font-semibold tabular-nums",
+                  health.criticalMembers > 0
+                    ? "text-destructive"
+                    : health.atRiskMembers > 0
+                      ? "text-amber-600"
+                      : "text-emerald-700",
+                )}
+              >
+                {health.atRiskMembers}
+                <span className="text-sm font-normal text-muted-foreground">
+                  {" "}
+                  / {health.activeMembers}
+                </span>
+              </p>
+            </div>
+            <div className="rounded-md border border-border bg-muted/30 p-3">
+              <p className="text-xs text-muted-foreground">
+                {ui.teamDeadlinesNext30}
+              </p>
+              <p
+                className={cn(
+                  "mt-1 text-xl font-semibold tabular-nums",
+                  health.deadlinesNext30 > 0
+                    ? "text-amber-600"
+                    : "text-emerald-700",
+                )}
+              >
+                {health.deadlinesNext30}
+              </p>
+            </div>
+            <div className="rounded-md border border-border bg-muted/30 p-3">
+              <p className="text-xs text-muted-foreground">
+                {ui.teamAvailableNow}
+              </p>
+              <p className="mt-1 text-xl font-semibold tabular-nums">
+                {health.availableNow}
+                <span className="text-sm font-normal text-muted-foreground">
+                  {" "}
+                  / {health.activeMembers}
+                </span>
+              </p>
+            </div>
           </div>
         </section>
 

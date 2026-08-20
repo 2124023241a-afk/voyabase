@@ -738,4 +738,10 @@ export const en: Record<keyof typeof zh, string> = {
   teamExportCompliance: "Export compliance CSV",
   teamExportComplianceHint:
     "Share a snapshot with your accountant or employer.",
+  teamHealthTitle: "Compliance health",
+  teamHealthClear: "Clear",
+  teamHealthAttention: "Attention",
+  teamHealthCritical: "Critical",
+  teamDeadlinesNext30: "Deadlines in 30 days",
+  teamAvailableNow: "Available now",
 };

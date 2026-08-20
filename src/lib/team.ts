@@ -184,6 +184,52 @@ export function teamTaxCalendar(
     .sort((a, b) => a.date.localeCompare(b.date));
 }
 
+export interface TeamHealth {
+  totalMembers: number;
+  activeMembers: number;
+  atRiskMembers: number;
+  criticalMembers: number;
+  deadlinesNext30: number;
+  availableNow: number;
+}
+
+export function teamComplianceHealth(
+  members: TeamMember[],
+  today: string,
+  now: Date,
+): TeamHealth {
+  const rows = teamComplianceRows(members, today);
+  const atRisk = rows.filter((row) => row.riskCount > 0);
+  const critical = rows.filter(
+    (row) =>
+      row.riskCount >= 2 ||
+      (row.visaDaysLeft != null && row.visaDaysLeft <= 7) ||
+      (row.daysUntilEnd != null && row.daysUntilEnd <= 7) ||
+      (row.nextTaxDeadline != null &&
+        daysBetween(today, row.nextTaxDeadline.date) <= 14),
+  );
+  const year = Number(today.slice(0, 4)) || new Date().getFullYear();
+  const deadlinesNext30 = teamTaxCalendar(members, year).filter(
+    (event) => {
+      const days = daysBetween(today, event.date);
+      return days >= 0 && days <= 30;
+    },
+  ).length;
+  const availableNow = members.filter(
+    (member) => teamAvailability(member, now).available,
+  ).length;
+
+  return {
+    totalMembers: members.length,
+    activeMembers: members.filter((member) => member.status === "active")
+      .length,
+    atRiskMembers: atRisk.length,
+    criticalMembers: critical.length,
+    deadlinesNext30,
+    availableNow,
+  };
+}
+
 function timeParts(timeZone: string, date: Date) {
   let parts;
   try {

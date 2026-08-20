@@ -680,4 +680,10 @@ export const zh = {
   dataDisclaimer: "规则会频繁变动，请务必以官方来源为准。",
   teamExportCompliance: "导出合规 CSV",
   teamExportComplianceHint: "把快照分享给你的会计师或雇主。",
+  teamHealthTitle: "合规健康度",
+  teamHealthClear: "健康",
+  teamHealthAttention: "需关注",
+  teamHealthCritical: "有风险",
+  teamDeadlinesNext30: "未来 30 天截止",
+  teamAvailableNow: "当前在线",
 } as const;

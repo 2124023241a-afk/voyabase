@@ -4,6 +4,7 @@ import {
   createMemberShareToken,
   teamAvailability,
   teamBilling,
+  teamComplianceHealth,
   teamComplianceRows,
   teamTaxCalendar,
 } from "./team";
@@ -141,6 +142,62 @@ describe("teamAvailability", () => {
     const availability = teamAvailability(member(), date);
 
     expect(availability.localTime).toBe("10:30");
+    expect(availability.available).toBe(true);
+  });
+});
+
+describe("teamComplianceHealth", () => {
+  it("reports active, at-risk and critical members", () => {
+    const healthy = member({
+      id: "member-healthy",
+      name: "Healthy",
+      region: "global",
+      stays: [],
+      workingDays: [1, 2, 3, 4, 5],
+      workingHoursStart: "00:00",
+      workingHoursEnd: "23:59",
+    });
+    const risky = member({
+      id: "member-risky",
+      name: "Risky",
+      region: "us",
+      stays: [
+        {
+          id: "stay-2",
+          city: "Lisbon",
+          country: "Portugal",
+          countryCode: "PT",
+          startDate: "2026-08-01",
+          endDate: "2026-08-28",
+          visaType: "tourist",
+          visaDaysLeft: 5,
+          budgetCurrency: "EUR",
+          budgetAmount: 0,
+          notes: "",
+        },
+      ],
+    });
+    const health = teamComplianceHealth(
+      [healthy, risky],
+      "2026-08-19",
+      new Date("2026-08-11T01:30:00.000Z"),
+    );
+    expect(health.totalMembers).toBe(2);
+    expect(health.activeMembers).toBe(2);
+    expect(health.atRiskMembers).toBeGreaterThanOrEqual(1);
+    expect(health.criticalMembers).toBeGreaterThanOrEqual(1);
+    expect(health.deadlinesNext30).toBeGreaterThan(0);
+  });
+
+  it("counts members available now by working hours", () => {
+    const availability = teamAvailability(
+      member({
+        workingDays: [1, 2, 3, 4, 5],
+        workingHoursStart: "09:00",
+        workingHoursEnd: "18:00",
+      }),
+      new Date("2026-08-11T01:30:00.000Z"),
+    );
     expect(availability.available).toBe(true);
   });
 });

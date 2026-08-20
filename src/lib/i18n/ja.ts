@@ -718,4 +718,10 @@ export const ja: Record<keyof typeof zh, string> = {
   dataDisclaimer: "ルールは頻繁に変わります。公式情報で必ず確認してください。",
   teamExportCompliance: "コンプライアンスCSVを書き出す",
   teamExportComplianceHint: "会計士や雇用主と共有できるスナップショットです。",
+  teamHealthTitle: "コンプライアンス健全性",
+  teamHealthClear: "良好",
+  teamHealthAttention: "要確認",
+  teamHealthCritical: "リスクあり",
+  teamDeadlinesNext30: "30日以内の期限",
+  teamAvailableNow: "現在オンライン",
 };

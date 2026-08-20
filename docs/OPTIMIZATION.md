@@ -102,10 +102,13 @@
   storage), so future imports classify the same merchants the way you do.
 - The US tax-season checklist now includes the FBAR (foreign account) filing
   deadline alongside quarterly estimates and the annual return.
+- The team workspace gained a compliance health panel: at-risk vs critical
+  members, deadlines in the next 30 days and members available now, with the
+  member compliance table sorted so the riskiest members surface first.
 
 ## Quality gates
 
-- `npm test`: 218 unit tests
+- `npm test`: 220 unit tests
 - `npm run test:e2e`: 51 Playwright tests
 - `npm run lint`, `npm run typecheck`, `npm run build`
 - `npm run validate:data`, `npm run validate:rules`
