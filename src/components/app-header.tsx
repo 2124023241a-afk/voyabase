@@ -178,11 +178,13 @@ export function AppHeader({
             size="sm"
             onClick={() => setCommandOpen(true)}
             title={`${ui.commandHint} (⌘K)`}
-            className="hidden w-36 gap-2 lg:inline-flex"
+            className="hidden w-36 gap-2 lg:inline-flex 2xl:w-9 2xl:justify-center 2xl:px-0"
           >
             <Search className="size-4" />
-            <span className="text-xs">{ui.commandHint}</span>
-            <kbd className="rounded border border-border bg-muted px-1 text-[10px] text-muted-foreground">
+            <span className="hidden text-xs 2xl:hidden">
+              {ui.commandHint}
+            </span>
+            <kbd className="hidden rounded border border-border bg-muted px-1 text-[10px] text-muted-foreground 2xl:hidden">
               ⌘K
             </kbd>
           </Button>
@@ -204,7 +206,7 @@ export function AppHeader({
               <span>{syncLabel}</span>
             </div>
           )}
-          <div className="hidden items-center gap-1.5 rounded-md border border-border bg-muted px-2.5 py-1.5 text-xs text-muted-foreground xl:flex">
+          <div className="hidden items-center gap-1.5 rounded-md border border-border bg-muted px-2.5 py-1.5 text-xs text-muted-foreground xl:flex 2xl:hidden">
             <Clock className="size-3.5" />
             <span className="hidden md:inline">
               {formatTimezoneOffset(displayTimezone)}
