@@ -143,6 +143,7 @@ export const en: Record<keyof typeof zh, string> = {
   navOverview: "Workbench",
   navFinance: "Finance",
   navItinerary: "Itinerary",
+  navCalendar: "Calendar",
   stayDialogHint: "One stay powers visa, budget and timezone modules.",
   transactionDialogHint:
     "Transactions roll up to the linked stay budget automatically.",
@@ -698,4 +699,27 @@ export const en: Record<keyof typeof zh, string> = {
   errorTitle: "Something went wrong",
   errorDesc: "Please refresh and try again, or come back later.",
   errorRefresh: "Refresh page",
+  complianceCalendarTitle: "Compliance calendar",
+  complianceCalendarSubtitle:
+    "Visa expiries, tax deadlines and residency triggers in one timeline.",
+  complianceSoon: "Next 90 days",
+  complianceLater: "Later this year",
+  complianceEmpty:
+    "No upcoming deadlines. Add stays to see your compliance timeline.",
+  complianceVisaExpiry: "Visa expires",
+  complianceResidencyTrigger: "Residency threshold reached",
+  complianceTaxDeadline: "Tax deadline",
+  dataSourcesTitle: "Data sources & freshness",
+  dataSourcesSubtitle:
+    "Where our visa and tax figures come from and how fresh they are.",
+  dataUpdatedAt: "Last updated",
+  dataCoverage: "Coverage",
+  dataVerification: "Verification",
+  dataVerificationBody:
+    "Rule files are reviewed manually and re-validated on a schedule. Every country row links to an official government source. Figures are estimates for planning and are not legal or tax advice.",
+  dataDisclaimer:
+    "Rules change frequently. Always verify with official sources before relying on them.",
+  teamExportCompliance: "Export compliance CSV",
+  teamExportComplianceHint:
+    "Share a snapshot with your accountant or employer.",
 };

@@ -10,6 +10,7 @@ import {
   Cloud,
   CloudOff,
   Compass,
+  CalendarClock,
   Map,
   Plus,
   RefreshCw,
@@ -72,6 +73,7 @@ export function AppHeader({
     { href: "/", label: ui.navOverview, icon: Compass },
     { href: "/finance", label: ui.navFinance, icon: Wallet },
     { href: "/itinerary", label: ui.navItinerary, icon: Map },
+    { href: "/calendar", label: ui.navCalendar, icon: CalendarClock },
     { href: "/tools", label: ui.navTools, icon: Wrench },
     { href: "/cities", label: ui.navCities, icon: BarChart3 },
   ];

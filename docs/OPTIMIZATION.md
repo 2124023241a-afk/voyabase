@@ -72,11 +72,20 @@
   that emails subscribers 30 days before their estimated threshold date via
   Resend when configured. Everything degrades gracefully when Supabase or
   Resend are not configured.
+- A compliance calendar (`/calendar`) turns one-time calculations into a
+  persistent tracking view: visa expiries, tax deadlines and residency trigger
+  dates are computed from your stays and grouped by urgency (30/90/365 days),
+  wired into the header, command palette, mobile nav and sitemap.
+- A data credibility page (`/data`) publishes the sources and freshness of the
+  visa and tax rule files: last-updated dates, version, per-country official
+  government links and the verification workflow, linked from the footer.
+- The team dashboard can now export the compliance snapshot (member, location,
+  visa days, deadlines, risk) as a CSV for accountants or employers.
 
 ## Quality gates
 
-- `npm test`: 204 unit tests
-- `npm run test:e2e`: 48 Playwright tests
+- `npm test`: 210 unit tests
+- `npm run test:e2e`: 51 Playwright tests
 - `npm run lint`, `npm run typecheck`, `npm run build`
 - `npm run validate:data`, `npm run validate:rules`
 - `npm run security`

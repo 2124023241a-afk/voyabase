@@ -21,6 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/partners",
     "/cities",
     "/compare",
+    "/calendar",
+    "/data",
     "/share/year",
     "/traveler",
     "/privacy",

@@ -3,6 +3,7 @@
 import {
   CalendarDays,
   Copy,
+  Download,
   ExternalLink,
   Pencil,
   ShieldAlert,
@@ -187,6 +188,46 @@ export function TeamDashboard() {
     }
     setCopiedId(member.id);
     window.setTimeout(() => setCopiedId(null), 1600);
+  }
+
+  function handleExportCompliance() {
+    const header = [
+      "member",
+      "email",
+      "timezone",
+      "region",
+      "location",
+      "status",
+      "visa_days_left",
+      "days_until_stay_end",
+      "next_tax_deadline",
+      "risk_count",
+    ];
+    const csvLines = rows.map((row) =>
+      [
+        row.memberName,
+        row.memberEmail,
+        row.memberTimezone,
+        row.memberRegion,
+        row.stay ? `${row.stay.city}, ${row.stay.country}` : "",
+        row.stayStatus ?? "",
+        row.visaDaysLeft ?? "",
+        row.daysUntilEnd ?? "",
+        row.nextTaxDeadline ? row.nextTaxDeadline.date : "",
+        row.riskCount,
+      ]
+        .map((cell) => `"${String(cell).replace(/"/g, '""')}"`)
+        .join(","),
+    );
+    const blob = new Blob([`${header.join(",")}\n${csvLines.join("\n")}\n`], {
+      type: "text/csv;charset=utf-8",
+    });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = `compliance-${new Date().toISOString().slice(0, 10)}.csv`;
+    anchor.click();
+    URL.revokeObjectURL(url);
   }
 
   return (
@@ -452,14 +493,25 @@ export function TeamDashboard() {
             </section>
 
             <section className="rounded-md border border-border bg-card p-4 shadow-card">
-              <div className="flex items-start gap-2">
-                <ShieldAlert className="mt-0.5 size-4 text-muted-foreground" />
-                <div>
-                  <h2 className="text-sm font-semibold">{ui.teamCompliance}</h2>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    {ui.teamComplianceHint}
-                  </p>
+              <div className="flex items-start justify-between gap-2">
+                <div className="flex items-start gap-2">
+                  <ShieldAlert className="mt-0.5 size-4 text-muted-foreground" />
+                  <div>
+                    <h2 className="text-sm font-semibold">{ui.teamCompliance}</h2>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      {ui.teamComplianceHint}
+                    </p>
+                  </div>
                 </div>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={handleExportCompliance}
+                  className="shrink-0"
+                >
+                  <Download className="size-4" />
+                  {ui.teamExportCompliance}
+                </Button>
               </div>
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full min-w-[680px] text-left text-sm">

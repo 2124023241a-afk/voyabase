@@ -16,6 +16,9 @@ export function ComplianceFooter({ language }: { language: Language }) {
         <Link href="/pricing" className="hover:text-foreground">
           {ui.pricing}
         </Link>
+        <Link href="/data" className="hover:text-foreground">
+          {ui.dataSourcesTitle}
+        </Link>
         <Link href="/privacy" className="hover:text-foreground">
           {ui.privacyPolicy}
         </Link>

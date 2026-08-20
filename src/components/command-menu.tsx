@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Command } from "cmdk";
 import {
+  CalendarClock,
   Compass,
   Map,
   Plus,
@@ -131,6 +132,13 @@ export function CommandMenu({
               >
                 <Map className="size-4 text-muted-foreground" />
                 {ui.navItinerary}
+              </Command.Item>
+              <Command.Item
+                onSelect={() => run("/calendar")}
+                className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-2 text-sm data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground"
+              >
+                <CalendarClock className="size-4 text-muted-foreground" />
+                {ui.navCalendar}
               </Command.Item>
               <Command.Item
                 onSelect={() => run("/team")}
