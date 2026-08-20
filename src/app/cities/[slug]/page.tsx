@@ -6,6 +6,7 @@ import { PublicSiteShell } from "@/components/public-site-shell";
 import { ToolLanguageSwitch } from "@/components/tool-language-switch";
 import { findCityBySlug } from "@/lib/location-guides";
 import { countryName } from "@/lib/localize";
+import { cityMetadata } from "@/lib/seo";
 import type { Language } from "@/lib/types";
 
 interface CityPageProps {
@@ -15,14 +16,20 @@ interface CityPageProps {
 
 export async function generateMetadata({
   params,
+  searchParams,
 }: CityPageProps): Promise<Metadata> {
   const { slug } = await params;
+  const { lang } = await searchParams;
+  const language: Language =
+    lang === "zh" || lang === "ja" ? lang : "en";
   const found = findCityBySlug(slug);
   if (!found) return { title: "City guide | Voyabase" };
-  return {
-    title: `${found.city} Digital Nomad Guide | Voyabase`,
-    description: `Cost, internet, safety, season, visa and live weather for ${found.city}, ${countryName(found.countryCode, "en")}.`,
-  };
+  return cityMetadata({
+    city: found.city,
+    country: countryName(found.countryCode, "en"),
+    slug,
+    language,
+  });
 }
 
 export default async function CityPage({

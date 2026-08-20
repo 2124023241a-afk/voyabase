@@ -81,6 +81,11 @@
   government links and the verification workflow, linked from the footer.
 - The team dashboard can now export the compliance snapshot (member, location,
   visa days, deadlines, risk) as a CSV for accountants or employers.
+- Visa rule coverage more than doubled (30 → 63 countries): all Schengen
+  member states (90/180), the main Latin American destinations (Peru, Ecuador,
+  Uruguay, Panama, Guatemala, Honduras, El Salvador, Bolivia, Paraguay,
+  Dominican Republic) plus Israel and Morocco, each linked to an official
+  government source and re-validated by `validate:rules`.
 
 ## Quality gates
 

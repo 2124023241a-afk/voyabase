@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "updatedAt": "2026-08-08",
+  "version": 3,
+  "updatedAt": "2026-08-20",
   "disclaimer": "Visa rules are informational only and change frequently. Verify with official government sources before travel.",
   "countries": [
     {
@@ -276,6 +276,303 @@
       "countryCode": "ZA",
       "countryName": "South Africa",
       "sourceUrl": "https://www.dha.gov.za/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "AT",
+      "countryName": "Austria",
+      "sourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa_en",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "BE",
+      "countryName": "Belgium",
+      "sourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa_en",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "CH",
+      "countryName": "Switzerland",
+      "sourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa_en",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "CZ",
+      "countryName": "Czechia",
+      "sourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa_en",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "DK",
+      "countryName": "Denmark",
+      "sourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa_en",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "FI",
+      "countryName": "Finland",
+      "sourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa_en",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "GR",
+      "countryName": "Greece",
+      "sourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa_en",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "HR",
+      "countryName": "Croatia",
+      "sourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa_en",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "HU",
+      "countryName": "Hungary",
+      "sourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa_en",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "IS",
+      "countryName": "Iceland",
+      "sourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa_en",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "LI",
+      "countryName": "Liechtenstein",
+      "sourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa_en",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "LT",
+      "countryName": "Lithuania",
+      "sourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa_en",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "LU",
+      "countryName": "Luxembourg",
+      "sourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa_en",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "LV",
+      "countryName": "Latvia",
+      "sourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa_en",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "MT",
+      "countryName": "Malta",
+      "sourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa_en",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "NO",
+      "countryName": "Norway",
+      "sourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa_en",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "PL",
+      "countryName": "Poland",
+      "sourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa_en",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "SE",
+      "countryName": "Sweden",
+      "sourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa_en",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "SI",
+      "countryName": "Slovenia",
+      "sourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa_en",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "SK",
+      "countryName": "Slovakia",
+      "sourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa_en",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "CY",
+      "countryName": "Cyprus",
+      "sourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa_en",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "PE",
+      "countryName": "Peru",
+      "sourceUrl": "https://www.gob.pe/migraciones",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "EC",
+      "countryName": "Ecuador",
+      "sourceUrl": "https://www.cancilleria.gob.ec/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "UY",
+      "countryName": "Uruguay",
+      "sourceUrl": "https://www.gub.uy/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "PA",
+      "countryName": "Panama",
+      "sourceUrl": "https://migracion.gob.pa/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 180 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "GT",
+      "countryName": "Guatemala",
+      "sourceUrl": "https://igm.gob.gt/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "HN",
+      "countryName": "Honduras",
+      "sourceUrl": "https://www.inm.gob.hn/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "SV",
+      "countryName": "El Salvador",
+      "sourceUrl": "https://www.migracion.gob.sv/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "BO",
+      "countryName": "Bolivia",
+      "sourceUrl": "https://www.migracion.gob.bo/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "PY",
+      "countryName": "Paraguay",
+      "sourceUrl": "https://www.migraciones.gov.py/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "DO",
+      "countryName": "Dominican Republic",
+      "sourceUrl": "https://migracion.gob.do/",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 30 },
+        { "visaType": "tourist", "maxDays": 30 }
+      ]
+    },
+    {
+      "countryCode": "IL",
+      "countryName": "Israel",
+      "sourceUrl": "https://www.gov.il/he/departments/units/population_and_immigration_authority",
+      "rules": [
+        { "visaType": "visa-free", "maxDays": 90 },
+        { "visaType": "tourist", "maxDays": 90 }
+      ]
+    },
+    {
+      "countryCode": "MA",
+      "countryName": "Morocco",
+      "sourceUrl": "https://www.amn.ma/",
       "rules": [
         { "visaType": "visa-free", "maxDays": 90 },
         { "visaType": "tourist", "maxDays": 90 }
