@@ -27,6 +27,7 @@ import {
   transactionImportKey,
   type CsvTransactionRow,
 } from "@/lib/csv-import";
+import { BANK_TEMPLATES } from "@/lib/bank-templates";
 import { formatDate, formatMoney } from "@/lib/format";
 import { categoryLabel, messages } from "@/lib/i18n";
 import { remainingTransactionQuota } from "@/lib/plan-limits";
@@ -72,6 +73,8 @@ export function ImportTransactionsDialog({
   const ui = messages(language);
   const inputRef = useRef<HTMLInputElement>(null);
   const [fileName, setFileName] = useState("");
+  const [rawText, setRawText] = useState("");
+  const [bankId, setBankId] = useState("auto");
   const [rows, setRows] = useState<CsvTransactionRow[]>([]);
   const [errors, setErrors] = useState<string[]>([]);
   const [stayId, setStayId] = useState(defaultStayId ?? stays[0]?.id ?? "");
@@ -80,8 +83,18 @@ export function ImportTransactionsDialog({
   async function handleFile(file: File | undefined) {
     if (!file) return;
     const text = await readFile(file);
-    const result = parseTransactionsCsv(text);
+    setRawText(text);
     setFileName(file.name);
+    const result = parseTransactionsCsv(text, bankId);
+    setRows(result.transactions);
+    setErrors(result.errors);
+    setImportedCount(null);
+  }
+
+  function handleBankChange(next: string) {
+    setBankId(next);
+    if (!rawText) return;
+    const result = parseTransactionsCsv(rawText, next);
     setRows(result.transactions);
     setErrors(result.errors);
     setImportedCount(null);
@@ -126,6 +139,28 @@ export function ImportTransactionsDialog({
         </DialogHeader>
 
         <div className="space-y-4">
+          <div className="grid gap-2">
+            <Label htmlFor="import-bank">{ui.importBank}</Label>
+            <Select value={bankId} onValueChange={handleBankChange}>
+              <SelectTrigger id="import-bank">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {BANK_TEMPLATES.map((bank) => (
+                  <SelectItem key={bank.id} value={bank.id}>
+                    {bank.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <p className="text-xs text-muted-foreground">
+              {
+                BANK_TEMPLATES.find((bank) => bank.id === bankId)
+                  ?.description
+              }
+            </p>
+          </div>
+
           <input
             ref={inputRef}
             type="file"

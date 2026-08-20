@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
+import { categorizeDescription } from "./category-rules";
 import {
-  categorizeDescription,
   filterNewImports,
   parseCsvRows,
   parseTransactionsCsv,
@@ -53,6 +53,23 @@ describe("CSV parser", () => {
     );
     expect(result.transactions).toHaveLength(0);
     expect(result.errors).toHaveLength(2);
+  });
+
+  it("parses a Chase credit-card CSV using the bank template", () => {
+    const chaseCsv = `Transaction Date,Post Date,Description,Category,Type,Amount
+08/01/2026,08/02/2026,UBER *TRIP,Transport,Sale,-12.50
+08/03/2026,08/04/2026,AMAZON MKTPLACE PMTS,Shopping,Sale,-34.99
+`;
+    const result = parseTransactionsCsv(chaseCsv, "chase-credit");
+    expect(result.errors).toEqual([]);
+    expect(result.transactions).toHaveLength(2);
+    expect(result.transactions[0]).toMatchObject({
+      date: "2026-08-01",
+      amount: 12.5,
+      type: "expense",
+      category: "Transport",
+      description: "UBER *TRIP",
+    });
   });
 });
 

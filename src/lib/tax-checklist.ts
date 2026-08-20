@@ -5,7 +5,12 @@ import { daysBetween } from "./stay-utils";
 import { FEIE_MIN_DAYS, feieProgress } from "./travel-days";
 import type { Region, Stay } from "./types";
 
-export type TaxChecklistKind = "quarterly" | "filing" | "feie" | "residency";
+export type TaxChecklistKind =
+  | "quarterly"
+  | "filing"
+  | "fbar"
+  | "feie"
+  | "residency";
 
 export interface TaxChecklistItem {
   id: string;
@@ -41,6 +46,16 @@ export function buildTaxChecklist(
   }
 
   if (region === "us") {
+    const fbarDate = `${year + 1}-04-15`;
+    const fbarDays = daysBetween(today, fbarDate);
+    items.push({
+      id: "fbar",
+      kind: "fbar",
+      date: fbarDate,
+      daysAway: fbarDays,
+      done: fbarDays < 0,
+    });
+
     const feie = feieProgress(stays, today);
     const qualified = feie.bestDays >= FEIE_MIN_DAYS;
     const date = feie.projectedCompletionDate ?? today;

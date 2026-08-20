@@ -94,10 +94,18 @@
 - Rule data now carries a per-country `lastVerified` date; `validate:rules`
   fails on missing/invalid dates and warns when a rule is older than 180 days,
   and the `/data` page shows the verification date for every country.
+- CSV import now ships bank templates for Chase, Wells Fargo, N26 and Revolut
+  (plus auto-detect), with correct US (MM/DD) vs EU (DD/MM) date handling, so
+  users pick their bank instead of fighting column mapping.
+- Auto-categorization gained many real merchant keywords and now remembers
+  manual category corrections (description → category overrides in local
+  storage), so future imports classify the same merchants the way you do.
+- The US tax-season checklist now includes the FBAR (foreign account) filing
+  deadline alongside quarterly estimates and the annual return.
 
 ## Quality gates
 
-- `npm test`: 214 unit tests
+- `npm test`: 218 unit tests
 - `npm run test:e2e`: 51 Playwright tests
 - `npm run lint`, `npm run typecheck`, `npm run build`
 - `npm run validate:data`, `npm run validate:rules`

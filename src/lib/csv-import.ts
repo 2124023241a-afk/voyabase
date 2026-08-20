@@ -1,4 +1,6 @@
 import { CURRENCIES } from "./finance";
+import { categorizeDescription } from "./category-rules";
+import { bankTemplate, resolveColumnsForTemplate } from "./bank-templates";
 import type { CurrencyCode, Transaction, TransactionType } from "./types";
 
 export interface CsvTransactionRow {
@@ -72,7 +74,16 @@ function normalizeHeader(value: string): string {
   return value.trim().toLowerCase().replace(/\s+/g, " ");
 }
 
-function resolveColumns(headers: string[]): Record<string, number> {
+function resolveColumns(
+  headers: string[],
+  bankId: string,
+): Record<string, number> {
+  const template = bankTemplate(bankId);
+  if (template) {
+    const resolved = resolveColumnsForTemplate(headers, template);
+    if (resolved.date != null && resolved.amount != null) return resolved;
+  }
+
   const columns: Record<string, number> = {};
   headers.forEach((header, index) => {
     const normalized = normalizeHeader(header);
@@ -86,7 +97,10 @@ function resolveColumns(headers: string[]): Record<string, number> {
   return columns;
 }
 
-function normalizeDate(value: string): string | null {
+function normalizeDate(
+  value: string,
+  format: "us" | "eu" = "eu",
+): string | null {
   const raw = value.trim();
   const iso = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
   if (iso) return `${iso[1]}-${iso[2]}-${iso[3]}`;
@@ -94,10 +108,18 @@ function normalizeDate(value: string): string | null {
   const slash = raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
   if (slash) {
     const [, first, second, year] = slash;
-    const month =
-      Number(first) > 12 ? second : Number(second) > 12 ? first : second;
-    const day =
-      Number(first) > 12 ? first : Number(second) > 12 ? second : first;
+    let month = second;
+    let day = first;
+    if (format === "us") {
+      month = first;
+      day = second;
+    } else if (Number(first) > 12) {
+      month = second;
+      day = first;
+    } else if (Number(second) > 12) {
+      month = first;
+      day = second;
+    }
     return `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
   }
   return null;
@@ -131,112 +153,16 @@ function detectType(value: string, amount: number): TransactionType {
   return amount >= 0 ? "income" : "expense";
 }
 
-const CATEGORY_RULES: Array<{ category: string; keywords: string[] }> = [
-  {
-    category: "Accommodation",
-    keywords: [
-      "airbnb",
-      "booking.com",
-      "agoda",
-      "hotel",
-      "hostel",
-      "rent",
-      "apartment",
-      "宿泊",
-      "住宿",
-    ],
-  },
-  {
-    category: "Food",
-    keywords: [
-      "restaurant",
-      "coffee",
-      "cafe",
-      "supermarket",
-      "grocery",
-      "7-eleven",
-      "food",
-      "食事",
-      "餐饮",
-    ],
-  },
-  {
-    category: "Transport",
-    keywords: [
-      "uber",
-      "bolt",
-      "grab",
-      "taxi",
-      "train",
-      "metro",
-      "bus",
-      "bike",
-      "交通",
-    ],
-  },
-  {
-    category: "Flights",
-    keywords: [
-      "airline",
-      "flight",
-      "ryanair",
-      "easyjet",
-      "skyscanner",
-      "ana",
-      "jal",
-      "航空",
-    ],
-  },
-  {
-    category: "Coworking",
-    keywords: [
-      "cowork",
-      "we work",
-      "office",
-      "コワーキング",
-      "共享办公",
-    ],
-  },
-  {
-    category: "Insurance",
-    keywords: ["insurance", "safetywing", "保険", "保险"],
-  },
-  {
-    category: "Income",
-    keywords: [
-      "salary",
-      "freelance",
-      "invoice",
-      "upwork",
-      "fiverr",
-      "paypal",
-      "stripe",
-      "収入",
-      "收入",
-    ],
-  },
-];
-
-export function categorizeDescription(
-  description: string,
-  type: TransactionType,
-): string {
-  const text = description.toLowerCase();
-  for (const rule of CATEGORY_RULES) {
-    if (rule.keywords.some((keyword) => text.includes(keyword))) {
-      return rule.category;
-    }
-  }
-  return type === "income" ? "Income" : "Other";
-}
-
-export function parseTransactionsCsv(text: string): CsvParseResult {
+export function parseTransactionsCsv(
+  text: string,
+  bankId = "auto",
+): CsvParseResult {
   const rows = parseCsvRows(text);
   if (rows.length < 2) {
     return { transactions: [], errors: ["CSV has no data rows"] };
   }
 
-  const columns = resolveColumns(rows[0]);
+  const columns = resolveColumns(rows[0], bankId);
   const required = ["date", "amount"];
   const missing = required.filter((field) => columns[field] == null);
   if (missing.length > 0) {
@@ -253,7 +179,8 @@ export function parseTransactionsCsv(text: string): CsvParseResult {
     const line = index + 2;
     const date = columns.date != null ? row[columns.date] : "";
     const amountValue = columns.amount != null ? row[columns.amount] : "";
-    const normalizedDate = normalizeDate(date);
+    const dateFormat = bankTemplate(bankId)?.dateFormat ?? "eu";
+    const normalizedDate = normalizeDate(date, dateFormat);
     const amount = parseAmount(amountValue);
 
     if (!normalizedDate) {

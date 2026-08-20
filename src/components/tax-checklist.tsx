@@ -1,6 +1,6 @@
 "use client";
 
-import { Crown, Landmark, Lock, Plane, ReceiptText, Wallet } from "lucide-react";
+import { Crown, FileCheck2, Landmark, Lock, Plane, ReceiptText, Wallet } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -24,6 +24,7 @@ const KIND_META: Record<
 > = {
   quarterly: { icon: Wallet, labelKey: "taxChecklistQuarterly" },
   filing: { icon: ReceiptText, labelKey: "taxChecklistFiling" },
+  fbar: { icon: FileCheck2, labelKey: "taxChecklistFbar" },
   feie: { icon: Plane, labelKey: "taxChecklistFeie" },
   residency: { icon: Landmark, labelKey: "taxChecklistResidency" },
 };
@@ -129,12 +130,17 @@ function ChecklistRow({
       : item.daysAway <= 30
         ? "warning"
         : "outline";
-  const location =
+  const sublabel =
     item.kind === "residency"
-      ? item.detail
+      ? countryName(item.detail ?? "", language)
       : item.kind === "feie"
-        ? item.detail
-        : ui[meta.labelKey];
+        ? `${ui.taxChecklistFeie} · ${item.detail} ${ui.days}`
+        : item.windowStart && item.windowEnd
+          ? `${formatDate(item.windowStart, language)} - ${formatDate(
+              item.windowEnd,
+              language,
+            )}`
+          : null;
 
   return (
     <div
@@ -160,13 +166,9 @@ function ChecklistRow({
         >
           {ui[meta.labelKey]}
         </p>
-        {location && (
+        {sublabel && (
           <p className="mt-0.5 truncate text-xs text-muted-foreground">
-            {item.kind === "residency"
-              ? countryName(item.detail ?? "", language)
-              : item.kind === "feie"
-                ? `${ui.taxChecklistFeie} · ${item.detail} ${ui.days}`
-                : location}
+            {sublabel}
           </p>
         )}
       </div>

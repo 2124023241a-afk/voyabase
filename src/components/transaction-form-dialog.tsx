@@ -21,6 +21,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { CURRENCIES } from "@/lib/finance";
+import { rememberCategory } from "@/lib/category-rules";
 import { messages } from "@/lib/i18n";
 import { FREE_TRANSACTION_LIMIT } from "@/lib/plan-limits";
 import type { Plan } from "@/lib/plan";
@@ -100,6 +101,10 @@ export function TransactionFormDialog({
     if (!date) {
       setError(ui.required);
       return;
+    }
+
+    if (description.trim() && category.trim()) {
+      rememberCategory(description, category.trim());
     }
 
     onSave({
