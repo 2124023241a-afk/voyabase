@@ -113,6 +113,11 @@
   subscription is stored via a rate-limited API, and a `CRON_SECRET`-guarded
   `/api/cron/push` sends deadline reminders from the user's synced state when
   VAPID keys are configured (everything degrades to 501 when not configured).
+- CSV import lets you confirm or fix each row's category before importing,
+  so auto-categorization mistakes are corrected in the same step.
+- Free plan usage (stays/transactions) is now visible in the dashboard header
+  with a direct upgrade link, and a PWA install prompt appears when the
+  browser makes it available.
 
 ## Quality gates
 

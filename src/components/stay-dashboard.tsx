@@ -27,6 +27,7 @@ import { AppHeader } from "@/components/app-header";
 import { ComplianceFooter } from "@/components/compliance-footer";
 import { MobileNav } from "@/components/mobile-nav";
 import { ConfirmDialog } from "@/components/confirm-dialog";
+import { InstallPrompt } from "@/components/install-prompt";
 import { LoadingScreen } from "@/components/loading-screen";
 import { SettingsDialog } from "@/components/settings-dialog";
 import { RemindersCard } from "@/components/reminders-card";
@@ -47,6 +48,7 @@ import {
 } from "@/lib/tool-import";
 import { formatDate } from "@/lib/format";
 import { displayPlace, localizeCityName } from "@/lib/localize";
+import { formatPlanUsage } from "@/lib/plan-limits";
 import { safeGet, safeSet } from "@/lib/storage";
 import { calculateVisaDaysLeft } from "@/lib/visa";
 import { complianceScore } from "@/lib/compliance";
@@ -431,6 +433,20 @@ setOnboardingDismissed(
               {state.settings.displayTimezone}
             </p>
           </div>
+          {plan !== "pro" && (
+            <div className="flex items-center gap-2 text-xs">
+              <span className="rounded-md border border-border bg-card px-2.5 py-1 text-muted-foreground">
+                {formatPlanUsage(state, language)}
+              </span>
+              <button
+                type="button"
+                onClick={openUpgrade}
+                className="font-medium text-primary underline-offset-2 hover:underline"
+              >
+                {ui.upgradeToPro}
+              </button>
+            </div>
+          )}
         </div>
 
         {!onboardingDismissed && (
@@ -652,6 +668,7 @@ setOnboardingDismissed(
       <ComplianceFooter language={language} />
 
       <MobileNav language={language} />
+      <InstallPrompt language={language} />
 
       {dialogOpen && (
         <StayFormDialog

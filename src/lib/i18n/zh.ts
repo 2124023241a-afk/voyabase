@@ -693,4 +693,8 @@ export const zh = {
   notificationsEnabled: "通知已开启",
   notificationsNotConfigured: "当前设备或浏览器未配置推送。",
   notificationsPermissionDenied: "权限被拒绝，请在浏览器设置中允许通知。",
+  upgradeToPro: "升级到 Pro",
+  installHint: "把 Voyabase 添加到主屏幕，随时快速打开，离线也能用。",
+  installApp: "安装",
+  notNow: "暂不",
 } as const;

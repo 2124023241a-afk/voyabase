@@ -753,4 +753,8 @@ export const en: Record<keyof typeof zh, string> = {
   notificationsNotConfigured: "Push is not configured on this device or browser.",
   notificationsPermissionDenied:
     "Permission denied. Allow notifications in your browser settings.",
+  upgradeToPro: "Upgrade to Pro",
+  installHint: "Add Voyabase to your home screen for quick access and offline use.",
+  installApp: "Install",
+  notNow: "Not now",
 };

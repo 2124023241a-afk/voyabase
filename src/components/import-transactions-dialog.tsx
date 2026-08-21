@@ -14,6 +14,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -29,7 +30,7 @@ import {
 } from "@/lib/csv-import";
 import { BANK_TEMPLATES } from "@/lib/bank-templates";
 import { formatDate, formatMoney } from "@/lib/format";
-import { categoryLabel, messages } from "@/lib/i18n";
+import { messages } from "@/lib/i18n";
 import { remainingTransactionQuota } from "@/lib/plan-limits";
 import type { Plan } from "@/lib/plan";
 import { createId } from "@/lib/utils";
@@ -39,6 +40,17 @@ import type {
   Stay,
   Transaction,
 } from "@/lib/types";
+
+const IMPORT_CATEGORIES = [
+  "Accommodation",
+  "Food",
+  "Transport",
+  "Flights",
+  "Coworking",
+  "Insurance",
+  "Income",
+  "Other",
+];
 
 interface ImportTransactionsDialogProps {
   open: boolean;
@@ -79,6 +91,9 @@ export function ImportTransactionsDialog({
   const [errors, setErrors] = useState<string[]>([]);
   const [stayId, setStayId] = useState(defaultStayId ?? stays[0]?.id ?? "");
   const [importedCount, setImportedCount] = useState<number | null>(null);
+  const [categoryEdits, setCategoryEdits] = useState<Record<string, string>>(
+    {},
+  );
 
   async function handleFile(file: File | undefined) {
     if (!file) return;
@@ -89,6 +104,7 @@ export function ImportTransactionsDialog({
     setRows(result.transactions);
     setErrors(result.errors);
     setImportedCount(null);
+    setCategoryEdits({});
   }
 
   function handleBankChange(next: string) {
@@ -98,6 +114,12 @@ export function ImportTransactionsDialog({
     setRows(result.transactions);
     setErrors(result.errors);
     setImportedCount(null);
+    setCategoryEdits({});
+  }
+
+  function categoryOf(row: CsvTransactionRow): string {
+    const key = transactionImportKey(row);
+    return categoryEdits[key] ?? row.category ?? "";
   }
 
   const freshRows = filterNewImports(rows, existing);
@@ -116,7 +138,7 @@ export function ImportTransactionsDialog({
       type: row.type,
       amount: row.amount,
       currency: row.currency,
-      category: row.category,
+      category: categoryOf(row).trim() || row.category,
       date: row.date,
       note: row.note,
       description: row.description,
@@ -127,6 +149,7 @@ export function ImportTransactionsDialog({
     setImportedCount(transactions.length);
     setRows([]);
     setFileName("");
+    setCategoryEdits({});
     if (inputRef.current) inputRef.current.value = "";
   }
 
@@ -218,16 +241,35 @@ export function ImportTransactionsDialog({
                 {preview.map((row, index) => (
                   <div
                     key={`${row.date}-${index}`}
-                    className="flex items-center justify-between gap-3 px-3 py-2 text-sm"
+                    className="grid gap-2 px-3 py-2 text-sm sm:grid-cols-[minmax(0,1fr)_96px_auto] sm:items-center"
                   >
                     <div className="min-w-0">
                       <p className="truncate">{row.description || "-"}</p>
                       <p className="mt-0.5 text-xs text-muted-foreground">
-                        {formatDate(row.date, language)} ·{" "}
-                        {categoryLabel(language, row.category)}
+                        {formatDate(row.date, language)}
                       </p>
                     </div>
-                    <div className="flex shrink-0 items-center gap-2">
+                    <div className="min-w-0">
+                      <Input
+                        value={categoryOf(row)}
+                        onChange={(event) =>
+                          setCategoryEdits((current) => ({
+                            ...current,
+                            [transactionImportKey(row)]:
+                              event.target.value,
+                          }))
+                        }
+                        list="import-categories"
+                        aria-label={`${ui.category} ${index + 1}`}
+                        className="h-8 text-xs"
+                      />
+                      <datalist id="import-categories">
+                        {IMPORT_CATEGORIES.map((item) => (
+                          <option key={item} value={item} />
+                        ))}
+                      </datalist>
+                    </div>
+                    <div className="flex items-center gap-2 justify-end">
                       <Badge
                         variant={row.type === "income" ? "active" : "ended"}
                       >

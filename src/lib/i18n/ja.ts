@@ -731,4 +731,8 @@ export const ja: Record<keyof typeof zh, string> = {
   notificationsEnabled: "通知を有効にしました",
   notificationsNotConfigured: "この端末またはブラウザではプッシュが未設定です。",
   notificationsPermissionDenied: "権限が拒否されました。ブラウザ設定で通知を許可してください。",
+  upgradeToPro: "Proにアップグレード",
+  installHint: "Voyabaseをホーム画面に追加すると、すぐに開けてオフラインでも使えます。",
+  installApp: "インストール",
+  notNow: "あとで",
 };
