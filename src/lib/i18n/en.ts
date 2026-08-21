@@ -735,6 +735,7 @@ export const en: Record<keyof typeof zh, string> = {
     "Rule files are reviewed manually and re-validated on a schedule. Every country row links to an official government source. Figures are estimates for planning and are not legal or tax advice.",
   dataDisclaimer:
     "Rules change frequently. Always verify with official sources before relying on them.",
+  dataVerified: "verified",
   teamExportCompliance: "Export compliance CSV",
   teamExportComplianceHint:
     "Share a snapshot with your accountant or employer.",
@@ -744,4 +745,12 @@ export const en: Record<keyof typeof zh, string> = {
   teamHealthCritical: "Critical",
   teamDeadlinesNext30: "Deadlines in 30 days",
   teamAvailableNow: "Available now",
+  pushNotifications: "Browser notifications",
+  pushNotificationsHint:
+    "Get a push notification when a visa or tax deadline approaches.",
+  enableNotifications: "Enable notifications",
+  notificationsEnabled: "Notifications enabled",
+  notificationsNotConfigured: "Push is not configured on this device or browser.",
+  notificationsPermissionDenied:
+    "Permission denied. Allow notifications in your browser settings.",
 };

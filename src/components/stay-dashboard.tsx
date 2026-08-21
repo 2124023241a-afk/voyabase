@@ -696,6 +696,7 @@ setOnboardingDismissed(
           deleteAccountEnabled={Boolean(accessToken)}
           onDeleteAccount={handleDeleteAccount}
           language={language}
+          accessToken={accessToken}
         />
       )}
 

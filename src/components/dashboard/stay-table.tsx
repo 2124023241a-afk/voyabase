@@ -3,10 +3,12 @@ import { MapPin, Pencil, Plus, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { RuleVerifiedHint } from "@/components/rule-verified-hint";
 import { calculateBudgetSummary } from "@/lib/budget";
 import { formatDate, formatMoney } from "@/lib/format";
 import { statusLabel, visaTypeLabel, type UiText } from "@/lib/i18n";
 import { countryName, localizeCityName } from "@/lib/localize";
+import { visaRuleInfo } from "@/lib/rule-sources";
 import {
   daysUntilEnd,
   daysUntilStart,
@@ -195,6 +197,16 @@ export function StayTable({
               );
             })}
           </ul>
+
+          {stays.length > 0 && (
+            <div className="border-t border-border bg-muted/40 px-5 py-2">
+              <RuleVerifiedHint
+                info={visaRuleInfo(stays[0].countryCode)}
+                language={language}
+                label={countryName(stays[0].countryCode, language)}
+              />
+            </div>
+          )}
         </div>
       )}
     </section>

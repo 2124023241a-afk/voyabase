@@ -244,3 +244,15 @@ create table if not exists public.reminder_leads (
 -- Leads are written and read only by the reminder endpoints through the
 -- service role, never by anon or authenticated clients.
 alter table public.reminder_leads enable row level security;
+
+create table if not exists public.push_subscriptions (
+  id uuid primary key default gen_random_uuid(),
+  endpoint text not null unique,
+  keys jsonb not null,
+  user_id uuid references auth.users(id) on delete cascade,
+  last_pushed_at timestamptz,
+  created_at timestamptz not null default now()
+);
+
+-- Written and read only by the push endpoints through the service role.
+alter table public.push_subscriptions enable row level security;

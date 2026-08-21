@@ -6,9 +6,11 @@ import { BellRing, CalendarClock, Copy, Mail, Check, Loader2 } from "lucide-reac
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { RuleVerifiedHint } from "@/components/rule-verified-hint";
 import { formatDate } from "@/lib/format";
 import { messages } from "@/lib/i18n";
 import { nextTaxDeadline } from "@/lib/regional";
+import { regionTaxRuleInfo } from "@/lib/rule-sources";
 import { daysBetween } from "@/lib/stay-utils";
 import type { DerivedAlert, Language, Region } from "@/lib/types";
 
@@ -189,6 +191,13 @@ export function RemindersCard({
             </p>
           )}
         </div>
+      </div>
+
+      <div className="mt-3">
+        <RuleVerifiedHint
+          info={regionTaxRuleInfo(region)}
+          language={language}
+        />
       </div>
     </section>
   );

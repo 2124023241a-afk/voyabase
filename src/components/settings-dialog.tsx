@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Download, Upload } from "lucide-react";
+import { BellRing, Download, Upload } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -25,6 +25,7 @@ import { CURRENCIES } from "@/lib/finance";
 import { messages } from "@/lib/i18n";
 import { REGIONS, REGION_PRESETS } from "@/lib/regional";
 import { parseBackup } from "@/lib/backup";
+import { pushConfigured, subscribeToPush } from "@/lib/push";
 import type { NomadState } from "@/lib/data-store";
 import type {
   CurrencyCode,
@@ -43,6 +44,7 @@ interface SettingsDialogProps {
   deleteAccountEnabled: boolean;
   onDeleteAccount: () => Promise<boolean>;
   language: Language;
+  accessToken?: string | null;
 }
 
 export function SettingsDialog({
@@ -55,6 +57,7 @@ export function SettingsDialog({
   deleteAccountEnabled,
   onDeleteAccount,
   language,
+  accessToken,
 }: SettingsDialogProps) {
   const ui = messages(language);
   const [form, setForm] = useState<Settings>(() => ({ ...settings }));
@@ -63,6 +66,9 @@ export function SettingsDialog({
     "idle" | "restored" | "error"
   >("idle");
   const [confirmDeleteAccount, setConfirmDeleteAccount] = useState(false);
+  const [pushStatus, setPushStatus] = useState<
+    "idle" | "enabled" | "not-configured" | "permission-denied" | "failed"
+  >("idle");
   const restoreInputRef = useRef<HTMLInputElement>(null);
 
   function update<K extends keyof Settings>(key: K, value: Settings[K]) {
@@ -105,6 +111,19 @@ export function SettingsDialog({
   async function handleDeleteAccount() {
     const ok = await onDeleteAccount();
     if (ok) setConfirmDeleteAccount(false);
+  }
+
+  async function handleEnablePush() {
+    const result = await subscribeToPush(accessToken ?? undefined);
+    if (result.ok) {
+      setPushStatus("enabled");
+    } else if (result.code === "NOT_CONFIGURED") {
+      setPushStatus("not-configured");
+    } else if (result.code === "PERMISSION_DENIED") {
+      setPushStatus("permission-denied");
+    } else {
+      setPushStatus("failed");
+    }
   }
 
   const regionLabels: Record<Region, string> = {
@@ -232,6 +251,45 @@ export function SettingsDialog({
               {ui.applyTemplate}
             </Button>
           </div>
+        </div>
+
+        <div className="rounded-md border border-border bg-muted/40 p-3">
+          <div className="flex items-start gap-2">
+            <BellRing className="mt-0.5 size-4 text-muted-foreground" />
+            <div className="min-w-0">
+              <p className="text-xs font-medium text-muted-foreground">
+                {ui.pushNotifications}
+              </p>
+              <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
+                {ui.pushNotificationsHint}
+              </p>
+            </div>
+          </div>
+          {pushConfigured() ? (
+            <div className="mt-2 flex items-center gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => void handleEnablePush()}
+              >
+                {ui.enableNotifications}
+              </Button>
+              {pushStatus === "enabled" && (
+                <span className="text-xs font-medium text-emerald-700">
+                  {ui.notificationsEnabled}
+                </span>
+              )}
+              {pushStatus === "permission-denied" && (
+                <span className="text-xs text-destructive">
+                  {ui.notificationsPermissionDenied}
+                </span>
+              )}
+            </div>
+          ) : (
+            <p className="mt-2 text-xs text-muted-foreground">
+              {ui.notificationsNotConfigured}
+            </p>
+          )}
         </div>
 
         <div className="rounded-md border border-border bg-muted/40 p-3">

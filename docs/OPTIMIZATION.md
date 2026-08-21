@@ -105,10 +105,18 @@
 - The team workspace gained a compliance health panel: at-risk vs critical
   members, deadlines in the next 30 days and members available now, with the
   member compliance table sorted so the riskiest members surface first.
+- Rule freshness is now surfaced where users act on it: the residency radar,
+  the reminders card and the stay table each show a "✓ verified <date> ·
+  source" hint for the relevant visa/tax rules.
+- PWA push notifications: the service worker handles `push`/`notificationclick`,
+  a "Browser notifications" toggle in settings subscribes the device, the
+  subscription is stored via a rate-limited API, and a `CRON_SECRET`-guarded
+  `/api/cron/push` sends deadline reminders from the user's synced state when
+  VAPID keys are configured (everything degrades to 501 when not configured).
 
 ## Quality gates
 
-- `npm test`: 220 unit tests
+- `npm test`: 228 unit tests
 - `npm run test:e2e`: 51 Playwright tests
 - `npm run lint`, `npm run typecheck`, `npm run build`
 - `npm run validate:data`, `npm run validate:rules`

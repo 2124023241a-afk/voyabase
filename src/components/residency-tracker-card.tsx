@@ -12,6 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { ResidencyTimeline } from "@/components/residency-timeline";
+import { RuleVerifiedHint } from "@/components/rule-verified-hint";
 import { formatDate } from "@/lib/format";
 import { messages } from "@/lib/i18n";
 import type { Plan } from "@/lib/plan";
@@ -20,6 +21,7 @@ import {
   type ResidencyAnalysis,
   type ResidencyRisk,
 } from "@/lib/residency";
+import { taxRuleInfo } from "@/lib/rule-sources";
 import { cn } from "@/lib/utils";
 import type { Language, Stay } from "@/lib/types";
 
@@ -266,6 +268,16 @@ export function ResidencyTrackerCard({
         <TrendingUp className="mt-0.5 size-3 shrink-0" />
         {ui.residencyDisclaimer}
       </p>
+
+      {activeCountry && (
+        <div className="mt-2">
+          <RuleVerifiedHint
+            info={taxRuleInfo(activeCountry.countryCode)}
+            language={language}
+            label={activeCountry.countryName}
+          />
+        </div>
+      )}
     </section>
   );
 }

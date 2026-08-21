@@ -678,6 +678,7 @@ export const zh = {
   dataVerificationBody:
     "规则文件按计划人工审核并重新校验，每个国家条目都链接到官方政府来源。数据仅供规划参考，不构成法律或税务建议。",
   dataDisclaimer: "规则会频繁变动，请务必以官方来源为准。",
+  dataVerified: "已核验",
   teamExportCompliance: "导出合规 CSV",
   teamExportComplianceHint: "把快照分享给你的会计师或雇主。",
   teamHealthTitle: "合规健康度",
@@ -686,4 +687,10 @@ export const zh = {
   teamHealthCritical: "有风险",
   teamDeadlinesNext30: "未来 30 天截止",
   teamAvailableNow: "当前在线",
+  pushNotifications: "浏览器通知",
+  pushNotificationsHint: "签证或税务截止临近时，通过浏览器推送提醒你。",
+  enableNotifications: "开启通知",
+  notificationsEnabled: "通知已开启",
+  notificationsNotConfigured: "当前设备或浏览器未配置推送。",
+  notificationsPermissionDenied: "权限被拒绝，请在浏览器设置中允许通知。",
 } as const;
