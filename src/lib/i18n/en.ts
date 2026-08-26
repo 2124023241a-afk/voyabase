@@ -759,4 +759,8 @@ export const en: Record<keyof typeof zh, string> = {
   installHint: "Add Voyabase to your home screen for quick access and offline use.",
   installApp: "Install",
   notNow: "Not now",
+  undo: "Undo",
+  stayDeleted: "Stay deleted",
+  transactionDeleted: "Transaction deleted",
+  memberRemoved: "Member removed",
 };

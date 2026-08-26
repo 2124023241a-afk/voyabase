@@ -7,6 +7,7 @@ import { ErrorBoundary } from "@/components/error-boundary";
 import { LiveClockProvider } from "@/lib/live-clock";
 import { ServiceWorkerRegister } from "@/components/service-worker-register";
 import { CookieConsent } from "@/components/cookie-consent";
+import { ToastProvider } from "@/components/toast";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -44,7 +45,9 @@ export default async function RootLayout({
       <body className="min-h-full flex flex-col">
         <ServiceWorkerRegister />
         <ErrorBoundary>
-          <LiveClockProvider>{children}</LiveClockProvider>
+          <ToastProvider>
+            <LiveClockProvider>{children}</LiveClockProvider>
+          </ToastProvider>
         </ErrorBoundary>
         <CookieConsent />
       </body>

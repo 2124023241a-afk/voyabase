@@ -737,4 +737,8 @@ export const ja: Record<keyof typeof zh, string> = {
   installHint: "Voyabaseをホーム画面に追加すると、すぐに開けてオフラインでも使えます。",
   installApp: "インストール",
   notNow: "あとで",
+  undo: "取り消し",
+  stayDeleted: "滞在を削除しました",
+  transactionDeleted: "取引を削除しました",
+  memberRemoved: "メンバーを削除しました",
 };

@@ -134,11 +134,14 @@
 - Added route-level tests for `/api/weather` (coordinate validation, rate
   limiting, upstream mocking) and `/api/cron/reminders` (secret guard, send
   and mark-reminded flows).
+- A toast system (`ToastProvider` + `useToast`, wired into the root layout)
+  gives instant feedback, and deleting a stay, transaction or team member now
+  offers an inline "Undo" action that restores the item.
 
 ## Quality gates
 
 - `npm test`: 236 unit tests
-- `npm run test:e2e`: 51 Playwright tests
+- `npm run test:e2e`: 53 Playwright tests
 - `npm run lint`, `npm run typecheck`, `npm run build`
 - `npm run validate:data`, `npm run validate:rules`
 - `npm run security`

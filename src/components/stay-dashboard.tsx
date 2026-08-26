@@ -33,6 +33,7 @@ import { RunwayCard } from "@/components/runway-card";
 import { TravelYearCard } from "@/components/travel-year-card";
 import { TodayOverview } from "@/components/today-overview";
 import { TransactionsSection } from "@/components/transactions-section";
+import { useToast } from "@/components/toast";
 
 const StayFormDialog = dynamic(
   () =>
@@ -131,6 +132,7 @@ export function StayDashboard() {
     today,
     selectLanguage,
   } = useNomadData();
+  const { toast } = useToast();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingStay, setEditingStay] = useState<Stay | null>(null);
   const [transactionDialogOpen, setTransactionDialogOpen] = useState(false);
@@ -343,9 +345,31 @@ setOnboardingDismissed(
   async function confirmDelete() {
     if (!deleteTarget) return;
     if (deleteTarget.kind === "stay") {
-      await store.deleteStay(deleteTarget.stay.id);
+      const stay = deleteTarget.stay;
+      await store.deleteStay(stay.id);
+      toast({
+        title: ui.stayDeleted,
+        action: {
+          label: ui.undo,
+          onClick: () => {
+            void store.saveStay(stay);
+            void reload();
+          },
+        },
+      });
     } else {
-      await store.deleteTransaction(deleteTarget.transaction.id);
+      const transaction = deleteTarget.transaction;
+      await store.deleteTransaction(transaction.id);
+      toast({
+        title: ui.transactionDeleted,
+        action: {
+          label: ui.undo,
+          onClick: () => {
+            void store.saveTransaction(transaction);
+            void reload();
+          },
+        },
+      });
     }
     setDeleteTarget(null);
     await reload();

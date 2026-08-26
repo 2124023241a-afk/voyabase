@@ -21,6 +21,7 @@ import { ComplianceFooter } from "@/components/compliance-footer";
 import { LoadingScreen } from "@/components/loading-screen";
 import { MobileNav } from "@/components/mobile-nav";
 import { RemoteTeamPanel } from "@/components/remote-team-panel";
+import { useToast } from "@/components/toast";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -88,6 +89,7 @@ export function TeamDashboard() {
     today,
     selectLanguage,
   } = useNomadData();
+  const { toast } = useToast();
   const clock = useLiveClock();
   const [formOpen, setFormOpen] = useState(false);
   const [editingMember, setEditingMember] = useState<TeamMember | null>(null);
@@ -193,8 +195,19 @@ export function TeamDashboard() {
 
   async function handleDeleteMember() {
     if (!deleteTarget) return;
-    await store.deleteTeamMember(deleteTarget.id);
+    const member = deleteTarget;
+    await store.deleteTeamMember(member.id);
     setDeleteTarget(null);
+    toast({
+      title: ui.memberRemoved,
+      action: {
+        label: ui.undo,
+        onClick: () => {
+          void store.saveTeamMember(member);
+          void reload();
+        },
+      },
+    });
     await reload();
   }
 

@@ -699,4 +699,8 @@ export const zh = {
   installHint: "把 Voyabase 添加到主屏幕，随时快速打开，离线也能用。",
   installApp: "安装",
   notNow: "暂不",
+  undo: "撤销",
+  stayDeleted: "停留已删除",
+  transactionDeleted: "交易已删除",
+  memberRemoved: "成员已移除",
 } as const;
