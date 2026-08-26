@@ -8,7 +8,7 @@ export default defineConfig({
   retries: 0,
   use: {
     baseURL: "http://localhost:3012",
-    channel: "msedge",
+    channel: process.env.PLAYWRIGHT_CHANNEL ?? "msedge",
     headless: true,
   },
   webServer: {

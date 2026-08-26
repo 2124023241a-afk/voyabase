@@ -2,30 +2,69 @@ name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
-
-concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
-
-permissions:
-  contents: read
 
 jobs:
   quality:
+    name: Typecheck, lint, tests, build, validations
     runs-on: ubuntu-latest
-    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+
       - run: npm ci
-      - run: npm run lint
-      - run: npm run typecheck
-      - run: npm run validate:data
-      - run: npm run validate:rules
-      - run: npm test
-      - run: npm run build
-      - run: npm run security
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Rule data validation
+        run: npm run validate:rules
+
+      - name: City data validation
+        run: npm run validate:data
+
+      - name: Production env check
+        env:
+          NEXT_PUBLIC_APP_URL: https://app.example.com
+          NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: anon
+          SUPABASE_SERVICE_ROLE_KEY: service
+        run: npm run check:production
+
+      - name: Build
+        run: npm run build
+
+      - name: Dependency audit
+        run: npm run security
+
+  e2e:
+    name: End-to-end tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install Playwright chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run e2e tests
+        env:
+          PLAYWRIGHT_CHANNEL: chromium
+        run: npm run test:e2e

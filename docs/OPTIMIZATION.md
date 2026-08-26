@@ -127,10 +127,17 @@
   confirm, member form) are now code-split with `next/dynamic`, cutting the
   dashboard's initial JS by roughly half a megabyte in dev and shrinking the
   production route chunks that ship on first load.
+- CI/CD: a GitHub Actions workflow runs typecheck, lint, 236 unit tests, rule
+  and city data validation, the production-env check, build, dependency audit
+  and the full Playwright suite (chromium channel, configurable via
+  `PLAYWRIGHT_CHANNEL`) on every push and pull request.
+- Added route-level tests for `/api/weather` (coordinate validation, rate
+  limiting, upstream mocking) and `/api/cron/reminders` (secret guard, send
+  and mark-reminded flows).
 
 ## Quality gates
 
-- `npm test`: 228 unit tests
+- `npm test`: 236 unit tests
 - `npm run test:e2e`: 51 Playwright tests
 - `npm run lint`, `npm run typecheck`, `npm run build`
 - `npm run validate:data`, `npm run validate:rules`
