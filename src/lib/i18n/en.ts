@@ -736,6 +736,8 @@ export const en: Record<keyof typeof zh, string> = {
   dataDisclaimer:
     "Rules change frequently. Always verify with official sources before relying on them.",
   dataVerified: "verified",
+  dataRecentUpdates: "Recent rule updates",
+  dataReviewNeeded: "review",
   teamExportCompliance: "Export compliance CSV",
   teamExportComplianceHint:
     "Share a snapshot with your accountant or employer.",

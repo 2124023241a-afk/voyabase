@@ -679,6 +679,8 @@ export const zh = {
     "规则文件按计划人工审核并重新校验，每个国家条目都链接到官方政府来源。数据仅供规划参考，不构成法律或税务建议。",
   dataDisclaimer: "规则会频繁变动，请务必以官方来源为准。",
   dataVerified: "已核验",
+  dataRecentUpdates: "近期规则更新",
+  dataReviewNeeded: "待复核",
   teamExportCompliance: "导出合规 CSV",
   teamExportComplianceHint: "把快照分享给你的会计师或雇主。",
   teamHealthTitle: "合规健康度",

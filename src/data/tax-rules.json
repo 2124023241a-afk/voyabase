@@ -1,7 +1,17 @@
 {
-  "version": 2,
-  "updatedAt": "2026-08-08",
+  "version": 3,
+  "updatedAt": "2026-08-20",
   "disclaimer": "Tax deadlines are informational only. Confirm dates with the relevant tax authority.",
+  "changelog": [
+    {
+      "date": "2026-08-20",
+      "summary": "Added the US annual filing window (April 15) alongside quarterly estimates; added per-country verification dates."
+    },
+    {
+      "date": "2026-08-08",
+      "summary": "Re-verified thresholds, tax-year rules and regional filing deadlines."
+    }
+  ],
   "countries": [
     {
       "countryCode": "TH",

@@ -118,6 +118,11 @@
 - Free plan usage (stays/transactions) is now visible in the dashboard header
   with a direct upgrade link, and a PWA install prompt appears when the
   browser makes it available.
+- The rule verification pipeline took its first step: both rule files carry a
+  changelog of when and why rules changed (shown on the `/data` page), the
+  data page flags rules older than 180 days with a "review" badge, and
+  `npm run check:rules` probes every official source URL and reports
+  unreachable or stale entries for manual re-verification.
 
 ## Quality gates
 

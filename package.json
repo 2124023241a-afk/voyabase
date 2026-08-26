@@ -13,7 +13,8 @@
     "security": "npm audit --audit-level=high",
     "validate:data": "node scripts/validate-city-data.mjs",
     "validate:rules": "node scripts/validate-rules.mjs",
-    "check:production": "node scripts/check-production-env.mjs"
+    "check:production": "node scripts/check-production-env.mjs",
+    "check:rules": "node scripts/check-rule-sources.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.15",

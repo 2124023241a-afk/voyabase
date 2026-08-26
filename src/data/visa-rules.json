@@ -2,6 +2,16 @@
   "version": 3,
   "updatedAt": "2026-08-20",
   "disclaimer": "Visa rules are informational only and change frequently. Verify with official government sources before travel.",
+  "changelog": [
+    {
+      "date": "2026-08-20",
+      "summary": "Expanded coverage from 30 to 63 countries: all Schengen member states, main Latin American destinations, Israel and Morocco; added per-country verification dates."
+    },
+    {
+      "date": "2026-08-08",
+      "summary": "Re-verified visa-free and tourist limits for the existing 30 countries."
+    }
+  ],
   "countries": [
     {
       "countryCode": "TH",

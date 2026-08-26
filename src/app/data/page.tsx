@@ -39,6 +39,7 @@ const visaFile = visaRulesJson as {
   version: number;
   updatedAt: string;
   disclaimer: string;
+  changelog?: Array<{ date: string; summary: string }>;
   countries: VisaCountryRow[];
 };
 
@@ -46,9 +47,18 @@ const taxFile = taxRulesJson as {
   version: number;
   updatedAt: string;
   disclaimer: string;
+  changelog?: Array<{ date: string; summary: string }>;
   countries: TaxCountryRow[];
   regions: Array<{ region: string; sourceUrl: string }>;
 };
+
+function isStale(lastVerified?: string): boolean {
+  if (!lastVerified) return false;
+  const elapsed =
+    (Date.now() - new Date(`${lastVerified}T00:00:00.000Z`).getTime()) /
+    86_400_000;
+  return elapsed > 180;
+}
 
 export default async function DataSourcesPage({
   searchParams,
@@ -142,6 +152,45 @@ export default async function DataSourcesPage({
       </section>
 
       <section className="mt-8">
+        <h2 className="text-sm font-semibold">
+          {ui.dataRecentUpdates}
+        </h2>
+        <ul className="mt-3 space-y-2">
+          {[
+            ...(visaFile.changelog ?? []).map((entry) => ({
+              date: entry.date,
+              summary: entry.summary,
+              source: "Visa rules",
+            })),
+            ...(taxFile.changelog ?? []).map((entry) => ({
+              date: entry.date,
+              summary: entry.summary,
+              source: "Tax rules",
+            })),
+          ]
+            .sort((a, b) => b.date.localeCompare(a.date))
+            .map((entry, index) => (
+              <li
+                key={`${entry.date}-${index}`}
+                className="rounded-md border border-border bg-card px-4 py-3"
+              >
+                <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                  <span className="font-medium tabular-nums text-foreground">
+                    {entry.date}
+                  </span>
+                  <span className="rounded bg-muted px-1.5 py-0.5">
+                    {entry.source}
+                  </span>
+                </div>
+                <p className="mt-1 text-sm leading-relaxed">
+                  {entry.summary}
+                </p>
+              </li>
+            ))}
+        </ul>
+      </section>
+
+      <section className="mt-8">
         <h2 className="text-sm font-semibold">{ui.dataCoverage}</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           {ui.dataSourcesSubtitle}
@@ -182,6 +231,11 @@ export default async function DataSourcesPage({
                     </td>
                     <td className="px-4 py-3 tabular-nums text-xs text-muted-foreground">
                       {lastVerified ?? "-"}
+                      {isStale(lastVerified) && (
+                        <span className="ml-2 rounded bg-amber-100 px-1.5 py-0.5 font-medium text-amber-800">
+                          {ui.dataReviewNeeded}
+                        </span>
+                      )}
                     </td>
                     <td className="px-4 py-3">
                       {source ? (

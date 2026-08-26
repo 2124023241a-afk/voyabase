@@ -43,6 +43,22 @@ function checkFreshness(label, dateString) {
   }
 }
 
+function checkChangelog(file, changelog) {
+  if (changelog === undefined) return;
+  if (!Array.isArray(changelog) || changelog.length === 0) {
+    fail(`${file}: changelog must be a non-empty array when present`);
+    return;
+  }
+  for (const entry of changelog) {
+    if (!isDate(entry?.date)) {
+      fail(`${file}: changelog entry missing valid date`);
+    }
+    if (typeof entry?.summary !== "string" || entry.summary.trim() === "") {
+      fail(`${file}: changelog entry missing summary`);
+    }
+  }
+}
+
 function isDate(value) {
   return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value);
 }
@@ -77,6 +93,7 @@ function validateVisaRules(file) {
   if (typeof data.disclaimer !== "string" || data.disclaimer.length === 0) {
     fail(`${file}: disclaimer is required`);
   }
+  checkChangelog(file, data.changelog);
   if (!Array.isArray(data.countries) || data.countries.length === 0) {
     fail(`${file}: countries must be a non-empty array`);
     return;
@@ -163,6 +180,7 @@ function validateTaxRules(file) {
   if (typeof data.disclaimer !== "string" || data.disclaimer.length === 0) {
     fail(`${file}: disclaimer is required`);
   }
+  checkChangelog(file, data.changelog);
   if (Array.isArray(data.countries)) {
     const codes = new Set();
     for (const country of data.countries) {

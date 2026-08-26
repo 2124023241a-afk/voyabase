@@ -19,10 +19,17 @@ test("data sources page lists rules and official sources", async ({
   await expect(
     page.getByRole("heading", { name: "Data sources & freshness" }),
   ).toBeVisible();
-  await expect(page.getByText("Visa rules")).toBeVisible();
-  await expect(page.getByText("Tax rules")).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Visa rules" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Tax rules" }),
+  ).toBeVisible();
   await expect(page.getByText("Portugal", { exact: false }).first()).toBeVisible();
-  await expect(page.getByText("Verification")).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Verification" }),
+  ).toBeVisible();
+  await expect(page.getByText("Recent rule updates")).toBeVisible();
 });
 
 test("sitemap includes calendar and data routes", async ({ page }) => {

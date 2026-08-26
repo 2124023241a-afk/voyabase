@@ -717,6 +717,8 @@ export const ja: Record<keyof typeof zh, string> = {
     "ルールファイルは定期的に手動でレビューされ再検証され、各国の項目は公式政府ソースにリンクされています。データは計画用の参考情報であり、法的・税務アドバイスではありません。",
   dataDisclaimer: "ルールは頻繁に変わります。公式情報で必ず確認してください。",
   dataVerified: "検証済み",
+  dataRecentUpdates: "最近のルール更新",
+  dataReviewNeeded: "要確認",
   teamExportCompliance: "コンプライアンスCSVを書き出す",
   teamExportComplianceHint: "会計士や雇用主と共有できるスナップショットです。",
   teamHealthTitle: "コンプライアンス健全性",
