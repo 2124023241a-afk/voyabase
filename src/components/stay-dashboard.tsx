@@ -6,6 +6,7 @@ import {
   Compass,
   MapPin,
 } from "lucide-react";
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { ActiveBudgetCard } from "@/components/dashboard/active-budget-card";
@@ -17,19 +18,14 @@ import { StayTable } from "@/components/dashboard/stay-table";
 import { ToolsStrip } from "@/components/dashboard/tools-strip";
 import { FeieCard } from "@/components/feie-card";
 import { ProValueCard } from "@/components/pro-value-card";
-import { StayFormDialog } from "@/components/stay-form-dialog";
-import { TransactionFormDialog } from "@/components/transaction-form-dialog";
-import { UpgradeDialog } from "@/components/upgrade-dialog";
 import { FinanceReport } from "@/components/finance-report";
 import { ItineraryTimeline } from "@/components/itinerary-timeline";
 import { LocationGuidePanel } from "@/components/location-guide-panel";
 import { AppHeader } from "@/components/app-header";
 import { ComplianceFooter } from "@/components/compliance-footer";
 import { MobileNav } from "@/components/mobile-nav";
-import { ConfirmDialog } from "@/components/confirm-dialog";
 import { InstallPrompt } from "@/components/install-prompt";
 import { LoadingScreen } from "@/components/loading-screen";
-import { SettingsDialog } from "@/components/settings-dialog";
 import { RemindersCard } from "@/components/reminders-card";
 import { ComplianceScoreCard } from "@/components/compliance-score-card";
 import { ResidencyTrackerCard } from "@/components/residency-tracker-card";
@@ -37,6 +33,42 @@ import { RunwayCard } from "@/components/runway-card";
 import { TravelYearCard } from "@/components/travel-year-card";
 import { TodayOverview } from "@/components/today-overview";
 import { TransactionsSection } from "@/components/transactions-section";
+
+const StayFormDialog = dynamic(
+  () =>
+    import("@/components/stay-form-dialog").then(
+      (module) => module.StayFormDialog,
+    ),
+  { ssr: false },
+);
+const TransactionFormDialog = dynamic(
+  () =>
+    import("@/components/transaction-form-dialog").then(
+      (module) => module.TransactionFormDialog,
+    ),
+  { ssr: false },
+);
+const UpgradeDialog = dynamic(
+  () =>
+    import("@/components/upgrade-dialog").then(
+      (module) => module.UpgradeDialog,
+    ),
+  { ssr: false },
+);
+const SettingsDialog = dynamic(
+  () =>
+    import("@/components/settings-dialog").then(
+      (module) => module.SettingsDialog,
+    ),
+  { ssr: false },
+);
+const ConfirmDialog = dynamic(
+  () =>
+    import("@/components/confirm-dialog").then(
+      (module) => module.ConfirmDialog,
+    ),
+  { ssr: false },
+);
 import { useNomadData } from "@/hooks/use-nomad-data";
 import { track } from "@/lib/analytics";
 import { calculateBudgetSummary } from "@/lib/budget";

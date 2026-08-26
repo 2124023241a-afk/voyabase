@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useMemo, useState } from "react";
 import {
   ChevronLeft,
@@ -15,9 +16,16 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { UpgradeDialog } from "@/components/upgrade-dialog";
 import { track } from "@/lib/analytics";
 import type { UsdRateTable } from "@/lib/finance";
+
+const UpgradeDialog = dynamic(
+  () =>
+    import("@/components/upgrade-dialog").then(
+      (module) => module.UpgradeDialog,
+    ),
+  { ssr: false },
+);
 import { formatMoney } from "@/lib/format";
 import { categoryLabel, messages } from "@/lib/i18n";
 import type { Plan } from "@/lib/plan";

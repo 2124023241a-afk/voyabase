@@ -13,13 +13,12 @@ import {
   Users,
   Wallet,
 } from "lucide-react";
+import dynamic from "next/dynamic";
 import { useMemo, useRef, useState } from "react";
 
 import { AppHeader } from "@/components/app-header";
 import { ComplianceFooter } from "@/components/compliance-footer";
-import { ConfirmDialog } from "@/components/confirm-dialog";
 import { LoadingScreen } from "@/components/loading-screen";
-import { MemberFormDialog } from "@/components/member-form-dialog";
 import { MobileNav } from "@/components/mobile-nav";
 import { RemoteTeamPanel } from "@/components/remote-team-panel";
 import { Badge } from "@/components/ui/badge";
@@ -41,6 +40,21 @@ import {
   teamTaxCalendar,
 } from "@/lib/team";
 import type { Language, Region, TeamMember } from "@/lib/types";
+
+const ConfirmDialog = dynamic(
+  () =>
+    import("@/components/confirm-dialog").then(
+      (module) => module.ConfirmDialog,
+    ),
+  { ssr: false },
+);
+const MemberFormDialog = dynamic(
+  () =>
+    import("@/components/member-form-dialog").then(
+      (module) => module.MemberFormDialog,
+    ),
+  { ssr: false },
+);
 
 const weekdayFormatters = new Map<Language, Intl.DateTimeFormat>();
 

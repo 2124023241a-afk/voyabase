@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { CalendarClock } from "lucide-react";
 
 import { AppHeader } from "@/components/app-header";
@@ -9,9 +10,16 @@ import { ComplianceFooter } from "@/components/compliance-footer";
 import { LoadingScreen } from "@/components/loading-screen";
 import { MobileNav } from "@/components/mobile-nav";
 import { TaxChecklist } from "@/components/tax-checklist";
-import { UpgradeDialog } from "@/components/upgrade-dialog";
 import { useNomadData } from "@/hooks/use-nomad-data";
 import { track } from "@/lib/analytics";
+
+const UpgradeDialog = dynamic(
+  () =>
+    import("@/components/upgrade-dialog").then(
+      (module) => module.UpgradeDialog,
+    ),
+  { ssr: false },
+);
 
 export default function CalendarPage() {
   const {

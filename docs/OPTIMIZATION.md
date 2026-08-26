@@ -123,6 +123,10 @@
   data page flags rules older than 180 days with a "review" badge, and
   `npm run check:rules` probes every official source URL and reports
   unreachable or stale entries for manual re-verification.
+- App performance: all dialogs (stay, transaction, import, upgrade, settings,
+  confirm, member form) are now code-split with `next/dynamic`, cutting the
+  dashboard's initial JS by roughly half a megabyte in dev and shrinking the
+  production route chunks that ship on first load.
 
 ## Quality gates
 

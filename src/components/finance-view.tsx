@@ -1,17 +1,15 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import { FileUp } from "lucide-react";
 
 import { AppHeader } from "@/components/app-header";
 import { ComplianceFooter } from "@/components/compliance-footer";
 import { MobileNav } from "@/components/mobile-nav";
-import { ConfirmDialog } from "@/components/confirm-dialog";
 import { LoadingScreen } from "@/components/loading-screen";
 import { FinanceReport } from "@/components/finance-report";
 import { TransactionsSection } from "@/components/transactions-section";
-import { TransactionFormDialog } from "@/components/transaction-form-dialog";
-import { ImportTransactionsDialog } from "@/components/import-transactions-dialog";
 import { TransactionFilterBar } from "@/components/transaction-filter-bar";
 import { PartnerReferrals } from "@/components/partner-referrals";
 import { Badge } from "@/components/ui/badge";
@@ -27,6 +25,28 @@ import {
 } from "@/lib/transactions-filter";
 import { useNomadData } from "@/hooks/use-nomad-data";
 import type { Transaction } from "@/lib/types";
+
+const ConfirmDialog = dynamic(
+  () =>
+    import("@/components/confirm-dialog").then(
+      (module) => module.ConfirmDialog,
+    ),
+  { ssr: false },
+);
+const TransactionFormDialog = dynamic(
+  () =>
+    import("@/components/transaction-form-dialog").then(
+      (module) => module.TransactionFormDialog,
+    ),
+  { ssr: false },
+);
+const ImportTransactionsDialog = dynamic(
+  () =>
+    import("@/components/import-transactions-dialog").then(
+      (module) => module.ImportTransactionsDialog,
+    ),
+  { ssr: false },
+);
 
 export function FinanceView({ initialQuery }: { initialQuery: string }) {
   const {
