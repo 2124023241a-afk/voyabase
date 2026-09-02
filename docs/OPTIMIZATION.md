@@ -137,10 +137,19 @@
 - A toast system (`ToastProvider` + `useToast`, wired into the root layout)
   gives instant feedback, and deleting a stay, transaction or team member now
   offers an inline "Undo" action that restores the item.
+- An in-app notification center (bell with unread badge in the header)
+  aggregates visa expiries, tax deadlines and residency triggers from the
+  compliance calendar, with read/unread state kept locally.
+- The first-run guide is now a real 3-step onboarding (add a stay → add a
+  transaction → turn on reminders) with step indicators.
+- Client-side error reporting: window errors, unhandled rejections and error
+  boundary catches are reported to a rate-limited `/api/telemetry/error`
+  endpoint that stores them in a `client_errors` table (graceful when
+  Supabase is not configured).
 
 ## Quality gates
 
-- `npm test`: 236 unit tests
+- `npm test`: 244 unit tests
 - `npm run test:e2e`: 53 Playwright tests
 - `npm run lint`, `npm run typecheck`, `npm run build`
 - `npm run validate:data`, `npm run validate:rules`

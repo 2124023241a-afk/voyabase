@@ -51,6 +51,8 @@ export default function CalendarPage() {
         onSelectLanguage={selectLanguage}
         stays={state.stays}
         transactions={state.transactions}
+        today={today}
+        region={state.settings.region}
       />
       <main className="mx-auto w-full max-w-3xl px-4 py-8">
         <div className="flex items-start gap-3">

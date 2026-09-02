@@ -57,13 +57,15 @@ test("first stay, transaction, Pro upgrade, CSV export and PDF report", async ({
   const downloadPromise = page.waitForEvent("download");
   await page.getByRole("button", { name: "导出 CSV" }).click();
   const download = await downloadPromise;
-  expect(download.suggestedFilename()).toContain("voyabase-2026-08.csv");
+  const now = new Date();
+  const yearMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+  expect(download.suggestedFilename()).toContain(`voyabase-${yearMonth}.csv`);
 
   const popupPromise = page.waitForEvent("popup");
   await page.getByRole("button", { name: "PDF 报告" }).click();
   const popup = await popupPromise;
   await popup.waitForLoadState();
-  expect(popup.url()).toContain("/print/monthly?month=2026-08");
+  expect(popup.url()).toContain(`/print/monthly?month=${yearMonth}`);
   await popup.close();
 
   await page.goto("/itinerary");

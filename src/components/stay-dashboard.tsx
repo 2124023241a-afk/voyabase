@@ -469,13 +469,15 @@ setOnboardingDismissed(
 
   return (
     <div className="min-h-screen bg-background pb-16 text-foreground md:pb-0">
-      <AppHeader
+<AppHeader
         language={language}
         displayTimezone={state.settings.displayTimezone}
         syncStatus={syncStatus}
         onSelectLanguage={selectLanguage}
         stays={state.stays}
         transactions={state.transactions}
+        today={today}
+        region={state.settings.region}
       />
 
       <main className="mx-auto w-full max-w-7xl px-4 py-8">
@@ -505,16 +507,12 @@ setOnboardingDismissed(
           )}
         </div>
 
-        {!onboardingDismissed && (
+{!onboardingDismissed && (
           <OnboardingCard
             ui={ui}
             onNewStay={openNewStay}
             onNewTransaction={() => openNewTransaction()}
-            onScrollToAlerts={() =>
-              document
-                .getElementById("alerts")
-                ?.scrollIntoView({ behavior: "smooth" })
-            }
+            onOpenSettings={() => setSettingsOpen(true)}
             onDismiss={dismissOnboarding}
           />
         )}

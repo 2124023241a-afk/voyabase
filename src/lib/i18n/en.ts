@@ -95,6 +95,9 @@ export const en: Record<keyof typeof zh, string> = {
   stepAddTransactionDesc: "Rolls up to the stay budget with multi-currency conversion.",
   stepCheckAlerts: "Check auto alerts",
   stepCheckAlertsDesc: "Visa, stay and budget alerts are derived automatically.",
+  stepEnableReminders: "Turn on reminders",
+  stepEnableRemindersDesc:
+    "Set your email or browser notifications and get warned before deadlines.",
   financeReport: "Finance report",
   thisMonth: "This month",
   lastMonth: "Last month",
@@ -763,4 +766,5 @@ export const en: Record<keyof typeof zh, string> = {
   stayDeleted: "Stay deleted",
   transactionDeleted: "Transaction deleted",
   memberRemoved: "Member removed",
+  notifications: "Notifications",
 };

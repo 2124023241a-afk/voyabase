@@ -52,9 +52,11 @@ test("imports a bank CSV with auto categorization", async ({ page }) => {
   await page.getByRole("button", { name: "Import (2)" }).click();
 
   await expect(
-    page.getByText("Accommodation", { exact: true }),
+    page.getByText(/Airbnb Bangkok · Accommodation/),
   ).toBeVisible();
-  await expect(page.getByText("Transport", { exact: true })).toBeVisible();
+  await expect(
+    page.getByText(/Uber ride · Transport/),
+  ).toBeVisible();
   const importedCount = await page.evaluate(() => {
     const raw = localStorage.getItem("voyabase:state:v3");
     return raw ? (JSON.parse(raw) as { transactions: unknown[] }).transactions.length : 0;

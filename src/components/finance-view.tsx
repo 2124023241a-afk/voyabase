@@ -135,6 +135,8 @@ export function FinanceView({ initialQuery }: { initialQuery: string }) {
         onSelectLanguage={selectLanguage}
         stays={state.stays}
         transactions={state.transactions}
+        today={today}
+        region={state.settings.region}
       />
       <main className="mx-auto w-full max-w-7xl px-4 py-8">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">

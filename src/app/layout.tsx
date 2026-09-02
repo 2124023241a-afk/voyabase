@@ -4,6 +4,7 @@ import { GeistSans } from "geist/font/sans";
 import { headers } from "next/headers";
 import { connection } from "next/server";
 import { ErrorBoundary } from "@/components/error-boundary";
+import { ErrorReporter } from "@/components/error-reporter";
 import { LiveClockProvider } from "@/lib/live-clock";
 import { ServiceWorkerRegister } from "@/components/service-worker-register";
 import { CookieConsent } from "@/components/cookie-consent";
@@ -44,6 +45,7 @@ export default async function RootLayout({
       </head>
       <body className="min-h-full flex flex-col">
         <ServiceWorkerRegister />
+        <ErrorReporter />
         <ErrorBoundary>
           <ToastProvider>
             <LiveClockProvider>{children}</LiveClockProvider>

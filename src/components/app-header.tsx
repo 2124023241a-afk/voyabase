@@ -23,10 +23,11 @@ import {
 
 import { AccountControl } from "@/components/account-control";
 import { CommandMenu } from "@/components/command-menu";
+import { NotificationCenter } from "@/components/notification-center";
 import { Button } from "@/components/ui/button";
 import { formatTimezoneOffset } from "@/lib/format";
 import { messages } from "@/lib/i18n";
-import type { Language, Stay, Transaction } from "@/lib/types";
+import type { Language, Region, Stay, Transaction } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 type SyncStatus = "local" | "syncing" | "synced" | "offline";
@@ -50,6 +51,8 @@ interface AppHeaderProps {
   onOpenSettings?: () => void;
   stays?: Stay[];
   transactions?: Transaction[];
+  today?: string;
+  region?: Region;
 }
 
 export function AppHeader({
@@ -61,6 +64,8 @@ export function AppHeader({
   onOpenSettings,
   stays = [],
   transactions = [],
+  today,
+  region,
 }: AppHeaderProps) {
   const ui = messages(language);
   const pathname = usePathname();
@@ -189,6 +194,14 @@ export function AppHeader({
             </kbd>
           </Button>
           <AccountControl language={language} />
+          {today && region && (
+            <NotificationCenter
+              stays={stays}
+              region={region}
+              today={today}
+              language={language}
+            />
+          )}
           {syncMeta && syncLabel && (
             <div
               className="hidden items-center gap-1.5 rounded-md border border-border bg-muted px-2.5 py-1.5 text-xs text-muted-foreground md:flex"

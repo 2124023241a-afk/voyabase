@@ -256,3 +256,16 @@ create table if not exists public.push_subscriptions (
 
 -- Written and read only by the push endpoints through the service role.
 alter table public.push_subscriptions enable row level security;
+
+create table if not exists public.client_errors (
+  id uuid primary key default gen_random_uuid(),
+  message text not null,
+  source text,
+  stack text,
+  url text,
+  user_agent text,
+  created_at timestamptz not null default now()
+);
+
+-- Written by the telemetry endpoint through the service role only.
+alter table public.client_errors enable row level security;

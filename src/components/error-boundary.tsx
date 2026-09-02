@@ -2,6 +2,7 @@
 
 import { Component, type ReactNode } from "react";
 
+import { reportClientError } from "@/lib/error-report";
 import { messages } from "@/lib/i18n";
 import { STORAGE_KEY } from "@/lib/data-store/local";
 import type { Language } from "@/lib/types";
@@ -29,6 +30,14 @@ export class ErrorBoundary extends Component<
 
   static getDerivedStateFromError() {
     return { hasError: true };
+  }
+
+  componentDidCatch(error: Error, info: { componentStack?: string }) {
+    reportClientError({
+      message: error?.message ?? "Unknown boundary error",
+      stack: error?.stack,
+      source: info?.componentStack,
+    });
   }
 
   componentDidMount() {

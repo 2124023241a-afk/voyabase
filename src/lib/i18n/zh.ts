@@ -93,6 +93,8 @@ export const zh = {
   stepAddTransactionDesc: "自动汇总到停留预算，支持多币种。",
   stepCheckAlerts: "查看自动提醒",
   stepCheckAlertsDesc: "签证、停留和预算状态自动推导。",
+  stepEnableReminders: "开启到期提醒",
+  stepEnableRemindersDesc: "设置邮箱或浏览器通知，截止日期前自动提醒你。",
   financeReport: "财务报告",
   thisMonth: "本月",
   lastMonth: "上月",
@@ -703,4 +705,5 @@ export const zh = {
   stayDeleted: "停留已删除",
   transactionDeleted: "交易已删除",
   memberRemoved: "成员已移除",
+  notifications: "通知",
 } as const;

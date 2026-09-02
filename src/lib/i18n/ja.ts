@@ -96,6 +96,8 @@ export const ja: Record<keyof typeof zh, string> = {
   stepAddTransactionDesc: "滞在予算に自動集計され、多通貨に対応。",
   stepCheckAlerts: "自動アラートを確認",
   stepCheckAlertsDesc: "ビザ・滞在・予算の状態を自動で導出。",
+  stepEnableReminders: "期限リマインダーを有効にする",
+  stepEnableRemindersDesc: "メールまたはブラウザ通知を設定し、期限前に知らせます。",
   financeReport: "財務レポート",
   thisMonth: "今月",
   lastMonth: "先月",
@@ -741,4 +743,5 @@ export const ja: Record<keyof typeof zh, string> = {
   stayDeleted: "滞在を削除しました",
   transactionDeleted: "取引を削除しました",
   memberRemoved: "メンバーを削除しました",
+  notifications: "通知",
 };
