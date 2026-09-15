@@ -32,10 +32,12 @@ export function calculateBudgetSummary(
   }
 
   const ratio = stay.budgetAmount > 0 ? spent / stay.budgetAmount : 0;
+  const roundedSpent = Math.round(spent * 100) / 100;
+  const roundedIncome = Math.round(income * 100) / 100;
   return {
-    spent,
-    income,
-    net: income - spent,
+    spent: roundedSpent,
+    income: roundedIncome,
+    net: Math.round((roundedIncome - roundedSpent) * 100) / 100,
     ratio,
   };
 }

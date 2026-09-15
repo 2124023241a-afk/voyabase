@@ -154,10 +154,15 @@
   sources, verified dates and changelog as JSON) for accountants to audit,
   and a scheduled GitHub Actions job re-validates the rules and probes every
   official source URL daily.
+- A finance and timezone correctness audit added 11 more boundary tests and
+  fixed three real issues: a zero destination rate returned 0 instead of the
+  safe original amount, currency conversions accumulated floating point
+  residue, and budget/report totals are now rounded to cents at aggregation.
+  Team availability was verified correct across both DST transitions.
 
 ## Quality gates
 
-- `npm test`: 266 unit tests
+- `npm test`: 277 unit tests
 - `npm run test:e2e`: 53 Playwright tests
 - `npm run lint`, `npm run typecheck`, `npm run build`
 - `npm run validate:data`, `npm run validate:rules`

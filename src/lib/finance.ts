@@ -35,7 +35,18 @@ export function convertWithUsdRates(
   rates: UsdRateTable,
 ): number {
   if (from === to) return amount;
-  return (amount / rates[from]) * rates[to];
+  const fromRate = rates[from];
+  const toRate = rates[to];
+  if (
+    !Number.isFinite(fromRate) ||
+    fromRate <= 0 ||
+    !Number.isFinite(toRate) ||
+    toRate <= 0
+  ) {
+    return amount;
+  }
+  const converted = (amount / fromRate) * toRate;
+  return Math.round(converted * 100) / 100;
 }
 
 let cachedUsdRates: Promise<UsdRateTable> | null = null;

@@ -63,13 +63,17 @@ export function buildMonthReport(
   }
 
   const byCategory = Array.from(categories.entries())
-    .map(([category, value]) => ({ category, ...value }))
+    .map(([category, value]) => ({
+      category,
+      amount: Math.round(value.amount * 100) / 100,
+      count: value.count,
+    }))
     .sort((a, b) => b.amount - a.amount);
 
   return {
     yearMonth,
-    income,
-    expense,
+    income: Math.round(income * 100) / 100,
+    expense: Math.round(expense * 100) / 100,
     net: income - expense,
     transactionCount: inMonth.length,
     byCategory,

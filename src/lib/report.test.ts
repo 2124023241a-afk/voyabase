@@ -65,8 +65,8 @@ describe("monthly finance report", () => {
       FALLBACK_USD_RATES,
     );
     expect(report.transactionCount).toBe(2);
-    expect(report.income).toBeCloseTo(1000, 6);
-    expect(report.expense).toBeCloseTo(200 / 0.92, 6);
+    expect(report.income).toBe(1000);
+    expect(report.expense).toBe(Math.round((200 / 0.92) * 100) / 100);
     expect(report.net).toBeCloseTo(report.income - report.expense, 6);
     expect(report.byCategory[0].category).toBe("Accommodation");
   });

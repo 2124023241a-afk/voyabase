@@ -26,10 +26,10 @@ describe("currency conversion", () => {
   it("converts between currencies through USD rates", () => {
     expect(
       convertWithUsdRates(100, "USD", "EUR", FALLBACK_USD_RATES),
-    ).toBeCloseTo(92, 8);
+    ).toBe(92);
     expect(
       convertWithUsdRates(100, "CNY", "USD", FALLBACK_USD_RATES),
-    ).toBeCloseTo(100 / 7.2, 8);
+    ).toBe(Math.round((100 / 7.2) * 100) / 100);
   });
 
   it("returns the same currency unchanged", () => {
@@ -78,8 +78,9 @@ describe("budget summary", () => {
       transactions,
       FALLBACK_USD_RATES,
     );
-    const expectedSpent = 100 * FALLBACK_USD_RATES.THB;
-    const expectedIncome = (200 / FALLBACK_USD_RATES.EUR) * FALLBACK_USD_RATES.THB;
+    const expectedSpent = Math.round(100 * FALLBACK_USD_RATES.THB * 100) / 100;
+    const expectedIncome =
+      Math.round(((200 / FALLBACK_USD_RATES.EUR) * FALLBACK_USD_RATES.THB) * 100) / 100;
 
     expect(summary.spent).toBeCloseTo(expectedSpent, 6);
     expect(summary.income).toBeCloseTo(expectedIncome, 6);
