@@ -30,6 +30,7 @@ import { calculateVisaDaysLeft } from "@/lib/visa";
 import { createId } from "@/lib/utils";
 import type {
   CurrencyCode,
+  Nationality,
   Language,
   Stay,
   VisaType,
@@ -69,6 +70,7 @@ interface StayFormDialogProps {
   displayTimezone: string;
   plan?: Plan;
   existingStays?: number;
+  nationality?: Nationality;
 }
 
 export function StayFormDialog({
@@ -80,6 +82,7 @@ export function StayFormDialog({
   displayTimezone,
   plan = "free",
   existingStays = 0,
+  nationality,
 }: StayFormDialogProps) {
   const ui = messages(language);
   const [form, setForm] = useState<Stay>(() =>
@@ -128,7 +131,11 @@ export function StayFormDialog({
     onSave({
       ...nextStay,
       visaDaysLeft:
-        calculateVisaDaysLeft(nextStay, todayInTimezone(displayTimezone)) ??
+        calculateVisaDaysLeft(
+          nextStay,
+          todayInTimezone(displayTimezone),
+          nationality,
+        ) ??
         fallbackVisaDays,
     });
   }

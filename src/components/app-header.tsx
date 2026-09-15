@@ -27,7 +27,7 @@ import { NotificationCenter } from "@/components/notification-center";
 import { Button } from "@/components/ui/button";
 import { formatTimezoneOffset } from "@/lib/format";
 import { messages } from "@/lib/i18n";
-import type { Language, Region, Stay, Transaction } from "@/lib/types";
+import type { Language, Nationality, Region, Stay, Transaction } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 type SyncStatus = "local" | "syncing" | "synced" | "offline";
@@ -53,6 +53,7 @@ interface AppHeaderProps {
   transactions?: Transaction[];
   today?: string;
   region?: Region;
+  nationality?: Nationality;
 }
 
 export function AppHeader({
@@ -66,6 +67,7 @@ export function AppHeader({
   transactions = [],
   today,
   region,
+  nationality,
 }: AppHeaderProps) {
   const ui = messages(language);
   const pathname = usePathname();
@@ -200,6 +202,7 @@ export function AppHeader({
               region={region}
               today={today}
               language={language}
+              nationality={nationality}
             />
           )}
           {syncMeta && syncLabel && (

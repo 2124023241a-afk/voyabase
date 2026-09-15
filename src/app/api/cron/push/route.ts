@@ -3,7 +3,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 import { buildComplianceCalendar } from "@/lib/compliance-calendar";
 import { todayInTimezone } from "@/lib/stay-utils";
-import type { Region, Stay } from "@/lib/types";
+import type { Nationality, Region, Stay } from "@/lib/types";
 import {
   sendPushNotification,
   webPushConfig,
@@ -74,6 +74,7 @@ export async function GET(request: Request) {
       (state.stays ?? []) as unknown as Stay[],
       (state.settings?.region ?? "global") as Region,
       today,
+      state.settings?.nationality as Nationality | undefined,
     );
     const urgent = events.find((event) => event.daysAway <= 30);
     if (!urgent) {
@@ -108,7 +109,10 @@ export async function GET(request: Request) {
 async function loadUserState(
   admin: SupabaseClient,
   userId: string,
-): Promise<{ stays?: Array<Record<string, never>>; settings?: { region?: string } } | null> {
+): Promise<{
+  stays?: Array<Record<string, never>>;
+  settings?: { region?: string; nationality?: string };
+} | null> {
   const { data, error } = await admin
     .from("user_state")
     .select("state")

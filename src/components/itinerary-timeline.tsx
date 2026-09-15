@@ -15,7 +15,7 @@ import { calculateVisaDaysLeft } from "@/lib/visa";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import type { Language, Stay, Transaction } from "@/lib/types";
+import type { Language, Nationality, Stay, Transaction } from "@/lib/types";
 
 interface ItineraryTimelineProps {
   stays: Stay[];
@@ -25,6 +25,7 @@ interface ItineraryTimelineProps {
   displayTimezone: string;
   language: Language;
   onAddTransaction: (stayId: string) => void;
+  nationality?: Nationality;
 }
 
 export function ItineraryTimeline({
@@ -35,6 +36,7 @@ export function ItineraryTimeline({
   displayTimezone,
   language,
   onAddTransaction,
+  nationality,
 }: ItineraryTimelineProps) {
   const ui = messages(language);
   const clock = useLiveClock();
@@ -76,7 +78,7 @@ export function ItineraryTimeline({
             const status = stayStatus(stay, today);
             const timeZone = timezoneForStay(stay, displayTimezone);
             const visaDaysLeft =
-              calculateVisaDaysLeft(stay, today) ?? stay.visaDaysLeft;
+              calculateVisaDaysLeft(stay, today, nationality) ?? stay.visaDaysLeft;
             const budgetSummary = budgetSummaries.get(stay.id);
             const transactionCount = transactionCounts.get(stay.id) ?? 0;
             const isLast = index === sorted.length - 1;

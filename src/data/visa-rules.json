@@ -1,8 +1,12 @@
 {
-  "version": 5,
+  "version": 6,
   "updatedAt": "2026-09-15",
   "disclaimer": "Visa rules are informational only and change frequently. Verify with official government sources before travel.",
   "changelog": [
+    {
+      "date": "2026-09-15",
+      "summary": "Added passport-aware overrides for countries whose rules differ by nationality (Albania: US 365 days vs 90 for EU/UK; Vietnam: US needs the 90-day e-visa; Brazil: US needs an e-visa since 10 Apr 2025)."
+    },
     {
       "date": "2026-09-15",
       "summary": "Corrected six rules after a multi-source audit: Thailand visa exemption cut to 30 days (15 Sep 2026) with the DTV at 180 days, Cambodia and Egypt moved from visa-free to visa/e-visa, Indonesia corrected to e-VOA/C1/E33G, Sri Lanka ETA corrected to 30 days, and Vietnam set to visa-free 45 / e-visa 90."
@@ -259,7 +263,15 @@
           "maxDays": 90
         }
       ],
-      "lastVerified": "2026-09-15"
+      "lastVerified": "2026-09-15",
+      "byNationality": {
+        "US": [
+          {
+            "visaType": "e-visa",
+            "maxDays": 90
+          }
+        ]
+      }
     },
     {
       "countryCode": "KR",
@@ -339,7 +351,15 @@
           "maxDays": 90
         }
       ],
-      "lastVerified": "2026-08-20"
+      "lastVerified": "2026-08-20",
+      "byNationality": {
+        "US": [
+          {
+            "visaType": "e-visa",
+            "maxDays": 90
+          }
+        ]
+      }
     },
     {
       "countryCode": "AR",
@@ -1143,7 +1163,19 @@
           "visaType": "tourist",
           "maxDays": 90
         }
-      ]
+      ],
+      "byNationality": {
+        "US": [
+          {
+            "visaType": "visa-free",
+            "maxDays": 365
+          },
+          {
+            "visaType": "tourist",
+            "maxDays": 365
+          }
+        ]
+      }
     },
     {
       "countryCode": "ME",

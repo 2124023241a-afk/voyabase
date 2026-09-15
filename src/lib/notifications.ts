@@ -1,6 +1,6 @@
 import { buildComplianceCalendar } from "./compliance-calendar";
 import { safeGet, safeSet } from "./storage";
-import type { Region, Stay } from "./types";
+import type { Nationality, Region, Stay } from "./types";
 
 export type AppNotification = ReturnType<
   typeof buildComplianceCalendar
@@ -12,8 +12,9 @@ export function buildAppNotifications(
   stays: Stay[],
   region: Region,
   today: string,
+  nationality?: Nationality,
 ): AppNotification[] {
-  return buildComplianceCalendar(stays, region, today);
+  return buildComplianceCalendar(stays, region, today, nationality);
 }
 
 export function readSeenIds(): Set<string> {

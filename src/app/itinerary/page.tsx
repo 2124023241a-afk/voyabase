@@ -76,6 +76,7 @@ export default function ItineraryPage() {
         transactions={state.transactions}
         today={today}
         region={state.settings.region}
+        nationality={state.settings.nationality}
       />
       <main className="mx-auto w-full max-w-7xl px-4 py-8">
         <div className="mb-6">
@@ -96,6 +97,7 @@ export default function ItineraryPage() {
             today={today}
             displayTimezone={state.settings.displayTimezone}
             language={language}
+            nationality={state.settings.nationality}
             onAddTransaction={(stayId) => {
               setTransactionStayId(stayId);
               setDialogOpen(true);
@@ -132,7 +134,11 @@ export default function ItineraryPage() {
                       {ui.visaRemaining}
                     </span>
                     <span className="font-medium tabular-nums">
-                      {calculateVisaDaysLeft(activeStay, today) ??
+                      {calculateVisaDaysLeft(
+                        activeStay,
+                        today,
+                        state.settings.nationality,
+                      ) ??
                         activeStay.visaDaysLeft}{" "}
                       {ui.days}
                     </span>

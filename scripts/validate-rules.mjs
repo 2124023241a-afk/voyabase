@@ -9,6 +9,8 @@ const VISA_TYPES = new Set([
   "other",
 ]);
 
+const NATIONALITIES = new Set(["US", "EU", "GB", "other"]);
+
 const TAX_KINDS = new Set(["quarterly-payment", "filing-window"]);
 const KNOWN_REGIONS = new Set(["us", "eu", "jp"]);
 const TAX_WINDOWS = new Set(["calendar-year", "rolling-365", "spt"]);
@@ -132,6 +134,37 @@ function validateVisaRules(file) {
       }
       if (!isPositiveInteger(rule.maxDays)) {
         fail(`${file}: ${code} ${rule.visaType} maxDays must be a positive integer`);
+      }
+    }
+
+    if (country.byNationality !== undefined) {
+      const nationalityKeys = Object.keys(country.byNationality);
+      if (nationalityKeys.length === 0) {
+        fail(`${file}: ${code} byNationality must not be empty when present`);
+      }
+      for (const nationality of nationalityKeys) {
+        if (!NATIONALITIES.has(nationality)) {
+          fail(`${file}: ${code} has unknown nationality ${nationality}`);
+          continue;
+        }
+        const nationalRules = country.byNationality[nationality];
+        if (!Array.isArray(nationalRules) || nationalRules.length === 0) {
+          fail(`${file}: ${code} ${nationality} must have at least one rule`);
+          continue;
+        }
+        const nationalTypes = new Set();
+        for (const rule of nationalRules) {
+          if (!VISA_TYPES.has(rule.visaType)) {
+            fail(`${file}: ${code} ${nationality} has unknown visaType ${rule.visaType}`);
+          } else if (nationalTypes.has(rule.visaType)) {
+            fail(`${file}: ${code} ${nationality} has duplicate visaType ${rule.visaType}`);
+          } else {
+            nationalTypes.add(rule.visaType);
+          }
+          if (!isPositiveInteger(rule.maxDays)) {
+            fail(`${file}: ${code} ${nationality} ${rule.visaType} maxDays must be a positive integer`);
+          }
+        }
       }
     }
   }

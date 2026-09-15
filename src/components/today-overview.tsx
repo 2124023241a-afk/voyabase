@@ -23,7 +23,7 @@ import { displayPlace } from "@/lib/localize";
 import { daysUntilEnd } from "@/lib/stay-utils";
 import { formatTimeInTimezone, timezoneForStay } from "@/lib/timezone";
 import { calculateVisaDaysLeft } from "@/lib/visa";
-import type { Language, Stay } from "@/lib/types";
+import type { Language, Nationality, Stay } from "@/lib/types";
 
 interface TodayOverviewProps {
   activeStay: Stay | null;
@@ -32,6 +32,7 @@ interface TodayOverviewProps {
   displayTimezone: string;
   language: Language;
   compliance: ComplianceScoreResult;
+  nationality?: Nationality;
   onNewStay: () => void;
   onNewTransaction: () => void;
 }
@@ -43,6 +44,7 @@ export function TodayOverview({
   displayTimezone,
   language,
   compliance,
+  nationality,
   onNewStay,
   onNewTransaction,
 }: TodayOverviewProps) {
@@ -113,7 +115,7 @@ export function TodayOverview({
                 </span>
                 <span>
                   {ui.visaRemaining}{" "}
-                  {calculateVisaDaysLeft(activeStay, today) ??
+                  {calculateVisaDaysLeft(activeStay, today, nationality) ??
                     activeStay.visaDaysLeft}{" "}
                   {ui.days}
                 </span>

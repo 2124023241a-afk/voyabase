@@ -20,7 +20,7 @@ import {
   type AppNotification,
 } from "@/lib/notifications";
 import { cn } from "@/lib/utils";
-import type { Language, Region, Stay } from "@/lib/types";
+import type { Language, Nationality, Region, Stay } from "@/lib/types";
 
 function kindLabel(
   notification: AppNotification,
@@ -49,19 +49,21 @@ export function NotificationCenter({
   region,
   today,
   language,
+  nationality,
 }: {
   stays: Stay[];
   region: Region;
   today: string;
   language: Language;
+  nationality?: Nationality;
 }) {
   const ui = messages(language);
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [seen, setSeen] = useState<Set<string>>(() => readSeenIds());
   const items = useMemo(
-    () => buildAppNotifications(stays, region, today),
-    [stays, region, today],
+    () => buildAppNotifications(stays, region, today, nationality),
+    [stays, region, today, nationality],
   );
   const unread = useMemo(
     () => unreadNotifications(items, seen),

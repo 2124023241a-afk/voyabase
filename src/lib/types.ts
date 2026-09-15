@@ -60,9 +60,12 @@ export interface Settings {
   displayTimezone: string;
   language: Language;
   region: Region;
+  nationality?: Nationality;
   reminderEmail?: string;
   updatedAt?: string;
 }
+
+export type Nationality = "US" | "EU" | "GB" | "other";
 
 export type TeamMemberRole = "owner" | "member";
 export type TeamMemberStatus = "active" | "invited";

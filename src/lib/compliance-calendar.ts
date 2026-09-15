@@ -3,7 +3,7 @@ import { addDaysToDate } from "./residency-dates";
 import { analyzeResidency } from "./residency";
 import { daysBetween } from "./stay-utils";
 import { calculateVisaDaysLeft } from "./visa";
-import type { Region, Stay, VisaType } from "./types";
+import type { Nationality, Region, Stay, VisaType } from "./types";
 
 export type CalendarEventKind = "visa" | "tax" | "residency";
 export type CalendarUrgency = "urgent" | "soon" | "later";
@@ -34,11 +34,13 @@ export function buildComplianceCalendar(
   stays: Stay[],
   region: Region,
   today: string,
+  nationality?: Nationality,
 ): ComplianceCalendarItem[] {
   const events: ComplianceCalendarItem[] = [];
 
   for (const stay of stays) {
-    const daysLeft = calculateVisaDaysLeft(stay, today) ?? stay.visaDaysLeft;
+    const daysLeft =
+      calculateVisaDaysLeft(stay, today, nationality) ?? stay.visaDaysLeft;
     if (daysLeft == null || daysLeft < 0) continue;
     const date = addDaysToDate(today, daysLeft);
     if (date < today) continue;

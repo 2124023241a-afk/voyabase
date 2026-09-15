@@ -27,6 +27,7 @@ const visaFile = visaRulesJson as {
     sourceUrl: string;
     lastVerified?: string;
     rules: Array<{ visaType: string; maxDays: number }>;
+    byNationality?: Record<string, Array<{ visaType: string; maxDays: number }>>;
   }>;
 };
 
@@ -53,6 +54,7 @@ export default async function VisasPage({
         visaType: rule.visaType as VisaType,
         maxDays: rule.maxDays,
       })),
+      byNationality: country.byNationality as VisaExplorerCountry["byNationality"],
     }));
 
   return (

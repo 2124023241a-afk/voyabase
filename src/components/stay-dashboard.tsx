@@ -25,6 +25,7 @@ import { AppHeader } from "@/components/app-header";
 import { ComplianceFooter } from "@/components/compliance-footer";
 import { MobileNav } from "@/components/mobile-nav";
 import { InstallPrompt } from "@/components/install-prompt";
+import { StorageNotice } from "@/components/storage-notice";
 import { LoadingScreen } from "@/components/loading-screen";
 import { RemindersCard } from "@/components/reminders-card";
 import { ComplianceScoreCard } from "@/components/compliance-score-card";
@@ -180,8 +181,10 @@ setOnboardingDismissed(
   }, []);
 
   const visaDaysLeftOf = useCallback(
-    (stay: Stay) => calculateVisaDaysLeft(stay, today) ?? stay.visaDaysLeft,
-    [today],
+    (stay: Stay) =>
+      calculateVisaDaysLeft(stay, today, state?.settings.nationality) ??
+      stay.visaDaysLeft,
+    [state?.settings.nationality, today],
   );
 
   const sortedStays = useMemo(() => {
@@ -478,6 +481,7 @@ setOnboardingDismissed(
         transactions={state.transactions}
         today={today}
         region={state.settings.region}
+        nationality={state.settings.nationality}
       />
 
       <main className="mx-auto w-full max-w-7xl px-4 py-8">
@@ -507,7 +511,7 @@ setOnboardingDismissed(
           )}
         </div>
 
-{!onboardingDismissed && (
+        {!onboardingDismissed && (
           <OnboardingCard
             ui={ui}
             onNewStay={openNewStay}
@@ -517,6 +521,12 @@ setOnboardingDismissed(
           />
         )}
 
+        <StorageNotice
+          language={language}
+          hasData={state.stays.length > 0 || state.transactions.length > 0}
+          onOpenSettings={() => setSettingsOpen(true)}
+        />
+
         <TodayOverview
           activeStay={summary.activeStay}
           nextStay={summary.nextStay}
@@ -524,6 +534,7 @@ setOnboardingDismissed(
           displayTimezone={state.settings.displayTimezone}
           language={language}
           compliance={complianceResult}
+          nationality={state.settings.nationality}
           onNewStay={openNewStay}
           onNewTransaction={() => openNewTransaction()}
         />
@@ -588,6 +599,7 @@ setOnboardingDismissed(
           today={today}
           displayTimezone={state.settings.displayTimezone}
           language={language}
+          nationality={state.settings.nationality}
           onAddTransaction={(stayId) => openNewTransaction(stayId)}
         />
 
@@ -735,6 +747,7 @@ setOnboardingDismissed(
           displayTimezone={state.settings.displayTimezone}
           plan={plan}
           existingStays={state.stays.length}
+          nationality={state.settings.nationality}
         />
       )}
 

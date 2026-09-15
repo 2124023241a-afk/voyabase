@@ -13,7 +13,8 @@ import {
   residencyCountrySlug,
   TAX_RESIDENCY_COUNTRIES,
 } from "@/lib/tool-calculators";
-import type { Language, VisaType } from "@/lib/types";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import type { Language, Nationality, VisaType } from "@/lib/types";
 
 export interface VisaExplorerCountry {
   countryCode: string;
@@ -21,6 +22,9 @@ export interface VisaExplorerCountry {
   sourceUrl: string;
   lastVerified?: string;
   rules: Array<{ visaType: VisaType; maxDays: number }>;
+  byNationality?: Partial<
+    Record<Nationality, Array<{ visaType: VisaType; maxDays: number }>>
+  >;
 }
 
 const TAX_CODES: Set<string> = new Set(
@@ -36,6 +40,22 @@ export function VisaExplorer({
 }) {
   const ui = messages(language);
   const [query, setQuery] = useState("");
+  const [nationality, setNationality] = useState<Nationality>("other");
+
+  const nationalityLabels: Record<Nationality, string> = {
+    US: ui.nationalityUS,
+    EU: ui.nationalityEU,
+    GB: ui.nationalityGB,
+    other: ui.nationalityOther,
+  };
+
+  function rulesFor(country: VisaExplorerCountry) {
+    if (nationality !== "other") {
+      const override = country.byNationality?.[nationality];
+      if (override && override.length > 0) return override;
+    }
+    return country.rules;
+  }
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -49,16 +69,42 @@ export function VisaExplorer({
 
   return (
     <div>
-      <label className="relative block max-w-sm">
-        <span className="sr-only">{ui.visasSearch}</span>
-        <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-        <Input
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder={ui.visasSearch}
-          className="pl-9"
-        />
-      </label>
+      <div className="flex flex-wrap items-end gap-3">
+        <label className="relative block w-full max-w-sm">
+          <span className="sr-only">{ui.visasSearch}</span>
+          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder={ui.visasSearch}
+            className="pl-9"
+          />
+        </label>
+        <div className="grid gap-1.5">
+          <span className="text-xs font-medium text-muted-foreground">
+            {ui.nationalityLabel}
+          </span>
+          <Select
+            value={nationality}
+            onValueChange={(value) =>
+              setNationality(value as Nationality)
+            }
+          >
+            <SelectTrigger aria-label={ui.nationalityLabel} className="w-44">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {(
+                ["US", "EU", "GB", "other"] as Nationality[]
+              ).map((item) => (
+                <SelectItem key={item} value={item}>
+                  {nationalityLabels[item]}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
 
       {filtered.length === 0 ? (
         <p className="mt-6 text-sm text-muted-foreground">
@@ -80,6 +126,11 @@ export function VisaExplorer({
                     {country.countryName} · {country.countryCode}
                   </p>
                 </div>
+                {country.byNationality && (
+                  <span className="mt-2 block text-[10px] font-medium text-amber-700">
+                    {ui.visasVariesByPassport}
+                  </span>
+                )}
                 {TAX_CODES.has(country.countryCode) && (
                   <Link
                     href={`/residency/${residencyCountrySlug(country.countryCode)}`}
@@ -91,7 +142,7 @@ export function VisaExplorer({
               </div>
 
               <div className="mt-3 flex flex-wrap gap-1.5">
-                {country.rules.map((rule) => (
+                {rulesFor(country).map((rule) => (
                   <Badge key={rule.visaType} variant="outline">
                     {visaTypeLabel(language, rule.visaType)} · {rule.maxDays}{" "}
                     {ui.days}

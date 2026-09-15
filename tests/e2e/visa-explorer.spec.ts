@@ -24,6 +24,15 @@ test("visa explorer links to tax residency pages", async ({ page }) => {
   await expect(page).toHaveURL(/\/residency\/pt/);
 });
 
+test("visa explorer applies passport overrides", async ({ page }) => {
+  await page.goto("/visas");
+  await page.getByRole("combobox", { name: "Passport" }).click();
+  await page.getByRole("option", { name: "United States" }).click();
+  await expect(page.getByText("Varies by passport").first()).toBeVisible();
+  await page.getByPlaceholder("Search country").fill("Albania");
+  await expect(page.getByText("365 days").first()).toBeVisible();
+});
+
 test("sitemap includes the visa explorer", async ({ page }) => {
   const response = await page.goto("/sitemap.xml");
   const body = await response?.text();

@@ -42,3 +42,37 @@ describe("visa rules engine", () => {
     ).toBeLessThan(0);
   });
 });
+
+describe("passport-aware rules", () => {
+  it("uses the default rules when no nationality is set", () => {
+    expect(maxStayDays("AL", "visa-free")).toBe(90);
+    expect(maxStayDays("VN", "visa-free")).toBe(45);
+    expect(maxStayDays("BR", "visa-free")).toBe(90);
+  });
+
+  it("applies US overrides where rules differ", () => {
+    expect(maxStayDays("AL", "visa-free", "US")).toBe(365);
+    expect(maxStayDays("VN", "visa-free", "US")).toBeNull();
+    expect(maxStayDays("VN", "e-visa", "US")).toBe(90);
+    expect(maxStayDays("BR", "visa-free", "US")).toBeNull();
+    expect(maxStayDays("BR", "e-visa", "US")).toBe(90);
+  });
+
+  it("keeps default rules for EU and UK passports", () => {
+    expect(maxStayDays("AL", "visa-free", "EU")).toBe(90);
+    expect(maxStayDays("VN", "visa-free", "GB")).toBe(45);
+    expect(maxStayDays("BR", "visa-free", "EU")).toBe(90);
+  });
+
+  it("computes remaining days with the passport-specific limit", () => {
+    const albaniaStay: Stay = {
+      ...stay,
+      countryCode: "AL",
+      visaType: "visa-free",
+    };
+    expect(calculateVisaDaysLeft(albaniaStay, "2026-08-02")).toBe(90 - 13);
+    expect(
+      calculateVisaDaysLeft(albaniaStay, "2026-08-02", "US"),
+    ).toBe(365 - 13);
+  });
+});

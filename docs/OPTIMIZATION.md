@@ -178,11 +178,22 @@
 - The compliance calendar now exports an RFC 5545 `.ics` file (all-day
   events, 7-day and 1-day display alarms, origin URLs) so users can bring
   visa, tax and residency deadlines into Google, Apple or Outlook calendars.
+- iOS storage safety: the app requests persistent storage on load and shows an
+  install/backup notice on iPhone/iPad when data exists but the app is not
+  added to the home screen (Safari can evict website storage after about a
+  week of inactivity).
+- Passport-aware visa rules: rules can now carry `byNationality` overrides
+  (validated by `validate:rules`). Albania (US 365 vs 90), Vietnam (US needs
+  the 90-day e-visa) and Brazil (US needs an e-visa since 10 Apr 2025) are
+  modelled, a "Passport" setting drives visa-day calculations across the
+  dashboard, itinerary, compliance calendar, notifications and push cron, and
+  the `/visas` explorer has a passport selector with a "varies by passport"
+  flag.
 
 ## Quality gates
 
-- `npm test`: 286 unit tests
-- `npm run test:e2e`: 58 Playwright tests
+- `npm test`: 298 unit tests
+- `npm run test:e2e`: 59 Playwright tests
 - `npm run lint`, `npm run typecheck`, `npm run build`
 - `npm run validate:data`, `npm run validate:rules`
 - `npm run security`

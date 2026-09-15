@@ -21,7 +21,7 @@ import {
   urgencyFor,
 } from "@/lib/compliance-calendar";
 import { cn } from "@/lib/utils";
-import type { Language, Region, Stay } from "@/lib/types";
+import type { Language, Nationality, Region, Stay } from "@/lib/types";
 
 const KIND_META: Record<
   CalendarEventKind,
@@ -37,14 +37,16 @@ export function ComplianceCalendar({
   region,
   today,
   language,
+  nationality,
 }: {
   stays: Stay[];
   region: Region;
   today: string;
   language: Language;
+  nationality?: Nationality;
 }) {
   const ui = messages(language);
-  const events = buildComplianceCalendar(stays, region, today);
+  const events = buildComplianceCalendar(stays, region, today, nationality);
 
   function eventHref(event: ComplianceCalendarItem): string {
     if (event.kind === "visa") return "/itinerary";

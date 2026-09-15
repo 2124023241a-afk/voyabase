@@ -30,6 +30,7 @@ import type { NomadState } from "@/lib/data-store";
 import type {
   CurrencyCode,
   Language,
+  Nationality,
   Region,
   Settings,
 } from "@/lib/types";
@@ -133,6 +134,13 @@ export function SettingsDialog({
     jp: ui.regionJP,
   };
 
+  const nationalityLabels: Record<Nationality, string> = {
+    US: ui.nationalityUS,
+    EU: ui.nationalityEU,
+    GB: ui.nationalityGB,
+    other: ui.nationalityOther,
+  };
+
   const languageLabels: Record<Language, string> = {
     en: "English",
     zh: "中文",
@@ -184,6 +192,34 @@ export function SettingsDialog({
                 ))}
               </SelectContent>
             </Select>
+          </div>
+
+          <div className="grid gap-2">
+            <Label htmlFor="settings-nationality">
+              {ui.nationalityLabel}
+            </Label>
+            <Select
+              value={form.nationality ?? "other"}
+              onValueChange={(value) =>
+                update("nationality", value as Nationality)
+              }
+            >
+              <SelectTrigger id="settings-nationality">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {(
+                  ["US", "EU", "GB", "other"] as Nationality[]
+                ).map((item) => (
+                  <SelectItem key={item} value={item}>
+                    {nationalityLabels[item]}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <p className="text-xs leading-relaxed text-muted-foreground">
+              {ui.nationalityHint}
+            </p>
           </div>
 
           <div className="grid gap-2">

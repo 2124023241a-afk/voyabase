@@ -714,6 +714,19 @@ export const en: Record<keyof typeof zh, string> = {
   complianceResidencyTrigger: "Residency threshold reached",
   complianceTaxDeadline: "Tax deadline",
   calendarDownload: "Download calendar (.ics)",
+  iosStorageTitle: "Protect your data on iPhone/iPad",
+  iosStorageBody:
+    "Safari can clear data stored by a website after about a week of inactivity. Your stays and transactions live in this browser, so add Voyabase to your home screen or turn on cloud sync to keep them safe.",
+  iosStorageInstall: "Share → Add to Home Screen",
+  iosStorageBackup: "Open backup & sync",
+  nationalityLabel: "Passport",
+  nationalityHint:
+    "Some countries apply different stay limits by passport. Set yours so visa days match.",
+  nationalityUS: "United States",
+  nationalityEU: "European Union",
+  nationalityGB: "United Kingdom",
+  nationalityOther: "Other / not listed",
+  visasVariesByPassport: "Varies by passport",
   taxChecklistTitle: "Tax-season checklist",
   taxChecklistSubtitle:
     "Quarterly payments, filing windows, FEIE progress and residency triggers for this tax year.",

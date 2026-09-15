@@ -85,6 +85,7 @@ export default function CalendarPage() {
           region={state.settings.region}
           today={today}
           language={language}
+          nationality={state.settings.nationality}
         />
       </main>
       <ComplianceFooter language={language} />
