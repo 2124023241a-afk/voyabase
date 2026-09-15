@@ -194,11 +194,16 @@
   threshold, visa history with passport-specific allowances, and income /
   expense / spending-by-category totals. It prints to PDF and downloads the
   same data as CSV, and is linked from the compliance calendar.
+- A trip planner (`/planner`) answers "can I take this trip?" before booking:
+  it simulates a draft stay against the Schengen 90/180 rule (walking every
+  day of the trip for peak usage and the first breach day), the destination's
+  visa allowance for your passport, and the destination's tax residency
+  threshold. Nothing is saved, and it is linked from the compliance calendar.
 
 ## Quality gates
 
-- `npm test`: 309 unit tests
-- `npm run test:e2e`: 61 Playwright tests
+- `npm test`: 318 unit tests
+- `npm run test:e2e`: 64 Playwright tests
 - `npm run lint`, `npm run typecheck`, `npm run build`
 - `npm run validate:data`, `npm run validate:rules`
 - `npm run security`

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { CalendarClock, FileText } from "lucide-react";
+import { CalendarCheck, CalendarClock, FileText } from "lucide-react";
 
 import { AppHeader } from "@/components/app-header";
 import { ComplianceCalendar } from "@/components/compliance-calendar";
@@ -70,13 +70,22 @@ export default function CalendarPage() {
               </p>
             </div>
           </div>
-          <Link
-            href={`/print/tax-pack?year=${new Date().getFullYear()}`}
-            className="inline-flex h-9 shrink-0 items-center gap-2 rounded-md border border-input bg-card px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted"
-          >
-            <FileText className="size-4" />
-            {ui.taxPackOpen}
-          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              href="/planner"
+              className="inline-flex h-9 shrink-0 items-center gap-2 rounded-md border border-input bg-card px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+            >
+              <CalendarCheck className="size-4" />
+              {ui.plannerOpen}
+            </Link>
+            <Link
+              href={`/print/tax-pack?year=${new Date().getFullYear()}`}
+              className="inline-flex h-9 shrink-0 items-center gap-2 rounded-md border border-input bg-card px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+            >
+              <FileText className="size-4" />
+              {ui.taxPackOpen}
+            </Link>
+          </div>
         </div>
 
         <div className="mt-6">

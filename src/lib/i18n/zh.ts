@@ -683,6 +683,17 @@ export const zh = {
   taxPackDaysInYear: "本年度天数",
   taxPackDisclaimer:
     "基于你记录的停留与交易生成，不构成税务建议；居住身份与申报请咨询专业顾问。",
+  plannerTitle: "行程模拟与签证检查",
+  plannerSubtitle:
+    "在订票前先检查计划行程是否超签证额度、申根 90/180 规则或税务居住门槛。",
+  plannerCheck: "检查这次行程",
+  plannerNote: "不会保存任何数据，仅为模拟。",
+  plannerSchengenTitle: "申根 90/180",
+  plannerSchengenHint: "任意滚动 180 天内（含本次行程）的申根停留天数。",
+  plannerVisaTitle: "签证额度",
+  plannerResidencyTitle: "税务居住",
+  plannerBreachDate: "首次超限日",
+  plannerOpen: "规划行程",
   taxChecklistTitle: "报税季清单",
   taxChecklistSubtitle: "本税务年度的季度税、申报窗口、FEIE 进度与居住触发。",
   taxChecklistDone: "已完成",

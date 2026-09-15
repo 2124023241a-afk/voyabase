@@ -24,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/calendar",
     "/data",
     "/visas",
+    "/planner",
     "/share/year",
     "/traveler",
     "/privacy",

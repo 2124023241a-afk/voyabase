@@ -721,6 +721,17 @@ export const ja: Record<keyof typeof zh, string> = {
   taxPackDaysInYear: "年内日数",
   taxPackDisclaimer:
     "記録した滞在と取引から作成されています。税務アドバイスではありません。居住性と申告は専門家にご確認ください。",
+  plannerTitle: "トリッププランナーとビザ確認",
+  plannerSubtitle:
+    "予約前に、予定している旅行がビザ許容日数・シェンゲン90/180・税務居住基準を超えるか確認できます。",
+  plannerCheck: "この旅行をチェック",
+  plannerNote: "保存はされません（シミュレーションのみ）。",
+  plannerSchengenTitle: "シェンゲン90/180",
+  plannerSchengenHint: "今回の旅行を含む、任意の直近180日間のシェンゲン滞在日数。",
+  plannerVisaTitle: "ビザ許容日数",
+  plannerResidencyTitle: "税務居住",
+  plannerBreachDate: "最初の超過日",
+  plannerOpen: "旅行を計画",
   taxChecklistTitle: "税務シーズンチェックリスト",
   taxChecklistSubtitle: "四半期税・申告期間・FEIE進捗・居住基準到達をこの税務年度で一覧。",
   taxChecklistDone: "完了",

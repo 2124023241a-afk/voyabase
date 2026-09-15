@@ -738,6 +738,18 @@ export const en: Record<keyof typeof zh, string> = {
   taxPackDaysInYear: "Days in year",
   taxPackDisclaimer:
     "Prepared from the stays and transactions you recorded. This is not tax advice; confirm residency and filing positions with a qualified advisor.",
+  plannerTitle: "Trip planner & visa check",
+  plannerSubtitle:
+    "Check whether a planned trip breaks a visa allowance, the Schengen 90/180 rule or a tax residency threshold — before you book.",
+  plannerCheck: "Check this trip",
+  plannerNote: "Nothing is saved — this is a simulation.",
+  plannerSchengenTitle: "Schengen 90/180",
+  plannerSchengenHint:
+    "Days in the Schengen area over any rolling 180-day window, including this trip.",
+  plannerVisaTitle: "Visa allowance",
+  plannerResidencyTitle: "Tax residency",
+  plannerBreachDate: "First breach day",
+  plannerOpen: "Plan a trip",
   taxChecklistTitle: "Tax-season checklist",
   taxChecklistSubtitle:
     "Quarterly payments, filing windows, FEIE progress and residency triggers for this tax year.",
