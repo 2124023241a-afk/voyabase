@@ -683,6 +683,7 @@ export const zh = {
   dataVerified: "已核验",
   dataRecentUpdates: "近期规则更新",
   dataReviewNeeded: "待复核",
+  dataDownloadReport: "下载核验报告",
   teamExportCompliance: "导出合规 CSV",
   teamExportComplianceHint: "把快照分享给你的会计师或雇主。",
   teamHealthTitle: "合规健康度",

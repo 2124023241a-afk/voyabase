@@ -721,6 +721,7 @@ export const ja: Record<keyof typeof zh, string> = {
   dataVerified: "検証済み",
   dataRecentUpdates: "最近のルール更新",
   dataReviewNeeded: "要確認",
+  dataDownloadReport: "検証レポートをダウンロード",
   teamExportCompliance: "コンプライアンスCSVを書き出す",
   teamExportComplianceHint: "会計士や雇用主と共有できるスナップショットです。",
   teamHealthTitle: "コンプライアンス健全性",

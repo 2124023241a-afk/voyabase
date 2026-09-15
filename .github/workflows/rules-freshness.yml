@@ -1,0 +1,26 @@
+name: Rule freshness
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+jobs:
+  check:
+    name: Validate rules and probe sources
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Validate rule structure
+        run: npm run validate:rules
+
+      - name: Probe official sources for staleness and reachability
+        run: npm run check:rules

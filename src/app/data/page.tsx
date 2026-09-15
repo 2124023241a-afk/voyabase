@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ExternalLink, FileCheck2, ShieldCheck } from "lucide-react";
+import { Download, ExternalLink, FileCheck2, ShieldCheck } from "lucide-react";
 
 import { PageHeading } from "@/components/page-heading";
 import { PublicSiteShell } from "@/components/public-site-shell";
@@ -145,9 +145,18 @@ export default async function DataSourcesPage({
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
           {ui.dataVerificationBody}
         </p>
-        <div className="mt-4 flex items-start gap-2 rounded-md border border-border bg-card px-4 py-3 text-xs text-muted-foreground">
-          <ShieldCheck className="mt-0.5 size-4 shrink-0 text-emerald-700" />
-          <p>{ui.dataDisclaimer}</p>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <a
+            href="/api/data/verification"
+            className="inline-flex h-9 items-center gap-2 rounded-md bg-foreground px-4 text-sm font-medium text-background transition-transform active:scale-[0.98]"
+          >
+            <Download className="size-4" />
+            {ui.dataDownloadReport}
+          </a>
+          <div className="flex items-start gap-2 rounded-md border border-border bg-card px-4 py-3 text-xs text-muted-foreground">
+            <ShieldCheck className="mt-0.5 size-4 shrink-0 text-emerald-700" />
+            <p>{ui.dataDisclaimer}</p>
+          </div>
         </div>
       </section>
 

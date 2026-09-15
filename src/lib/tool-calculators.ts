@@ -157,12 +157,12 @@ export function schengenToolResult(
     if (clipped) usedDays += nightsBetween(clipped.from, clipped.to);
   }
 
-  usedDays = Math.min(usedDays, 90);
+  const rawUsed = Math.min(usedDays, 90);
   return {
-    usedDays,
-    remainingDays: 90 - usedDays,
-    percent: (usedDays / 90) * 100,
-    exceeds: usedDays >= 90,
+    usedDays: rawUsed,
+    remainingDays: 90 - rawUsed,
+    percent: (rawUsed / 90) * 100,
+    exceeds: usedDays > 90,
   };
 }
 

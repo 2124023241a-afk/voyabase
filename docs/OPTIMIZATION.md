@@ -146,10 +146,18 @@
   boundary catches are reported to a rate-limited `/api/telemetry/error`
   endpoint that stores them in a `client_errors` table (graceful when
   Supabase is not configured).
+- A compliance correctness audit added 22 boundary tests over the visa, tax,
+  residency, FEIE, Schengen and calendar math. It caught one real bug: the
+  Schengen calculator flagged "exceeds" at exactly 90 days instead of only
+  beyond 90; that is fixed.
+- The data page now offers a downloadable verification report (all rule
+  sources, verified dates and changelog as JSON) for accountants to audit,
+  and a scheduled GitHub Actions job re-validates the rules and probes every
+  official source URL daily.
 
 ## Quality gates
 
-- `npm test`: 244 unit tests
+- `npm test`: 266 unit tests
 - `npm run test:e2e`: 53 Playwright tests
 - `npm run lint`, `npm run typecheck`, `npm run build`
 - `npm run validate:data`, `npm run validate:rules`

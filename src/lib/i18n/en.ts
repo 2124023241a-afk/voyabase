@@ -741,6 +741,7 @@ export const en: Record<keyof typeof zh, string> = {
   dataVerified: "verified",
   dataRecentUpdates: "Recent rule updates",
   dataReviewNeeded: "review",
+  dataDownloadReport: "Download verification report",
   teamExportCompliance: "Export compliance CSV",
   teamExportComplianceHint:
     "Share a snapshot with your accountant or employer.",
