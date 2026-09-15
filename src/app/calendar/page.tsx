@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import dynamic from "next/dynamic";
-import { CalendarClock } from "lucide-react";
+import { CalendarClock, FileText } from "lucide-react";
 
 import { AppHeader } from "@/components/app-header";
 import { ComplianceCalendar } from "@/components/compliance-calendar";
@@ -55,18 +56,27 @@ export default function CalendarPage() {
         region={state.settings.region}
       />
       <main className="mx-auto w-full max-w-3xl px-4 py-8">
-        <div className="flex items-start gap-3">
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-md bg-foreground text-background shadow-card">
-            <CalendarClock className="size-5" />
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="flex items-start gap-3">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-md bg-foreground text-background shadow-card">
+              <CalendarClock className="size-5" />
+            </div>
+            <div>
+              <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">
+                {ui.complianceCalendarTitle}
+              </h1>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {ui.complianceCalendarSubtitle}
+              </p>
+            </div>
           </div>
-          <div>
-            <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">
-              {ui.complianceCalendarTitle}
-            </h1>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {ui.complianceCalendarSubtitle}
-            </p>
-          </div>
+          <Link
+            href={`/print/tax-pack?year=${new Date().getFullYear()}`}
+            className="inline-flex h-9 shrink-0 items-center gap-2 rounded-md border border-input bg-card px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+          >
+            <FileText className="size-4" />
+            {ui.taxPackOpen}
+          </Link>
         </div>
 
         <div className="mt-6">

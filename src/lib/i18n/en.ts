@@ -727,6 +727,17 @@ export const en: Record<keyof typeof zh, string> = {
   nationalityGB: "United Kingdom",
   nationalityOther: "Other / not listed",
   visasVariesByPassport: "Varies by passport",
+  taxPackTitle: "Annual tax pack",
+  taxPackOpen: "Open tax pack",
+  taxPackDownloadCsv: "Download data (CSV)",
+  taxPackDaysTracked: "Days tracked",
+  taxPackDaysByCountry: "Days by country",
+  taxPackVisaHistory: "Visa history",
+  taxPackSpendingByCategory: "Spending by category",
+  taxPackAllowance: "Allowance",
+  taxPackDaysInYear: "Days in year",
+  taxPackDisclaimer:
+    "Prepared from the stays and transactions you recorded. This is not tax advice; confirm residency and filing positions with a qualified advisor.",
   taxChecklistTitle: "Tax-season checklist",
   taxChecklistSubtitle:
     "Quarterly payments, filing windows, FEIE progress and residency triggers for this tax year.",

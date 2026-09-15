@@ -189,11 +189,16 @@
   dashboard, itinerary, compliance calendar, notifications and push cron, and
   the `/visas` explorer has a passport selector with a "varies by passport"
   flag.
+- A year-end tax pack (`/print/tax-pack?year=YYYY`) turns the recorded data
+  into an accountant-ready summary: days per country against each residency
+  threshold, visa history with passport-specific allowances, and income /
+  expense / spending-by-category totals. It prints to PDF and downloads the
+  same data as CSV, and is linked from the compliance calendar.
 
 ## Quality gates
 
-- `npm test`: 298 unit tests
-- `npm run test:e2e`: 59 Playwright tests
+- `npm test`: 309 unit tests
+- `npm run test:e2e`: 61 Playwright tests
 - `npm run lint`, `npm run typecheck`, `npm run build`
 - `npm run validate:data`, `npm run validate:rules`
 - `npm run security`
