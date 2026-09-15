@@ -168,6 +168,13 @@
 - A new `/visas` explorer makes that data usable: searchable stay limits per
   entry type for all 87 countries, each with its official source and
   verification date, linked from the residency index and the sitemap.
+- A multi-source audit of the visa data (official gazettes, embassy pages,
+  EU Commission releases, IATA-based references) verified the Schengen,
+  Georgia, Bulgaria/Romania and Albania entries and corrected six rules:
+  Thailand's exemption is now 30 days (15 Sep 2026) with the DTV at 180 days,
+  Cambodia and Egypt were moved from visa-free to visa/e-visa, Indonesia was
+  corrected to e-VOA/C1/E33G, Sri Lanka's ETA to 30 days, and Vietnam to
+  visa-free 45 / e-visa 90. The rule changelog records the corrections.
 
 ## Quality gates
 

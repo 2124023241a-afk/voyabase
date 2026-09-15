@@ -1,8 +1,12 @@
 {
-  "version": 4,
-  "updatedAt": "2026-08-20",
+  "version": 5,
+  "updatedAt": "2026-09-15",
   "disclaimer": "Visa rules are informational only and change frequently. Verify with official government sources before travel.",
   "changelog": [
+    {
+      "date": "2026-09-15",
+      "summary": "Corrected six rules after a multi-source audit: Thailand visa exemption cut to 30 days (15 Sep 2026) with the DTV at 180 days, Cambodia and Egypt moved from visa-free to visa/e-visa, Indonesia corrected to e-VOA/C1/E33G, Sri Lanka ETA corrected to 30 days, and Vietnam set to visa-free 45 / e-visa 90."
+    },
     {
       "date": "2026-08-20",
       "summary": "Expanded coverage to 87 countries: added Georgia, the remaining EU/Schengen states (Estonia, Bulgaria, Romania), the Balkans, Armenia, Taiwan, Hong Kong, Philippines, Qatar, Saudi Arabia, Sri Lanka, India, Nepal, Kenya, Tanzania, Mauritius, Jamaica and Fiji."
@@ -24,22 +28,18 @@
       "rules": [
         {
           "visaType": "visa-free",
-          "maxDays": 60
+          "maxDays": 30
         },
         {
           "visaType": "tourist",
           "maxDays": 60
         },
         {
-          "visaType": "e-visa",
-          "maxDays": 90
-        },
-        {
           "visaType": "digital-nomad",
-          "maxDays": 90
+          "maxDays": 180
         }
       ],
-      "lastVerified": "2026-08-20"
+      "lastVerified": "2026-09-15"
     },
     {
       "countryCode": "PT",
@@ -231,15 +231,19 @@
       "sourceUrl": "https://www.imigrasi.go.id/",
       "rules": [
         {
-          "visaType": "visa-free",
+          "visaType": "tourist",
+          "maxDays": 60
+        },
+        {
+          "visaType": "e-visa",
           "maxDays": 30
         },
         {
-          "visaType": "tourist",
-          "maxDays": 30
+          "visaType": "digital-nomad",
+          "maxDays": 360
         }
       ],
-      "lastVerified": "2026-08-20"
+      "lastVerified": "2026-09-15"
     },
     {
       "countryCode": "VN",
@@ -251,15 +255,11 @@
           "maxDays": 45
         },
         {
-          "visaType": "tourist",
-          "maxDays": 45
-        },
-        {
           "visaType": "e-visa",
           "maxDays": 90
         }
       ],
-      "lastVerified": "2026-08-20"
+      "lastVerified": "2026-09-15"
     },
     {
       "countryCode": "KR",
@@ -447,10 +447,6 @@
       "sourceUrl": "https://www.evisa.gov.kh/",
       "rules": [
         {
-          "visaType": "visa-free",
-          "maxDays": 30
-        },
-        {
           "visaType": "tourist",
           "maxDays": 30
         },
@@ -459,7 +455,7 @@
           "maxDays": 30
         }
       ],
-      "lastVerified": "2026-08-20"
+      "lastVerified": "2026-09-15"
     },
     {
       "countryCode": "CL",
@@ -499,10 +495,6 @@
       "sourceUrl": "https://visa2egypt.gov.eg/",
       "rules": [
         {
-          "visaType": "visa-free",
-          "maxDays": 30
-        },
-        {
           "visaType": "tourist",
           "maxDays": 30
         },
@@ -511,7 +503,7 @@
           "maxDays": 30
         }
       ],
-      "lastVerified": "2026-08-20"
+      "lastVerified": "2026-09-15"
     },
     {
       "countryCode": "ZA",
@@ -1321,14 +1313,14 @@
       "countryCode": "LK",
       "countryName": "Sri Lanka",
       "sourceUrl": "https://www.srilankaevisa.lk/",
-      "lastVerified": "2026-08-20",
+      "lastVerified": "2026-09-15",
       "rules": [
         {
-          "visaType": "e-visa",
-          "maxDays": 60
+          "visaType": "tourist",
+          "maxDays": 30
         },
         {
-          "visaType": "tourist",
+          "visaType": "e-visa",
           "maxDays": 30
         }
       ]

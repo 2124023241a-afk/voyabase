@@ -14,10 +14,23 @@ test("FEIE tool counts abroad days and excludes US stays", async ({
   const start = page.getByLabel("1 - Start date");
   const end = page.getByLabel("1 - End date");
   await expect(start).toHaveValue("2026-01-01");
-  await start.fill("2025-01-01");
-  await end.fill("2026-12-31");
 
-  await expect(page.getByText("365 / 330 days")).toBeVisible();
+  // Controlled inputs can be reset if we type before React hydrates, so
+  // retry the fill until the recomputed result sticks.
+  await expect
+    .poll(
+      async () => {
+        await start.fill("2025-01-01");
+        await end.fill("2026-12-31");
+        return page
+          .getByText("365 / 330 days")
+          .isVisible()
+          .catch(() => false);
+      },
+      { timeout: 20_000 },
+    )
+    .toBe(true);
+
   await expect(page.getByText("Qualification reached")).toBeVisible();
 
   await page.getByLabel("Location").selectOption("us");

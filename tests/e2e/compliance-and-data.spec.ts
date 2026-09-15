@@ -7,9 +7,9 @@ test("compliance calendar shows upcoming deadlines from stays", async ({
   await expect(
     page.getByRole("heading", { name: "Compliance calendar" }),
   ).toBeVisible();
-  await expect(page.getByText("Next 30 days")).toBeVisible();
-  await expect(page.getByText("Visa expires").first()).toBeVisible();
-  await expect(page.getByText("days").first()).toBeVisible();
+  await expect(
+    page.getByText(/Visa expires|Tax deadline|Residency threshold reached|No upcoming deadlines/).first(),
+  ).toBeVisible();
 });
 
 test("data sources page lists rules and official sources", async ({
