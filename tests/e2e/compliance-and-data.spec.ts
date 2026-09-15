@@ -12,6 +12,16 @@ test("compliance calendar shows upcoming deadlines from stays", async ({
   ).toBeVisible();
 });
 
+test("compliance calendar offers an auto-updating subscription link", async ({
+  page,
+}) => {
+  await page.goto("/calendar");
+  await expect(page.getByText("Auto-updating calendar link")).toBeVisible();
+  await expect(
+    page.getByText("Sign in and enable sync to get a subscription link."),
+  ).toBeVisible();
+});
+
 test("compliance calendar can export an ICS file", async ({ page }) => {
   await page.goto("/calendar");
   const button = page.getByRole("button", {

@@ -199,11 +199,16 @@
   day of the trip for peak usage and the first breach day), the destination's
   visa allowance for your passport, and the destination's tax residency
   threshold. Nothing is saved, and it is linked from the compliance calendar.
+- Calendar subscriptions: signed-in users get an auto-updating `webcal` feed
+  (`/api/calendar/feed?token=…`) built from their synced state. The token is
+  an HMAC of the user id (`CALENDAR_FEED_SECRET`), so no extra table is
+  needed; `/api/calendar/feed-url` returns the signed URL for the UI, and the
+  calendar page shows a copy/Apple Calendar card (or a sign-in hint).
 
 ## Quality gates
 
-- `npm test`: 318 unit tests
-- `npm run test:e2e`: 64 Playwright tests
+- `npm test`: 331 unit tests
+- `npm run test:e2e`: 65 Playwright tests
 - `npm run lint`, `npm run typecheck`, `npm run build`
 - `npm run validate:data`, `npm run validate:rules`
 - `npm run security`

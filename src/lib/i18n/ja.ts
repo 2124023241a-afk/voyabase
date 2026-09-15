@@ -732,6 +732,16 @@ export const ja: Record<keyof typeof zh, string> = {
   plannerResidencyTitle: "税務居住",
   plannerBreachDate: "最初の超過日",
   plannerOpen: "旅行を計画",
+  calendarSubscribe: "自動更新カレンダーリンク",
+  calendarSubscribeHint:
+    "一度登録すると、ビザ・税務・居住基準の期限がカレンダーに自動同期されます。",
+  calendarSubscribeSignIn:
+    "ログインして同期を有効にすると購読リンクを取得できます。",
+  calendarSubscribeUnavailable:
+    "このサーバーではカレンダー購読が設定されていません。",
+  calendarSubscribeCopy: "リンクをコピー",
+  calendarSubscribeWebcal: "Appleカレンダーに追加",
+  calendarCopied: "コピーしました",
   taxChecklistTitle: "税務シーズンチェックリスト",
   taxChecklistSubtitle: "四半期税・申告期間・FEIE進捗・居住基準到達をこの税務年度で一覧。",
   taxChecklistDone: "完了",

@@ -750,6 +750,16 @@ export const en: Record<keyof typeof zh, string> = {
   plannerResidencyTitle: "Tax residency",
   plannerBreachDate: "First breach day",
   plannerOpen: "Plan a trip",
+  calendarSubscribe: "Auto-updating calendar link",
+  calendarSubscribeHint:
+    "Subscribe once and your calendar app keeps visa, tax and residency deadlines in sync.",
+  calendarSubscribeSignIn:
+    "Sign in and enable sync to get a subscription link.",
+  calendarSubscribeUnavailable:
+    "Calendar subscriptions are not configured on this server.",
+  calendarSubscribeCopy: "Copy link",
+  calendarSubscribeWebcal: "Add to Apple Calendar",
+  calendarCopied: "Copied",
   taxChecklistTitle: "Tax-season checklist",
   taxChecklistSubtitle:
     "Quarterly payments, filing windows, FEIE progress and residency triggers for this tax year.",

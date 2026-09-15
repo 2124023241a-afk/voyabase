@@ -6,6 +6,7 @@ import dynamic from "next/dynamic";
 import { CalendarCheck, CalendarClock, FileText } from "lucide-react";
 
 import { AppHeader } from "@/components/app-header";
+import { CalendarSubscribe } from "@/components/calendar-subscribe";
 import { ComplianceCalendar } from "@/components/compliance-calendar";
 import { ComplianceFooter } from "@/components/compliance-footer";
 import { LoadingScreen } from "@/components/loading-screen";
@@ -106,6 +107,8 @@ export default function CalendarPage() {
           language={language}
           nationality={state.settings.nationality}
         />
+
+        <CalendarSubscribe language={language} accessToken={accessToken} />
       </main>
       <ComplianceFooter language={language} />
       <MobileNav language={language} />
