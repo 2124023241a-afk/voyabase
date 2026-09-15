@@ -71,6 +71,13 @@ const ConfirmDialog = dynamic(
     ),
   { ssr: false },
 );
+const ImportCalendarDialog = dynamic(
+  () =>
+    import("@/components/import-calendar-dialog").then(
+      (module) => module.ImportCalendarDialog,
+    ),
+  { ssr: false },
+);
 import { useNomadData } from "@/hooks/use-nomad-data";
 import { track } from "@/lib/analytics";
 import { calculateBudgetSummary } from "@/lib/budget";
@@ -143,6 +150,7 @@ export function StayDashboard() {
   const [editingTransaction, setEditingTransaction] =
     useState<Transaction | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [calendarImportOpen, setCalendarImportOpen] = useState(false);
   const [upgradeOpen, setUpgradeOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<
     | { kind: "stay"; stay: Stay }
@@ -434,6 +442,16 @@ setOnboardingDismissed(
     return { ok: response.ok, code: data.code };
   }
 
+  async function handleImportCalendarStays(stays: Stay[]) {
+    for (const stay of stays) {
+      await store.saveStay(stay);
+    }
+    await reload();
+    toast({
+      title: `${ui.importCalendarSuccess}: ${stays.length}`,
+    });
+  }
+
   function openNewStay() {
     setEditingStay(null);
     setDialogOpen(true);
@@ -615,6 +633,7 @@ setOnboardingDismissed(
               onNewStay={openNewStay}
               onEditStay={openEditStay}
               onDeleteStay={(stay) => void handleDelete(stay)}
+              onImportCalendar={() => setCalendarImportOpen(true)}
             />
 
             {usdRates ? (
@@ -765,6 +784,19 @@ setOnboardingDismissed(
           initial={editingTransaction}
           plan={plan}
           existingTransactions={state.transactions.length}
+        />
+      )}
+
+      {calendarImportOpen && (
+        <ImportCalendarDialog
+          open={calendarImportOpen}
+          onOpenChange={setCalendarImportOpen}
+          language={language}
+          plan={plan}
+          existingStays={
+            state.stays.filter((stay) => !stay.sample).length
+          }
+          onImport={(stays) => void handleImportCalendarStays(stays)}
         />
       )}
 

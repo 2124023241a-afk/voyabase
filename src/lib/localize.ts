@@ -1,6 +1,6 @@
 import type { Language } from "./types";
 
-const COUNTRIES: Record<
+export const COUNTRIES: Record<
   string,
   { en: string; zh: string; ja: string }
 > = {

@@ -760,6 +760,16 @@ export const en: Record<keyof typeof zh, string> = {
   calendarSubscribeCopy: "Copy link",
   calendarSubscribeWebcal: "Add to Apple Calendar",
   calendarCopied: "Copied",
+  importCalendar: "Import from calendar",
+  importCalendarHint:
+    "Upload a .ics export from Google, Apple or Outlook Calendar and turn trips into stays.",
+  importCalendarChoose: "Choose .ics file",
+  importCalendarFound: "Trips found",
+  importCalendarUnmatched: "Unrecognized trips are skipped",
+  importCalendarUnknown: "Unknown",
+  importCalendarImport: "Import stays",
+  importCalendarSuccess: "Stays imported",
+  importCalendarNone: "No dated trips found in this file.",
   taxChecklistTitle: "Tax-season checklist",
   taxChecklistSubtitle:
     "Quarterly payments, filing windows, FEIE progress and residency triggers for this tax year.",

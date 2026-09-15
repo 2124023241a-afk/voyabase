@@ -1,4 +1,4 @@
-import { MapPin, Pencil, Plus, Trash2 } from "lucide-react";
+import { CalendarPlus, MapPin, Pencil, Plus, Trash2 } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -37,6 +37,7 @@ export function StayTable({
   onNewStay,
   onEditStay,
   onDeleteStay,
+  onImportCalendar,
 }: {
   ui: UiText;
   language: Language;
@@ -50,6 +51,7 @@ export function StayTable({
   onNewStay: () => void;
   onEditStay: (stay: Stay) => void;
   onDeleteStay: (stay: Stay) => void;
+  onImportCalendar?: () => void;
 }) {
   return (
     <section className="overflow-hidden rounded-lg border border-border bg-card shadow-card">
@@ -57,9 +59,17 @@ export function StayTable({
         <h2 className="text-base font-semibold tracking-tight">
           {ui.allStays}
         </h2>
-        <span className="rounded-md border border-border bg-muted/50 px-2 py-1 text-xs font-medium text-muted-foreground tabular-nums">
-          {stays.length} · {ui.current}
-        </span>
+        <div className="flex items-center gap-2">
+          {onImportCalendar && (
+            <Button variant="outline" size="sm" onClick={onImportCalendar}>
+              <CalendarPlus className="size-4" />
+              {ui.importCalendar}
+            </Button>
+          )}
+          <span className="rounded-md border border-border bg-muted/50 px-2 py-1 text-xs font-medium text-muted-foreground tabular-nums">
+            {stays.length} · {ui.current}
+          </span>
+        </div>
       </div>
 
       {stays.length === 0 ? (

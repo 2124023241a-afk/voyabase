@@ -204,11 +204,16 @@
   an HMAC of the user id (`CALENDAR_FEED_SECRET`), so no extra table is
   needed; `/api/calendar/feed-url` returns the signed URL for the UI, and the
   calendar page shows a copy/Apple Calendar card (or a sign-in hint).
+- Calendar import: the stay table can import an `.ics` export from Google,
+  Apple or Outlook Calendar. The parser handles folding, escaping, all-day and
+  timed events, and matches trips to cities or countries (including localized
+  names and two-letter codes) for a reviewed import that respects the free
+  plan stay limit.
 
 ## Quality gates
 
-- `npm test`: 331 unit tests
-- `npm run test:e2e`: 65 Playwright tests
+- `npm test`: 343 unit tests
+- `npm run test:e2e`: 66 Playwright tests
 - `npm run lint`, `npm run typecheck`, `npm run build`
 - `npm run validate:data`, `npm run validate:rules`
 - `npm run security`
