@@ -742,6 +742,13 @@ export const en: Record<keyof typeof zh, string> = {
   dataRecentUpdates: "Recent rule updates",
   dataReviewNeeded: "review",
   dataDownloadReport: "Download verification report",
+  visasTitle: "Visa & stay limits",
+  visasSubtitle:
+    "Allowed stay per entry type for 80+ countries, with official sources and verification dates.",
+  visasSearch: "Search country",
+  visasNoResults: "No countries match your search.",
+  visasBrowse: "Browse all visa limits",
+  visasTaxLink: "Tax residency",
   teamExportCompliance: "Export compliance CSV",
   teamExportComplianceHint:
     "Share a snapshot with your accountant or employer.",

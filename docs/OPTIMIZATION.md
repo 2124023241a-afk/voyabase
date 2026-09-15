@@ -159,11 +159,20 @@
   safe original amount, currency conversions accumulated floating point
   residue, and budget/report totals are now rounded to cents at aggregation.
   Team availability was verified correct across both DST transitions.
+- Data coverage expanded again: visa rules now cover 87 countries (added
+  Georgia, the remaining EU/Schengen states, the Balkans, Armenia, Taiwan,
+  Hong Kong, the Philippines, Qatar, Saudi Arabia, Sri Lanka, India, Nepal,
+  Kenya, Tanzania, Mauritius, Jamaica and Fiji) and tax residency thresholds
+  cover 37 countries. Country names are localized in all three languages and
+  the residency SEO pages grew from 25 to 37.
+- A new `/visas` explorer makes that data usable: searchable stay limits per
+  entry type for all 87 countries, each with its official source and
+  verification date, linked from the residency index and the sitemap.
 
 ## Quality gates
 
 - `npm test`: 277 unit tests
-- `npm run test:e2e`: 53 Playwright tests
+- `npm run test:e2e`: 57 Playwright tests
 - `npm run lint`, `npm run typecheck`, `npm run build`
 - `npm run validate:data`, `npm run validate:rules`
 - `npm run security`

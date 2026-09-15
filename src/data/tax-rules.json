@@ -1,8 +1,12 @@
 {
-  "version": 3,
+  "version": 4,
   "updatedAt": "2026-08-20",
   "disclaimer": "Tax deadlines are informational only. Confirm dates with the relevant tax authority.",
   "changelog": [
+    {
+      "date": "2026-08-20",
+      "summary": "Expanded residency thresholds to 37 countries: added Georgia, Estonia, Bulgaria, Romania, Serbia, Croatia, Greece, Switzerland, Austria, India, South Africa and Morocco."
+    },
     {
       "date": "2026-08-20",
       "summary": "Added the US annual filing window (April 15) alongside quarterly estimates; added per-country verification dates."
@@ -317,6 +321,150 @@
       },
       "window": "calendar-year",
       "sourceUrl": "https://www.canada.ca/en/revenue-agency.html",
+      "lastVerified": "2026-08-20"
+    },
+    {
+      "countryCode": "GE",
+      "countryName": "Georgia",
+      "thresholdDays": 183,
+      "taxYearStart": {
+        "month": 1,
+        "day": 1
+      },
+      "window": "calendar-year",
+      "sourceUrl": "https://www.mof.ge/",
+      "lastVerified": "2026-08-20"
+    },
+    {
+      "countryCode": "EE",
+      "countryName": "Estonia",
+      "thresholdDays": 183,
+      "taxYearStart": {
+        "month": 1,
+        "day": 1
+      },
+      "window": "calendar-year",
+      "sourceUrl": "https://www.emta.ee/",
+      "lastVerified": "2026-08-20"
+    },
+    {
+      "countryCode": "BG",
+      "countryName": "Bulgaria",
+      "thresholdDays": 183,
+      "taxYearStart": {
+        "month": 1,
+        "day": 1
+      },
+      "window": "calendar-year",
+      "sourceUrl": "https://www.nra.bg/",
+      "lastVerified": "2026-08-20"
+    },
+    {
+      "countryCode": "RO",
+      "countryName": "Romania",
+      "thresholdDays": 183,
+      "taxYearStart": {
+        "month": 1,
+        "day": 1
+      },
+      "window": "calendar-year",
+      "sourceUrl": "https://www.anaf.ro/",
+      "lastVerified": "2026-08-20"
+    },
+    {
+      "countryCode": "RS",
+      "countryName": "Serbia",
+      "thresholdDays": 183,
+      "taxYearStart": {
+        "month": 1,
+        "day": 1
+      },
+      "window": "calendar-year",
+      "sourceUrl": "https://www.purs.gov.rs/",
+      "lastVerified": "2026-08-20"
+    },
+    {
+      "countryCode": "HR",
+      "countryName": "Croatia",
+      "thresholdDays": 183,
+      "taxYearStart": {
+        "month": 1,
+        "day": 1
+      },
+      "window": "calendar-year",
+      "sourceUrl": "http://www.porezna-uprava.hr/",
+      "lastVerified": "2026-08-20"
+    },
+    {
+      "countryCode": "GR",
+      "countryName": "Greece",
+      "thresholdDays": 183,
+      "taxYearStart": {
+        "month": 1,
+        "day": 1
+      },
+      "window": "calendar-year",
+      "sourceUrl": "https://www.aade.gr/",
+      "lastVerified": "2026-08-20"
+    },
+    {
+      "countryCode": "CH",
+      "countryName": "Switzerland",
+      "thresholdDays": 183,
+      "taxYearStart": {
+        "month": 1,
+        "day": 1
+      },
+      "window": "calendar-year",
+      "sourceUrl": "https://www.estv.admin.ch/",
+      "lastVerified": "2026-08-20"
+    },
+    {
+      "countryCode": "AT",
+      "countryName": "Austria",
+      "thresholdDays": 183,
+      "taxYearStart": {
+        "month": 1,
+        "day": 1
+      },
+      "window": "calendar-year",
+      "sourceUrl": "https://www.bmf.gv.at/",
+      "lastVerified": "2026-08-20"
+    },
+    {
+      "countryCode": "IN",
+      "countryName": "India",
+      "thresholdDays": 182,
+      "taxYearStart": {
+        "month": 1,
+        "day": 1
+      },
+      "window": "calendar-year",
+      "sourceUrl": "https://www.incometax.gov.in/",
+      "lastVerified": "2026-08-20"
+    },
+    {
+      "countryCode": "ZA",
+      "countryName": "South Africa",
+      "thresholdDays": 183,
+      "taxYearStart": {
+        "month": 1,
+        "day": 1
+      },
+      "window": "calendar-year",
+      "sourceUrl": "https://www.sars.gov.za/",
+      "lastVerified": "2026-08-20"
+    },
+    {
+      "countryCode": "MA",
+      "countryName": "Morocco",
+      "thresholdDays": 183,
+      "taxYearStart": {
+        "month": 1,
+        "day": 1
+      },
+      "window": "calendar-year",
+      "sourceUrl": "https://www.tax.gov.ma/",
       "lastVerified": "2026-08-20"
     }
   ],

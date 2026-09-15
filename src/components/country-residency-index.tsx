@@ -19,7 +19,13 @@ export function CountryResidencyIndex({
     <section className="mt-12">
       <h2 className="text-sm font-semibold">{ui.residencyCountryPages}</h2>
       <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-        {ui.residencyAllCountries}
+        {ui.residencyAllCountries}{" "}
+        <Link
+          href="/visas"
+          className="font-medium text-primary underline-offset-2 hover:underline"
+        >
+          {ui.visasBrowse}
+        </Link>
       </p>
       <ul className="mt-4 grid gap-2 sm:grid-cols-2 md:grid-cols-3">
         {TAX_RESIDENCY_COUNTRIES.map((country) => (

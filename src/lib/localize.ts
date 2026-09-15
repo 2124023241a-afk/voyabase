@@ -48,6 +48,27 @@ const COUNTRIES: Record<
   ZA: { en: "South Africa", zh: "南非", ja: "南アフリカ" },
   IN: { en: "India", zh: "印度", ja: "インド" },
   NP: { en: "Nepal", zh: "尼泊尔", ja: "ネパール" },
+  RO: { en: "Romania", zh: "罗马尼亚", ja: "ルーマニア" },
+  AL: { en: "Albania", zh: "阿尔巴尼亚", ja: "アルバニア" },
+  ME: { en: "Montenegro", zh: "黑山", ja: "モンテネグロ" },
+  MK: { en: "North Macedonia", zh: "北马其顿", ja: "北マケドニア" },
+  BA: {
+    en: "Bosnia and Herzegovina",
+    zh: "波斯尼亚和黑塞哥维那",
+    ja: "ボスニア・ヘルツェゴビナ",
+  },
+  MD: { en: "Moldova", zh: "摩尔多瓦", ja: "モルドバ" },
+  AM: { en: "Armenia", zh: "亚美尼亚", ja: "アルメニア" },
+  PH: { en: "Philippines", zh: "菲律宾", ja: "フィリピン" },
+  HK: { en: "Hong Kong", zh: "香港", ja: "香港" },
+  QA: { en: "Qatar", zh: "卡塔尔", ja: "カタール" },
+  SA: { en: "Saudi Arabia", zh: "沙特阿拉伯", ja: "サウジアラビア" },
+  LK: { en: "Sri Lanka", zh: "斯里兰卡", ja: "スリランカ" },
+  KE: { en: "Kenya", zh: "肯尼亚", ja: "ケニア" },
+  TZ: { en: "Tanzania", zh: "坦桑尼亚", ja: "タンザニア" },
+  MU: { en: "Mauritius", zh: "毛里求斯", ja: "モーリシャス" },
+  JM: { en: "Jamaica", zh: "牙买加", ja: "ジャマイカ" },
+  FJ: { en: "Fiji", zh: "斐济", ja: "フィジー" },
 };
 
 const REGIONS: Record<

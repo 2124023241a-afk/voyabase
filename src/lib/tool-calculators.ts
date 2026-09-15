@@ -74,6 +74,18 @@ export const TAX_RESIDENCY_COUNTRIES = [
   { code: "JP", name: "Japan", threshold: 183 },
   { code: "AU", name: "Australia", threshold: 183 },
   { code: "NZ", name: "New Zealand", threshold: 183 },
+  { code: "GE", name: "Georgia", threshold: 183 },
+  { code: "EE", name: "Estonia", threshold: 183 },
+  { code: "BG", name: "Bulgaria", threshold: 183 },
+  { code: "RO", name: "Romania", threshold: 183 },
+  { code: "RS", name: "Serbia", threshold: 183 },
+  { code: "HR", name: "Croatia", threshold: 183 },
+  { code: "GR", name: "Greece", threshold: 183 },
+  { code: "CH", name: "Switzerland", threshold: 183 },
+  { code: "AT", name: "Austria", threshold: 183 },
+  { code: "IN", name: "India", threshold: 182 },
+  { code: "ZA", name: "South Africa", threshold: 183 },
+  { code: "MA", name: "Morocco", threshold: 183 },
 ] as const;
 
 export function residencyCountrySlug(countryCode: string): string {

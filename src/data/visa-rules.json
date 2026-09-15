@@ -1,8 +1,12 @@
 {
-  "version": 3,
+  "version": 4,
   "updatedAt": "2026-08-20",
   "disclaimer": "Visa rules are informational only and change frequently. Verify with official government sources before travel.",
   "changelog": [
+    {
+      "date": "2026-08-20",
+      "summary": "Expanded coverage to 87 countries: added Georgia, the remaining EU/Schengen states (Estonia, Bulgaria, Romania), the Balkans, Armenia, Taiwan, Hong Kong, Philippines, Qatar, Saudi Arabia, Sri Lanka, India, Nepal, Kenya, Tanzania, Mauritius, Jamaica and Fiji."
+    },
     {
       "date": "2026-08-20",
       "summary": "Expanded coverage from 30 to 63 countries: all Schengen member states, main Latin American destinations, Israel and Morocco; added per-country verification dates."
@@ -1052,6 +1056,394 @@
         }
       ],
       "lastVerified": "2026-08-20"
+    },
+    {
+      "countryCode": "GE",
+      "countryName": "Georgia",
+      "sourceUrl": "https://www.mfa.gov.ge/",
+      "lastVerified": "2026-08-20",
+      "rules": [
+        {
+          "visaType": "visa-free",
+          "maxDays": 365
+        },
+        {
+          "visaType": "tourist",
+          "maxDays": 365
+        }
+      ]
+    },
+    {
+      "countryCode": "EE",
+      "countryName": "Estonia",
+      "sourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa_en",
+      "lastVerified": "2026-08-20",
+      "rules": [
+        {
+          "visaType": "visa-free",
+          "maxDays": 90
+        },
+        {
+          "visaType": "tourist",
+          "maxDays": 90
+        }
+      ]
+    },
+    {
+      "countryCode": "BG",
+      "countryName": "Bulgaria",
+      "sourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa_en",
+      "lastVerified": "2026-08-20",
+      "rules": [
+        {
+          "visaType": "visa-free",
+          "maxDays": 90
+        },
+        {
+          "visaType": "tourist",
+          "maxDays": 90
+        }
+      ]
+    },
+    {
+      "countryCode": "RO",
+      "countryName": "Romania",
+      "sourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa_en",
+      "lastVerified": "2026-08-20",
+      "rules": [
+        {
+          "visaType": "visa-free",
+          "maxDays": 90
+        },
+        {
+          "visaType": "tourist",
+          "maxDays": 90
+        }
+      ]
+    },
+    {
+      "countryCode": "RS",
+      "countryName": "Serbia",
+      "sourceUrl": "https://www.mfa.gov.rs/",
+      "lastVerified": "2026-08-20",
+      "rules": [
+        {
+          "visaType": "visa-free",
+          "maxDays": 90
+        },
+        {
+          "visaType": "tourist",
+          "maxDays": 90
+        }
+      ]
+    },
+    {
+      "countryCode": "AL",
+      "countryName": "Albania",
+      "sourceUrl": "https://punetejashtme.gov.al/",
+      "lastVerified": "2026-08-20",
+      "rules": [
+        {
+          "visaType": "visa-free",
+          "maxDays": 90
+        },
+        {
+          "visaType": "tourist",
+          "maxDays": 90
+        }
+      ]
+    },
+    {
+      "countryCode": "ME",
+      "countryName": "Montenegro",
+      "sourceUrl": "https://www.gov.me/",
+      "lastVerified": "2026-08-20",
+      "rules": [
+        {
+          "visaType": "visa-free",
+          "maxDays": 90
+        },
+        {
+          "visaType": "tourist",
+          "maxDays": 90
+        }
+      ]
+    },
+    {
+      "countryCode": "MK",
+      "countryName": "North Macedonia",
+      "sourceUrl": "https://mfa.gov.mk/",
+      "lastVerified": "2026-08-20",
+      "rules": [
+        {
+          "visaType": "visa-free",
+          "maxDays": 90
+        },
+        {
+          "visaType": "tourist",
+          "maxDays": 90
+        }
+      ]
+    },
+    {
+      "countryCode": "BA",
+      "countryName": "Bosnia and Herzegovina",
+      "sourceUrl": "https://mvp.gov.ba/",
+      "lastVerified": "2026-08-20",
+      "rules": [
+        {
+          "visaType": "visa-free",
+          "maxDays": 90
+        },
+        {
+          "visaType": "tourist",
+          "maxDays": 90
+        }
+      ]
+    },
+    {
+      "countryCode": "MD",
+      "countryName": "Moldova",
+      "sourceUrl": "https://mfa.gov.md/",
+      "lastVerified": "2026-08-20",
+      "rules": [
+        {
+          "visaType": "visa-free",
+          "maxDays": 90
+        },
+        {
+          "visaType": "tourist",
+          "maxDays": 90
+        }
+      ]
+    },
+    {
+      "countryCode": "AM",
+      "countryName": "Armenia",
+      "sourceUrl": "https://mfa.am/",
+      "lastVerified": "2026-08-20",
+      "rules": [
+        {
+          "visaType": "visa-free",
+          "maxDays": 180
+        },
+        {
+          "visaType": "tourist",
+          "maxDays": 180
+        }
+      ]
+    },
+    {
+      "countryCode": "TW",
+      "countryName": "Taiwan",
+      "sourceUrl": "https://www.boca.gov.tw/",
+      "lastVerified": "2026-08-20",
+      "rules": [
+        {
+          "visaType": "visa-free",
+          "maxDays": 90
+        },
+        {
+          "visaType": "tourist",
+          "maxDays": 90
+        }
+      ]
+    },
+    {
+      "countryCode": "HK",
+      "countryName": "Hong Kong",
+      "sourceUrl": "https://www.immd.gov.hk/",
+      "lastVerified": "2026-08-20",
+      "rules": [
+        {
+          "visaType": "visa-free",
+          "maxDays": 90
+        },
+        {
+          "visaType": "tourist",
+          "maxDays": 90
+        }
+      ]
+    },
+    {
+      "countryCode": "PH",
+      "countryName": "Philippines",
+      "sourceUrl": "https://immigration.gov.ph/",
+      "lastVerified": "2026-08-20",
+      "rules": [
+        {
+          "visaType": "visa-free",
+          "maxDays": 30
+        },
+        {
+          "visaType": "tourist",
+          "maxDays": 30
+        },
+        {
+          "visaType": "e-visa",
+          "maxDays": 30
+        }
+      ]
+    },
+    {
+      "countryCode": "QA",
+      "countryName": "Qatar",
+      "sourceUrl": "https://www.moi.gov.qa/",
+      "lastVerified": "2026-08-20",
+      "rules": [
+        {
+          "visaType": "visa-free",
+          "maxDays": 90
+        },
+        {
+          "visaType": "tourist",
+          "maxDays": 90
+        }
+      ]
+    },
+    {
+      "countryCode": "SA",
+      "countryName": "Saudi Arabia",
+      "sourceUrl": "https://visa.mofa.gov.sa/",
+      "lastVerified": "2026-08-20",
+      "rules": [
+        {
+          "visaType": "e-visa",
+          "maxDays": 90
+        },
+        {
+          "visaType": "tourist",
+          "maxDays": 90
+        }
+      ]
+    },
+    {
+      "countryCode": "LK",
+      "countryName": "Sri Lanka",
+      "sourceUrl": "https://www.srilankaevisa.lk/",
+      "lastVerified": "2026-08-20",
+      "rules": [
+        {
+          "visaType": "e-visa",
+          "maxDays": 60
+        },
+        {
+          "visaType": "tourist",
+          "maxDays": 30
+        }
+      ]
+    },
+    {
+      "countryCode": "IN",
+      "countryName": "India",
+      "sourceUrl": "https://indianvisaonline.gov.in/",
+      "lastVerified": "2026-08-20",
+      "rules": [
+        {
+          "visaType": "e-visa",
+          "maxDays": 90
+        },
+        {
+          "visaType": "tourist",
+          "maxDays": 90
+        }
+      ]
+    },
+    {
+      "countryCode": "NP",
+      "countryName": "Nepal",
+      "sourceUrl": "https://www.immigration.gov.np/",
+      "lastVerified": "2026-08-20",
+      "rules": [
+        {
+          "visaType": "tourist",
+          "maxDays": 90
+        },
+        {
+          "visaType": "e-visa",
+          "maxDays": 90
+        }
+      ]
+    },
+    {
+      "countryCode": "KE",
+      "countryName": "Kenya",
+      "sourceUrl": "https://www.etakenya.go.ke/",
+      "lastVerified": "2026-08-20",
+      "rules": [
+        {
+          "visaType": "e-visa",
+          "maxDays": 90
+        },
+        {
+          "visaType": "tourist",
+          "maxDays": 90
+        }
+      ]
+    },
+    {
+      "countryCode": "TZ",
+      "countryName": "Tanzania",
+      "sourceUrl": "https://www.immigration.go.tz/",
+      "lastVerified": "2026-08-20",
+      "rules": [
+        {
+          "visaType": "e-visa",
+          "maxDays": 90
+        },
+        {
+          "visaType": "tourist",
+          "maxDays": 90
+        }
+      ]
+    },
+    {
+      "countryCode": "MU",
+      "countryName": "Mauritius",
+      "sourceUrl": "https://passport.govmu.org/",
+      "lastVerified": "2026-08-20",
+      "rules": [
+        {
+          "visaType": "visa-free",
+          "maxDays": 90
+        },
+        {
+          "visaType": "tourist",
+          "maxDays": 90
+        }
+      ]
+    },
+    {
+      "countryCode": "JM",
+      "countryName": "Jamaica",
+      "sourceUrl": "https://www.pica.gov.jm/",
+      "lastVerified": "2026-08-20",
+      "rules": [
+        {
+          "visaType": "visa-free",
+          "maxDays": 90
+        },
+        {
+          "visaType": "tourist",
+          "maxDays": 90
+        }
+      ]
+    },
+    {
+      "countryCode": "FJ",
+      "countryName": "Fiji",
+      "sourceUrl": "https://www.immigration.gov.fj/",
+      "lastVerified": "2026-08-20",
+      "rules": [
+        {
+          "visaType": "visa-free",
+          "maxDays": 120
+        },
+        {
+          "visaType": "tourist",
+          "maxDays": 120
+        }
+      ]
     }
   ]
 }
