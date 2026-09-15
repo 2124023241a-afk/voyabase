@@ -175,11 +175,14 @@
   Cambodia and Egypt were moved from visa-free to visa/e-visa, Indonesia was
   corrected to e-VOA/C1/E33G, Sri Lanka's ETA to 30 days, and Vietnam to
   visa-free 45 / e-visa 90. The rule changelog records the corrections.
+- The compliance calendar now exports an RFC 5545 `.ics` file (all-day
+  events, 7-day and 1-day display alarms, origin URLs) so users can bring
+  visa, tax and residency deadlines into Google, Apple or Outlook calendars.
 
 ## Quality gates
 
-- `npm test`: 277 unit tests
-- `npm run test:e2e`: 57 Playwright tests
+- `npm test`: 286 unit tests
+- `npm run test:e2e`: 58 Playwright tests
 - `npm run lint`, `npm run typecheck`, `npm run build`
 - `npm run validate:data`, `npm run validate:rules`
 - `npm run security`

@@ -659,6 +659,7 @@ export const zh = {
   complianceVisaExpiry: "签证到期",
   complianceResidencyTrigger: "居住门槛触发",
   complianceTaxDeadline: "税务截止",
+  calendarDownload: "下载日历 (.ics)",
   taxChecklistTitle: "报税季清单",
   taxChecklistSubtitle: "本税务年度的季度税、申报窗口、FEIE 进度与居住触发。",
   taxChecklistDone: "已完成",

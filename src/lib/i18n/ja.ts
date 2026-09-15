@@ -697,6 +697,7 @@ export const ja: Record<keyof typeof zh, string> = {
   complianceVisaExpiry: "ビザ満了",
   complianceResidencyTrigger: "居住基準到達",
   complianceTaxDeadline: "税務期限",
+  calendarDownload: "カレンダーをダウンロード (.ics)",
   taxChecklistTitle: "税務シーズンチェックリスト",
   taxChecklistSubtitle: "四半期税・申告期間・FEIE進捗・居住基準到達をこの税務年度で一覧。",
   taxChecklistDone: "完了",

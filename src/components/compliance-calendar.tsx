@@ -3,13 +3,16 @@
 import Link from "next/link";
 import {
   CalendarClock,
+  Download,
   Landmark,
   ScrollText,
 } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { formatDate } from "@/lib/format";
 import { messages } from "@/lib/i18n";
+import { buildIcs, icsFileName, type IcsEventInput } from "@/lib/ics";
 import { countryName } from "@/lib/localize";
 import {
   buildComplianceCalendar,
@@ -43,6 +46,53 @@ export function ComplianceCalendar({
   const ui = messages(language);
   const events = buildComplianceCalendar(stays, region, today);
 
+  function eventHref(event: ComplianceCalendarItem): string {
+    if (event.kind === "visa") return "/itinerary";
+    if (event.kind === "residency") return "/";
+    return "/calendar";
+  }
+
+  function eventTitle(event: ComplianceCalendarItem): string {
+    const kindLabel =
+      event.kind === "visa"
+        ? ui.complianceVisaExpiry
+        : event.kind === "tax"
+          ? ui.complianceTaxDeadline
+          : ui.complianceResidencyTrigger;
+    const location =
+      event.kind === "tax" && !event.countryCode
+        ? event.countryName
+        : countryName(event.countryCode, language);
+    return `${kindLabel} · ${location}`;
+  }
+
+  function handleDownloadIcs() {
+    const origin =
+      typeof window !== "undefined" ? window.location.origin : "";
+    const inputs: IcsEventInput[] = events.map((event) => ({
+      id: event.id,
+      date: event.date,
+      title: eventTitle(event),
+      description:
+        event.windowStart && event.windowEnd
+          ? `${formatDate(event.windowStart, language)} - ${formatDate(
+              event.windowEnd,
+              language,
+            )}`
+          : undefined,
+      url: origin ? `${origin}${eventHref(event)}` : undefined,
+    }));
+    const blob = new Blob([buildIcs(inputs)], {
+      type: "text/calendar;charset=utf-8",
+    });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = icsFileName(today);
+    anchor.click();
+    URL.revokeObjectURL(url);
+  }
+
   if (events.length === 0) {
     return (
       <div className="mt-6 rounded-md border border-border bg-card p-6 text-center text-sm text-muted-foreground">
@@ -59,6 +109,20 @@ export function ComplianceCalendar({
 
   return (
     <div className="mt-6 space-y-8">
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-xs text-muted-foreground">
+          {events.length} {ui.alerts}
+        </p>
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={handleDownloadIcs}
+          className="shrink-0"
+        >
+          <Download className="size-4" />
+          {ui.calendarDownload}
+        </Button>
+      </div>
       {groups.map((group) => {
         const items = events.filter(
           (event) => urgencyFor(event.daysAway) === group.key,

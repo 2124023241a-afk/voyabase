@@ -713,6 +713,7 @@ export const en: Record<keyof typeof zh, string> = {
   complianceVisaExpiry: "Visa expires",
   complianceResidencyTrigger: "Residency threshold reached",
   complianceTaxDeadline: "Tax deadline",
+  calendarDownload: "Download calendar (.ics)",
   taxChecklistTitle: "Tax-season checklist",
   taxChecklistSubtitle:
     "Quarterly payments, filing windows, FEIE progress and residency triggers for this tax year.",

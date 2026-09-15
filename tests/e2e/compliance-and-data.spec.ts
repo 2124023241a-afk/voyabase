@@ -12,6 +12,27 @@ test("compliance calendar shows upcoming deadlines from stays", async ({
   ).toBeVisible();
 });
 
+test("compliance calendar can export an ICS file", async ({ page }) => {
+  await page.goto("/calendar");
+  const button = page.getByRole("button", {
+    name: "Download calendar (.ics)",
+  });
+  await expect(button).toBeVisible();
+  const downloadPromise = page.waitForEvent("download");
+  await button.click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toMatch(
+    /^voyabase-compliance-\d{4}-\d{2}-\d{2}\.ics$/,
+  );
+  const path = await download.path();
+  const fs = await import("node:fs/promises");
+  const content = await fs.readFile(path, "utf8");
+  expect(content).toContain("BEGIN:VCALENDAR");
+  expect(content).toContain("BEGIN:VEVENT");
+  expect(content).toContain("END:VCALENDAR");
+  expect(content).toMatch(/SUMMARY:.+/);
+});
+
 test("data sources page lists rules and official sources", async ({
   page,
 }) => {
