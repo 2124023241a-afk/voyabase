@@ -2,20 +2,23 @@
 
 当前产品功能代码已完成，剩余工作主要是真实环境配置、支付闭环、部署与上线验证。按以下顺序执行。
 
-## 第 0 步：提交当前开发基线
+## 第 0 步：确认当前开发基线
 
-当前改动都在 `feat/dual-mode-employer` 分支，先提交并推送，避免后续配置过程中丢失。
+`main` 已包含当前产品代码基线。每个独立开发单元使用单独分支，从最新的
+`main` 开始，并只提交本单元涉及的文件。
 
 ```bash
-git add -A
-git commit -m "feat: complete personal and employer dual-mode product"
-git push -u origin feat/dual-mode-employer
+git status
+git switch main
+git pull --ff-only
+git switch -c <type>/<short-description>
 ```
 
 完成后确认：
 
-- `.env.local` 没有被提交。
+- `.env.local` 没有被跟踪或提交。
 - `node_modules` 和 `.next` 没有被提交。
+- 本单元的质量门禁通过后再使用 scoped `git add` 和 conventional commit。
 
 ## 第 1 步：创建并配置 Supabase
 

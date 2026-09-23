@@ -112,7 +112,7 @@ Detailed design notes, schema, compliance guardrails, and cost notes live in
 
 ## Quick start
 
-Requirements: Node.js 20+ and npm.
+Requirements: Node.js 20.19+ and npm.
 
 ```bash
 npm ci
@@ -125,7 +125,7 @@ offline and seeds sample stays and transactions on first launch.
 ## Checks
 
 ```bash
-npm test          # 171 unit tests for domain logic
+npm test          # 343 unit tests for domain logic
 npm run lint
 npm run typecheck
 npm run validate:data

@@ -4,7 +4,7 @@ Thanks for helping improve Voyabase.
 
 ## Development setup
 
-Requirements: Node.js 20+ and npm.
+Requirements: Node.js 20.19+ and npm.
 
 ```bash
 npm ci

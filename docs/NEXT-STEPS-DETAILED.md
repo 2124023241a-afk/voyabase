@@ -2,16 +2,19 @@
 
 本手册按步骤展开，每一步都写明操作入口、具体命令、需要填写的值，以及完成标准。
 
-## 第 0 步：提交当前代码
+## 第 0 步：确认当前代码基线
 
 ### 做什么
-把当前 `feat/dual-mode-employer` 分支的完整改动保存成提交，并推送到远程。
+确认 `main` 与远程同步，并为每个开发单元创建独立分支。不要使用
+`git add -A` 盲目纳入全部文件。
 
 ### 具体操作
 
 ```bash
-cd C:\Users\ASUS\Documents\project4
 git status
+git switch main
+git pull --ff-only
+git switch -c <type>/<short-description>
 ```
 
 确认以下内容没有被提交：
@@ -23,17 +26,16 @@ node_modules
 test-results
 ```
 
-然后执行：
+完成改动和质量门禁后，只暂存本单元涉及的文件：
 
 ```bash
-git add -A
-git commit -m "feat: complete personal and employer dual-mode product"
-git push -u origin feat/dual-mode-employer
+git add <scoped files>
+git commit -m "<type>: <summary>"
 ```
 
 ### 完成标准
 
-- 远程仓库能看到 `feat/dual-mode-employer`。
+- 当前分支从最新的 `main` 创建。
 - `git status` 干净或只剩不需要提交的文件。
 - 本地仍能通过：
 
@@ -327,12 +329,11 @@ NEXT_PUBLIC_LEGAL_ENTITY=<真实主体名称>
 
 ### 4.1 推送代码
 
-如果还没有合并到主分支：
+确认功能分支已通过 Pull Request 合并到 `main`，然后部署最新主分支：
 
 ```bash
-git checkout main
-git merge feat/dual-mode-employer
-git push origin main
+git switch main
+git pull --ff-only origin main
 ```
 
 ### 4.2 导入 Vercel

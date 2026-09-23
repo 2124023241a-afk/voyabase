@@ -8,6 +8,9 @@
 - The security baseline is in place: CSP/security headers, Supabase RLS,
   signed billing webhooks, CSV formula escaping, no XSS sinks, dependency
   audit clean.
+- The September 2026 dependency refresh moved Next.js to 16.3.6, sharp to
+  0.35.4, js-yaml to 4.3.2 and Vitest to 4.1.11. `npm run security` now
+  reports 0 vulnerabilities while keeping the project on Node.js 20.19+.
 - The last hardening pass replaced forgeable availability tokens with opaque
   server-resolved share tokens, removed checkout Origin trust, added email
   abuse limits, made webhook retries reliable, and kept local data usable when
@@ -127,7 +130,7 @@
   confirm, member form) are now code-split with `next/dynamic`, cutting the
   dashboard's initial JS by roughly half a megabyte in dev and shrinking the
   production route chunks that ship on first load.
-- CI/CD: a GitHub Actions workflow runs typecheck, lint, 236 unit tests, rule
+- CI/CD: a GitHub Actions workflow runs typecheck, lint, 343 unit tests, rule
   and city data validation, the production-env check, build, dependency audit
   and the full Playwright suite (chromium channel, configurable via
   `PLAYWRIGHT_CHANNEL`) on every push and pull request.

@@ -4,9 +4,9 @@
 | --- | --- |
 | 产品名 | Voyabase |
 | 版本 | v0.3（MVP 已实现，账户与付费处于可配置阶段） |
-| 文档日期 | 2026-08-07 |
+| 文档日期 | 2026-09-23 |
 | 文档状态 | 当前实现 + 下一步规划 |
-| 技术栈 | Next.js 16、React 19、TypeScript、Tailwind CSS v4、localStorage DataStore、Supabase/Stripe/Resend 预留 |
+| 技术栈 | Next.js 16、React 19、TypeScript、Tailwind CSS v4、localStorage DataStore、Supabase、Creem/Stripe、Resend |
 
 ## 1. 产品定位
 
@@ -258,7 +258,7 @@ Supabase 预留表：
 
 - Free：核心停留、交易、报告和本地备份。
 - Pro：183 天税务居住追踪、旅行年度概览、CSV 导出、PDF 报告、未来无限停留/交易。
-- 当前 Pro 为本地演示模式，真实 Stripe 订阅待配置。
+- 当前 Pro 已接入 Creem 优先的结算、Webhook 和 Customer Portal 流程；真实产品 ID、生产密钥和测试支付仍待配置，Stripe 作为备选保留。
 
 ### 7.2 下一阶段收入模型
 
@@ -280,11 +280,11 @@ Supabase 预留表：
 
 ### 阶段二：真实账户与付费（P1）
 
-- [ ] Supabase 邮箱 magic link 登录
-- [ ] `user_state` 云同步与首次迁移
+- [ ] Supabase 邮箱 magic link 登录（代码完成，待生产项目配置）
+- [ ] `user_state` 云同步与首次迁移（代码完成，待生产项目配置）
 - [x] 云同步冲突合并与时间戳迁移
 - [x] 服务端计划查询接口与 RLS 收紧
-- [ ] Stripe 真实订阅闭环
+- [ ] Creem / Stripe 真实订阅闭环（代码完成，待生产产品和支付测试）
 - [x] Customer Portal API
 - [x] Resend 提醒邮件 API（需配置密钥）
 - [x] 免费额度限制（本地演示层，服务端计费上线后复核）
@@ -319,10 +319,10 @@ npm run security
 
 当前基线：
 
-- 171 个单元测试
-- 38 个 Playwright E2E
+- 343 个单元测试
+- 66 个 Playwright E2E
 
-发布前必须通过全部检查，且 `npm audit` 无可修复的高危漏洞。
+发布前必须通过全部检查；当前 `npm audit` 为 0 个漏洞。
 
 ## 10. 风险处置状态
 
