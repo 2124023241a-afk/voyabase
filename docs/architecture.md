@@ -42,7 +42,11 @@ entities are recorded as tombstones so an older device cannot resurrect them.
 `SupabaseDataStore` batches rapid local writes into a single remote flush and
 uses the remote `updated_at` as an optimistic concurrency guard. If another
 device changed the state between read and write, the push retries against the
-newest snapshot instead of silently overwriting it.
+newest snapshot instead of silently overwriting it. Local mutations are also
+appended to a versioned outbox in `localStorage`; failed pushes stay queued,
+retry when the browser reconnects, and complete only through the sequence
+boundary captured before each push. This keeps writes made during a sync pass
+pending for the next pass.
 
 To move to Supabase later:
 

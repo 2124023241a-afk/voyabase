@@ -46,6 +46,7 @@ interface AppHeaderProps {
   language: Language;
   displayTimezone: string;
   syncStatus?: SyncStatus;
+  syncPendingCount?: number;
   onSelectLanguage: (language: Language) => void;
   onNewStay?: () => void;
   onOpenSettings?: () => void;
@@ -60,6 +61,7 @@ export function AppHeader({
   language,
   displayTimezone,
   syncStatus,
+  syncPendingCount = 0,
   onSelectLanguage,
   onNewStay,
   onOpenSettings,
@@ -88,13 +90,17 @@ export function AppHeader({
     { href: "/", label: ui.navPersonal, icon: Compass },
     { href: "/team", label: ui.navTeam, icon: Users },
   ];
-  const syncMeta = syncStatus ? SYNC_META[syncStatus] : null;
-  const syncLabel = syncStatus
-    ? syncStatus === "local"
+  const effectiveSyncStatus =
+    syncStatus === "synced" && syncPendingCount > 0 ? "syncing" : syncStatus;
+  const syncMeta = effectiveSyncStatus
+    ? SYNC_META[effectiveSyncStatus]
+    : null;
+  const syncLabel = effectiveSyncStatus
+    ? effectiveSyncStatus === "local"
       ? ui.syncLocalOnly
-      : syncStatus === "syncing"
+      : effectiveSyncStatus === "syncing"
         ? ui.syncSyncing
-        : syncStatus === "synced"
+        : effectiveSyncStatus === "synced"
           ? ui.syncSynced
           : ui.syncOffline
     : null;
@@ -216,10 +222,15 @@ export function AppHeader({
                 className={cn(
                   "size-3.5",
                   syncMeta.tone,
-                  syncStatus === "syncing" && "animate-spin",
+                  effectiveSyncStatus === "syncing" && "animate-spin",
                 )}
               />
               <span>{syncLabel}</span>
+              {syncPendingCount > 0 && (
+                <span className="rounded bg-background px-1.5 py-0.5 text-[10px] font-semibold tabular-nums">
+                  {syncPendingCount}
+                </span>
+              )}
             </div>
           )}
           <div className="hidden items-center gap-1.5 rounded-md border border-border bg-muted px-2.5 py-1.5 text-xs text-muted-foreground xl:flex 2xl:hidden">

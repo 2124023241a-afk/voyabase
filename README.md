@@ -69,8 +69,10 @@ Optimization summary and next tracks: [docs/OPTIMIZATION.md](docs/OPTIMIZATION.m
   footprints, year route, stats and a downloadable share card.
 - **Reliability:** an error boundary catches render failures, and the service
   worker precaches key routes with stale-while-revalidate caching.
-- **Sync clarity:** the header shows whether data is local only, syncing,
-  synced, or offline, so cloud accounts never feel ambiguous.
+- **Sync clarity:** local writes enter a persistent offline outbox before
+  cloud sync, and the header shows whether data is local only, syncing,
+  synced, or offline with the number of pending mutations. Failed pushes retry
+  automatically when connectivity returns.
 - **Itinerary and print:** trip planning plus a printable monthly report.
 - **Data backup:** export and restore the full state as a dated JSON file.
 - **Localization:** English, Chinese, and Japanese UI.
@@ -105,7 +107,9 @@ All data lives behind the `DataStore` interface in
 call `getState()`, the save/delete methods, and `subscribe()`. The default
 implementation persists to `localStorage`; a `SupabaseDataStore` with the same
 interface is ready to be enabled by setting `NEXT_PUBLIC_SUPABASE_URL` and
-`NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+`NEXT_PUBLIC_SUPABASE_ANON_KEY`. Cloud sync drains a versioned outbox in the
+background, preserves entity-level last-write-wins behavior, and treats
+deletion tombstones as authoritative.
 
 Detailed design notes, schema, compliance guardrails, and cost notes live in
 [`docs/architecture.md`](docs/architecture.md). The Supabase schema is in
@@ -126,7 +130,7 @@ offline and seeds sample stays and transactions on first launch.
 ## Checks
 
 ```bash
-npm test          # 171 unit tests for domain logic
+npm test          # 353 unit tests for domain and sync logic
 npm run lint
 npm run typecheck
 npm run validate:data

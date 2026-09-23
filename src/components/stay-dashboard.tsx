@@ -136,6 +136,7 @@ export function StayDashboard() {
     plan,
     upgrade,
     syncStatus,
+    syncPendingCount,
     accessToken,
     language,
     ui,
@@ -505,6 +506,7 @@ export function StayDashboard() {
         language={language}
         displayTimezone={state.settings.displayTimezone}
         syncStatus={syncStatus}
+        syncPendingCount={syncPendingCount}
         onSelectLanguage={selectLanguage}
         stays={state.stays}
         transactions={state.transactions}

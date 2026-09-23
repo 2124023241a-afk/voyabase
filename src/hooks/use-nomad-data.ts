@@ -6,6 +6,8 @@ import {
   createDataStore,
   type NomadState,
   type StoreWithSync,
+  type SyncSnapshot,
+  type SyncStatus,
 } from "@/lib/data-store";
 import { getUsdRates, type UsdRateTable } from "@/lib/finance";
 import { messages } from "@/lib/i18n";
@@ -17,9 +19,14 @@ import type { Language } from "@/lib/types";
 export function useNomadData() {
   const [store] = useState<StoreWithSync>(() => createDataStore());
   const supabase = useState(() => createSupabaseClient())[0];
-  const [syncStatus, setSyncStatus] = useState<
-    "local" | "syncing" | "synced" | "offline"
-  >("local");
+  const [hasSession, setHasSession] = useState(false);
+  const [syncSnapshot, setSyncSnapshot] = useState<SyncSnapshot>(() =>
+    store.getSyncSnapshot?.() ?? {
+      syncing: false,
+      pendingCount: 0,
+      hasError: false,
+    },
+  );
   const [state, setState] = useState<NomadState | null>(null);
   const [usdRates, setUsdRates] = useState<UsdRateTable | null>(null);
   const [plan, setPlan] = useState<Plan>(() => readPlan());
@@ -57,26 +64,26 @@ export function useNomadData() {
   }, [store, reload]);
 
   useEffect(() => {
+    return store.subscribeSync?.(setSyncSnapshot);
+  }, [store]);
+
+  useEffect(() => {
     if (!supabase) return;
     void supabase.auth.getSession().then(({ data }) => {
       setAccessToken(data.session?.access_token ?? null);
+      setHasSession(Boolean(data.session));
       if (data.session) {
-        setSyncStatus("syncing");
         void (async () => {
-          const ok = store.syncRemote ? await store.syncRemote() : true;
-          setSyncStatus(ok ? "synced" : "offline");
+          if (store.syncRemote) await store.syncRemote();
         })();
-      } else {
-        setSyncStatus("local");
       }
     });
     const { data: subscription } = supabase.auth.onAuthStateChange(
       async (_event, session) => {
         setAccessToken(session?.access_token ?? null);
+        setHasSession(Boolean(session));
         if (session) {
-          setSyncStatus("syncing");
-          const ok = store.syncRemote ? await store.syncRemote() : true;
-          setSyncStatus(ok ? "synced" : "offline");
+          if (store.syncRemote) await store.syncRemote();
           const response = await fetch("/api/plan", {
             headers: {
               Authorization: `Bearer ${session.access_token}`,
@@ -107,13 +114,39 @@ export function useNomadData() {
             writePlan("pro");
             setPlan("pro");
           }
-        } else {
-          setSyncStatus("local");
         }
       },
     );
     return () => subscription.subscription.unsubscribe();
   }, [store, supabase]);
+
+  useEffect(() => {
+    if (
+      !supabase ||
+      !hasSession ||
+      syncSnapshot.syncing ||
+      (!syncSnapshot.hasError && syncSnapshot.pendingCount === 0)
+    ) {
+      return;
+    }
+    const retry = () => {
+      if (navigator.onLine === false) return;
+      void store.syncRemote?.();
+    };
+    window.addEventListener("online", retry);
+    const interval = window.setInterval(retry, 30_000);
+    return () => {
+      window.removeEventListener("online", retry);
+      window.clearInterval(interval);
+    };
+  }, [
+    hasSession,
+    store,
+    supabase,
+    syncSnapshot.hasError,
+    syncSnapshot.pendingCount,
+    syncSnapshot.syncing,
+  ]);
 
   useEffect(() => {
     let cancelled = false;
@@ -127,6 +160,15 @@ export function useNomadData() {
 
   const language: Language = state?.settings.language ?? "zh";
   const ui = messages(language);
+  const syncStatus: SyncStatus =
+    !supabase || !hasSession
+      ? "local"
+      : syncSnapshot.syncing
+        ? "syncing"
+        : syncSnapshot.hasError
+          ? "offline"
+          : "synced";
+  const syncPendingCount = hasSession ? syncSnapshot.pendingCount : 0;
   const today = state
     ? dayKey || todayInTimezone(state.settings.displayTimezone, new Date())
     : "";
@@ -153,6 +195,7 @@ export function useNomadData() {
     plan,
     upgrade,
     syncStatus,
+    syncPendingCount,
     accessToken,
     language,
     ui,

@@ -9,7 +9,12 @@ import type {
 } from "../types";
 import { LocalStorageDataStore, migrateState } from "./local";
 import { mergeStates } from "./merge";
-import type { DataStore, NomadState } from "./types";
+import { SyncOutbox, type SyncMutationKind } from "./outbox";
+import type {
+  DataStore,
+  NomadState,
+  SyncSnapshot,
+} from "./types";
 
 interface RemoteSnapshot {
   state: NomadState;
@@ -18,9 +23,12 @@ interface RemoteSnapshot {
 
 export class SupabaseDataStore implements DataStore {
   private listeners = new Set<() => void>();
-  private pendingFlush: Promise<void> | null = null;
+  private syncListeners = new Set<(snapshot: SyncSnapshot) => void>();
+  private pendingFlush: Promise<boolean> | null = null;
   private flushTimer: ReturnType<typeof setTimeout> | null = null;
-  private dirty = false;
+  private outbox = new SyncOutbox();
+  private dirty = this.outbox.snapshot().pendingCount > 0;
+  private syncing = false;
 
   constructor(
     private client: SupabaseClient,
@@ -87,8 +95,21 @@ export class SupabaseDataStore implements DataStore {
     await this.pushState(userId, merged, latest.updatedAt);
   }
 
-  private enqueuePush(): void {
+  private emitSync(): void {
+    const snapshot = this.getSyncSnapshot();
+    this.syncListeners.forEach((listener) => listener(snapshot));
+  }
+
+  private setSyncing(syncing: boolean): void {
+    if (this.syncing === syncing) return;
+    this.syncing = syncing;
+    this.emitSync();
+  }
+
+  private enqueuePush(kind: SyncMutationKind, entityId?: string): void {
     this.dirty = true;
+    this.outbox.enqueue(kind, entityId);
+    this.emitSync();
     if (this.pendingFlush || this.flushTimer) return;
     this.flushTimer = setTimeout(() => {
       this.flushTimer = null;
@@ -99,19 +120,50 @@ export class SupabaseDataStore implements DataStore {
     }, 0);
   }
 
-  private async flushLoop(): Promise<void> {
-    while (this.dirty) {
-      this.dirty = false;
-      try {
-        const userId = await this.currentUserId();
-        if (!userId) continue;
-        const state = await this.local.getState();
-        const remote = await this.remoteSnapshot(userId);
-        await this.pushState(userId, state, remote?.updatedAt);
-      } catch {
-        return;
+  private async flushLoop(): Promise<boolean> {
+    const ownsSyncState = !this.syncing;
+    if (ownsSyncState) this.setSyncing(true);
+    try {
+      while (this.dirty || this.outbox.pendingThrough() > 0) {
+        const throughSequence = this.outbox.pendingThrough();
+        if (throughSequence === 0) {
+          this.dirty = false;
+          break;
+        }
+        this.dirty = false;
+        try {
+          const userId = await this.currentUserId();
+          if (!userId) return false;
+          const state = await this.local.getState();
+          const remote = await this.remoteSnapshot(userId);
+          await this.pushState(userId, state, remote?.updatedAt);
+          this.outbox.complete(throughSequence);
+          this.emitSync();
+        } catch {
+          this.dirty = true;
+          this.outbox.fail();
+          this.emitSync();
+          return false;
+        }
       }
+      return this.outbox.snapshot().pendingCount === 0;
+    } finally {
+      if (ownsSyncState) this.setSyncing(false);
     }
+  }
+
+  private async runPendingFlush(): Promise<boolean> {
+    if (this.flushTimer) {
+      clearTimeout(this.flushTimer);
+      this.flushTimer = null;
+    }
+    if (this.pendingFlush) await this.pendingFlush;
+    if (!this.dirty && this.outbox.pendingThrough() === 0) return true;
+    this.pendingFlush = this.flushLoop().finally(() => {
+      this.pendingFlush = null;
+    });
+    await this.pendingFlush;
+    return this.outbox.snapshot().pendingCount === 0;
   }
 
   async getState(): Promise<NomadState> {
@@ -119,9 +171,12 @@ export class SupabaseDataStore implements DataStore {
     try {
       const userId = await this.currentUserId();
       if (!userId) return local;
+      const throughSequence = this.outbox.pendingThrough();
       const remote = await this.remoteSnapshot(userId);
       if (!remote) {
         await this.pushState(userId, local);
+        this.outbox.complete(throughSequence);
+        this.emitSync();
         return local;
       }
       const merged = mergeStates(local, remote.state);
@@ -129,6 +184,8 @@ export class SupabaseDataStore implements DataStore {
       if (merged.updatedAt !== remote.state.updatedAt) {
         await this.pushState(userId, merged, remote.updatedAt);
       }
+      this.outbox.complete(throughSequence);
+      this.emitSync();
       return merged;
     } catch {
       return local;
@@ -137,47 +194,47 @@ export class SupabaseDataStore implements DataStore {
 
   async replaceState(state: NomadState): Promise<void> {
     await this.local.replaceState(state);
-    this.enqueuePush();
+    this.enqueuePush("replace-state");
   }
 
   async saveStay(stay: Stay): Promise<void> {
     await this.local.saveStay(stay);
-    this.enqueuePush();
+    this.enqueuePush("save-stay", stay.id);
   }
 
   async deleteStay(id: string): Promise<void> {
     await this.local.deleteStay(id);
-    this.enqueuePush();
+    this.enqueuePush("delete-stay", id);
   }
 
   async saveTransaction(transaction: Transaction): Promise<void> {
     await this.local.saveTransaction(transaction);
-    this.enqueuePush();
+    this.enqueuePush("save-transaction", transaction.id);
   }
 
   async deleteTransaction(id: string): Promise<void> {
     await this.local.deleteTransaction(id);
-    this.enqueuePush();
+    this.enqueuePush("delete-transaction", id);
   }
 
   async saveSettings(settings: Settings): Promise<void> {
     await this.local.saveSettings(settings);
-    this.enqueuePush();
+    this.enqueuePush("save-settings");
   }
 
   async saveOrganization(organization: Organization): Promise<void> {
     await this.local.saveOrganization(organization);
-    this.enqueuePush();
+    this.enqueuePush("save-organization", organization.id);
   }
 
   async saveTeamMember(member: TeamMember): Promise<void> {
     await this.local.saveTeamMember(member);
-    this.enqueuePush();
+    this.enqueuePush("save-member", member.id);
   }
 
   async deleteTeamMember(id: string): Promise<void> {
     await this.local.deleteTeamMember(id);
-    this.enqueuePush();
+    this.enqueuePush("delete-member", id);
   }
 
   subscribe(listener: () => void): () => void {
@@ -189,29 +246,46 @@ export class SupabaseDataStore implements DataStore {
     };
   }
 
+  getSyncSnapshot(): SyncSnapshot {
+    return {
+      syncing: this.syncing,
+      ...this.outbox.snapshot(),
+    };
+  }
+
+  subscribeSync(
+    listener: (snapshot: SyncSnapshot) => void,
+  ): () => void {
+    this.syncListeners.add(listener);
+    listener(this.getSyncSnapshot());
+    return () => {
+      this.syncListeners.delete(listener);
+    };
+  }
+
   async flushRemote(): Promise<void> {
-    if (this.flushTimer) {
-      clearTimeout(this.flushTimer);
-      this.flushTimer = null;
-    }
-    if (this.pendingFlush) await this.pendingFlush;
-    if (this.dirty) {
-      this.pendingFlush = this.flushLoop().finally(() => {
-        this.pendingFlush = null;
-      });
-      await this.pendingFlush;
+    this.setSyncing(true);
+    try {
+      await this.runPendingFlush();
+    } finally {
+      this.setSyncing(false);
     }
   }
 
   async syncRemote(): Promise<boolean> {
+    this.setSyncing(true);
     try {
-      await this.flushRemote();
+      const flushed = await this.runPendingFlush();
+      if (!flushed) return false;
       const userId = await this.currentUserId();
       if (!userId) return true;
+      const throughSequence = this.outbox.pendingThrough();
       const local = await this.local.getState();
       const remote = await this.remoteSnapshot(userId);
       if (!remote) {
         await this.pushState(userId, local);
+        this.outbox.complete(throughSequence);
+        this.emitSync();
         return true;
       }
       const merged = mergeStates(local, remote.state);
@@ -219,11 +293,17 @@ export class SupabaseDataStore implements DataStore {
       if (merged.updatedAt !== remote.state.updatedAt) {
         await this.pushState(userId, merged, remote.updatedAt);
       }
+      this.outbox.complete(throughSequence);
       this.listeners.forEach((listener) => listener());
+      this.emitSync();
       return true;
     } catch {
       // Local-first: remote failures must never block the local workbench.
+      this.outbox.fail();
+      this.emitSync();
       return false;
+    } finally {
+      this.setSyncing(false);
     }
   }
 }

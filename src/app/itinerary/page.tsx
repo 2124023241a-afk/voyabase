@@ -26,6 +26,7 @@ export default function ItineraryPage() {
     usdRates,
     plan,
     syncStatus,
+    syncPendingCount,
     language,
     ui,
     today,
@@ -71,6 +72,7 @@ export default function ItineraryPage() {
         language={language}
         displayTimezone={state.settings.displayTimezone}
         syncStatus={syncStatus}
+        syncPendingCount={syncPendingCount}
         onSelectLanguage={selectLanguage}
         stays={state.stays}
         transactions={state.transactions}
