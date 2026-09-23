@@ -371,6 +371,10 @@ export const zh = {
   toolWindow: "滚动窗口",
   toolResultTitle: "计算结果",
   toolSaveToWorkbench: "保存到工作台继续跟踪",
+  toolCopyShareLink: "复制分享链接",
+  toolShareLinkCopied: "已复制链接",
+  toolShareLinkCopyFailed: "复制失败",
+  toolShareLinkHint: "链接中只包含你填写的计划日期。",
   toolReset: "清空",
   toolDisclaimer:
     "以上结果仅作规划参考，不构成法律、税务或移民建议。规则经常变化，请以官方来源为准。",

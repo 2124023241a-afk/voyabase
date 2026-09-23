@@ -5,6 +5,7 @@ import { PageHeading } from "@/components/page-heading";
 import { PublicSiteShell } from "@/components/public-site-shell";
 import { TaxResidencyCalculator } from "@/components/tax-residency-calculator";
 import { messages } from "@/lib/i18n";
+import { decodeToolShareState } from "@/lib/tool-share";
 import type { Language } from "@/lib/types";
 
 export const metadata: Metadata = {
@@ -19,12 +20,20 @@ export const metadata: Metadata = {
 export default async function ResidencyIndexPage({
   searchParams,
 }: {
-  searchParams: Promise<{ lang?: string }>;
+  searchParams: Promise<{ lang?: string; plan?: string }>;
 }) {
-  const { lang } = await searchParams;
+  const params = await searchParams;
+  const { lang } = params;
   const language: Language =
     lang === "zh" || lang === "ja" ? lang : "en";
   const ui = messages(language);
+  const sharedState = decodeToolShareState(params.plan);
+  const initialStays =
+    sharedState?.tool === "tax-residency" ? sharedState.stays : undefined;
+  const initialCountryCode =
+    sharedState?.tool === "tax-residency"
+      ? sharedState.countryCode
+      : undefined;
 
   return (
     <PublicSiteShell language={language}>
@@ -37,7 +46,11 @@ export default async function ResidencyIndexPage({
       />
 
       <div className="mt-10">
-        <TaxResidencyCalculator language={language} />
+        <TaxResidencyCalculator
+          language={language}
+          initialCountryCode={initialCountryCode}
+          initialStays={initialStays}
+        />
       </div>
 
       <CountryResidencyIndex language={language} />

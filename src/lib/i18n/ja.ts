@@ -386,6 +386,10 @@ export const ja: Record<keyof typeof zh, string> = {
   toolWindow: "ローリング期間",
   toolResultTitle: "計算結果",
   toolSaveToWorkbench: "ワークベンチに保存",
+  toolCopyShareLink: "共有リンクをコピー",
+  toolShareLinkCopied: "リンクをコピーしました",
+  toolShareLinkCopyFailed: "コピーできませんでした",
+  toolShareLinkHint: "このリンクには入力した予定日のみが含まれます。",
   toolReset: "リセット",
   toolDisclaimer:
     "結果は計画用の参考情報であり、法律・税務・移民の助言ではありません。ルールは頻繁に変わるため公式情報で確認してください。",

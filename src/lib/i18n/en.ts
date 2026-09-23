@@ -396,6 +396,10 @@ export const en: Record<keyof typeof zh, string> = {
   toolWindow: "Rolling window",
   toolResultTitle: "Result",
   toolSaveToWorkbench: "Save to workbench",
+  toolCopyShareLink: "Copy share link",
+  toolShareLinkCopied: "Link copied",
+  toolShareLinkCopyFailed: "Copy failed",
+  toolShareLinkHint: "Only your planned dates are included in this link.",
   toolReset: "Reset",
   toolDisclaimer:
     "Results are for planning only and are not legal, tax or immigration advice. Rules change frequently, so verify with official sources.",

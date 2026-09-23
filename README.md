@@ -55,8 +55,9 @@ Optimization summary and next tracks: [docs/OPTIMIZATION.md](docs/OPTIMIZATION.m
   `/cities/[city]` with score, snapshot, visa info, live weather and similar
   cities. A generated `sitemap.xml` exposes all routes to search engines.
 - **Tool-to-workbench conversion:** city guides and the visa/tax calculators
-  can prefill a new stay in the workbench, turning public research into a
-  concrete plan instead of a dead-end link.
+  can prefill a new stay in the workbench. The public calculators can also
+  share a complete multi-stay plan through a privacy-safe URL, then import
+  every segment into the workbench one at a time.
 - **Compare to itinerary:** `/compare` can turn every selected city into a
   sequential 30-day stay draft, then walk through them in the workbench.
 - **Now-feel data:** city pages show a heat trend, next-7-day forecast and

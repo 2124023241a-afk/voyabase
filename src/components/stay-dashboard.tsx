@@ -7,7 +7,7 @@ import {
   MapPin,
 } from "lucide-react";
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { ActiveBudgetCard } from "@/components/dashboard/active-budget-card";
 import { DashboardAlerts } from "@/components/dashboard/dashboard-alerts";
@@ -84,6 +84,7 @@ import { calculateBudgetSummary } from "@/lib/budget";
 import { backupFileName, serializeBackup } from "@/lib/backup";
 import type { NomadState } from "@/lib/data-store";
 import {
+  peekPendingStays,
   takePendingStay,
   type PendingStayImport,
 } from "@/lib/tool-import";
@@ -100,6 +101,7 @@ import {
   deriveAlerts,
   stayStatus,
 } from "@/lib/stay-utils";
+import { createId } from "@/lib/utils";
 import type {
   DerivedAlert,
   Settings,
@@ -111,7 +113,7 @@ const ONBOARDING_KEY = "voyabase:onboarding-dismissed:v1";
 
 function pendingStayToStay(pending: PendingStayImport): Stay {
   return {
-    id: "",
+    id: createId("stay"),
     city: pending.city ?? "",
     country: pending.country ?? "",
     countryCode: pending.countryCode ?? "",
@@ -158,15 +160,17 @@ export function StayDashboard() {
     | null
   >(null);
   const [onboardingDismissed, setOnboardingDismissed] = useState(true);
+  const pendingEditRef = useRef(false);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
-setOnboardingDismissed(
+      setOnboardingDismissed(
         safeGet(ONBOARDING_KEY) === "1",
       );
-      const pending = takePendingStay();
-      if (pending) {
-        setEditingStay(pendingStayToStay(pending));
+      const pending = peekPendingStays();
+      if (pending.length > 0) {
+        pendingEditRef.current = true;
+        setEditingStay(pendingStayToStay(pending[0]));
         setDialogOpen(true);
         return;
       }
@@ -323,10 +327,17 @@ setOnboardingDismissed(
     });
     await store.saveStay(stay);
     await reload();
-    const next = takePendingStay();
-    if (next) {
-      setEditingStay(pendingStayToStay(next));
-      setDialogOpen(true);
+    if (pendingEditRef.current) {
+      takePendingStay();
+      const next = takePendingStay();
+      if (next) {
+        setEditingStay(pendingStayToStay(next));
+        setDialogOpen(true);
+      } else {
+        pendingEditRef.current = false;
+        setDialogOpen(false);
+        setEditingStay(null);
+      }
     } else {
       setDialogOpen(false);
       setEditingStay(null);

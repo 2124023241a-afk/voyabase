@@ -12,32 +12,64 @@ import { useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { ToolShareButton } from "@/components/tool-share-button";
 import { track } from "@/lib/analytics";
 import { messages } from "@/lib/i18n";
-import { savePendingStay } from "@/lib/tool-import";
+import { savePendingStays } from "@/lib/tool-import";
 import {
   schengenToolResult,
   type ToolStayInput,
 } from "@/lib/tool-calculators";
+import {
+  MAX_TOOL_SHARE_STAYS,
+  TOOL_SHARE_VERSION,
+  type SharedToolStay,
+  type ToolShareState,
+} from "@/lib/tool-share";
 import { todayInTimezone } from "@/lib/stay-utils";
 import { cn } from "@/lib/utils";
 import type { Language } from "@/lib/types";
 
 interface SchengenCalculatorProps {
   language: Language;
+  initialStays?: SharedToolStay[];
 }
 
 export function SchengenCalculator({
   language,
+  initialStays,
 }: SchengenCalculatorProps) {
   const router = useRouter();
   const ui = messages(language);
   const [today] = useState(() => todayInTimezone("UTC"));
-  const [stays, setStays] = useState<ToolStayInput[]>([
-    { id: "stay-1", startDate: "2026-06-01", endDate: "2026-06-30" },
-  ]);
+  const [stays, setStays] = useState<ToolStayInput[]>(() =>
+    initialStays && initialStays.length > 0
+      ? initialStays.map((stay, index) => ({
+          ...stay,
+          id: `shared-stay-${index + 1}`,
+        }))
+      : [
+          { id: "stay-1", startDate: "2026-06-01", endDate: "2026-06-30" },
+        ],
+  );
 
   const result = useMemo(() => schengenToolResult(stays, today), [stays, today]);
+  const plannedStays = useMemo(
+    () =>
+      stays.filter(
+        (stay) =>
+          stay.startDate && stay.endDate && stay.endDate >= stay.startDate,
+      ),
+    [stays],
+  );
+  const shareState: ToolShareState = {
+    version: TOOL_SHARE_VERSION,
+    tool: "schengen",
+    stays: plannedStays.map(({ startDate, endDate }) => ({
+      startDate,
+      endDate,
+    })),
+  };
 
   function updateStay(
     id: string,
@@ -67,28 +99,21 @@ export function SchengenCalculator({
   }
 
   function saveToWorkbench() {
-    const planned = stays.filter(
-      (stay) => stay.startDate && stay.endDate,
+    if (plannedStays.length === 0) return;
+    savePendingStays(
+      plannedStays.map((stay) => ({
+        city: "Schengen Area",
+        country: "Schengen Area",
+        countryCode: "EU",
+        startDate: stay.startDate,
+        endDate: stay.endDate,
+        visaType: "tourist",
+        visaDaysLeft: 30,
+        budgetCurrency: "USD",
+        budgetAmount: 0,
+        notes: "Imported from Schengen 90/180 calculator",
+      })),
     );
-    if (planned.length === 0) return;
-    const startDates = planned
-      .map((stay) => stay.startDate)
-      .sort();
-    const endDates = planned
-      .map((stay) => stay.endDate)
-      .sort();
-    savePendingStay({
-      city: "Schengen Area",
-      country: "Schengen Area",
-      countryCode: "EU",
-      startDate: startDates[0],
-      endDate: endDates[endDates.length - 1],
-      visaType: "tourist",
-      visaDaysLeft: 30,
-      budgetCurrency: "USD",
-      budgetAmount: 0,
-      notes: "Imported from Schengen 90/180 calculator",
-    });
     track("tool_save_workbench", { tool: "schengen" });
     router.push("/");
   }
@@ -209,6 +234,15 @@ export function SchengenCalculator({
         >
           {ui.toolSaveToWorkbench}
         </Button>
+
+        <ToolShareButton
+          language={language}
+          state={shareState}
+          disabled={
+            plannedStays.length === 0 ||
+            plannedStays.length > MAX_TOOL_SHARE_STAYS
+          }
+        />
       </section>
     </div>
   );

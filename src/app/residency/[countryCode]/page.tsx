@@ -14,11 +14,12 @@ import {
   residencyCountrySlug,
   TAX_RESIDENCY_COUNTRIES,
 } from "@/lib/tool-calculators";
+import { decodeToolShareState } from "@/lib/tool-share";
 import type { Language } from "@/lib/types";
 
 interface ResidencyCountryPageProps {
   params: Promise<{ countryCode: string }>;
-  searchParams: Promise<{ lang?: string }>;
+  searchParams: Promise<{ lang?: string; plan?: string }>;
 }
 
 export function generateStaticParams() {
@@ -52,12 +53,18 @@ export default async function ResidencyCountryPage({
   const country = residencyCountryFromSlug(countryCode);
   if (!country) notFound();
 
-  const { lang } = await searchParams;
+  const { lang, plan } = await searchParams;
   const language: Language =
     lang === "zh" || lang === "ja" ? lang : "en";
   const ui = messages(language);
   const rule = residencyRuleForCountry(country.code);
   const displayName = countryName(country.code, language);
+  const sharedState = decodeToolShareState(plan);
+  const initialStays =
+    sharedState?.tool === "tax-residency" &&
+    sharedState.countryCode === country.code
+      ? sharedState.stays
+      : undefined;
 
   return (
     <PublicSiteShell language={language}>
@@ -133,6 +140,7 @@ export default async function ResidencyCountryPage({
         <TaxResidencyCalculator
           language={language}
           initialCountryCode={country.code}
+          initialStays={initialStays}
         />
       </div>
     </PublicSiteShell>

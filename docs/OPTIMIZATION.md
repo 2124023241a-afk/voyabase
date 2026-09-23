@@ -209,11 +209,15 @@
   timed events, and matches trips to cities or countries (including localized
   names and two-letter codes) for a reviewed import that respects the free
   plan stay limit.
+- Public calculator plans can now be shared as privacy-safe URLs that contain
+  only the planned dates. Schengen, tax-residency and FEIE calculators restore
+  every segment from the link, validate malformed or oversized payloads, and
+  import multi-stay plans into the workbench one reviewed stay at a time.
 
 ## Quality gates
 
-- `npm test`: 343 unit tests
-- `npm run test:e2e`: 66 Playwright tests
+- `npm test`: 348 unit tests
+- `npm run test:e2e`: 68 Playwright tests
 - `npm run lint`, `npm run typecheck`, `npm run build`
 - `npm run validate:data`, `npm run validate:rules`
 - `npm run security`
@@ -224,6 +228,9 @@
    - Study: Schengen Calculator, Nomad List, Tax Foundation.
    - Goal: turn `/tools/*` and `/cities/*` into clear entry points into the
      workbench without blocking the free answer.
+   - Status: multi-stay share links and sequential workbench import shipped.
+   - Next: validate conversion, then add social previews or embeddable
+     calculator results only if the funnel data supports them.
 
 2. Team compliance sharing
    - Study: Deel, Remote.com, Oyster.
