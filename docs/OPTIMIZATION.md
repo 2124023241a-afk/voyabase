@@ -23,6 +23,10 @@
   outbox, shows the pending count in the header, retries failed pushes on
   reconnect or a 30-second interval, and preserves the existing
   entity-level last-write-wins and tombstone rules.
+- Cross-tab coordination now refreshes state and outbox snapshots through
+  `storage` events and serializes remote flushes with Web Locks. Conflict
+  tests cover both local and remote tombstones so deleted stays cannot be
+  resurrected from an older tab or device.
 - A render optimization pass removed the 60-second global clock tick that
   re-rendered the whole tree: live time now comes from a scoped
   `LiveClockProvider`/`useLiveClock` consumed only by the components that show
@@ -131,7 +135,7 @@
   confirm, member form) are now code-split with `next/dynamic`, cutting the
   dashboard's initial JS by roughly half a megabyte in dev and shrinking the
   production route chunks that ship on first load.
-- CI/CD: a GitHub Actions workflow runs typecheck, lint, 353 unit tests, rule
+- CI/CD: a GitHub Actions workflow runs typecheck, lint, 355 unit tests, rule
   and city data validation, the production-env check, build, dependency audit
   and the full Playwright suite (chromium channel, configurable via
   `PLAYWRIGHT_CHANNEL`) on every push and pull request.
@@ -220,7 +224,7 @@
 
 ## Quality gates
 
-- `npm test`: 353 unit tests
+- `npm test`: 355 unit tests
 - `npm run test:e2e`: 68 Playwright tests
 - `npm run lint`, `npm run typecheck`, `npm run build`
 - `npm run validate:data`, `npm run validate:rules`
@@ -246,9 +250,10 @@
    - Goal: replace the current localStorage + Supabase merge with a more
      explicit offline queue, conflict policy and sync status UI.
    - Status: persistent outbox, pending-count UI, retry loop and failure
-     observability shipped without replacing the localStorage data model.
-   - Next: add cross-tab coordination and targeted conflict tests before
-     considering a CRDT or operation-log engine.
+     observability, cross-tab reload and Web Locks coordination shipped
+     without replacing the localStorage data model.
+   - Next: measure sync latency and conflict frequency; consider a CRDT or
+     operation-log engine only if multi-device conflicts remain measurable.
 
 4. Production billing and email
    - Study: Stripe Billing, Creem, Resend.

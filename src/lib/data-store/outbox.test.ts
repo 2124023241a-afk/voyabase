@@ -103,4 +103,25 @@ describe("SyncOutbox", () => {
     expect(reloaded.snapshot().pendingCount).toBe(500);
     expect(reloaded.pendingThrough()).toBe(501);
   });
+
+  it("reloads mutations and completions persisted by another tab", () => {
+    const storage = new MemoryStorage();
+    const firstTab = new SyncOutbox(storage);
+    const secondTab = new SyncOutbox(storage);
+
+    const sequence = firstTab.enqueue("save-stay", "stay-cross-tab");
+    secondTab.reload();
+
+    expect(secondTab.snapshot().pendingCount).toBe(1);
+    expect(secondTab.pendingThrough()).toBe(sequence);
+
+    secondTab.complete(sequence, "2026-09-23T10:00:00.000Z");
+    firstTab.reload();
+
+    expect(firstTab.snapshot()).toMatchObject({
+      pendingCount: 0,
+      lastSyncedAt: "2026-09-23T10:00:00.000Z",
+      hasError: false,
+    });
+  });
 });

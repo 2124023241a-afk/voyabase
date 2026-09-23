@@ -9,7 +9,11 @@ import type {
 } from "../types";
 import { LocalStorageDataStore, migrateState } from "./local";
 import { mergeStates } from "./merge";
-import { SyncOutbox, type SyncMutationKind } from "./outbox";
+import {
+  SYNC_OUTBOX_KEY,
+  SyncOutbox,
+  type SyncMutationKind,
+} from "./outbox";
 import type {
   DataStore,
   NomadState,
@@ -19,6 +23,10 @@ import type {
 interface RemoteSnapshot {
   state: NomadState;
   updatedAt: string;
+}
+
+interface LockManagerLike {
+  request<T>(name: string, callback: () => Promise<T>): Promise<T>;
 }
 
 export class SupabaseDataStore implements DataStore {
@@ -33,7 +41,19 @@ export class SupabaseDataStore implements DataStore {
   constructor(
     private client: SupabaseClient,
     private local: DataStore = new LocalStorageDataStore(),
-  ) {}
+  ) {
+    if (typeof window !== "undefined") {
+      window.addEventListener("storage", this.handleStorage);
+    }
+  }
+
+  private handleStorage = (event: StorageEvent) => {
+    if (event.key !== SYNC_OUTBOX_KEY) return;
+    this.outbox.reload();
+    this.dirty = this.outbox.pendingThrough() > 0;
+    this.emitSync();
+    if (this.dirty) this.scheduleFlush();
+  };
 
   private async currentUserId(): Promise<string | null> {
     try {
@@ -110,21 +130,42 @@ export class SupabaseDataStore implements DataStore {
     this.dirty = true;
     this.outbox.enqueue(kind, entityId);
     this.emitSync();
+    this.scheduleFlush();
+  }
+
+  private scheduleFlush(): void {
     if (this.pendingFlush || this.flushTimer) return;
     this.flushTimer = setTimeout(() => {
       this.flushTimer = null;
-      if (!this.dirty || this.pendingFlush) return;
-      this.pendingFlush = this.flushLoop().finally(() => {
-        this.pendingFlush = null;
-      });
+      this.outbox.reload();
+      if (!this.dirty && this.outbox.pendingThrough() === 0) return;
+      void this.startFlush();
     }, 0);
+  }
+
+  private async withSyncLock<T>(task: () => Promise<T>): Promise<T> {
+    if (typeof navigator === "undefined") return task();
+    const locks = (navigator as Navigator & { locks?: LockManagerLike }).locks;
+    if (!locks) return task();
+    return locks.request("voyabase:sync", task);
+  }
+
+  private startFlush(): Promise<boolean> {
+    if (this.pendingFlush) return this.pendingFlush;
+    const flush = this.withSyncLock(() => this.flushLoop());
+    this.pendingFlush = flush.finally(() => {
+      this.pendingFlush = null;
+    });
+    return this.pendingFlush;
   }
 
   private async flushLoop(): Promise<boolean> {
     const ownsSyncState = !this.syncing;
     if (ownsSyncState) this.setSyncing(true);
     try {
-      while (this.dirty || this.outbox.pendingThrough() > 0) {
+      while (true) {
+        this.outbox.reload();
+        if (!this.dirty && this.outbox.pendingThrough() === 0) break;
         const throughSequence = this.outbox.pendingThrough();
         if (throughSequence === 0) {
           this.dirty = false;
@@ -158,11 +199,9 @@ export class SupabaseDataStore implements DataStore {
       this.flushTimer = null;
     }
     if (this.pendingFlush) await this.pendingFlush;
+    this.outbox.reload();
     if (!this.dirty && this.outbox.pendingThrough() === 0) return true;
-    this.pendingFlush = this.flushLoop().finally(() => {
-      this.pendingFlush = null;
-    });
-    await this.pendingFlush;
+    await this.startFlush();
     return this.outbox.snapshot().pendingCount === 0;
   }
 
@@ -171,6 +210,7 @@ export class SupabaseDataStore implements DataStore {
     try {
       const userId = await this.currentUserId();
       if (!userId) return local;
+      this.outbox.reload();
       const throughSequence = this.outbox.pendingThrough();
       const remote = await this.remoteSnapshot(userId);
       if (!remote) {

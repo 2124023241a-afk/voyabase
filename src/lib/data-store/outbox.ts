@@ -141,7 +141,19 @@ export class SyncOutbox {
     this.lastError = persisted.lastError;
   }
 
+  reload(): void {
+    const persisted = readSerializedOutbox(
+      this.storage?.getItem(SYNC_OUTBOX_KEY) ?? null,
+    );
+    if (!persisted) return;
+    this.sequence = Math.max(this.sequence, persisted.sequence);
+    this.pending = persisted.pending;
+    this.lastSyncedAt = persisted.lastSyncedAt;
+    this.lastError = persisted.lastError;
+  }
+
   enqueue(kind: SyncMutationKind, entityId?: string): number {
+    this.reload();
     const mutation: PendingMutation = {
       sequence: ++this.sequence,
       kind,
@@ -161,6 +173,7 @@ export class SyncOutbox {
   }
 
   complete(throughSequence: number, syncedAt = new Date().toISOString()): void {
+    this.reload();
     if (throughSequence > 0) {
       this.pending = this.pending.filter(
         (mutation) => mutation.sequence > throughSequence,
@@ -172,6 +185,7 @@ export class SyncOutbox {
   }
 
   fail(message = "sync-failed"): void {
+    this.reload();
     this.lastError = message;
     this.persist();
   }

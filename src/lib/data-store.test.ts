@@ -172,6 +172,33 @@ describe("mergeStates", () => {
     expect(mergeStates(local, remote).stays).toHaveLength(0);
   });
 
+  it("keeps a remote tombstone even when the local entity is newer", () => {
+    const local = state({
+      stays: [
+        {
+          id: "stay-deleted",
+          city: "Locally edited",
+          country: "Thailand",
+          countryCode: "TH",
+          startDate: "2026-08-01",
+          endDate: "2026-08-31",
+          visaType: "visa-free",
+          visaDaysLeft: 30,
+          budgetCurrency: "THB",
+          budgetAmount: 10_000,
+          notes: "",
+          updatedAt: "2026-08-07T12:00:00.000Z",
+        },
+      ],
+    });
+    const remote = state({
+      updatedAt: "2026-08-07T11:00:00.000Z",
+      deletedStayIds: ["stay-deleted"],
+    });
+
+    expect(mergeStates(local, remote).stays).toHaveLength(0);
+  });
+
   it("merges team members and keeps the newer organization", () => {
     const local = state({
       updatedAt: "2026-08-07T08:00:00.000Z",

@@ -416,6 +416,17 @@ export function migrateState(state: NomadState): NomadState {
 export class LocalStorageDataStore implements DataStore {
   private listeners = new Set<() => void>();
 
+  private handleStorage = (event: StorageEvent) => {
+    if (event.key !== STORAGE_KEY && event.key !== LEGACY_STORAGE_KEY) return;
+    this.listeners.forEach((listener) => listener());
+  };
+
+  constructor() {
+    if (typeof window !== "undefined") {
+      window.addEventListener("storage", this.handleStorage);
+    }
+  }
+
   private readPersisted(): NomadState | null {
     if (typeof window === "undefined") return null;
     try {

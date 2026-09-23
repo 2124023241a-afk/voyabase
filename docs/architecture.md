@@ -46,7 +46,9 @@ newest snapshot instead of silently overwriting it. Local mutations are also
 appended to a versioned outbox in `localStorage`; failed pushes stay queued,
 retry when the browser reconnects, and complete only through the sequence
 boundary captured before each push. This keeps writes made during a sync pass
-pending for the next pass.
+pending for the next pass. Other tabs refresh state and outbox snapshots from
+`storage` events, and Web Locks serializes remote flushes when the browser
+supports the API.
 
 To move to Supabase later:
 

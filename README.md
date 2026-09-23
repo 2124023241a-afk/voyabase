@@ -130,7 +130,7 @@ offline and seeds sample stays and transactions on first launch.
 ## Checks
 
 ```bash
-npm test          # 353 unit tests for domain and sync logic
+npm test          # 355 unit tests for domain and sync logic
 npm run lint
 npm run typecheck
 npm run validate:data
