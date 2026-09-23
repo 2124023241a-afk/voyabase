@@ -195,8 +195,12 @@
 - A year-end tax pack (`/print/tax-pack?year=YYYY`) turns the recorded data
   into an accountant-ready summary: days per country against each residency
   threshold, visa history with passport-specific allowances, and income /
-  expense / spending-by-category totals. It prints to PDF and downloads the
-  same data as CSV, and is linked from the compliance calendar.
+  expense / spending-by-category totals. The audit layer now adds integrity
+  checks with traceable references, a converted transaction ledger, a stay
+  evidence index with official sources and verification dates, and the
+  snapshot versions of the visa and tax rule files. It prints to PDF and
+  downloads the same audit trail as CSV or JSON, and is linked from the
+  compliance calendar.
 - A trip planner (`/planner`) answers "can I take this trip?" before booking:
   it simulates a draft stay against the Schengen 90/180 rule (walking every
   day of the trip for peak usage and the first breach day), the destination's
@@ -215,7 +219,7 @@
 
 ## Quality gates
 
-- `npm test`: 343 unit tests
+- `npm test`: 350 unit tests
 - `npm run test:e2e`: 66 Playwright tests
 - `npm run lint`, `npm run typecheck`, `npm run build`
 - `npm run validate:data`, `npm run validate:rules`

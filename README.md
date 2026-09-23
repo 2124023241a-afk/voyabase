@@ -71,6 +71,10 @@ Optimization summary and next tracks: [docs/OPTIMIZATION.md](docs/OPTIMIZATION.m
 - **Sync clarity:** the header shows whether data is local only, syncing,
   synced, or offline, so cloud accounts never feel ambiguous.
 - **Itinerary and print:** trip planning plus a printable monthly report.
+- **Auditable tax pack:** `/print/tax-pack?year=YYYY` adds data-integrity
+  checks, a transaction ledger, a stay evidence index, and rule version/source
+  snapshots to the annual summary. Accountants can export the same audit trail
+  as CSV or machine-readable JSON.
 - **Data backup:** export and restore the full state as a dated JSON file.
 - **Localization:** English, Chinese, and Japanese UI.
 - **PWA shell:** installable web app metadata and a production service worker
@@ -125,7 +129,7 @@ offline and seeds sample stays and transactions on first launch.
 ## Checks
 
 ```bash
-npm test          # 343 unit tests for domain logic
+npm test          # 350 unit tests for domain logic
 npm run lint
 npm run typecheck
 npm run validate:data

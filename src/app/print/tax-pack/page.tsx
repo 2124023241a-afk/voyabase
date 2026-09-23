@@ -3,20 +3,45 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
-import { Download, Printer, ShieldAlert } from "lucide-react";
+import {
+  CheckCircle2,
+  Download,
+  ExternalLink,
+  FileJson,
+  Printer,
+  ShieldAlert,
+} from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { useNomadData } from "@/hooks/use-nomad-data";
 import { formatDate, formatMoney, formatTimezoneOffset } from "@/lib/format";
-import { categoryLabel } from "@/lib/i18n";
+import { categoryLabel, type UiText } from "@/lib/i18n";
 import {
   buildTaxPack,
   taxPackCsvFileName,
+  taxPackJsonFileName,
   taxPackToCsv,
+  taxPackToJson,
 } from "@/lib/tax-pack";
 
 function currentYear(): number {
   return new Date().getFullYear();
+}
+
+const CHECK_LABEL_KEYS: Record<string, keyof UiText> = {
+  "missing-stay": "taxPackCheckMissingStay",
+  "transaction-outside-stay": "taxPackCheckTransactionOutsideStay",
+  "overlapping-stays": "taxPackCheckOverlappingStays",
+  "invalid-stay-dates": "taxPackCheckInvalidStayDates",
+  "non-positive-transaction": "taxPackCheckNonPositiveTransaction",
+  "missing-visa-allowance": "taxPackCheckMissingVisaAllowance",
+  "tax-rule-fallback": "taxPackCheckTaxRuleFallback",
+  "year-in-progress": "taxPackCheckYearInProgress",
+};
+
+function checkLabel(id: string, ui: UiText): string {
+  const key = CHECK_LABEL_KEYS[id];
+  return key ? ui[key] : id;
 }
 
 function TaxPackView() {
@@ -41,16 +66,46 @@ function TaxPackView() {
     nationality: state.settings.nationality,
   });
 
-  function handleDownloadCsv() {
-    const blob = new Blob([taxPackToCsv(pack)], {
-      type: "text/csv;charset=utf-8",
-    });
+  function downloadText(content: string, type: string, fileName: string) {
+    const blob = new Blob([content], { type });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = taxPackCsvFileName(year);
+    anchor.download = fileName;
     anchor.click();
     URL.revokeObjectURL(url);
+  }
+
+  function handleDownloadCsv() {
+    downloadText(
+      taxPackToCsv(pack),
+      "text/csv;charset=utf-8",
+      taxPackCsvFileName(year),
+    );
+  }
+
+  function handleDownloadJson() {
+    downloadText(
+      taxPackToJson(pack),
+      "application/json;charset=utf-8",
+      taxPackJsonFileName(year),
+    );
+  }
+
+  function severityVariant(
+    severity: (typeof pack.checks)[number]["severity"],
+  ): "critical" | "warning" | "outline" {
+    if (severity === "critical") return "critical";
+    if (severity === "warning") return "warning";
+    return "outline";
+  }
+
+  function severityLabel(
+    severity: (typeof pack.checks)[number]["severity"],
+  ): string {
+    if (severity === "critical") return ui.taxPackSeverityCritical;
+    if (severity === "warning") return ui.taxPackSeverityWarning;
+    return ui.taxPackSeverityInfo;
   }
 
   return (
@@ -82,6 +137,13 @@ function TaxPackView() {
             >
               <Download className="size-4" />
               {ui.taxPackDownloadCsv}
+            </button>
+            <button
+              onClick={handleDownloadJson}
+              className="inline-flex items-center gap-2 rounded-md border border-input bg-card px-3 py-2 text-sm font-medium"
+            >
+              <FileJson className="size-4" />
+              {ui.taxPackDownloadJson}
             </button>
             <button
               onClick={() => window.print()}
@@ -141,6 +203,59 @@ function TaxPackView() {
           </div>
 
           <div className="mt-8">
+            <h2 className="text-sm font-semibold">{ui.taxPackIntegrity}</h2>
+            {pack.checks.length === 0 ? (
+              <div className="mt-3 flex items-center gap-2 rounded-md border border-emerald-200 bg-emerald-50/60 px-3 py-2 text-sm text-emerald-900">
+                <CheckCircle2 className="size-4 shrink-0" />
+                {ui.taxPackIntegrityClear}
+              </div>
+            ) : (
+              <div className="mt-3 overflow-x-auto">
+                <table className="w-full border-collapse text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-border text-xs text-muted-foreground">
+                      <th className="py-2 pr-3 font-medium">{ui.status}</th>
+                      <th className="py-2 pr-3 font-medium">
+                        {ui.taxPackIntegrity}
+                      </th>
+                      <th className="py-2 font-medium">
+                        {ui.taxPackReferences}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {pack.checks.map((check) => (
+                      <tr key={check.id} className="border-b border-border/70">
+                        <td className="py-2 pr-3 align-top">
+                          <Badge variant={severityVariant(check.severity)}>
+                            {severityLabel(check.severity)}
+                          </Badge>
+                        </td>
+                        <td className="py-2 pr-3 align-top">
+                          <p className="font-medium">
+                            {checkLabel(check.id, ui)}
+                          </p>
+                          <p className="mt-0.5 text-xs text-muted-foreground">
+                            {check.count}
+                          </p>
+                        </td>
+                        <td className="max-w-md py-2 align-top text-xs text-muted-foreground">
+                          <span className="break-all">
+                            {check.refs.slice(0, 8).join(" · ")}
+                            {check.refs.length > 8
+                              ? ` +${check.refs.length - 8}`
+                              : ""}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+
+          <div className="mt-8">
             <h2 className="text-sm font-semibold">
               {ui.taxPackDaysByCountry}
             </h2>
@@ -194,39 +309,214 @@ function TaxPackView() {
           </div>
 
           <div className="mt-8">
-            <h2 className="text-sm font-semibold">
-              {ui.taxPackVisaHistory}
-            </h2>
-            <table className="mt-3 w-full border-collapse text-left text-sm">
-              <thead>
-                <tr className="border-b border-border text-xs text-muted-foreground">
-                  <th className="py-2 pr-3 font-medium">{ui.city}</th>
-                  <th className="py-2 pr-3 font-medium">{ui.period}</th>
-                  <th className="py-2 pr-3 font-medium">{ui.visa}</th>
-                  <th className="py-2 pr-3 font-medium">
-                    {ui.taxPackAllowance}
-                  </th>
-                  <th className="py-2 font-medium">{ui.taxPackDaysInYear}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {pack.visaEntries.map((entry) => (
-                  <tr key={entry.id} className="border-b border-border/70">
-                    <td className="py-2 pr-3">
-                      {entry.city}, {entry.country}
-                    </td>
-                    <td className="py-2 pr-3 tabular-nums">
-                      {entry.startDate} – {entry.endDate}
-                    </td>
-                    <td className="py-2 pr-3">{entry.visaType}</td>
-                    <td className="py-2 pr-3 tabular-nums">
-                      {entry.allowanceDays ?? "-"}
-                    </td>
-                    <td className="py-2 tabular-nums">{entry.daysInYear}</td>
+            <h2 className="text-sm font-semibold">{ui.taxPackLedger}</h2>
+            {pack.ledger.length === 0 ? (
+              <p className="mt-2 text-sm text-muted-foreground">
+                {ui.noTransactions}
+              </p>
+            ) : (
+              <div className="mt-3 overflow-x-auto">
+                <table className="w-full min-w-[720px] border-collapse text-left text-sm print:min-w-0">
+                  <thead>
+                    <tr className="border-b border-border text-xs text-muted-foreground">
+                      <th className="py-2 pr-3 font-medium">
+                        {ui.transactionDate}
+                      </th>
+                      <th className="py-2 pr-3 font-medium">
+                        {ui.descriptionField}
+                      </th>
+                      <th className="py-2 pr-3 font-medium">
+                        {ui.taxPackLinkedStay}
+                      </th>
+                      <th className="py-2 pr-3 font-medium">{ui.amount}</th>
+                      <th className="py-2 font-medium">{ui.importBank}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {pack.ledger.map((entry) => (
+                      <tr key={entry.id} className="border-b border-border/70">
+                        <td className="py-2 pr-3 align-top tabular-nums">
+                          {entry.date}
+                        </td>
+                        <td className="py-2 pr-3 align-top">
+                          <div className="flex items-start gap-2">
+                            <Badge
+                              variant={
+                                entry.type === "income" ? "active" : "outline"
+                              }
+                            >
+                              {entry.type === "income"
+                                ? ui.income
+                                : ui.expense}
+                            </Badge>
+                            <div>
+                              <p>{entry.description}</p>
+                              <p className="mt-0.5 text-xs text-muted-foreground">
+                                {categoryLabel(language, entry.category)}
+                              </p>
+                            </div>
+                          </div>
+                        </td>
+                        <td className="py-2 pr-3 align-top">
+                          <p>
+                            {entry.city
+                              ? `${entry.city}, ${entry.country}`
+                              : "-"}
+                          </p>
+                          <p className="mt-0.5 text-xs text-muted-foreground">
+                            {entry.stayId}
+                          </p>
+                        </td>
+                        <td className="py-2 pr-3 align-top tabular-nums">
+                          <p>
+                            {formatMoney(
+                              entry.amount,
+                              entry.currency,
+                              language,
+                            )}
+                          </p>
+                          {entry.originalCurrency !== entry.currency && (
+                            <p className="mt-0.5 text-xs text-muted-foreground">
+                              {ui.taxPackOriginalAmount}{" "}
+                              {formatMoney(
+                                entry.originalAmount,
+                                entry.originalCurrency,
+                                language,
+                              )}
+                            </p>
+                          )}
+                        </td>
+                        <td className="py-2 align-top text-xs text-muted-foreground">
+                          {entry.source}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+
+          <div className="mt-8">
+            <h2 className="text-sm font-semibold">{ui.taxPackEvidence}</h2>
+            <div className="mt-3 overflow-x-auto">
+              <table className="w-full min-w-[760px] border-collapse text-left text-sm print:min-w-0">
+                <thead>
+                  <tr className="border-b border-border text-xs text-muted-foreground">
+                    <th className="py-2 pr-3 font-medium">{ui.city}</th>
+                    <th className="py-2 pr-3 font-medium">{ui.period}</th>
+                    <th className="py-2 pr-3 font-medium">{ui.visa}</th>
+                    <th className="py-2 pr-3 font-medium">
+                      {ui.taxPackAllowance}
+                    </th>
+                    <th className="py-2 pr-3 font-medium">
+                      {ui.taxPackDaysInYear}
+                    </th>
+                    <th className="py-2 pr-3 font-medium">
+                      {ui.taxPackVisaRules}
+                    </th>
+                    <th className="py-2 font-medium">{ui.taxPackTaxRules}</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {pack.evidence.map((entry) => (
+                    <tr key={entry.id} className="border-b border-border/70">
+                      <td className="py-2 pr-3 align-top">
+                        {entry.city}, {entry.country}
+                      </td>
+                      <td className="py-2 pr-3 align-top tabular-nums">
+                        {entry.startDate} - {entry.endDate}
+                      </td>
+                      <td className="py-2 pr-3 align-top">
+                        {entry.visaType}
+                      </td>
+                      <td className="py-2 pr-3 align-top tabular-nums">
+                        {entry.allowanceDays ?? "-"}
+                      </td>
+                      <td className="py-2 pr-3 align-top tabular-nums">
+                        {entry.daysInYear}
+                      </td>
+                      <td className="py-2 pr-3 align-top">
+                        {entry.visaRuleSource ? (
+                          <a
+                            href={entry.visaRuleSource}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 underline decoration-border underline-offset-2"
+                          >
+                            {ui.taxPackSource}
+                            <ExternalLink className="size-3" />
+                          </a>
+                        ) : (
+                          "-"
+                        )}
+                        {entry.visaRuleVerified && (
+                          <p className="mt-0.5 text-xs text-muted-foreground">
+                            {entry.visaRuleVerified}
+                          </p>
+                        )}
+                      </td>
+                      <td className="py-2 align-top">
+                        {entry.taxRuleSource ? (
+                          <a
+                            href={entry.taxRuleSource}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 underline decoration-border underline-offset-2"
+                          >
+                            {ui.taxPackSource}
+                            <ExternalLink className="size-3" />
+                          </a>
+                        ) : (
+                          "-"
+                        )}
+                        {entry.taxRuleVerified && (
+                          <p className="mt-0.5 text-xs text-muted-foreground">
+                            {entry.taxRuleVerified}
+                          </p>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="mt-8">
+            <h2 className="text-sm font-semibold">{ui.taxPackRules}</h2>
+            <div className="mt-3 grid gap-4 border-y border-border py-3 sm:grid-cols-3">
+              <div>
+                <p className="text-xs text-muted-foreground">
+                  {ui.taxPackVisaRules}
+                </p>
+                <p className="mt-1 text-sm font-medium">
+                  {ui.taxPackRuleVersion} {pack.rules.visaVersion}
+                </p>
+                <p className="mt-0.5 text-xs text-muted-foreground">
+                  {ui.taxPackRuleUpdated} {pack.rules.visaUpdatedAt}
+                </p>
+              </div>
+              <div>
+                <p className="text-xs text-muted-foreground">
+                  {ui.taxPackTaxRules}
+                </p>
+                <p className="mt-1 text-sm font-medium">
+                  {ui.taxPackRuleVersion} {pack.rules.taxVersion}
+                </p>
+                <p className="mt-0.5 text-xs text-muted-foreground">
+                  {ui.taxPackRuleUpdated} {pack.rules.taxUpdatedAt}
+                </p>
+              </div>
+              <div>
+                <p className="text-xs text-muted-foreground">
+                  {ui.taxPackPassport}
+                </p>
+                <p className="mt-1 text-sm font-medium">
+                  {pack.rules.nationality ?? ui.taxPackNotSet}
+                </p>
+              </div>
+            </div>
           </div>
 
           {pack.finance.byCategory.length > 0 && (
