@@ -227,6 +227,18 @@ export const en: Record<keyof typeof zh, string> = {
   restoreBackup: "Restore backup",
   backupRestored: "Backup restored",
   backupRestoredError: "Restore failed: invalid backup file",
+  demoWorkspace: "Demo workspace",
+  demoWorkspaceHint:
+    "Keep the sample itinerary for a walkthrough, or remove it before adding your own stays.",
+  resetDemoWorkspace: "Reset demo workspace",
+  resetDemoConfirm: "Reset demo",
+  demoWorkspaceReset: "Demo workspace reset",
+  clearSampleData: "Clear sample data",
+  clearSampleDataConfirm: "Clear samples",
+  clearSampleDataHint:
+    "Removes sample stays, transactions and team members. Your own records stay intact.",
+  sampleDataCleared: "Sample data cleared",
+  sampleRecords: "sample records",
   deleteAccount: "Delete account",
   deleteAccountHint:
     "This permanently deletes your cloud account and synced data. Local data on this device is removed separately when you clear browser data.",

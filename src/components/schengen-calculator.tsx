@@ -16,6 +16,7 @@ import { ToolShareButton } from "@/components/tool-share-button";
 import { track } from "@/lib/analytics";
 import { messages } from "@/lib/i18n";
 import { savePendingStays } from "@/lib/tool-import";
+import { addDaysToDate } from "@/lib/residency-dates";
 import {
   schengenToolResult,
   type ToolStayInput,
@@ -49,7 +50,11 @@ export function SchengenCalculator({
           id: `shared-stay-${index + 1}`,
         }))
       : [
-          { id: "stay-1", startDate: "2026-06-01", endDate: "2026-06-30" },
+          {
+            id: "stay-1",
+            startDate: addDaysToDate(today, -29),
+            endDate: today,
+          },
         ],
   );
 

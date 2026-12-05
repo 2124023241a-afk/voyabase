@@ -5,6 +5,7 @@ import type { StoreWithSync } from "./types";
 
 export { mergeStates } from "./merge";
 export {
+  clearSampleData,
   LocalStorageDataStore,
   migrateState,
   seedState,

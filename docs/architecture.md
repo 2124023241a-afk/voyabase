@@ -15,6 +15,9 @@
   - city guide lookup and localization
   - bank CSV parsing and auto-categorization
 - Playwright E2E suites cover the main revenue and workbench flows.
+- Currency rates load through `/api/rates`, a cached same-origin server route
+  that keeps Frankfurter access out of the browser and falls back to static
+  rates when the upstream service is unavailable.
 
 ## Why the `DataStore` abstraction matters
 
@@ -130,7 +133,7 @@ migration step; keep reading old values until the next upgrade.
 | --- | --- | --- |
 | Hosting | $0 | Vercel Hobby is enough for this app |
 | Database | $0 | `localStorage`; no server needed |
-| Exchange rates | $0 | Frankfurter public API + static fallback |
+| Exchange rates | $0 | Cached `/api/rates` proxy + static fallback |
 | PDF / CSV | $0 | Browser print and generated files |
 | E2E | $0 | Playwright with local Edge/Chrome channel |
 | Email later | $0 start | `mailto:` today; Resend free tier when real alerts ship |

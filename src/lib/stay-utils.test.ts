@@ -58,6 +58,36 @@ describe("stay status and countdowns", () => {
       daysUntilStart({ ...baseStay, startDate: "2026-08-10" }, today),
     ).toBe(8);
   });
+
+  it("sorts current work before finished stays in the itinerary", async () => {
+    const utils = (await import("./stay-utils")) as typeof import("./stay-utils") & {
+      sortStaysForWorkbench: (stays: Stay[], today: string) => Stay[];
+    };
+    const ended = {
+      ...baseStay,
+      id: "ended",
+      startDate: "2026-05-01",
+      endDate: "2026-05-31",
+    };
+    const active = {
+      ...baseStay,
+      id: "active",
+      startDate: "2026-08-01",
+      endDate: "2026-08-20",
+    };
+    const upcoming = {
+      ...baseStay,
+      id: "upcoming",
+      startDate: "2026-09-01",
+      endDate: "2026-09-20",
+    };
+
+    expect(
+      utils
+        .sortStaysForWorkbench([ended, upcoming, active], today)
+        .map((stay) => stay.id),
+    ).toEqual(["active", "upcoming", "ended"]);
+  });
 });
 
 describe("derived alerts", () => {

@@ -26,8 +26,8 @@ Optimization summary and next tracks: [docs/OPTIMIZATION.md](docs/OPTIMIZATION.m
 - **Visa rules:** Schengen 90/180 calculation, visa-free days, digital nomad
   visas, and warning thresholds for expiring stays.
 - **Multi-currency finance:** income and expense per stay, Frankfurter exchange
-  rates with a static fallback, monthly reports, invoice CSV export, and bank
-  CSV import with duplicate detection.
+  rates through a cached same-origin API with a static fallback, monthly
+  reports, invoice CSV export, and bank CSV import with duplicate detection.
 - **Regional compliance:** tax deadline templates, regional alerts, and a
   compliance disclaimer rendered in English, Japanese, and Chinese.
 - **Tax residency radar:** a rolling 365-day view of cumulative nights per
@@ -69,6 +69,9 @@ Optimization summary and next tracks: [docs/OPTIMIZATION.md](docs/OPTIMIZATION.m
   footprints, year route, stats and a downloadable share card.
 - **Reliability:** an error boundary catches render failures, and the service
   worker precaches key routes with stale-while-revalidate caching.
+- **Demo-ready workspace:** the starter itinerary stays aligned with the
+  current date, and Settings can reset the demo or remove sample stays,
+  transactions and team members without touching personal records.
 - **Sync clarity:** local writes enter a persistent offline outbox before
   cloud sync, and the header shows whether data is local only, syncing,
   synced, or offline with the number of pending mutations. Failed pushes retry
@@ -78,6 +81,8 @@ Optimization summary and next tracks: [docs/OPTIMIZATION.md](docs/OPTIMIZATION.m
 - **Localization:** English, Chinese, and Japanese UI.
 - **PWA shell:** installable web app metadata and a production service worker
   that caches the app shell for offline use.
+- **Shareable presentation:** root metadata, Twitter cards and a generated
+  1200×630 Open Graph image give the product a complete social preview.
 - **Pro plan:** free users are capped at 2 stays and 30 transactions; Pro
   unlocks unlimited entries through the demo upgrade flow. Supabase and Stripe
   integration points are already in place.
@@ -130,13 +135,13 @@ offline and seeds sample stays and transactions on first launch.
 ## Checks
 
 ```bash
-npm test          # 355 unit tests for domain and sync logic
+npm test          # 358 unit tests for domain and sync logic
 npm run lint
 npm run typecheck
 npm run validate:data
 npm run validate:rules
 npm run build
-npm run test:e2e  # Playwright suite (starts a dev server on port 3012)
+npm run test:e2e  # 72 Playwright tests (starts a dev server on port 3012)
 npm run security  # npm audit with high severity threshold
 npm run check:production  # Creem-first or Stripe-first production env check
 ```

@@ -9,13 +9,28 @@ import { LiveClockProvider } from "@/lib/live-clock";
 import { ServiceWorkerRegister } from "@/components/service-worker-register";
 import { CookieConsent } from "@/components/cookie-consent";
 import { ToastProvider } from "@/components/toast";
+import { appBaseUrl } from "@/lib/seo";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(appBaseUrl()),
   title: "Voyabase | Travel Operating Base",
   description:
     "Your travel operating base. Stays, visa compliance, multi-currency finance and timezone-aware collaboration in one workbench.",
   manifest: "/manifest.webmanifest",
+  openGraph: {
+    type: "website",
+    siteName: "Voyabase",
+    title: "Voyabase | Travel Operating Base",
+    description:
+      "Stays, visa compliance, multi-currency finance and timezone-aware collaboration in one local-first workbench.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Voyabase | Travel Operating Base",
+    description:
+      "A local-first workbench for life across borders: stays, visas, taxes and money.",
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",

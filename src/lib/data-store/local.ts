@@ -17,17 +17,24 @@ export const STORAGE_KEY = "voyabase:state:v3";
 const LEGACY_STORAGE_KEY = "nomad-os:state:v3";
 const SEED_UPDATED_AT = "2026-08-07T00:00:00.000Z";
 
-export function seedState(): NomadState {
+function shiftDate(date: string, days: number): string {
+  const value = new Date(`${date}T00:00:00.000Z`);
+  value.setUTCDate(value.getUTCDate() + days);
+  return value.toISOString().slice(0, 10);
+}
+
+export function seedState(referenceDate = new Date()): NomadState {
+  const today = referenceDate.toISOString().slice(0, 10);
   const stays: Stay[] = [
     {
       id: "stay-chiang-mai",
       city: "Chiang Mai",
       country: "Thailand",
       countryCode: "TH",
-      startDate: "2026-07-20",
-      endDate: "2026-08-12",
+      startDate: shiftDate(today, -8),
+      endDate: shiftDate(today, 19),
       visaType: "visa-free",
-      visaDaysLeft: 7,
+      visaDaysLeft: 12,
       budgetCurrency: "THB",
       budgetAmount: 40_000,
       notes: "Sample data",
@@ -38,8 +45,8 @@ export function seedState(): NomadState {
       city: "Lisbon",
       country: "Portugal",
       countryCode: "PT",
-      startDate: "2026-09-01",
-      endDate: "2026-10-15",
+      startDate: shiftDate(today, 27),
+      endDate: shiftDate(today, 70),
       visaType: "digital-nomad",
       visaDaysLeft: 90,
       budgetCurrency: "EUR",
@@ -52,8 +59,8 @@ export function seedState(): NomadState {
       city: "Tokyo",
       country: "Japan",
       countryCode: "JP",
-      startDate: "2026-05-10",
-      endDate: "2026-06-05",
+      startDate: shiftDate(today, -80),
+      endDate: shiftDate(today, -48),
       visaType: "tourist",
       visaDaysLeft: 0,
       budgetCurrency: "JPY",
@@ -74,7 +81,7 @@ export function seedState(): NomadState {
         amount: 8_000,
         currency: "THB",
         category: "Accommodation",
-        date: "2026-07-25",
+        date: shiftDate(today, -3),
         note: "",
         description: "Bangkok apartment",
         sample: true,
@@ -86,7 +93,7 @@ export function seedState(): NomadState {
         amount: 1_200,
         currency: "USD",
         category: "Freelance",
-        date: "2026-08-01",
+        date: shiftDate(today, -1),
         note: "",
         description: "Client A invoice",
         sample: true,
@@ -99,7 +106,7 @@ export function seedState(): NomadState {
       region: "global",
     },
   };
-  const { organization, teamMembers } = seedTeam();
+  const { organization, teamMembers } = seedTeam(referenceDate);
 
   return {
     ...seed,
@@ -130,10 +137,11 @@ export function seedState(): NomadState {
   };
 }
 
-export function seedTeam(): {
+export function seedTeam(referenceDate = new Date()): {
   organization: Organization;
   teamMembers: TeamMember[];
 } {
+  const today = referenceDate.toISOString().slice(0, 10);
   const organization: Organization = {
     id: "org-local",
     name: "Voyabase Team",
@@ -180,8 +188,8 @@ export function seedTeam(): {
           city: "Tokyo",
           country: "Japan",
           countryCode: "JP",
-          startDate: "2026-07-20",
-          endDate: "2026-08-25",
+          startDate: shiftDate(today, -12),
+          endDate: shiftDate(today, 20),
           visaType: "work",
           visaDaysLeft: 15,
           budgetCurrency: "JPY",
@@ -222,8 +230,8 @@ export function seedTeam(): {
           city: "Lisbon",
           country: "Portugal",
           countryCode: "PT",
-          startDate: "2026-09-01",
-          endDate: "2026-10-15",
+          startDate: shiftDate(today, 35),
+          endDate: shiftDate(today, 80),
           visaType: "digital-nomad",
           visaDaysLeft: 45,
           budgetCurrency: "EUR",
@@ -264,8 +272,8 @@ export function seedTeam(): {
           city: "Chiang Mai",
           country: "Thailand",
           countryCode: "TH",
-          startDate: "2026-08-01",
-          endDate: "2026-09-10",
+          startDate: shiftDate(today, -20),
+          endDate: shiftDate(today, 25),
           visaType: "visa-free",
           visaDaysLeft: 7,
           budgetCurrency: "THB",
@@ -284,6 +292,48 @@ export function seedTeam(): {
   ];
 
   return { organization, teamMembers };
+}
+
+export function clearSampleData(state: NomadState): NomadState {
+  const removedStayIds = new Set(
+    state.stays.filter((stay) => stay.sample).map((stay) => stay.id),
+  );
+  const removedTransactionIds = new Set(
+    state.transactions
+      .filter(
+        (transaction) =>
+          transaction.sample || removedStayIds.has(transaction.stayId),
+      )
+      .map((transaction) => transaction.id),
+  );
+  const removedMemberIds = new Set(
+    (state.teamMembers ?? [])
+      .filter((member) => member.sample)
+      .map((member) => member.id),
+  );
+
+  return {
+    ...state,
+    stays: state.stays.filter((stay) => !removedStayIds.has(stay.id)),
+    transactions: state.transactions.filter(
+      (transaction) => !removedTransactionIds.has(transaction.id),
+    ),
+    teamMembers: (state.teamMembers ?? []).filter(
+      (member) => !removedMemberIds.has(member.id),
+    ),
+    deletedStayIds: Array.from(
+      new Set([...(state.deletedStayIds ?? []), ...removedStayIds]),
+    ),
+    deletedTransactionIds: Array.from(
+      new Set([
+        ...(state.deletedTransactionIds ?? []),
+        ...removedTransactionIds,
+      ]),
+    ),
+    deletedMemberIds: Array.from(
+      new Set([...(state.deletedMemberIds ?? []), ...removedMemberIds]),
+    ),
+  };
 }
 
 type LocalizedPlace = { city: string; country: string };

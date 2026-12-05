@@ -122,14 +122,18 @@ export function AppHeader({
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/90 shadow-[0_1px_0_rgb(16_21_19/0.02)] backdrop-blur supports-[backdrop-filter]:bg-background/80">
-      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-3 px-4">
+    <header className="sticky top-0 z-40 border-b border-border/80 bg-background/88 shadow-[0_1px_0_rgb(23_29_25/0.03)] backdrop-blur-xl supports-[backdrop-filter]:bg-background/80">
+      <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between gap-3 px-4 lg:px-6">
         <div className="flex min-w-0 flex-1 items-center gap-2.5">
-          <Link href="/" className="flex min-w-0 items-center gap-2.5">
-            <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-foreground text-background shadow-card">
+          <Link
+            href="/"
+            aria-label="Voyabase"
+            className="flex min-w-0 items-center gap-2.5"
+          >
+            <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground shadow-card">
               <Compass className="size-4" />
             </div>
-            <div className="flex-none">
+            <div className="hidden min-[480px]:block">
               <span className="block text-sm font-semibold leading-tight">
                 Voyabase
               </span>
@@ -151,7 +155,7 @@ export function AppHeader({
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "inline-flex min-w-20 items-center justify-center gap-1.5 whitespace-nowrap rounded px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
-                    active && "bg-foreground text-background",
+                    active && "bg-primary text-primary-foreground",
                   )}
                 >
                   <mode.icon className="size-3.5" />
@@ -173,8 +177,7 @@ export function AppHeader({
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "inline-flex min-w-16 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
-                    active &&
-                      "bg-accent text-accent-foreground",
+                    active && "bg-accent text-accent-foreground",
                   )}
                 >
                   <link.icon className="size-3.5" />

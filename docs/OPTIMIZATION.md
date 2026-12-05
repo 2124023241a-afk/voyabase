@@ -5,6 +5,21 @@
 - The MVP feature surface is complete: stays, finance, visa rules, tax
   residency, FEIE, city guides, SEO tools, PWA shell, team workspace and
   personal/employer dual mode.
+- A display-readiness pass refreshed the visual system and first-screen
+  hierarchy: the workbench now leads with the current stay, compliance score
+  and quick actions; the public tools and pricing pages use a more compact,
+  product-focused layout; mobile headers and empty states were tightened.
+- The starter workspace is date-aware, so the sample itinerary always includes
+  a current stay, an upcoming stay and a completed stay. Settings can reset
+  that demo or clear sample stays, transactions and members while writing
+  tombstones so cloud sync cannot resurrect them.
+- Currency rates now load through a cached same-origin `/api/rates` route,
+  removing browser CORS failures and preserving the static fallback.
+- The app now ships full social metadata plus a generated 1200×630 Open Graph
+  image for Product Hunt, GitHub, Slack and other link previews.
+- Dependencies moved to `next@16.5.0` with the Tailwind Turbopack loader, the
+  Vitest config is now ESM-native, and `npm run security` reports zero known
+  vulnerabilities.
 - The security baseline is in place: CSP/security headers, Supabase RLS,
   signed billing webhooks, CSV formula escaping, no XSS sinks, dependency
   audit clean.
@@ -135,7 +150,7 @@
   confirm, member form) are now code-split with `next/dynamic`, cutting the
   dashboard's initial JS by roughly half a megabyte in dev and shrinking the
   production route chunks that ship on first load.
-- CI/CD: a GitHub Actions workflow runs typecheck, lint, 355 unit tests, rule
+- CI/CD: a GitHub Actions workflow runs typecheck, lint, 358 unit tests, rule
   and city data validation, the production-env check, build, dependency audit
   and the full Playwright suite (chromium channel, configurable via
   `PLAYWRIGHT_CHANNEL`) on every push and pull request.
@@ -224,8 +239,8 @@
 
 ## Quality gates
 
-- `npm test`: 355 unit tests
-- `npm run test:e2e`: 68 Playwright tests
+- `npm test`: 358 unit tests
+- `npm run test:e2e`: 72 Playwright tests
 - `npm run lint`, `npm run typecheck`, `npm run build`
 - `npm run validate:data`, `npm run validate:rules`
 - `npm run security`

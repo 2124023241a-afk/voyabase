@@ -1,5 +1,11 @@
 import { expect, test } from "@playwright/test";
 
+function dateFromToday(days: number) {
+  const date = new Date();
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+
 test("public tools pages render calculators and link to the workbench", async ({
   page,
 }) => {
@@ -64,22 +70,15 @@ test("shared calculator links restore every planned stay", async ({
     origin: "http://localhost:3012",
   });
   await page.goto("/tools/schengen");
+  await page.waitForLoadState("networkidle");
 
-  await expect
-    .poll(async () => {
-      await page.getByLabel("1 · Start date").fill("2026-04-01");
-      await page.getByLabel("1 · End date").fill("2026-04-10");
-      return page
-        .getByText("10", { exact: true })
-        .first()
-        .isVisible()
-        .catch(() => false);
-    })
-    .toBe(true);
+  await page.getByLabel("1 · Start date").fill(dateFromToday(-40));
+  await page.getByLabel("1 · End date").fill(dateFromToday(-31));
+  await expect(page.getByText("10", { exact: true }).first()).toBeVisible();
 
   await page.getByRole("button", { name: "Add a stay" }).click();
-  await page.getByLabel("2 · Start date").fill("2026-05-01");
-  await page.getByLabel("2 · End date").fill("2026-05-20");
+  await page.getByLabel("2 · Start date").fill(dateFromToday(-20));
+  await page.getByLabel("2 · End date").fill(dateFromToday(-1));
 
   await page.getByRole("button", { name: "Copy share link" }).click();
   await expect(
@@ -89,10 +88,16 @@ test("shared calculator links restore every planned stay", async ({
   expect(shareUrl).toContain("/tools/schengen?");
 
   await page.goto(shareUrl);
-  await expect(page.getByLabel("1 · Start date")).toHaveValue("2026-04-01");
-  await expect(page.getByLabel("1 · End date")).toHaveValue("2026-04-10");
-  await expect(page.getByLabel("2 · Start date")).toHaveValue("2026-05-01");
-  await expect(page.getByLabel("2 · End date")).toHaveValue("2026-05-20");
+  await expect(page.getByLabel("1 · Start date")).toHaveValue(
+    dateFromToday(-40),
+  );
+  await expect(page.getByLabel("1 · End date")).toHaveValue(dateFromToday(-31));
+  await expect(page.getByLabel("2 · Start date")).toHaveValue(
+    dateFromToday(-20),
+  );
+  await expect(page.getByLabel("2 · End date")).toHaveValue(
+    dateFromToday(-1),
+  );
   await expect(page.getByText("30", { exact: true }).first()).toBeVisible();
 });
 

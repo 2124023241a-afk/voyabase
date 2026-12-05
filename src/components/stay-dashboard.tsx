@@ -4,6 +4,7 @@ import {
   BellRing,
   CalendarDays,
   Compass,
+  Database,
   MapPin,
 } from "lucide-react";
 import dynamic from "next/dynamic";
@@ -82,7 +83,11 @@ import { useNomadData } from "@/hooks/use-nomad-data";
 import { track } from "@/lib/analytics";
 import { calculateBudgetSummary } from "@/lib/budget";
 import { backupFileName, serializeBackup } from "@/lib/backup";
-import type { NomadState } from "@/lib/data-store";
+import {
+  clearSampleData,
+  seedState,
+  type NomadState,
+} from "@/lib/data-store";
 import {
   peekPendingStays,
   takePendingStay,
@@ -99,7 +104,7 @@ import {
   dashboardSummary,
   daysUntilEnd,
   deriveAlerts,
-  stayStatus,
+  sortStaysForWorkbench,
 } from "@/lib/stay-utils";
 import { createId } from "@/lib/utils";
 import type {
@@ -202,13 +207,7 @@ export function StayDashboard() {
 
   const sortedStays = useMemo(() => {
     if (!state) return [];
-    const order = { active: 0, upcoming: 1, ended: 2 };
-    return [...state.stays].sort((a, b) => {
-      const statusDiff =
-        order[stayStatus(a, today)] - order[stayStatus(b, today)];
-      if (statusDiff !== 0) return statusDiff;
-      return a.startDate.localeCompare(b.startDate);
-    });
+    return sortStaysForWorkbench(state.stays, today);
   }, [state, today]);
 
   const stayById = useMemo(
@@ -296,6 +295,11 @@ export function StayDashboard() {
   const activeBudgetSummary = summary?.activeStay
     ? budgetSummaries.get(summary.activeStay.id)
     : undefined;
+  const sampleCount = state
+    ? state.stays.filter((stay) => stay.sample).length +
+      state.transactions.filter((transaction) => transaction.sample).length +
+      (state.teamMembers ?? []).filter((member) => member.sample).length
+    : 0;
 
   const alertTone: "default" | "warning" | "critical" =
     allAlerts.some((alert) => alert.severity === "critical")
@@ -422,6 +426,21 @@ export function StayDashboard() {
     await reload();
   }
 
+  async function handleResetDemo() {
+    await store.replaceState(seedState());
+    safeSet(ONBOARDING_KEY, "1");
+    setOnboardingDismissed(true);
+    await reload();
+    toast({ title: ui.demoWorkspaceReset });
+  }
+
+  async function handleClearSampleData() {
+    if (!state) return;
+    await store.replaceState(clearSampleData(state));
+    await reload();
+    toast({ title: ui.sampleDataCleared });
+  }
+
   async function handleDeleteAccount() {
     if (!accessToken) return false;
     const response = await fetch("/api/account/delete", {
@@ -508,6 +527,7 @@ export function StayDashboard() {
         syncStatus={syncStatus}
         syncPendingCount={syncPendingCount}
         onSelectLanguage={selectLanguage}
+        onOpenSettings={() => setSettingsOpen(true)}
         stays={state.stays}
         transactions={state.transactions}
         today={today}
@@ -515,20 +535,37 @@ export function StayDashboard() {
         nationality={state.settings.nationality}
       />
 
-      <main className="mx-auto w-full max-w-7xl px-4 py-8">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+      <main className="mx-auto w-full max-w-[1440px] px-4 py-6 lg:px-6 lg:py-8">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
+            <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-accent-foreground">
+              Voyabase
+            </p>
+            <h1 className="text-3xl font-semibold tracking-[-0.045em] text-foreground md:text-4xl">
               {ui.workbench}
             </h1>
-            <p className="mt-1 text-sm text-muted-foreground">
+            <p className="mt-1.5 text-xs text-muted-foreground sm:text-sm">
               {ui.today} · {formatDate(today, language)} ·{" "}
               {state.settings.displayTimezone}
             </p>
           </div>
-          {plan !== "pro" && (
-            <div className="flex items-center gap-2 text-xs">
-              <span className="rounded-md border border-border bg-card px-2.5 py-1 text-muted-foreground">
+          <div className="flex flex-wrap items-center justify-end gap-2 text-xs">
+            {sampleCount > 0 && (
+              <button
+                type="button"
+                onClick={() => setSettingsOpen(true)}
+                className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card/80 px-2.5 py-1 text-muted-foreground transition-colors hover:border-primary/20 hover:text-foreground"
+              >
+                <Database className="size-3.5" />
+                {ui.sampleNote}
+                <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] font-semibold tabular-nums">
+                  {sampleCount}
+                </span>
+              </button>
+            )}
+            {plan !== "pro" && (
+              <>
+              <span className="rounded-md border border-border bg-card/80 px-2.5 py-1 text-muted-foreground">
                 {formatPlanUsage(state, language)}
               </span>
               <button
@@ -538,8 +575,9 @@ export function StayDashboard() {
               >
                 {ui.upgradeToPro}
               </button>
-            </div>
-          )}
+              </>
+            )}
+          </div>
         </div>
 
         {!onboardingDismissed && (
@@ -570,7 +608,7 @@ export function StayDashboard() {
           onNewTransaction={() => openNewTransaction()}
         />
 
-        <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <section className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <StatCard
             icon={<MapPin className="size-4" />}
             label={ui.activeNow}
@@ -822,6 +860,9 @@ export function StayDashboard() {
           onSave={handleSaveSettings}
           onExportBackup={handleExportBackup}
           onRestoreBackup={handleRestoreBackup}
+          onResetDemo={handleResetDemo}
+          onClearSampleData={handleClearSampleData}
+          sampleCount={sampleCount}
           deleteAccountEnabled={Boolean(accessToken)}
           onDeleteAccount={handleDeleteAccount}
           language={language}

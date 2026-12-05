@@ -1,7 +1,14 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { BellRing, Download, Upload } from "lucide-react";
+import {
+  BellRing,
+  Database,
+  Download,
+  RefreshCw,
+  Trash2,
+  Upload,
+} from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -42,6 +49,9 @@ interface SettingsDialogProps {
   onSave: (settings: Settings) => void;
   onExportBackup: () => void;
   onRestoreBackup: (state: NomadState) => Promise<void>;
+  onResetDemo: () => Promise<void>;
+  onClearSampleData: () => Promise<void>;
+  sampleCount: number;
   deleteAccountEnabled: boolean;
   onDeleteAccount: () => Promise<boolean>;
   language: Language;
@@ -55,6 +65,9 @@ export function SettingsDialog({
   onSave,
   onExportBackup,
   onRestoreBackup,
+  onResetDemo,
+  onClearSampleData,
+  sampleCount,
   deleteAccountEnabled,
   onDeleteAccount,
   language,
@@ -67,6 +80,9 @@ export function SettingsDialog({
     "idle" | "restored" | "error"
   >("idle");
   const [confirmDeleteAccount, setConfirmDeleteAccount] = useState(false);
+  const [demoAction, setDemoAction] = useState<
+    "idle" | "reset-confirm" | "clear-confirm" | "working"
+  >("idle");
   const [pushStatus, setPushStatus] = useState<
     "idle" | "enabled" | "not-configured" | "permission-denied" | "failed"
   >("idle");
@@ -112,6 +128,16 @@ export function SettingsDialog({
   async function handleDeleteAccount() {
     const ok = await onDeleteAccount();
     if (ok) setConfirmDeleteAccount(false);
+  }
+
+  async function handleDemoAction(action: "reset" | "clear") {
+    setDemoAction("working");
+    if (action === "reset") {
+      await onResetDemo();
+    } else {
+      await onClearSampleData();
+    }
+    setDemoAction("idle");
   }
 
   async function handleEnablePush() {
@@ -287,6 +313,84 @@ export function SettingsDialog({
               {ui.applyTemplate}
             </Button>
           </div>
+        </div>
+
+        <div className="rounded-md border border-border bg-muted/40 p-3">
+          <div className="flex items-start gap-2">
+            <Database className="mt-0.5 size-4 text-muted-foreground" />
+            <div className="min-w-0">
+              <p className="text-xs font-medium text-muted-foreground">
+                {ui.demoWorkspace}
+              </p>
+              <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
+                {ui.demoWorkspaceHint}
+              </p>
+              <p className="mt-1 text-[11px] font-medium text-foreground">
+                {sampleCount} {ui.sampleRecords}
+              </p>
+            </div>
+          </div>
+
+          {demoAction === "reset-confirm" ? (
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Button
+                size="sm"
+                onClick={() => void handleDemoAction("reset")}
+              >
+                <RefreshCw className="size-4" />
+                {ui.resetDemoConfirm}
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setDemoAction("idle")}
+              >
+                {ui.cancel}
+              </Button>
+            </div>
+          ) : demoAction === "clear-confirm" ? (
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Button
+                variant="destructive"
+                size="sm"
+                onClick={() => void handleDemoAction("clear")}
+              >
+                <Trash2 className="size-4" />
+                {ui.clearSampleDataConfirm}
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setDemoAction("idle")}
+              >
+                {ui.cancel}
+              </Button>
+            </div>
+          ) : (
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={demoAction === "working" || sampleCount === 0}
+                onClick={() => setDemoAction("reset-confirm")}
+              >
+                <RefreshCw className="size-4" />
+                {ui.resetDemoWorkspace}
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={demoAction === "working" || sampleCount === 0}
+                onClick={() => setDemoAction("clear-confirm")}
+              >
+                <Trash2 className="size-4" />
+                {ui.clearSampleData}
+              </Button>
+            </div>
+          )}
+          <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
+            {ui.clearSampleDataHint}
+          </p>
         </div>
 
         <div className="rounded-md border border-border bg-muted/40 p-3">

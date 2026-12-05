@@ -9,7 +9,11 @@ import { formatDate, formatMoney } from "@/lib/format";
 import { messages, statusLabel } from "@/lib/i18n";
 import { useLiveClock } from "@/lib/live-clock";
 import { displayPlace } from "@/lib/localize";
-import { daysUntilEnd, stayStatus } from "@/lib/stay-utils";
+import {
+  daysUntilEnd,
+  sortStaysForWorkbench,
+  stayStatus,
+} from "@/lib/stay-utils";
 import { formatTimeInTimezone, timezoneForStay } from "@/lib/timezone";
 import { calculateVisaDaysLeft } from "@/lib/visa";
 import { cn } from "@/lib/utils";
@@ -41,11 +45,8 @@ export function ItineraryTimeline({
   const ui = messages(language);
   const clock = useLiveClock();
   const sorted = useMemo(
-    () =>
-      [...stays].sort((a, b) =>
-        a.startDate.localeCompare(b.startDate),
-      ),
-    [stays],
+    () => sortStaysForWorkbench(stays, today),
+    [stays, today],
   );
   const transactionCounts = useMemo(
     () =>

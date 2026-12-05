@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Check, Compass, Crown, Rocket, Users } from "lucide-react";
+import {
+  ArrowUpRight,
+  Check,
+  Compass,
+  Crown,
+  Rocket,
+  Users,
+} from "lucide-react";
 
-import { PublicSiteShell } from "@/components/public-site-shell";
 import { PageHeading } from "@/components/page-heading";
+import { PublicSiteShell } from "@/components/public-site-shell";
 import { messages } from "@/lib/i18n";
 import type { Language } from "@/lib/types";
 
@@ -83,6 +90,9 @@ export default async function PricingPage({
     params.lang === "zh" || params.lang === "ja" ? params.lang : "en";
   const ui = messages(language);
   const tiers = tiersFor(ui);
+  const free = tiers[0];
+  const pro = tiers[1];
+  const team = tiers[2];
 
   return (
     <PublicSiteShell language={language}>
@@ -91,66 +101,104 @@ export default async function PricingPage({
         path="/pricing"
         label={ui.pricing}
         title={ui.pricingTitle}
+        titleClassName="mt-3 max-w-4xl text-4xl font-semibold tracking-[-0.045em] sm:text-5xl"
         description={ui.pricingSubtitle}
       />
 
-      <div className="mt-10 grid gap-4 md:grid-cols-3">
-        {tiers.map((tier) => (
-          <section
-            key={tier.id}
-            className={
-              tier.highlighted
-                ? "rounded-lg border-2 border-primary bg-card p-5 shadow-card"
-                : "rounded-lg border border-border bg-card p-6 shadow-card"
-            }
+      <div className="mt-10 grid gap-4 lg:grid-cols-2">
+        <section className="flex flex-col rounded-lg border border-border bg-card p-6 shadow-card sm:p-7">
+          <div className="flex items-center gap-2">
+            <free.icon className="size-4 text-muted-foreground" />
+            <h2 className="text-sm font-semibold">{free.name}</h2>
+          </div>
+          <div className="mt-5 flex items-end gap-2">
+            <p className="text-4xl font-semibold tracking-[-0.04em] tabular-nums">
+              {free.price}
+            </p>
+            <p className="pb-1 text-xs text-muted-foreground">{free.period}</p>
+          </div>
+          <ul className="mt-7 space-y-3 text-sm">
+            {free.features.map((feature) => (
+              <li key={feature} className="flex items-start gap-2">
+                <Check className="mt-0.5 size-4 shrink-0 text-emerald-700" />
+                {feature}
+              </li>
+            ))}
+          </ul>
+          <Link
+            href={free.href}
+            className="mt-10 inline-flex h-10 items-center justify-center gap-2 rounded-md border border-input bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted lg:mt-auto"
           >
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <tier.icon className="size-4 text-muted-foreground" />
-                <h2 className="text-sm font-semibold">{tier.name}</h2>
-              </div>
-              {tier.highlighted && (
-                <span className="rounded-md bg-accent px-2 py-0.5 text-xs font-medium text-accent-foreground">
-                  {ui.pricingRecommended}
-                </span>
-              )}
+            {free.cta}
+            <ArrowUpRight className="size-3.5" />
+          </Link>
+        </section>
+
+        <section className="surface-noise flex flex-col overflow-hidden rounded-lg border border-primary bg-primary p-6 text-primary-foreground shadow-panel sm:p-7">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <pro.icon className="size-4 text-emerald-200" />
+              <h2 className="text-sm font-semibold">{pro.name}</h2>
             </div>
-
-            <p className="mt-4 text-2xl font-semibold tabular-nums">
-              {tier.price}
+            <span className="rounded-md border border-white/10 bg-white/10 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-primary-foreground/75">
+              {ui.pricingRecommended}
+            </span>
+          </div>
+          <div className="mt-5 flex items-end gap-2">
+            <p className="text-4xl font-semibold tracking-[-0.04em] tabular-nums">
+              {pro.price}
             </p>
-            <p className="mt-1 text-xs text-muted-foreground">
-              {tier.period}
+            <p className="pb-1 text-xs text-primary-foreground/60">
+              {pro.period}
             </p>
-
-              <ul className="mt-5 space-y-2.5 text-sm">
-                {tier.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2">
-                    <Check className="mt-0.5 size-4 shrink-0 text-emerald-700" />
-                  {feature}
-                  </li>
-                ))}
-            </ul>
-
-            <Link
-              href={tier.href}
-              className={
-                tier.highlighted
-                  ? "mt-5 inline-flex h-9 w-full items-center justify-center gap-2 rounded-md bg-foreground px-4 text-sm font-medium text-background transition-transform active:scale-[0.98]"
-                  : tier.id === "team"
-                    ? "mt-5 inline-flex h-9 w-full items-center justify-center gap-2 rounded-md border border-input bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted"
-                    : "mt-5 inline-flex h-9 w-full items-center justify-center gap-2 rounded-md border border-input bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted"
-              }
-            >
-              {tier.id === "pro" && <Crown className="size-4" />}
-              {tier.id === "team" && <Users className="size-4" />}
-              {tier.cta}
-            </Link>
-          </section>
-        ))}
+          </div>
+          <ul className="mt-7 grid gap-3 text-sm sm:grid-cols-2">
+            {pro.features.map((feature) => (
+              <li key={feature} className="flex items-start gap-2">
+                <Check className="mt-0.5 size-4 shrink-0 text-emerald-200" />
+                <span className="text-primary-foreground/88">{feature}</span>
+              </li>
+            ))}
+          </ul>
+          <Link
+            href={pro.href}
+            className="mt-10 inline-flex h-10 items-center justify-center gap-2 rounded-md bg-primary-foreground px-4 text-sm font-medium text-primary transition-transform active:translate-y-px lg:mt-auto"
+          >
+            <Crown className="size-4" />
+            {pro.cta}
+          </Link>
+        </section>
       </div>
 
-      <div className="mt-12 flex items-start gap-2 rounded-lg border border-border bg-card/60 px-4 py-3 text-xs text-muted-foreground">
+      <section className="mt-4 grid gap-6 rounded-lg border border-border bg-card p-6 shadow-card lg:grid-cols-[0.8fr_1.6fr_auto] lg:items-center">
+        <div>
+          <div className="flex items-center gap-2">
+            <team.icon className="size-4 text-muted-foreground" />
+            <h2 className="text-sm font-semibold">{team.name}</h2>
+          </div>
+          <p className="mt-3 text-3xl font-semibold tracking-[-0.04em] tabular-nums">
+            {team.price}
+          </p>
+          <p className="mt-1 text-xs text-muted-foreground">{team.period}</p>
+        </div>
+        <ul className="grid gap-2.5 text-sm sm:grid-cols-2">
+          {team.features.map((feature) => (
+            <li key={feature} className="flex items-start gap-2">
+              <Check className="mt-0.5 size-4 shrink-0 text-emerald-700" />
+              {feature}
+            </li>
+          ))}
+        </ul>
+        <Link
+          href={team.href}
+          className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-input bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+        >
+          <Users className="size-4" />
+          {team.cta}
+        </Link>
+      </section>
+
+      <div className="mt-8 flex items-start gap-2 rounded-lg border border-border bg-card/60 px-4 py-3 text-xs text-muted-foreground">
         <Rocket className="mt-0.5 size-3.5 shrink-0" />
         <p>{ui.pricingDisclaimer}</p>
       </div>
