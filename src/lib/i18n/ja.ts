@@ -224,6 +224,18 @@ export const ja: Record<keyof typeof zh, string> = {
   restoreBackup: "バックアップを復元",
   backupRestored: "バックアップを復元しました",
   backupRestoredError: "復元に失敗しました：無効なバックアップファイルです",
+  demoWorkspace: "デモワークスペース",
+  demoWorkspaceHint:
+    "デモ用のサンプル旅程を残すか、自分のデータを追加する前に削除できます。",
+  resetDemoWorkspace: "デモをリセット",
+  resetDemoConfirm: "リセットする",
+  demoWorkspaceReset: "デモワークスペースをリセットしました",
+  clearSampleData: "サンプルデータを削除",
+  clearSampleDataConfirm: "削除する",
+  clearSampleDataHint:
+    "サンプルの滞在・取引・チームメンバーを削除します。自分の記録は残ります。",
+  sampleDataCleared: "サンプルデータを削除しました",
+  sampleRecords: "件のサンプル記録",
   deleteAccount: "アカウントを削除",
   deleteAccountHint:
     "クラウドアカウントと同期データが完全に削除されます。この端末のローカルデータは別途ブラウザデータを消去してください。",
@@ -386,6 +398,10 @@ export const ja: Record<keyof typeof zh, string> = {
   toolWindow: "ローリング期間",
   toolResultTitle: "計算結果",
   toolSaveToWorkbench: "ワークベンチに保存",
+  toolCopyShareLink: "共有リンクをコピー",
+  toolShareLinkCopied: "リンクをコピーしました",
+  toolShareLinkCopyFailed: "コピーできませんでした",
+  toolShareLinkHint: "このリンクには入力した予定日のみが含まれます。",
   toolReset: "リセット",
   toolDisclaimer:
     "結果は計画用の参考情報であり、法律・税務・移民の助言ではありません。ルールは頻繁に変わるため公式情報で確認してください。",

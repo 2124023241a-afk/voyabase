@@ -84,7 +84,7 @@ export function CookieConsent() {
   if (!mounted || hasConsent || dismissed) return null;
 
   return (
-    <div className="fixed inset-x-4 bottom-4 z-30 mx-auto max-w-xl rounded-lg border border-border bg-card p-4 shadow-card">
+    <div className="fixed inset-x-4 bottom-4 z-30 ml-auto mr-4 max-w-md rounded-lg border border-border bg-card/96 p-4 shadow-panel backdrop-blur-xl sm:bottom-5 sm:right-5 sm:left-auto">
       <div className="flex items-start gap-3">
         <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-accent">
           <Cookie className="size-4 text-accent-foreground" />
@@ -102,7 +102,7 @@ export function CookieConsent() {
             .
           </p>
         </div>
-        <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
+        <div className="flex shrink-0 flex-col gap-2">
           <button
             type="button"
             onClick={decline}

@@ -8,6 +8,16 @@ import type {
 
 export const SCHEMA_VERSION = 6;
 
+export type SyncStatus = "local" | "syncing" | "synced" | "offline";
+
+export interface SyncSnapshot {
+  syncing: boolean;
+  pendingCount: number;
+  oldestQueuedAt?: string;
+  lastSyncedAt?: string;
+  hasError: boolean;
+}
+
 export interface NomadState {
   version: number;
   stays: Stay[];
@@ -39,4 +49,6 @@ export type StoreWithSync = DataStore & {
   syncRemote?: () => Promise<boolean>;
   flushRemote?: () => Promise<void>;
   isRemote?: boolean;
+  getSyncSnapshot?: () => SyncSnapshot;
+  subscribeSync?: (listener: (snapshot: SyncSnapshot) => void) => () => void;
 };

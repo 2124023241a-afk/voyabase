@@ -14,14 +14,14 @@ export function StatCard({
   tone?: "default" | "active" | "warning" | "critical";
 }) {
   const toneClasses = {
-    active: "border-emerald-200 bg-emerald-50 text-emerald-700",
-    warning: "border-amber-200 bg-amber-50 text-amber-700",
-    critical: "border-red-200 bg-red-50 text-red-700",
-    default: "border-border bg-muted text-muted-foreground",
+    active: "border-emerald-700/12 bg-emerald-50/85 text-emerald-700",
+    warning: "border-amber-700/12 bg-amber-50/85 text-amber-700",
+    critical: "border-red-700/12 bg-red-50/85 text-red-700",
+    default: "border-border/75 bg-muted/80 text-muted-foreground",
   } as const;
 
   return (
-    <div className="card-interactive flex min-h-24 items-start gap-3.5 rounded-lg border border-border bg-card p-5 shadow-card">
+    <div className="card-interactive flex min-h-24 items-start gap-3.5 rounded-lg border border-border/80 bg-card/82 p-4 shadow-card backdrop-blur-sm">
       <div
         className={cn(
           "flex size-10 shrink-0 items-center justify-center rounded-lg border",

@@ -33,3 +33,15 @@ test("robots.txt points to the sitemap", async ({ page }) => {
   expect(body).toContain("Sitemap:");
   expect(body).toContain("/sitemap.xml");
 });
+
+test("the app exposes social preview metadata and an image", async ({ page }) => {
+  await page.goto("/tools");
+  const openGraphImage = await page
+    .locator('meta[property="og:image"]')
+    .getAttribute("content");
+  expect(openGraphImage).toContain("/opengraph-image");
+
+  const response = await page.request.get("/opengraph-image");
+  expect(response.status()).toBe(200);
+  expect(response.headers()["content-type"]).toContain("image/png");
+});

@@ -49,6 +49,24 @@ export function stayStatus(stay: Stay, today: string): StayStatus {
   return "active";
 }
 
+export function sortStaysForWorkbench(
+  stays: Stay[],
+  today: string,
+): Stay[] {
+  const statusOrder: Record<StayStatus, number> = {
+    active: 0,
+    upcoming: 1,
+    ended: 2,
+  };
+  return [...stays].sort((a, b) => {
+    const statusDiff =
+      statusOrder[stayStatus(a, today)] -
+      statusOrder[stayStatus(b, today)];
+    if (statusDiff !== 0) return statusDiff;
+    return a.startDate.localeCompare(b.startDate);
+  });
+}
+
 export function daysUntilEnd(stay: Stay, today: string): number {
   return daysBetween(today, stay.endDate);
 }

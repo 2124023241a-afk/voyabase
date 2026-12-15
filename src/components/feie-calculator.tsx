@@ -15,40 +15,75 @@ import { useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { ToolShareButton } from "@/components/tool-share-button";
 import { track } from "@/lib/analytics";
 import { formatDate } from "@/lib/format";
 import { messages } from "@/lib/i18n";
-import { savePendingStay } from "@/lib/tool-import";
+import { savePendingStays } from "@/lib/tool-import";
 import { todayInTimezone } from "@/lib/stay-utils";
 import {
   feieToolResult,
   type FeieStayInput,
 } from "@/lib/tool-calculators";
+import {
+  MAX_TOOL_SHARE_STAYS,
+  TOOL_SHARE_VERSION,
+  type SharedFeieStay,
+  type ToolShareState,
+} from "@/lib/tool-share";
 import { FEIE_MIN_DAYS } from "@/lib/travel-days";
 import type { Language } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 interface FeieCalculatorProps {
   language: Language;
+  initialStays?: SharedFeieStay[];
 }
 
-export function FeieCalculator({ language }: FeieCalculatorProps) {
+export function FeieCalculator({
+  language,
+  initialStays,
+}: FeieCalculatorProps) {
   const router = useRouter();
   const ui = messages(language);
   const [today] = useState(() => todayInTimezone("UTC"));
-  const [stays, setStays] = useState<FeieStayInput[]>([
-    {
-      id: "stay-1",
-      startDate: "2026-01-01",
-      endDate: "2026-06-30",
-      inUS: false,
-    },
-  ]);
+  const [stays, setStays] = useState<FeieStayInput[]>(() =>
+    initialStays && initialStays.length > 0
+      ? initialStays.map((stay, index) => ({
+          ...stay,
+          id: `shared-stay-${index + 1}`,
+        }))
+      : [
+          {
+            id: "stay-1",
+            startDate: "2026-01-01",
+            endDate: "2026-06-30",
+            inUS: false,
+          },
+        ],
+  );
 
   const result = useMemo(
     () => feieToolResult(stays, today),
     [stays, today],
   );
+  const plannedStays = useMemo(
+    () =>
+      stays.filter(
+        (stay) =>
+          stay.startDate && stay.endDate && stay.endDate >= stay.startDate,
+      ),
+    [stays],
+  );
+  const shareState: ToolShareState = {
+    version: TOOL_SHARE_VERSION,
+    tool: "feie",
+    stays: plannedStays.map(({ startDate, endDate, inUS }) => ({
+      startDate,
+      endDate,
+      inUS,
+    })),
+  };
 
   function updateStay(
     id: string,
@@ -79,19 +114,21 @@ export function FeieCalculator({ language }: FeieCalculatorProps) {
   }
 
   function saveToWorkbench() {
-    if (!result.bestWindowStart || !result.bestWindowEnd) return;
-    savePendingStay({
-      city: "Outside US",
-      country: "Outside US",
-      countryCode: "ZZ",
-      startDate: result.bestWindowStart,
-      endDate: result.bestWindowEnd,
-      visaType: "tourist",
-      visaDaysLeft: 30,
-      budgetCurrency: "USD",
-      budgetAmount: 0,
-      notes: "FEIE 330-day tracking window (US days excluded)",
-    });
+    if (plannedStays.length === 0) return;
+    savePendingStays(
+      plannedStays.map((stay) => ({
+        city: stay.inUS ? "United States" : "Outside US",
+        country: stay.inUS ? "United States" : "Outside US",
+        countryCode: stay.inUS ? "US" : "ZZ",
+        startDate: stay.startDate,
+        endDate: stay.endDate,
+        visaType: "tourist",
+        visaDaysLeft: 30,
+        budgetCurrency: "USD",
+        budgetAmount: 0,
+        notes: "Imported from FEIE calculator",
+      })),
+    );
     track("tool_save_workbench", { tool: "feie" });
     router.push("/");
   }
@@ -293,6 +330,15 @@ export function FeieCalculator({ language }: FeieCalculatorProps) {
         >
           {ui.toolSaveToWorkbench}
         </Button>
+
+        <ToolShareButton
+          language={language}
+          state={shareState}
+          disabled={
+            plannedStays.length === 0 ||
+            plannedStays.length > MAX_TOOL_SHARE_STAYS
+          }
+        />
       </section>
     </div>
   );

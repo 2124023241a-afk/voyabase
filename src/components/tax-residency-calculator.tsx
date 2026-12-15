@@ -16,18 +16,25 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { ResidencyTimeline } from "@/components/residency-timeline";
+import { ToolShareButton } from "@/components/tool-share-button";
 import { track } from "@/lib/analytics";
 import { formatDate } from "@/lib/format";
 import { messages } from "@/lib/i18n";
 import { countryName } from "@/lib/localize";
 import { readPlan, type Plan } from "@/lib/plan";
 import { addDaysToDate } from "@/lib/residency-dates";
-import { savePendingStay } from "@/lib/tool-import";
+import { savePendingStays } from "@/lib/tool-import";
 import {
   TAX_RESIDENCY_COUNTRIES,
   taxResidencyToolResult,
   type ToolStayInput,
 } from "@/lib/tool-calculators";
+import {
+  MAX_TOOL_SHARE_STAYS,
+  TOOL_SHARE_VERSION,
+  type SharedToolStay,
+  type ToolShareState,
+} from "@/lib/tool-share";
 import { todayInTimezone } from "@/lib/stay-utils";
 import { cn } from "@/lib/utils";
 import type { Language } from "@/lib/types";
@@ -35,6 +42,7 @@ import type { Language } from "@/lib/types";
 interface TaxResidencyCalculatorProps {
   language: Language;
   initialCountryCode?: string;
+  initialStays?: SharedToolStay[];
 }
 
 function riskLabel(
@@ -49,6 +57,7 @@ function riskLabel(
 export function TaxResidencyCalculator({
   language,
   initialCountryCode,
+  initialStays,
 }: TaxResidencyCalculatorProps) {
   const router = useRouter();
   const ui = messages(language);
@@ -57,9 +66,16 @@ export function TaxResidencyCalculator({
   const [countryCode, setCountryCode] = useState(
     initialCountryCode ?? "TH",
   );
-  const [stays, setStays] = useState<ToolStayInput[]>([
-    { id: "stay-1", startDate: "2026-01-01", endDate: "2026-02-01" },
-  ]);
+  const [stays, setStays] = useState<ToolStayInput[]>(() =>
+    initialStays && initialStays.length > 0
+      ? initialStays.map((stay, index) => ({
+          ...stay,
+          id: `shared-stay-${index + 1}`,
+        }))
+      : [
+          { id: "stay-1", startDate: "2026-01-01", endDate: "2026-02-01" },
+        ],
+  );
   const [reminderEmail, setReminderEmail] = useState("");
   const [reminderStatus, setReminderStatus] = useState<
     "idle" | "submitting" | "done" | "error"
@@ -70,6 +86,23 @@ export function TaxResidencyCalculator({
     () => taxResidencyToolResult(countryCode, stays, today),
     [countryCode, stays, today],
   );
+  const plannedStays = useMemo(
+    () =>
+      stays.filter(
+        (stay) =>
+          stay.startDate && stay.endDate && stay.endDate >= stay.startDate,
+      ),
+    [stays],
+  );
+  const shareState: ToolShareState = {
+    version: TOOL_SHARE_VERSION,
+    tool: "tax-residency",
+    countryCode,
+    stays: plannedStays.map(({ startDate, endDate }) => ({
+      startDate,
+      endDate,
+    })),
+  };
   const windowStart = useMemo(() => addDaysToDate(today, -364), [today]);
   const reminderTargetDate = useMemo(
     () => addDaysToDate(today, Math.max(1, result?.remainingDays ?? 183)),
@@ -131,29 +164,22 @@ export function TaxResidencyCalculator({
   }
 
   function saveToWorkbench() {
-    const planned = stays.filter(
-      (stay) => stay.startDate && stay.endDate,
-    );
-    if (planned.length === 0) return;
-    const startDates = planned
-      .map((stay) => stay.startDate)
-      .sort();
-    const endDates = planned
-      .map((stay) => stay.endDate)
-      .sort();
+    if (plannedStays.length === 0) return;
     const country = countryName(countryCode, "en");
-    savePendingStay({
-      city: country,
-      country,
-      countryCode,
-      startDate: startDates[0],
-      endDate: endDates[endDates.length - 1],
-      visaType: "tourist",
-      visaDaysLeft: 30,
-      budgetCurrency: "USD",
-      budgetAmount: 0,
-      notes: "Imported from tax residency calculator",
-    });
+    savePendingStays(
+      plannedStays.map((stay) => ({
+        city: country,
+        country,
+        countryCode,
+        startDate: stay.startDate,
+        endDate: stay.endDate,
+        visaType: "tourist",
+        visaDaysLeft: 30,
+        budgetCurrency: "USD",
+        budgetAmount: 0,
+        notes: "Imported from tax residency calculator",
+      })),
+    );
     track("tool_save_workbench", { tool: "tax-residency" });
     router.push("/");
   }
@@ -419,6 +445,15 @@ export function TaxResidencyCalculator({
         >
           {ui.toolSaveToWorkbench}
         </Button>
+
+        <ToolShareButton
+          language={language}
+          state={shareState}
+          disabled={
+            plannedStays.length === 0 ||
+            plannedStays.length > MAX_TOOL_SHARE_STAYS
+          }
+        />
 
         {plan !== "pro" && (
           <div className="mt-3 rounded-md border border-dashed border-border p-3">

@@ -84,6 +84,7 @@ export function TeamDashboard() {
     reload,
     accessToken,
     syncStatus,
+    syncPendingCount,
     language,
     ui,
     today,
@@ -147,6 +148,7 @@ export function TeamDashboard() {
           language={language}
           displayTimezone={state.settings.displayTimezone}
           syncStatus={syncStatus}
+          syncPendingCount={syncPendingCount}
           onSelectLanguage={selectLanguage}
           stays={state.stays}
           transactions={state.transactions}
@@ -275,6 +277,7 @@ export function TeamDashboard() {
         language={language}
         displayTimezone={state.settings.displayTimezone}
         syncStatus={syncStatus}
+        syncPendingCount={syncPendingCount}
         onSelectLanguage={selectLanguage}
         stays={state.stays}
         transactions={state.transactions}

@@ -150,15 +150,25 @@ interface MockSupabase {
   remote: () => { state: NomadState; updatedAt: string } | null;
 }
 
-function createMockClient(initial?: {
-  state: NomadState;
-  updatedAt: string;
-}): MockSupabase {
+interface MockOptions {
+  failWrites?: number;
+  beforeUpsert?: (call: number) => Promise<void>;
+  beforeUpdate?: (call: number) => Promise<void>;
+}
+
+function createMockClient(
+  initial?: {
+    state: NomadState;
+    updatedAt: string;
+  },
+  options: MockOptions = {},
+): MockSupabase {
   let remote = initial
     ? { state: structuredClone(initial.state), updatedAt: initial.updatedAt }
     : null;
   let upsertCount = 0;
   let updateCount = 0;
+  let writeFailures = options.failWrites ?? 0;
 
   const table = {
     select() {
@@ -181,6 +191,11 @@ function createMockClient(initial?: {
     },
     async upsert(row: { state: NomadState; updated_at: string }) {
       upsertCount += 1;
+      await options.beforeUpsert?.(upsertCount);
+      if (writeFailures > 0) {
+        writeFailures -= 1;
+        return { error: new Error("offline") };
+      }
       remote = {
         state: structuredClone(row.state),
         updatedAt: row.updated_at,
@@ -194,10 +209,11 @@ function createMockClient(initial?: {
             eq(_column: string, expected: string) {
               return {
                 select: async () => {
+                  updateCount += 1;
+                  await options.beforeUpdate?.(updateCount);
                   if (!remote || remote.updatedAt !== expected) {
                     return { data: [], error: null };
                   }
-                  updateCount += 1;
                   remote = {
                     state: structuredClone(row.state),
                     updatedAt: row.updated_at,
@@ -224,6 +240,17 @@ function createMockClient(initial?: {
     counts: () => ({ update: updateCount, upsert: upsertCount }),
     remote: () => remote,
   };
+}
+
+function deferred(): {
+  promise: Promise<void>;
+  resolve: () => void;
+} {
+  let resolve!: () => void;
+  const promise = new Promise<void>((next) => {
+    resolve = next;
+  });
+  return { promise, resolve };
 }
 
 describe("SupabaseDataStore", () => {
@@ -340,5 +367,79 @@ describe("SupabaseDataStore", () => {
 
     expect(state.stays[0].city).toBe("Local");
     await expect(store.syncRemote()).resolves.toBe(false);
+  });
+
+  it("retains a failed push in the outbox and retries it", async () => {
+    const memory = new MemoryStore(baseState());
+    const mock = createMockClient(undefined, { failWrites: 1 });
+    const store = new SupabaseDataStore(mock.client, memory);
+
+    await store.saveStay(
+      stay("stay-1", "Bangkok", "2026-09-23T01:00:00.000Z"),
+    );
+    await store.flushRemote();
+
+    expect(mock.remote()).toBeNull();
+    expect(store.getSyncSnapshot()).toMatchObject({
+      pendingCount: 1,
+      hasError: true,
+    });
+
+    await expect(store.syncRemote()).resolves.toBe(true);
+
+    expect(mock.remote()?.state.stays).toHaveLength(1);
+    expect(store.getSyncSnapshot()).toMatchObject({
+      pendingCount: 0,
+      hasError: false,
+    });
+  });
+
+  it("keeps writes queued during a push pending for the next pass", async () => {
+    const memory = new MemoryStore(baseState());
+    const firstStarted = deferred();
+    const releaseFirst = deferred();
+    const secondStarted = deferred();
+    const releaseSecond = deferred();
+    const mock = createMockClient(undefined, {
+      beforeUpsert: async (call) => {
+        if (call === 1) {
+          firstStarted.resolve();
+          await releaseFirst.promise;
+        }
+      },
+      beforeUpdate: async (call) => {
+        if (call === 1) {
+          secondStarted.resolve();
+          await releaseSecond.promise;
+        }
+      },
+    });
+    const store = new SupabaseDataStore(mock.client, memory);
+
+    await store.saveStay(
+      stay("stay-1", "Bangkok", "2026-09-23T01:00:00.000Z"),
+    );
+    const flush = store.flushRemote();
+    await firstStarted.promise;
+
+    await store.saveStay(
+      stay("stay-2", "Chiang Mai", "2026-09-23T02:00:00.000Z"),
+    );
+    expect(store.getSyncSnapshot().pendingCount).toBe(2);
+
+    releaseFirst.resolve();
+    await secondStarted.promise;
+    expect(store.getSyncSnapshot().pendingCount).toBe(1);
+
+    releaseSecond.resolve();
+    await flush;
+
+    expect(mock.remote()?.state.stays).toHaveLength(2);
+    const { update, upsert } = mock.counts();
+    expect(update + upsert).toBe(2);
+    expect(store.getSyncSnapshot()).toMatchObject({
+      pendingCount: 0,
+      hasError: false,
+    });
   });
 });

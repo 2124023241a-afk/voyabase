@@ -19,7 +19,6 @@ export function proxy(request: NextRequest) {
   }
   const connectSources = [
     "'self'",
-    "https://api.frankfurter.app",
     "https://*.supabase.co",
     "https://api.resend.com",
     ...analyticsConnects,

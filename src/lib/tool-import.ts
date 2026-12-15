@@ -31,6 +31,18 @@ export function savePendingStays(stays: PendingStayImport[]): void {
   }
 }
 
+export function peekPendingStays(): PendingStayImport[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(PENDING_STAY_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as unknown;
+    return Array.isArray(parsed) ? (parsed as PendingStayImport[]) : [];
+  } catch {
+    return [];
+  }
+}
+
 export function takePendingStay(): PendingStayImport | null {
   if (typeof window === "undefined") return null;
   try {

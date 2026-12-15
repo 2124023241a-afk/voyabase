@@ -1,5 +1,11 @@
 import { expect, test } from "@playwright/test";
 
+function dateFromToday(days: number) {
+  const date = new Date();
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+
 test("public tools pages render calculators and link to the workbench", async ({
   page,
 }) => {
@@ -54,6 +60,97 @@ test("calculator save actions prefill a planned stay in the workbench", async ({
   await expect(
     page.getByRole("dialog").getByLabel("City"),
   ).toHaveValue("Outside US");
+});
+
+test("shared calculator links restore every planned stay", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"], {
+    origin: "http://localhost:3012",
+  });
+  await page.goto("/tools/schengen");
+  await page.waitForLoadState("networkidle");
+
+  await page.getByLabel("1 · Start date").fill(dateFromToday(-40));
+  await page.getByLabel("1 · End date").fill(dateFromToday(-31));
+  await expect(page.getByText("10", { exact: true }).first()).toBeVisible();
+
+  await page.getByRole("button", { name: "Add a stay" }).click();
+  await page.getByLabel("2 · Start date").fill(dateFromToday(-20));
+  await page.getByLabel("2 · End date").fill(dateFromToday(-1));
+
+  await page.getByRole("button", { name: "Copy share link" }).click();
+  await expect(
+    page.getByRole("button", { name: "Link copied" }),
+  ).toBeVisible();
+  const shareUrl = await page.evaluate(() => navigator.clipboard.readText());
+  expect(shareUrl).toContain("/tools/schengen?");
+
+  await page.goto(shareUrl);
+  await expect(page.getByLabel("1 · Start date")).toHaveValue(
+    dateFromToday(-40),
+  );
+  await expect(page.getByLabel("1 · End date")).toHaveValue(dateFromToday(-31));
+  await expect(page.getByLabel("2 · Start date")).toHaveValue(
+    dateFromToday(-20),
+  );
+  await expect(page.getByLabel("2 · End date")).toHaveValue(
+    dateFromToday(-1),
+  );
+  await expect(page.getByText("30", { exact: true }).first()).toBeVisible();
+});
+
+test("multi-stay tool plans import into the workbench one stay at a time", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.evaluate(() => {
+    localStorage.clear();
+    localStorage.setItem(
+      "voyabase:state:v3",
+      JSON.stringify({
+        stays: [],
+        transactions: [],
+        settings: {
+          defaultCurrency: "USD",
+          displayTimezone: "UTC",
+          language: "en",
+          region: "global",
+        },
+      }),
+    );
+    localStorage.setItem("voyabase:plan:v1", "pro");
+  });
+
+  await page.goto("/tools/schengen");
+  await expect
+    .poll(async () => {
+      await page.getByLabel("1 · Start date").fill("2026-04-01");
+      await page.getByLabel("1 · End date").fill("2026-04-10");
+      return {
+        start: await page.getByLabel("1 · Start date").inputValue(),
+        end: await page.getByLabel("1 · End date").inputValue(),
+      };
+    })
+    .toEqual({ start: "2026-04-01", end: "2026-04-10" });
+  await page.getByRole("button", { name: "Add a stay" }).click();
+  await page.getByLabel("2 · Start date").fill("2026-05-01");
+  await page.getByLabel("2 · End date").fill("2026-05-20");
+  await page.getByRole("button", { name: "Save to workbench" }).click();
+
+  await expect(page).toHaveURL(/\/$/);
+  await expect(
+    page.getByRole("dialog").getByLabel("Start date"),
+  ).toHaveValue("2026-04-01");
+  await page.getByRole("button", { name: "Save" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(
+    page.getByRole("dialog").getByLabel("Start date"),
+  ).toHaveValue("2026-05-01");
+  await expect(
+    page.getByRole("dialog").getByLabel("End date"),
+  ).toHaveValue("2026-05-20");
 });
 
 test("share year report shows the empty state and app header links to tools", async ({

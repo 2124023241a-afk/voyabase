@@ -5,6 +5,21 @@
 - The MVP feature surface is complete: stays, finance, visa rules, tax
   residency, FEIE, city guides, SEO tools, PWA shell, team workspace and
   personal/employer dual mode.
+- A display-readiness pass refreshed the visual system and first-screen
+  hierarchy: the workbench now leads with the current stay, compliance score
+  and quick actions; the public tools and pricing pages use a more compact,
+  product-focused layout; mobile headers and empty states were tightened.
+- The starter workspace is date-aware, so the sample itinerary always includes
+  a current stay, an upcoming stay and a completed stay. Settings can reset
+  that demo or clear sample stays, transactions and members while writing
+  tombstones so cloud sync cannot resurrect them.
+- Currency rates now load through a cached same-origin `/api/rates` route,
+  removing browser CORS failures and preserving the static fallback.
+- The app now ships full social metadata plus a generated 1200×630 Open Graph
+  image for Product Hunt, GitHub, Slack and other link previews.
+- Dependencies moved to `next@16.5.0` with the Tailwind Turbopack loader, the
+  Vitest config is now ESM-native, and `npm run security` reports zero known
+  vulnerabilities.
 - The security baseline is in place: CSP/security headers, Supabase RLS,
   signed billing webhooks, CSV formula escaping, no XSS sinks, dependency
   audit clean.
@@ -19,6 +34,14 @@
 - The header now surfaces sync state (local, syncing, synced, offline), a
   trust detail borrowed from local-first products like Actual Budget and
   Obsidian.
+- Local-first sync now persists pending mutations in a versioned offline
+  outbox, shows the pending count in the header, retries failed pushes on
+  reconnect or a 30-second interval, and preserves the existing
+  entity-level last-write-wins and tombstone rules.
+- Cross-tab coordination now refreshes state and outbox snapshots through
+  `storage` events and serializes remote flushes with Web Locks. Conflict
+  tests cover both local and remote tombstones so deleted stays cannot be
+  resurrected from an older tab or device.
 - A render optimization pass removed the 60-second global clock tick that
   re-rendered the whole tree: live time now comes from a scoped
   `LiveClockProvider`/`useLiveClock` consumed only by the components that show
@@ -127,7 +150,7 @@
   confirm, member form) are now code-split with `next/dynamic`, cutting the
   dashboard's initial JS by roughly half a megabyte in dev and shrinking the
   production route chunks that ship on first load.
-- CI/CD: a GitHub Actions workflow runs typecheck, lint, 236 unit tests, rule
+- CI/CD: a GitHub Actions workflow runs typecheck, lint, 358 unit tests, rule
   and city data validation, the production-env check, build, dependency audit
   and the full Playwright suite (chromium channel, configurable via
   `PLAYWRIGHT_CHANNEL`) on every push and pull request.
@@ -209,11 +232,15 @@
   timed events, and matches trips to cities or countries (including localized
   names and two-letter codes) for a reviewed import that respects the free
   plan stay limit.
+- Public calculator plans can now be shared as privacy-safe URLs that contain
+  only the planned dates. Schengen, tax-residency and FEIE calculators restore
+  every segment from the link, validate malformed or oversized payloads, and
+  import multi-stay plans into the workbench one reviewed stay at a time.
 
 ## Quality gates
 
-- `npm test`: 343 unit tests
-- `npm run test:e2e`: 66 Playwright tests
+- `npm test`: 358 unit tests
+- `npm run test:e2e`: 72 Playwright tests
 - `npm run lint`, `npm run typecheck`, `npm run build`
 - `npm run validate:data`, `npm run validate:rules`
 - `npm run security`
@@ -224,6 +251,9 @@
    - Study: Schengen Calculator, Nomad List, Tax Foundation.
    - Goal: turn `/tools/*` and `/cities/*` into clear entry points into the
      workbench without blocking the free answer.
+   - Status: multi-stay share links and sequential workbench import shipped.
+   - Next: validate conversion, then add social previews or embeddable
+     calculator results only if the funnel data supports them.
 
 2. Team compliance sharing
    - Study: Deel, Remote.com, Oyster.
@@ -234,6 +264,11 @@
    - Study: Replicache, Triplit, Zero, Yjs, Actual Budget.
    - Goal: replace the current localStorage + Supabase merge with a more
      explicit offline queue, conflict policy and sync status UI.
+   - Status: persistent outbox, pending-count UI, retry loop and failure
+     observability, cross-tab reload and Web Locks coordination shipped
+     without replacing the localStorage data model.
+   - Next: measure sync latency and conflict frequency; consider a CRDT or
+     operation-log engine only if multi-device conflicts remain measurable.
 
 4. Production billing and email
    - Study: Stripe Billing, Creem, Resend.

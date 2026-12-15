@@ -52,13 +52,11 @@ export function convertWithUsdRates(
 let cachedUsdRates: Promise<UsdRateTable> | null = null;
 
 export async function fetchUsdRates(): Promise<UsdRateTable> {
-  const targets = Object.keys(FALLBACK_USD_RATES).join(",");
   try {
-    const response = await fetch(
-      `https://api.frankfurter.app/latest?from=USD&to=${targets}`,
-      { signal: AbortSignal.timeout(4000) },
-    );
-    if (!response.ok) throw new Error(`Frankfurter ${response.status}`);
+    const response = await fetch("/api/rates", {
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!response.ok) throw new Error(`Rates ${response.status}`);
     const data = (await response.json()) as {
       rates?: Partial<Record<CurrencyCode, number>>;
     };
