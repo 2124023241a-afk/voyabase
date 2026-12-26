@@ -1,7 +1,6 @@
 from pathlib import Path
 
 from docx import Document
-from docx.enum.section import WD_SECTION
 from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT, WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.opc.constants import RELATIONSHIP_TYPE as RT
@@ -13,22 +12,26 @@ from docx.shared import Inches, Pt, RGBColor
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 ASSETS = DOCS / "assets"
-OUTPUT = DOCS / "Voyabase-项目展示与个人PR.docx"
+OUTPUT = DOCS / "Voyabase-Project-Showcase-and-Personal-PR.docx"
 
-FONT = "Microsoft YaHei"
+BODY_FONT = "Aptos"
+DISPLAY_FONT = "Georgia"
 INK = RGBColor(24, 32, 29)
 MUTED = RGBColor(92, 105, 99)
+WHITE = RGBColor(255, 255, 255)
 ACCENT = "123B32"
 ACCENT_LIGHT = "E8F0ED"
 ROW_ALT = "F5F7F6"
 BORDER = "D9DEDB"
 
 
-def set_run_font(run, size=None, bold=None, color=None, italic=None):
-    run.font.name = FONT
-    run._element.get_or_add_rPr().rFonts.set(qn("w:eastAsia"), FONT)
-    run._element.get_or_add_rPr().rFonts.set(qn("w:ascii"), FONT)
-    run._element.get_or_add_rPr().rFonts.set(qn("w:hAnsi"), FONT)
+def set_run_font(run, font=BODY_FONT, size=None, bold=None, color=None, italic=None):
+    run.font.name = font
+    r_pr = run._element.get_or_add_rPr()
+    r_fonts = r_pr.rFonts
+    r_fonts.set(qn("w:eastAsia"), font)
+    r_fonts.set(qn("w:ascii"), font)
+    r_fonts.set(qn("w:hAnsi"), font)
     if size is not None:
         run.font.size = Pt(size)
     if bold is not None:
@@ -39,11 +42,13 @@ def set_run_font(run, size=None, bold=None, color=None, italic=None):
         run.italic = italic
 
 
-def set_style_font(style, size, bold=False, color=INK):
-    style.font.name = FONT
-    style._element.get_or_add_rPr().rFonts.set(qn("w:eastAsia"), FONT)
-    style._element.get_or_add_rPr().rFonts.set(qn("w:ascii"), FONT)
-    style._element.get_or_add_rPr().rFonts.set(qn("w:hAnsi"), FONT)
+def set_style_font(style, font=BODY_FONT, size=10.5, bold=False, color=INK):
+    style.font.name = font
+    r_pr = style._element.get_or_add_rPr()
+    r_fonts = r_pr.rFonts
+    r_fonts.set(qn("w:eastAsia"), font)
+    r_fonts.set(qn("w:ascii"), font)
+    r_fonts.set(qn("w:hAnsi"), font)
     style.font.size = Pt(size)
     style.font.bold = bold
     style.font.color.rgb = color
@@ -59,8 +64,7 @@ def set_cell_shading(cell, fill):
 
 
 def set_cell_margins(cell, top=70, start=90, bottom=70, end=90):
-    tc = cell._tc
-    tc_pr = tc.get_or_add_tcPr()
+    tc_pr = cell._tc.get_or_add_tcPr()
     tc_mar = tc_pr.first_child_found_in("w:tcMar")
     if tc_mar is None:
         tc_mar = OxmlElement("w:tcMar")
@@ -74,7 +78,7 @@ def set_cell_margins(cell, top=70, start=90, bottom=70, end=90):
         node.set(qn("w:type"), "dxa")
 
 
-def set_table_borders(table, color=BORDER, size="6"):
+def set_table_borders(table, color=BORDER, size="4", horizontal_only=True):
     tbl_pr = table._tbl.tblPr
     borders = tbl_pr.first_child_found_in("w:tblBorders")
     if borders is None:
@@ -85,10 +89,27 @@ def set_table_borders(table, color=BORDER, size="6"):
         if element is None:
             element = OxmlElement(f"w:{edge}")
             borders.append(element)
-        element.set(qn("w:val"), "single")
-        element.set(qn("w:sz"), size)
-        element.set(qn("w:space"), "0")
-        element.set(qn("w:color"), color)
+        if horizontal_only and edge in ("left", "right", "insideV"):
+            element.set(qn("w:val"), "nil")
+        else:
+            element.set(qn("w:val"), "single")
+            element.set(qn("w:sz"), size)
+            element.set(qn("w:space"), "0")
+            element.set(qn("w:color"), color)
+
+
+def remove_table_borders(table):
+    tbl_pr = table._tbl.tblPr
+    borders = tbl_pr.first_child_found_in("w:tblBorders")
+    if borders is None:
+        borders = OxmlElement("w:tblBorders")
+        tbl_pr.append(borders)
+    for edge in ("top", "left", "bottom", "right", "insideH", "insideV"):
+        element = borders.find(qn(f"w:{edge}"))
+        if element is None:
+            element = OxmlElement(f"w:{edge}")
+            borders.append(element)
+        element.set(qn("w:val"), "nil")
 
 
 def set_repeat_table_header(row):
@@ -119,9 +140,9 @@ def add_hyperlink(paragraph, text, url, color=ACCENT, underline=True):
     new_run = OxmlElement("w:r")
     r_pr = OxmlElement("w:rPr")
     r_fonts = OxmlElement("w:rFonts")
-    r_fonts.set(qn("w:ascii"), FONT)
-    r_fonts.set(qn("w:hAnsi"), FONT)
-    r_fonts.set(qn("w:eastAsia"), FONT)
+    r_fonts.set(qn("w:ascii"), BODY_FONT)
+    r_fonts.set(qn("w:hAnsi"), BODY_FONT)
+    r_fonts.set(qn("w:eastAsia"), BODY_FONT)
     r_pr.append(r_fonts)
     color_el = OxmlElement("w:color")
     color_el.set(qn("w:val"), color)
@@ -139,10 +160,23 @@ def add_hyperlink(paragraph, text, url, color=ACCENT, underline=True):
     return hyperlink
 
 
-def add_page_number_footer(section):
+def add_header(section):
+    p = section.header.paragraphs[0]
+    p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    run = p.add_run("VOYABASE")
+    set_run_font(run, size=8, bold=True, color=MUTED)
+    tab = OxmlElement("w:ptab")
+    for attribute, value in (("alignment", "right"), ("relativeTo", "margin"), ("leader", "none")):
+        tab.set(qn("w:" + attribute), value)
+    p.add_run()._r.append(tab)
+    run2 = p.add_run("PROJECT CASE STUDY")
+    set_run_font(run2, size=8, color=MUTED)
+
+
+def add_footer(section):
     p = section.footer.paragraphs[0]
     p.alignment = WD_ALIGN_PARAGRAPH.LEFT
-    run = p.add_run("Voyabase · 项目展示与个人 PR 说明")
+    run = p.add_run("Voyabase  |  Project Case Study and Personal PR")
     set_run_font(run, size=8, color=MUTED)
     tab = OxmlElement("w:ptab")
     for attribute, value in (("alignment", "right"), ("relativeTo", "margin"), ("leader", "none")):
@@ -153,17 +187,32 @@ def add_page_number_footer(section):
     p._p.append(field)
 
 
-def add_header(section):
-    p = section.header.paragraphs[0]
-    p.alignment = WD_ALIGN_PARAGRAPH.LEFT
-    run = p.add_run("VOYABASE  /  PROJECT SHOWCASE")
-    set_run_font(run, size=8, bold=True, color=MUTED)
+def add_section_heading(doc, number, title):
+    p = doc.add_paragraph()
+    p.paragraph_format.space_before = Pt(6)
+    p.paragraph_format.space_after = Pt(8)
+    p.paragraph_format.keep_with_next = True
+    run_num = p.add_run(number)
+    set_run_font(run_num, size=9, bold=True, color=RGBColor(18, 59, 50))
+    run_title = p.add_run(f"   {title}")
+    set_run_font(run_title, font=DISPLAY_FONT, size=17, bold=True, color=INK)
+    return p
 
 
-def add_body_paragraph(doc, text, bold_lead=None, space_after=6):
+def add_subheading(doc, title):
+    p = doc.add_paragraph()
+    p.paragraph_format.space_before = Pt(10)
+    p.paragraph_format.space_after = Pt(4)
+    p.paragraph_format.keep_with_next = True
+    run = p.add_run(title)
+    set_run_font(run, size=11.5, bold=True, color=INK)
+    return p
+
+
+def add_body(doc, text, bold_lead=None, space_after=6):
     p = doc.add_paragraph()
     p.paragraph_format.space_after = Pt(space_after)
-    p.paragraph_format.line_spacing = 1.15
+    p.paragraph_format.line_spacing = 1.14
     if bold_lead and text.startswith(bold_lead):
         lead = p.add_run(bold_lead)
         set_run_font(lead, size=10.5, bold=True, color=INK)
@@ -194,7 +243,7 @@ def add_caption(doc, text):
     return p
 
 
-def add_table(doc, headers, rows, widths, font_size=9, header=True, zebra=True):
+def add_table(doc, headers, rows, widths, font_size=9, zebra=True):
     table = doc.add_table(rows=1, cols=len(headers))
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
     set_table_borders(table)
@@ -204,20 +253,19 @@ def add_table(doc, headers, rows, widths, font_size=9, header=True, zebra=True):
     for idx, header_text in enumerate(headers):
         cell = hdr.cells[idx]
         cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
-        set_cell_margins(cell)
-        if header:
-            set_cell_shading(cell, ACCENT)
+        set_cell_margins(cell, top=70, bottom=70)
+        set_cell_shading(cell, ACCENT)
         p = cell.paragraphs[0]
         p.paragraph_format.space_after = Pt(0)
         run = p.add_run(header_text)
-        set_run_font(run, size=font_size, bold=True, color=RGBColor(255, 255, 255) if header else INK)
+        set_run_font(run, size=font_size, bold=True, color=WHITE)
     for row_idx, row_data in enumerate(rows):
         row = table.add_row()
         prevent_row_split(row)
         for idx, value in enumerate(row_data):
             cell = row.cells[idx]
             cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.TOP
-            set_cell_margins(cell)
+            set_cell_margins(cell, top=60, bottom=60)
             if zebra and row_idx % 2 == 1:
                 set_cell_shading(cell, ROW_ALT)
             p = cell.paragraphs[0]
@@ -235,32 +283,26 @@ def add_table(doc, headers, rows, widths, font_size=9, header=True, zebra=True):
 
 def add_metric_grid(doc):
     metrics = [
-        ("81", "个人提交（当前分支）"),
-        ("370", "覆盖文件"),
-        ("+67,684", "新增代码行"),
-        ("28", "页面"),
-        ("31", "API 路由"),
-        ("87", "签证规则国家"),
-        ("37", "税务规则国家"),
-        ("51", "城市指南（+1 兜底）"),
-        ("358", "单元测试"),
-        ("72", "E2E 测试"),
-        ("3", "界面语言"),
-        ("9", "CI 质量检查"),
+        ("81", "commits on current branch"),
+        ("370", "files touched"),
+        ("28", "pages"),
+        ("31", "API routes"),
+        ("87", "visa-rule countries"),
+        ("358", "unit tests"),
     ]
-    table = doc.add_table(rows=4, cols=3)
+    table = doc.add_table(rows=2, cols=3)
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
     set_table_borders(table)
     for idx, (value, label) in enumerate(metrics):
         cell = table.cell(idx // 3, idx % 3)
-        set_cell_margins(cell, top=90, bottom=90)
+        set_cell_margins(cell, top=110, bottom=110)
         if idx % 2 == 1:
             set_cell_shading(cell, ROW_ALT)
         p = cell.paragraphs[0]
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p.paragraph_format.space_after = Pt(1)
         run = p.add_run(value)
-        set_run_font(run, size=15, bold=True, color=RGBColor(18, 59, 50))
+        set_run_font(run, font=DISPLAY_FONT, size=17, bold=True, color=RGBColor(18, 59, 50))
         p2 = cell.add_paragraph()
         p2.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p2.paragraph_format.space_after = Pt(0)
@@ -274,12 +316,13 @@ def add_side_by_side_images(doc, left_path, left_caption, right_path, right_capt
     table = doc.add_table(rows=1, cols=2)
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
     table.autofit = False
+    remove_table_borders(table)
     for cell in table.rows[0].cells:
         set_cell_margins(cell, top=0, start=0, bottom=0, end=0)
     left_cell, right_cell = table.rows[0].cells
     p = left_cell.paragraphs[0]
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p.add_run().add_picture(str(left_path), width=Inches(3.05))
+    p.add_run().add_picture(str(left_path), width=Inches(2.85))
     cap = left_cell.add_paragraph()
     cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
     cap.paragraph_format.space_after = Pt(0)
@@ -287,7 +330,7 @@ def add_side_by_side_images(doc, left_path, left_caption, right_path, right_capt
     set_run_font(run, size=8, color=MUTED, italic=True)
     p2 = right_cell.paragraphs[0]
     p2.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p2.add_run().add_picture(str(right_path), width=Inches(3.05))
+    p2.add_run().add_picture(str(right_path), width=Inches(2.85))
     cap2 = right_cell.add_paragraph()
     cap2.alignment = WD_ALIGN_PARAGRAPH.CENTER
     cap2.paragraph_format.space_after = Pt(0)
@@ -297,12 +340,60 @@ def add_side_by_side_images(doc, left_path, left_caption, right_path, right_capt
     return table
 
 
+def add_two_column_note(doc, left_title, left_text, right_title, right_text):
+    table = doc.add_table(rows=1, cols=2)
+    table.alignment = WD_TABLE_ALIGNMENT.CENTER
+    remove_table_borders(table)
+    for idx, (title, text) in enumerate(((left_title, left_text), (right_title, right_text))):
+        cell = table.rows[0].cells[idx]
+        set_cell_margins(cell, top=0, start=0, bottom=0, end=120)
+        p = cell.paragraphs[0]
+        p.paragraph_format.space_after = Pt(3)
+        run = p.add_run(title.upper())
+        set_run_font(run, size=8, bold=True, color=RGBColor(18, 59, 50))
+        p2 = cell.add_paragraph()
+        p2.paragraph_format.space_after = Pt(0)
+        p2.paragraph_format.line_spacing = 1.1
+        run2 = p2.add_run(text)
+        set_run_font(run2, size=9.8, color=INK)
+    set_col_widths(table, [Inches(3.25), Inches(3.25)])
+    return table
+
+
+def add_contents(doc):
+    label = doc.add_paragraph()
+    label.paragraph_format.space_before = Pt(8)
+    label.paragraph_format.space_after = Pt(4)
+    run = label.add_run("CONTENTS")
+    set_run_font(run, size=8, bold=True, color=RGBColor(18, 59, 50))
+
+    table = doc.add_table(rows=4, cols=2)
+    table.alignment = WD_TABLE_ALIGNMENT.CENTER
+    remove_table_borders(table)
+    items = [
+        ("01  Overview", "05  Evidence"),
+        ("02  Product", "06  Demo and Q&A"),
+        ("03  Architecture", "07  Sources and next steps"),
+        ("04  Contribution", ""),
+    ]
+    for row_idx, (left_text, right_text) in enumerate(items):
+        for col_idx, text in enumerate((left_text, right_text)):
+            cell = table.rows[row_idx].cells[col_idx]
+            set_cell_margins(cell, top=25, bottom=25, start=0, end=80)
+            p = cell.paragraphs[0]
+            p.paragraph_format.space_after = Pt(0)
+            run = p.add_run(text)
+            set_run_font(run, size=9, color=INK)
+    set_col_widths(table, [Inches(3.25), Inches(3.25)])
+    return table
+
+
 def build_document():
     doc = Document()
-    doc.core_properties.title = "Voyabase 项目展示与个人 PR 说明"
-    doc.core_properties.subject = "项目展示、个人贡献与可验证证据"
+    doc.core_properties.title = "Voyabase Project Case Study and Personal PR"
+    doc.core_properties.subject = "Project case study, personal contribution, and repository evidence"
     doc.core_properties.author = "2124023241a-afk"
-    doc.core_properties.keywords = "Voyabase, Next.js, 本地优先, 数字游民, 个人 PR, 作品集"
+    doc.core_properties.keywords = "Voyabase, Next.js, local-first, digital nomad, personal PR, portfolio"
 
     section = doc.sections[0]
     section.page_width = Inches(8.5)
@@ -317,70 +408,81 @@ def build_document():
 
     styles = doc.styles
     normal = styles["Normal"]
-    set_style_font(normal, 10.5, color=INK)
+    set_style_font(normal, size=10.5, color=INK)
     normal.paragraph_format.space_after = Pt(6)
-    normal.paragraph_format.line_spacing = 1.15
+    normal.paragraph_format.line_spacing = 1.14
 
     title_style = styles["Title"]
-    set_style_font(title_style, 24, bold=True, color=INK)
+    set_style_font(title_style, font=DISPLAY_FONT, size=28, bold=True, color=INK)
     title_style.paragraph_format.space_after = Pt(8)
     for border in title_style.element.xpath("./w:pPr/w:pBdr/w:bottom"):
         border.set(qn("w:val"), "nil")
 
     h1 = styles["Heading 1"]
-    set_style_font(h1, 16, bold=True, color=INK)
-    h1.paragraph_format.space_before = Pt(12)
+    set_style_font(h1, font=DISPLAY_FONT, size=17, bold=True, color=INK)
+    h1.paragraph_format.space_before = Pt(10)
     h1.paragraph_format.space_after = Pt(6)
     h1.paragraph_format.keep_with_next = True
 
     h2 = styles["Heading 2"]
-    set_style_font(h2, 12.5, bold=True, color=INK)
+    set_style_font(h2, size=11.5, bold=True, color=INK)
     h2.paragraph_format.space_before = Pt(9)
     h2.paragraph_format.space_after = Pt(4)
     h2.paragraph_format.keep_with_next = True
 
     add_header(section)
-    add_page_number_footer(section)
+    add_footer(section)
     section.first_page_header.paragraphs[0].text = ""
     section.first_page_footer.paragraphs[0].text = ""
 
     # Cover
-    p = doc.add_paragraph()
-    p.paragraph_format.space_before = Pt(18)
-    p.paragraph_format.space_after = Pt(8)
-    run = p.add_run("PROJECT SHOWCASE  /  PERSONAL PR")
-    set_run_font(run, size=9, bold=True, color=RGBColor(18, 59, 50))
+    band = doc.add_table(rows=1, cols=1)
+    band.alignment = WD_TABLE_ALIGNMENT.CENTER
+    remove_table_borders(band)
+    band_cell = band.rows[0].cells[0]
+    set_cell_shading(band_cell, ACCENT)
+    set_cell_margins(band_cell, top=150, start=180, bottom=150, end=180)
+    p = band_cell.paragraphs[0]
+    p.paragraph_format.space_after = Pt(3)
+    run = p.add_run("VOYABASE")
+    set_run_font(run, size=10, bold=True, color=WHITE)
+    p2 = band_cell.add_paragraph()
+    p2.paragraph_format.space_after = Pt(0)
+    run2 = p2.add_run("PROJECT CASE STUDY  /  PERSONAL PR")
+    set_run_font(run2, size=8, color=RGBColor(220, 232, 226))
+    set_col_widths(band, [Inches(6.86)])
+
+    spacer = doc.add_paragraph()
+    spacer.paragraph_format.space_after = Pt(12)
 
     title = doc.add_paragraph(style="Title")
-    title.add_run("Voyabase 项目展示与个人 PR 说明")
+    title.add_run("Voyabase")
 
     subtitle = doc.add_paragraph()
-    subtitle.paragraph_format.space_after = Pt(10)
-    run = subtitle.add_run("面向数字游民与远程工作者的本地优先旅行合规工作台")
-    set_run_font(run, size=13, color=MUTED)
+    subtitle.paragraph_format.space_after = Pt(8)
+    run = subtitle.add_run("Project Case Study and Personal PR")
+    set_run_font(run, font=DISPLAY_FONT, size=16, color=RGBColor(18, 59, 50))
 
     lead = doc.add_paragraph()
-    lead.paragraph_format.space_after = Pt(14)
-    lead.paragraph_format.line_spacing = 1.2
-    run = lead.add_run(
-        "把签证、税务居住、多币种财务、时区协作与提醒，统一到一个以“停留”为唯一事实来源的工作台。"
-    )
-    set_run_font(run, size=11, color=INK)
+    lead.paragraph_format.space_after = Pt(16)
+    lead.paragraph_format.line_spacing = 1.18
+    run = lead.add_run("A local-first workbench for visa, tax-residency, and finance planning.")
+    set_run_font(run, size=12, color=INK)
 
     meta = doc.add_table(rows=5, cols=2)
     meta.alignment = WD_TABLE_ALIGNMENT.CENTER
     set_table_borders(meta)
     meta_rows = [
-        ("项目角色", "产品定义、架构设计、全栈实现、测试与上线准备"),
-        ("项目周期", "2026.08 - 2026.12"),
-        ("技术栈", "Next.js 16 · React 19 · TypeScript · Tailwind CSS v4 · Supabase · Stripe / Creem · Resend"),
-        ("代码仓库", "github.com/2124023241a-afk/voyabase"),
-        ("文档日期", "2026-12-26"),
+        ("Role", "Product definition, architecture, full-stack implementation, testing, and launch preparation"),
+        ("Period", "August 2026 - December 2026"),
+        ("Stack", "Next.js 16, React 19, TypeScript, Tailwind CSS v4, Supabase, Stripe / Creem, Resend"),
+        ("Repository", "github.com/2124023241a-afk/voyabase"),
+        ("Prepared", "December 2026"),
     ]
     for idx, (label, value) in enumerate(meta_rows):
         left, right = meta.rows[idx].cells
-        set_cell_margins(left, top=65, bottom=65)
-        set_cell_margins(right, top=65, bottom=65)
+        set_cell_margins(left, top=70, bottom=70)
+        set_cell_margins(right, top=70, bottom=70)
         set_cell_shading(left, ACCENT_LIGHT)
         p1 = left.paragraphs[0]
         p1.paragraph_format.space_after = Pt(0)
@@ -388,324 +490,355 @@ def build_document():
         set_run_font(r1, size=9, bold=True, color=INK)
         p2 = right.paragraphs[0]
         p2.paragraph_format.space_after = Pt(0)
-        if label == "代码仓库":
+        if label == "Repository":
             add_hyperlink(p2, value, "https://github.com/2124023241a-afk/voyabase")
         else:
             r2 = p2.add_run(value)
             set_run_font(r2, size=9, color=INK)
-    set_col_widths(meta, [Inches(1.25), Inches(5.55)])
+    set_col_widths(meta, [Inches(1.2), Inches(5.66)])
 
-    spacer = doc.add_paragraph()
-    spacer.paragraph_format.space_after = Pt(4)
+    spacer2 = doc.add_paragraph()
+    spacer2.paragraph_format.space_after = Pt(6)
     add_metric_grid(doc)
 
     note = doc.add_paragraph()
     note.paragraph_format.space_before = Pt(8)
     note.paragraph_format.space_after = Pt(0)
     run = note.add_run(
-        "数据口径：当前分支 Git 历史统计截至 2026-12-26；代码行数包含 package-lock 等生成文件。"
+        "Git statistics reflect the current branch as of 26 December 2026. Line counts include generated lockfiles."
     )
     set_run_font(run, size=8, color=MUTED, italic=True)
+    add_contents(doc)
 
     doc.add_page_break()
 
-    # 01 Positioning
-    doc.add_heading("01 项目定位：把分散的跨境生活管理收进一个工作台", level=1)
-    add_body_paragraph(
+    # 01 Overview
+    add_section_heading(doc, "01", "Overview")
+    add_body(
         doc,
-        "Voyabase 面向长期跨国移动的数字游民、自由职业者、远程员工和小型远程团队。用户只需要录入一次“停留”——城市、国家、日期、签证类型、预算和关联交易——签证剩余天数、税务居住风险、多币种财务、时区、提醒和行程视图都由这条主数据自动推导。",
+        "Voyabase is a workbench for people who move between countries while working remotely. It keeps one record for each stay: city, country, dates, visa type, budget, and linked transactions. Visa days, tax-residency exposure, multi-currency reports, timezone views, and reminders are calculated from that record.",
     )
-    add_body_paragraph(
+    add_body(
         doc,
-        "它解决的不是单点计算问题，而是跨境生活中最典型的碎片化：签证计算器、记账软件、税务表格、日历和团队可用性工具彼此割裂，同一份日期和地点被反复录入，错误也因此在多个工具之间传播。",
+        "The product started from a simple observation: the same dates and locations are entered again and again into visa calculators, spreadsheets, finance apps, and calendars. Each copy can drift. Voyabase keeps the stay as the source of truth and derives the rest.",
     )
 
-    doc.add_heading("目标用户与核心问题", level=2)
-    add_bullet(doc, "数字游民与远程工作者：需要同时管理停留、签证、预算、税务居住和时区。")
-    add_bullet(doc, "自由职业者与创业者：收入、支出和居住天数分散在不同币种与国家。")
-    add_bullet(doc, "远程雇主：需要只读、最小化披露的团队合规视图，而不是查看成员的全部财务数据。")
-    add_bullet(doc, "公开工具访客：希望先免费得到答案，再决定是否进入工作台保存和管理行程。")
+    add_two_column_note(
+        doc,
+        "The problem",
+        "Cross-border planning is split across tools that do not share a data model. A date change in one place rarely reaches the others.",
+        "The product",
+        "One stay record drives compliance, finance, timezone views, reminders, and reports. Public calculators feed into the same workbench.",
+    )
 
-    doc.add_heading("产品原则", level=2)
+    add_subheading(doc, "My role")
+    add_body(
+        doc,
+        "I built the product from an empty repository. I defined the data model, wrote the application and API routes, added the local-first sync layer, prepared the rule data, and set up the quality gates. The current branch contains 81 commits, all authored by me.",
+    )
+
+    add_subheading(doc, "Scope")
     add_table(
         doc,
-        ["原则", "落地方式"],
+        ["Area", "What is included"],
         [
-            ("一次录入，处处推导", "停留是唯一事实来源；签证、税务、预算、时区、提醒和报表共享同一组日期与地点。"),
-            ("本地优先", "默认使用 localStorage，离线可用；Supabase 通过同一 DataStore 接口接入，未配置时应用仍完整可运行。"),
-            ("规则透明", "签证与税务规则以 JSON 管理，保留官方来源、核验日期、变更记录和免责声明。"),
-            ("渐进式上线", "账户、支付、邮件、推送和云同步均为可配置能力；缺少密钥时优雅降级，不阻断核心体验。"),
+            ("Product", "Stays, visa and tax residency, multi-currency finance, public tools, compliance calendar, and a read-only team view."),
+            ("Engineering", "DataStore boundary, persistent outbox, deletion tombstones, Web Locks coordination, and pure domain modules."),
+            ("Delivery", "CI, unit and end-to-end tests, security headers, launch documentation, and graceful fallbacks when services are not configured."),
         ],
-        [Inches(1.55), Inches(5.25)],
+        [Inches(1.2), Inches(5.66)],
         font_size=9,
     )
 
-    doc.add_heading("个人 PR 的定义与一句话标签", level=2)
-    add_body_paragraph(
+    add_subheading(doc, "Personal PR")
+    add_body(
         doc,
-        "本文中的“个人 PR”包含两层含义：一是 Personal PR，即用项目建立个人专业标签；二是 Pull Request 证据，即用提交记录、架构决策、测试结果和可运行产品证明贡献真实发生。",
+        "In this document, Personal PR means the public narrative around the work: what I built, why it matters, and which evidence supports the claim. The commit hashes are the Pull Request side of that story.",
     )
-    p = doc.add_paragraph()
-    p.paragraph_format.space_before = Pt(4)
-    p.paragraph_format.space_after = Pt(6)
-    lead_run = p.add_run("一句话个人标签：")
-    set_run_font(lead_run, size=10.5, bold=True, color=RGBColor(18, 59, 50))
-    rest = p.add_run(
-        "能把模糊需求拆成产品模型、把合规规则落成可测试系统，并持续打磨到可演示、可测试、可上线状态的全栈产品工程师。"
-    )
-    set_run_font(rest, size=10.5, color=INK)
-    add_body_paragraph(
+
+    add_subheading(doc, "Product principles")
+    add_table(
         doc,
-        "贡献口径：当前分支共 81 次提交，全部由本人完成，覆盖 370 个文件，新增 67,684 行、删除 8,445 行；全仓库所有分支合计 84 次个人提交，另有 4 次 Dependabot 提交。",
-        bold_lead="贡献口径：",
+        ["Principle", "How it shows up"],
+        [
+            ("One source of truth", "A stay record holds the dates, location, visa type, budget, and linked transactions. Reports and alerts read from it."),
+            ("Local-first by default", "The app runs without accounts or external services. Cloud sync is an optional implementation of the same interface."),
+            ("Rules stay visible", "Visa and tax rules keep their official source, verification date, changelog, and disclaimer."),
+        ],
+        [Inches(1.55), Inches(5.31)],
+        font_size=8.9,
     )
 
     doc.add_page_break()
 
     # 02 Product
-    doc.add_heading("02 产品展示：从工作台到公开获客工具", level=1)
-    add_body_paragraph(
+    add_section_heading(doc, "02", "Product")
+    add_body(
         doc,
-        "产品不是单一仪表盘，而是一条完整路径：公开工具先回答一个具体问题，工作台承接为可管理的停留与交易，合规日历和年度税务包再把数据变成可执行的提醒与可交付材料。",
+        "The product has two entry points: a private workbench for planning and tracking, and public calculators that answer a single question before asking for an account.",
     )
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.space_before = Pt(4)
     p.paragraph_format.space_after = Pt(0)
-    p.add_run().add_picture(str(ASSETS / "showcase-dashboard.png"), width=Inches(6.55))
-    add_caption(doc, "图 1  Voyabase 工作台：当前停留、合规评分、快捷操作与 Pro 价值提示")
+    p.add_run().add_picture(str(ASSETS / "showcase-dashboard.png"), width=Inches(6.15))
+    add_caption(doc, "Figure 1. The workbench shows the active stay, compliance score, quick actions, and Pro prompts on one screen.")
 
     add_table(
         doc,
-        ["模块", "用户价值", "关键能力"],
+        ["Surface", "What it does", "Why it matters"],
         [
-            ("停留工作台", "一屏看清当前状态与下一步", "当前停留、合规评分、提醒、预算、行程时间线、三语界面"),
-            ("签证与税务合规", "在超期或触发税务居住前采取行动", "申根 90/180、87 国签证规则、37 国税务规则、护照差异、合规日历"),
-            ("多币种财务", "把收入、支出和预算放回同一段旅程", "汇率代理与静态回退、月度报告、发票 CSV、银行 CSV 导入与去重"),
-            ("公开工具与增长", "先免费得到答案，再进入工作台", "申根、税务居住、FEIE、runway 计算器；多段计划分享与导入"),
-            ("团队合规", "只读掌握风险，不暴露私人财务", "成员同意、字段级快照、可用性链接、风险排序、CSV 导出"),
-            ("本地优先与 PWA", "离线可用，数据由用户掌控", "持久化 outbox、跨标签页同步、Web Locks、备份恢复、Service Worker"),
+            ("Stay workbench", "Current stay, timeline, budget, reminders, and quick actions.", "Gives the user one place to see what needs attention."),
+            ("Visa and tax compliance", "Schengen 90/180, 87 visa rules, 37 tax rules, passport overrides, and a compliance calendar.", "Surfaces deadlines before they become problems."),
+            ("Multi-currency finance", "Income, expenses, monthly reports, CSV import, duplicate detection, and exchange-rate fallback.", "Keeps spending and budgets attached to the stay that caused them."),
+            ("Public tools", "Schengen, tax-residency, FEIE, and runway calculators; shareable multi-stay plans.", "Answers a useful question first, then offers a path into the workbench."),
+            ("Team view", "Consent-based snapshots, availability links, risk sorting, and CSV export.", "Gives employers a read-only compliance view without exposing private finances."),
         ],
-        [Inches(1.25), Inches(1.85), Inches(3.7)],
-        font_size=8.7,
+        [Inches(1.25), Inches(2.75), Inches(2.86)],
+        font_size=8.5,
+    )
+
+    add_subheading(doc, "Product flow")
+    add_table(
+        doc,
+        ["Step", "What happens", "Result"],
+        [
+            ("1. Answer", "A public calculator answers one question without requiring an account.", "The visitor gets a useful result immediately."),
+            ("2. Save", "A multi-stay plan can be shared and imported into the workbench one stay at a time.", "The plan becomes editable data instead of a screenshot or note."),
+            ("3. Act", "The compliance calendar, reminders, and annual tax pack turn the saved data into next steps.", "The user can see deadlines, export evidence, and prepare for filing."),
+        ],
+        [Inches(0.95), Inches(3.35), Inches(2.56)],
+        font_size=8.5,
     )
 
     doc.add_page_break()
 
     # 03 Architecture
-    doc.add_heading("03 技术架构：把“本地优先”做成可验证的工程约束", level=1)
+    add_section_heading(doc, "03", "Architecture")
     add_side_by_side_images(
         doc,
         ASSETS / "showcase-visas.png",
-        "图 2  87 国签证与停留上限浏览器",
+        "Figure 2. Visa and stay limits for 87 countries.",
         ASSETS / "showcase-tax-tool.png",
-        "图 3  183 天税务居住计算器与提醒入口",
+        "Figure 3. Tax-residency calculator with a reminder path.",
     )
-    add_body_paragraph(
+    add_body(
         doc,
-        "架构的核心不是堆叠服务，而是让产品在“零配置也能用”和“配置后能上线”之间平滑切换。所有数据访问都收口到 DataStore 接口，UI 不直接依赖 localStorage 或 Supabase；所有合规计算尽量保持为纯函数，以便用单元测试锁定边界。",
+        "The application is designed to run without any external service. When Supabase, Stripe, Creem, or Resend are configured, the same product gains accounts, sync, billing, and email. The core domain logic stays independent of those services.",
     )
 
     add_table(
         doc,
-        ["层次", "设计决策", "工程价值"],
+        ["Layer", "Design decision", "Engineering value"],
         [
-            ("数据层", "DataStore 统一 getState / save / delete / subscribe；localStorage 为默认实现，Supabase 为可替换实现。", "本地模式与云同步共享同一套 UI 和领域逻辑，迁移成本可控。"),
-            ("同步层", "版本化 outbox、实体级 last-write-wins、删除 tombstone、失败重试、storage 事件与 Web Locks。", "离线写入不丢，旧设备不能复活已删除数据，多标签页不会并发覆盖。"),
-            ("领域层", "签证、税务居住、FEIE、预算、汇率、CSV、ICS、税务包等逻辑集中在 src/lib 并以纯函数测试。", "边界条件可回归，合规计算不依赖页面状态。"),
-            ("安全层", "CSP nonce、Supabase RLS、签名 webhook、速率限制、CSV 公式转义、安全存储封装。", "支付、邮件、团队共享和公开 API 在默认配置下具备基本防护。"),
-            ("性能层", "对话框动态加载、局部 LiveClock、Intl formatter 缓存、热点路径 memo。", "减少首屏 JS 与全局重渲染，保持工作台响应速度。"),
-            ("数据治理", "规则 JSON 带官方来源、lastVerified、changelog；validate:rules 与每日 freshness job。", "规则可审计、可复核，过期内容会被显式标记。"),
+            ("Data access", "A single DataStore interface handles reads, writes, deletes, and subscriptions. localStorage is the default; Supabase implements the same interface.", "The UI does not depend on a storage backend."),
+            ("Sync", "A versioned outbox, entity-level last-write-wins, deletion tombstones, retries, storage events, and Web Locks.", "Offline writes survive, deleted records stay deleted, and tabs do not overwrite each other silently."),
+            ("Domain logic", "Visa, tax residency, FEIE, budgets, exchange rates, CSV, ICS, and tax-pack calculations live in src/lib as pure functions.", "Boundary cases can be tested without rendering the UI."),
+            ("Security", "CSP nonce, Supabase RLS, signed webhooks, rate limits, CSV formula escaping, and safe storage wrappers.", "Payment, email, team sharing, and public APIs have a basic security baseline."),
+            ("Performance", "Dialogs load on demand; the live clock is scoped; Intl formatters are cached; hot paths use memoization.", "Smaller initial bundles and fewer global re-renders."),
+            ("Data governance", "Rule files carry official sources, lastVerified dates, and changelogs; validate:rules and a daily freshness job check them.", "Rules can be audited and stale entries are visible."),
         ],
-        [Inches(1.05), Inches(3.25), Inches(2.5)],
+        [Inches(1.0), Inches(3.35), Inches(2.51)],
+        font_size=8.3,
+    )
+
+    add_subheading(doc, "Trade-offs")
+    add_body(
+        doc,
+        "I kept localStorage as the primary store instead of replacing it with a CRDT. The outbox and tombstone model covers the failure modes the product has today. If sync conflicts become measurable, an operation log or CRDT is the next step.",
+    )
+
+    add_subheading(doc, "Deployment modes")
+    add_table(
+        doc,
+        ["Mode", "What works", "What changes"],
+        [
+            ("Local mode", "Stays, finance, compliance, public tools, backups, and PWA behavior.", "No account or external service is required."),
+            ("Configured mode", "Adds Supabase accounts and sync, Creem or Stripe billing, Resend email, and push notifications.", "Secrets stay on server routes; the client keeps the same DataStore contract."),
+            ("Missing keys", "Core flows remain usable and the UI explains which service is not configured.", "Optional features return a clear error instead of breaking the page."),
+        ],
+        [Inches(1.15), Inches(3.0), Inches(2.71)],
         font_size=8.5,
     )
 
-    doc.add_heading("关键取舍", level=2)
-    add_bullet(doc, "先做可用的本地优先闭环，再接入账户、支付和邮件；未配置服务时核心功能不崩溃。")
-    add_bullet(doc, "不把合规数字伪装成法律意见：所有规则保留来源、核验日期、变更记录和免责声明。")
-    add_bullet(doc, "不追求一次性替换 localStorage：先用 outbox、tombstone 和跨标签页协调解决真实同步风险，再根据冲突数据决定是否引入 CRDT。")
-
     doc.add_page_break()
 
-    # 04 Personal contribution
-    doc.add_heading("04 个人贡献：用提交记录证明“从 0 到 1”", level=1)
-    add_body_paragraph(
+    # 04 Contribution
+    add_section_heading(doc, "04", "Contribution")
+    add_body(
         doc,
-        "以下贡献均可在 Git 历史中定位。选择标准不是提交数量，而是是否同时体现产品判断、工程深度和交付结果。",
+        "The repository history is the primary evidence. The table below selects work that shows product judgment, engineering depth, and delivery discipline; it is not a list of every commit.",
     )
+
     add_table(
         doc,
-        ["主题", "关键动作", "结果", "证据"],
+        ["Area", "Work", "Outcome", "Commits"],
         [
-            (
-                "从 0 到 1 搭建核心产品",
-                "定义“停留”主数据模型，搭建工作台、行程、财务、合规、账户与支付骨架。",
-                "形成可本地运行的 MVP，核心流程不依赖外部服务。",
-                "2b50630 · f53ceb0 · ace329d · 6c718ec",
-            ),
-            (
-                "本地优先同步",
-                "实现持久化 outbox、失败重试、tombstone、跨标签页刷新与 Web Locks 串行化。",
-                "离线写入可恢复，删除不会被旧设备复活，多标签页并发更可控。",
-                "19bb427 · 0453bed",
-            ),
-            (
-                "合规数据与可信度",
-                "扩展至 87 国签证与 37 国税务规则；修复申根 90 天边界；加入核验导出与每日 freshness job。",
-                "规则覆盖显著扩大，边界 bug 被回归测试锁定，数据可审计。",
-                "07ae0de · c9e4b17 · 02a63c9",
-            ),
-            (
-                "增长与转化闭环",
-                "把公开计算器做成 SEO 入口，支持多段计划分享、导入工作台和税务居住国家页。",
-                "从“查一下”自然过渡到“保存并管理”，形成可衡量的产品漏斗。",
-                "bcf4c8a · 4da4d73 · fa95d86",
-            ),
-            (
-                "团队与隐私边界",
-                "完成个人/雇主双模式、成员同意、字段级快照、不透明分享 token 与邀请流程。",
-                "雇主只看到成员明确共享的合规字段，财务与私人报告不暴露。",
-                "c38aea5 · 16c8e03",
-            ),
-            (
-                "工程质量与演示完成度",
-                "接入 CI、路由测试、对话框拆包、可访问性修复、演示数据与产品视觉打磨。",
-                "质量门禁可重复执行，首屏更轻，演示路径更完整。",
-                "cd08a13 · 10dc897 · 17d4cc9",
-            ),
+            ("Core product", "Defined the stay model and built the workbench, itinerary, finance, compliance, account, and payment foundations.", "A working local-first MVP with no required external services.", "2b50630, f53ceb0, ace329d, 6c718ec"),
+            ("Local-first sync", "Added a persistent outbox, retries, tombstones, cross-tab refresh, and Web Locks serialization.", "Offline writes recover, deletions stay deleted, and concurrent tabs are coordinated.", "19bb427, 0453bed"),
+            ("Compliance data", "Expanded to 87 visa rules and 37 tax rules; fixed the Schengen 90-day boundary; added verification export and a daily freshness job.", "Broader coverage, a regression test for the boundary bug, and auditable rule data.", "07ae0de, c9e4b17, 02a63c9"),
+            ("Growth loop", "Turned public calculators into SEO entry points and added shareable multi-stay plans that import into the workbench.", "A path from a free answer to a saved, managed plan.", "bcf4c8a, 4da4d73, fa95d86"),
+            ("Team privacy", "Built personal and employer modes, member consent, field-level snapshots, opaque share tokens, and invite flows.", "Employers see only the compliance fields a member chooses to share.", "c38aea5, 16c8e03"),
+            ("Delivery quality", "Added CI, route tests, dialog code-splitting, accessibility fixes, demo data, and visual polish.", "Repeatable checks, smaller first-load bundles, and a complete demo path.", "cd08a13, 10dc897, 17d4cc9"),
         ],
-        [Inches(1.15), Inches(2.15), Inches(2.0), Inches(1.5)],
+        [Inches(1.05), Inches(2.35), Inches(2.0), Inches(1.46)],
         font_size=8.2,
     )
 
-    doc.add_heading("个人 PR 三段式证据", level=2)
+    add_subheading(doc, "What I owned")
+    add_bullet(doc, "Product: defined the stay model, the public-tool funnel, and the personal/employer split.")
+    add_bullet(doc, "Engineering: built the DataStore boundary, sync layer, domain modules, API routes, and UI.")
+    add_bullet(doc, "Delivery: set up CI, tests, security headers, launch docs, and graceful fallbacks.")
+
+    add_subheading(doc, "A concrete bug story")
+    add_body(
+        doc,
+        "The Schengen calculator treated exactly 90 days as an exceedance. I fixed the boundary, added a correctness audit, and connected the rule data to a daily freshness job. That small fix is a good example of how the project handles compliance: test the edge, document the source, and keep the data reviewable.",
+    )
+
+    add_subheading(doc, "Where to look in the code")
     add_table(
         doc,
-        ["维度", "可验证证据", "对外表达"],
+        ["Area", "Files", "What to check"],
         [
-            ("产品判断", "以停留为唯一事实来源；公开工具 → 工作台 → 合规日历 → 税务包形成闭环。", "能从用户任务出发设计信息架构，而不是堆功能。"),
-            ("工程深度", "DataStore 抽象、outbox、tombstone、Web Locks、纯函数领域层与 358 个单元测试。", "能处理离线、同步、合规边界和可测试性等真实复杂度。"),
-            ("交付意识", "CI 九类检查、72 个 E2E、上线 runbook、隐私与安全基线、可配置服务的优雅降级。", "不只写功能，也关心可验证、可部署、可维护。"),
+            ("Data access", "src/lib/data-store/", "The DataStore interface, localStorage implementation, Supabase implementation, and merge rules."),
+            ("Sync", "src/lib/data-store/outbox.ts, supabase.ts", "Outbox sequencing, retries, tombstones, cross-tab refresh, and Web Locks."),
+            ("Domain logic", "src/lib/", "Visa, tax residency, FEIE, finance, CSV, ICS, and tax-pack functions with their tests."),
+            ("Quality gates", ".github/workflows/ci.yml", "Typecheck, lint, unit tests, data validation, build, audit, and E2E."),
         ],
-        [Inches(1.1), Inches(3.25), Inches(2.45)],
+        [Inches(1.05), Inches(2.25), Inches(3.56)],
+        font_size=8.6,
+    )
+
+    doc.add_page_break()
+
+    # 05 Evidence
+    add_section_heading(doc, "05", "Evidence")
+    add_table(
+        doc,
+        ["Metric", "Value", "Notes"],
+        [
+            ("Commits", "81 on the current branch", "All authored by me; 84 across all branches, plus 4 Dependabot commits."),
+            ("Code change", "370 files, +67,684 lines", "Includes generated lockfiles; 8,445 lines removed."),
+            ("Surface area", "28 pages, 31 API routes", "Workbench, public tools, team, print, payments, sync, and data endpoints."),
+            ("Rule coverage", "87 visa countries, 37 tax countries", "Each rule carries a source and verification date and is checked by validate:rules."),
+            ("City content", "51 city guides plus 1 global fallback", "Cost, internet, season, budget, timezone, and localized copy."),
+            ("Tests", "358 unit tests, 72 E2E tests", "91 test files cover domain boundaries, routes, sync, and core flows."),
+            ("Languages", "English, Chinese, Japanese", "UI, disclaimers, city content, and rule labels."),
+            ("CI", "9 checks", "Typecheck, lint, unit tests, rule data, city data, production env, build, audit, and E2E."),
+            ("Security audit", "No high-severity findings; 1 moderate", "npm audit passes at the high threshold; one semver ReDoS advisory remains."),
+        ],
+        [Inches(1.15), Inches(1.85), Inches(3.86)],
+        font_size=8.8,
+    )
+
+    add_subheading(doc, "Short version")
+    add_body(
+        doc,
+        "Voyabase is a local-first workbench for people who move between countries. It treats each stay as the source of truth and derives visa days, tax-residency exposure, multi-currency finance, timezone views, and reminders from it. I built the product from an empty repository, including the data model, sync layer, domain logic, UI, tests, and launch setup. The current branch has 81 commits, 28 pages, 31 API routes, 358 unit tests, and 72 end-to-end tests.",
+    )
+
+    add_subheading(doc, "Longer version")
+    add_body(
+        doc,
+        "The main design choice was to keep the stay as the only primary record. City, dates, visa type, budget, and transactions all attach to it. That makes the product a continuous workflow instead of a collection of calculators: a public tool answers a question, the workbench saves the plan, and the compliance calendar and annual tax pack turn the data into reminders and printable evidence.",
+    )
+    add_body(
+        doc,
+        "The hardest engineering work was local-first sync. I added a versioned outbox, entity-level last-write-wins, deletion tombstones, retries, cross-tab refresh, and Web Locks. The goal was to make offline writes recoverable and keep an older device from bringing deleted records back. I also spent time on the parts that make a demo credible: rule sources, verification dates, security headers, CI, and graceful fallbacks when services are not configured.",
+    )
+
+    add_subheading(doc, "What the numbers mean")
+    add_body(
+        doc,
+        "The commit count is not the point. The useful signal is the spread: product surface, domain logic, sync behavior, tests, and delivery setup all moved together. The repository is large enough to show how the pieces fit, but small enough to walk through in a live session.",
+    )
+
+    doc.add_page_break()
+
+    # 06 Demo and Q&A
+    add_section_heading(doc, "06", "Demo and Q&A")
+    add_subheading(doc, "Five-minute walkthrough")
+    add_table(
+        doc,
+        ["Step", "Show", "Point to make"],
+        [
+            ("1", "Workbench: active stay, compliance score, quick actions, and Pro prompts.", "One stay record drives the screen."),
+            ("2", "Public tools: /visas and /tools/tax-residency.", "The free answer comes first; the workbench is the next step."),
+            ("3", "Compliance calendar and annual tax pack.", "Calculations become reminders and printable evidence."),
+            ("4", "CI, tests, and architecture docs.", "The edge cases and sync behavior are verified."),
+        ],
+        [Inches(0.55), Inches(3.15), Inches(3.16)],
+        font_size=8.8,
+    )
+
+    add_subheading(doc, "Questions I expect")
+    add_table(
+        doc,
+        ["Question", "Answer"],
+        [
+            ("What was the hardest technical problem?", "Local-first sync: offline writes, retries, tombstones, cross-tab coordination, and old devices. The hard part is making the failure modes visible and testable."),
+            ("How do you trust the compliance numbers?", "Rule files carry official sources, verification dates, and changelogs. validate:rules and a daily freshness job check them. Boundary tests cover Schengen 90 days, tax-residency windows, and currency rounding."),
+            ("How does team sharing protect privacy?", "Members opt in, snapshots include only shared compliance fields, links use opaque tokens, and Supabase RLS backs the API. Financial fields are stripped before the snapshot is built."),
+            ("Why Next.js 16 and React 19?", "The App Router keeps pages and API routes in one project, and server routes isolate payment, email, and service keys. Domain logic stays in src/lib so it is not tied to the framework."),
+            ("What would you change next time?", "I would instrument sync latency and conflict frequency earlier, then use that data to decide whether an operation log or CRDT is justified. I would also run a real payment and production smoke test sooner."),
+        ],
+        [Inches(1.7), Inches(5.16)],
+        font_size=8.6,
+    )
+
+    add_subheading(doc, "Presentation notes")
+    add_bullet(doc, "Start with the workbench, then move to a public tool, then show the evidence.")
+    add_bullet(doc, "Keep the focus on one stay record and the calculations that follow from it.")
+    add_bullet(doc, "Use the Schengen boundary fix as the concrete bug story.")
+
+    add_subheading(doc, "Demo checklist")
+    add_table(
+        doc,
+        ["Stage", "Check"],
+        [
+            ("Before", "Open the workbench with sample data, confirm the active stay, and have /visas and /tools/tax-residency ready in separate tabs."),
+            ("During", "Show one stay record, one public tool, and one compliance output. Keep the narrative on the data flow."),
+            ("After", "Open the CI workflow and the architecture notes. Point to the tests and the rule verification path."),
+        ],
+        [Inches(0.9), Inches(5.96)],
         font_size=8.8,
     )
 
     doc.add_page_break()
 
-    # 05 Metrics and interview
-    doc.add_heading("05 可量化成果与面试讲述稿", level=1)
-    add_table(
-        doc,
-        ["指标", "数值", "说明"],
-        [
-            ("个人提交", "81 次（当前分支）", "全部由本人完成；全仓库所有分支合计 84 次个人提交。"),
-            ("代码变更", "370 个文件 / +67,684 行", "包含 package-lock 等生成文件；删除 8,445 行。"),
-            ("产品表面", "28 个页面 / 31 个 API", "覆盖工作台、公开工具、团队、打印、支付、同步与数据接口。"),
-            ("规则覆盖", "87 国签证 / 37 国税务", "每条规则保留来源与核验日期，并由 validate:rules 校验。"),
-            ("城市内容", "51 个城市指南 + 1 个全球兜底", "含成本、网络、季节、预算、时区与本地化内容。"),
-            ("测试规模", "358 单元 / 72 E2E", "另有 91 个测试文件，覆盖领域边界、路由、同步与核心用户流程。"),
-            ("国际化", "中 / 英 / 日", "界面、合规免责声明、城市与规则标签均支持三语。"),
-            ("CI 门禁", "9 类检查", "typecheck、lint、unit、rules、data、production env、build、audit、E2E。"),
-            ("安全审计", "无高危；1 个 moderate", "npm audit 以 high 为阈值通过；当前仍有 semver ReDoS 告警待清理。"),
-        ],
-        [Inches(1.15), Inches(1.75), Inches(3.9)],
-        font_size=8.8,
-    )
-
-    doc.add_heading("60 秒版本", level=2)
-    add_body_paragraph(
-        doc,
-        "Voyabase 是我从 0 到 1 做的本地优先旅行合规工作台。它把停留作为唯一事实来源，自动推导签证、税务居住、多币种财务、时区和提醒。项目最难的部分不是页面，而是把合规边界、离线同步和隐私共享做成可测试的系统：我用 DataStore 抽象隔离本地与云端，用 outbox、tombstone 和 Web Locks 处理同步，用纯函数和 358 个单元测试锁定规则边界。目前项目有 28 个页面、31 个 API、87 国签证规则和 72 个 E2E，已经达到可演示、可测试、可继续上线的状态。",
-    )
-
-    doc.add_heading("2 分钟版本", level=2)
-    add_body_paragraph(
-        doc,
-        "我先定义了一个很窄但很关键的主数据：停留。城市、日期、签证、预算和交易都挂在停留上，签证剩余天数、税务居住风险、预算和提醒都从它推导。这样产品不是一堆计算器的集合，而是一条连续的工作流：公开工具先回答“我还能待多久”，工作台承接为可管理的行程，合规日历和年度税务包再把数据变成行动。",
-    )
-    add_body_paragraph(
-        doc,
-        "工程上我刻意把复杂度放在可验证的地方。数据访问统一走 DataStore，默认 localStorage，配置 Supabase 后可以切换；同步用版本化 outbox、实体级 last-write-wins、删除 tombstone、失败重试和 Web Locks，避免离线写入丢失和旧设备复活删除。签证、税务、汇率、CSV、ICS 和税务包逻辑尽量保持纯函数，用边界测试覆盖申根 90 天、货币舍入、DST 和税务居住窗口。",
-    )
-    add_body_paragraph(
-        doc,
-        "交付上我没有把“能跑”当成终点：CI 串起九类检查，支付、邮件、推送和云同步都做成可配置能力，缺少密钥时优雅降级；规则数据保留官方来源、核验日期和变更记录。这个项目体现的是我作为全栈产品工程师的完整闭环：定义问题、设计模型、实现系统、验证边界，并把产品打磨到可以演示和继续上线。",
-    )
-
-    doc.add_heading("常见追问", level=2)
-    add_table(
-        doc,
-        ["问题", "回答要点"],
-        [
-            ("最难的技术问题是什么？", "本地优先同步：离线写入、失败重试、删除 tombstone、跨标签页并发和旧设备复活，需要同时考虑数据一致性与用户体验。"),
-            ("如何保证合规计算可信？", "规则 JSON 带官方来源、核验日期和 changelog；validate:rules 与每日 freshness job 检查数据；边界测试锁定申根 90 天、税务居住窗口和货币舍入。"),
-            ("如何平衡功能与交付？", "先完成本地优先闭环，再把账户、支付、邮件和推送做成可配置能力；每个阶段都保留可运行、可测试、可演示的版本。"),
-            ("为什么选择 Next.js 16 + React 19？", "App Router 适合页面与 API 同仓交付，服务端路由可以隔离支付、邮件和密钥；同时把领域逻辑留在 src/lib，保持框架无关和可测试。"),
-            ("如何处理团队共享中的隐私？", "成员显式同意、字段级快照、只读可用性链接、不透明 token、Supabase RLS；财务、备注和私人报告在快照构建阶段被剥离。"),
-            ("如果重做一次会改什么？", "更早埋点同步延迟与冲突频率，用数据决定是否引入 operation log 或 CRDT；同时更早跑通真实支付与生产环境 smoke test。"),
-        ],
-        [Inches(1.65), Inches(5.15)],
-        font_size=8.8,
-    )
-
-    doc.add_heading("5 分钟演示路径", level=2)
-    add_table(
-        doc,
-        ["顺序", "展示内容", "要讲清楚的价值"],
-        [
-            ("1", "工作台：当前停留、合规评分、快捷操作、Pro 价值提示", "以停留为唯一事实来源，一屏看清当前状态与下一步。"),
-            ("2", "公开工具：/visas 与 /tools/tax-residency", "免费回答具体问题，再自然引导到工作台保存和管理。"),
-            ("3", "合规日历与年度税务包", "把计算结果变成提醒、可打印材料和可交付证据。"),
-            ("4", "CI、测试与架构文档", "不是只做页面，而是把边界、同步、安全和上线流程做成可验证系统。"),
-        ],
-        [Inches(0.55), Inches(3.1), Inches(3.15)],
-        font_size=8.8,
-    )
-
-    doc.add_heading("作品集展示建议", level=2)
-    add_bullet(doc, "用 30 秒讲定位，60 秒讲最难的技术问题，2 分钟讲架构取舍与可量化结果。")
-    add_bullet(doc, "现场演示先打开工作台，再切到 /visas 与 /tools/tax-residency，最后展示 CI 与测试。")
-    add_bullet(doc, "准备一个真实 bug 故事：申根 90 天边界修复、回归测试与每日规则 freshness job。")
-
-    doc.add_page_break()
-
-    # 06 Evidence and boundaries
-    doc.add_heading("06 证据索引与下一步", level=1)
-    add_body_paragraph(
-        doc,
-        "这份文档中的关键结论都可以回到仓库中的文件、提交或运行结果。对外展示时，建议把本页作为“可验证性”附件，而不是只展示截图。",
-    )
+    # 07 Sources and next steps
+    add_section_heading(doc, "07", "Sources and next steps")
+    add_body(doc, "Every claim in this document can be traced to a file, a commit, or a local check.")
 
     evidence = doc.add_table(rows=1, cols=3)
     evidence.alignment = WD_TABLE_ALIGNMENT.CENTER
     set_table_borders(evidence)
-    headers = ["证据", "位置", "用途"]
+    headers = ["Source", "Location", "Use"]
     for idx, header_text in enumerate(headers):
         cell = evidence.rows[0].cells[idx]
         set_cell_shading(cell, ACCENT)
-        set_cell_margins(cell)
+        set_cell_margins(cell, top=80, bottom=80)
         p = cell.paragraphs[0]
         p.paragraph_format.space_after = Pt(0)
         run = p.add_run(header_text)
-        set_run_font(run, size=9, bold=True, color=RGBColor(255, 255, 255))
+        set_run_font(run, size=9, bold=True, color=WHITE)
     set_repeat_table_header(evidence.rows[0])
     evidence_rows = [
-        ("GitHub 仓库", "https://github.com/2124023241a-afk/voyabase", "查看完整提交历史与代码"),
-        ("README", "README.md", "功能清单、架构摘要、质量门禁与部署说明"),
-        ("产品需求文档", "PRD.md", "目标用户、产品定位、功能范围与验收标准"),
-        ("架构说明", "docs/architecture.md", "DataStore、同步、合规护栏、成本与上线配置"),
-        ("优化记录", "docs/OPTIMIZATION.md", "性能、安全、增长、同步与数据覆盖的迭代证据"),
-        ("CI 工作流", ".github/workflows/ci.yml", "九类质量检查与 E2E 流水线"),
-        ("规则数据", "src/data/visa-rules.json · src/data/tax-rules.json", "87 国签证与 37 国税务规则、来源与核验日期"),
+        ("GitHub repository", "https://github.com/2124023241a-afk/voyabase", "Full commit history and source"),
+        ("README", "README.md", "Feature list, architecture summary, quality gates, and deployment notes"),
+        ("Product requirements", "PRD.md", "Target users, product scope, and acceptance criteria"),
+        ("Architecture notes", "docs/architecture.md", "DataStore, sync, compliance guardrails, cost, and launch configuration"),
+        ("Optimization log", "docs/OPTIMIZATION.md", "Performance, security, growth, sync, and data coverage changes"),
+        ("CI workflow", ".github/workflows/ci.yml", "Nine quality checks and the E2E job"),
+        ("Rule data", "src/data/visa-rules.json, src/data/tax-rules.json", "87 visa rules and 37 tax rules with sources and verification dates"),
     ]
     for idx, (label, location, purpose) in enumerate(evidence_rows):
         row = evidence.add_row()
         prevent_row_split(row)
         for cell_idx, value in enumerate((label, location, purpose)):
             cell = row.cells[cell_idx]
-            set_cell_margins(cell)
+            set_cell_margins(cell, top=75, bottom=75)
             if idx % 2 == 1:
                 set_cell_shading(cell, ROW_ALT)
             p = cell.paragraphs[0]
@@ -715,25 +848,25 @@ def build_document():
             else:
                 run = p.add_run(value)
                 set_run_font(run, size=8.6, color=INK)
-    set_col_widths(evidence, [Inches(1.25), Inches(2.65), Inches(2.9)])
+    set_col_widths(evidence, [Inches(1.25), Inches(2.65), Inches(2.96)])
 
-    doc.add_heading("当前边界", level=2)
-    add_bullet(doc, "产品已完成 MVP 与演示级打磨；真实账户、支付、邮件和云同步需要配置对应服务后上线验证。")
-    add_bullet(doc, "团队版目前是本地演示与可配置的 Supabase 流程，按席位计费和真实组织运营仍需生产验证。")
-    add_bullet(doc, "规则覆盖已较广，但签证与税务信息仍应标注“仅供研究”，并以官方来源复核。")
-    add_bullet(doc, "npm audit 以 high 为阈值通过，但仍有 1 个 moderate 级 semver ReDoS 告警，适合在下一轮依赖维护中清理。")
+    add_subheading(doc, "Current limits")
+    add_bullet(doc, "The MVP and demo experience are complete. Real accounts, payments, email, and cloud sync still need production configuration and live validation.")
+    add_bullet(doc, "The team workspace is a local demo plus a configurable Supabase flow. Seat-based billing and real organization operations still need a pilot.")
+    add_bullet(doc, "Visa and tax information is research material, not legal or tax advice. Official sources still need periodic review.")
+    add_bullet(doc, "npm audit passes at the high threshold, but one moderate semver ReDoS advisory remains.")
 
-    doc.add_heading("下一步", level=2)
+    add_subheading(doc, "Next steps")
     add_table(
         doc,
-        ["方向", "目标", "验证方式"],
+        ["Area", "Goal", "How to verify"],
         [
-            ("生产化", "完成 Supabase、Creem/Stripe、Resend 与域名配置，跑通真实登录、支付和提醒。", "生产环境 smoke test 与支付测试 runbook。"),
-            ("同步质量", "测量同步延迟、冲突频率和离线恢复成功率。", "埋点与冲突日志；只有在冲突可量化时才考虑 CRDT。"),
-            ("增长验证", "验证公开工具到工作台、再到付费的转化漏斗。", "隐私友好分析、搜索控制台与关键事件。"),
-            ("团队商业化", "验证成员同意、只读快照和按席位计费的真实组织流程。", "小规模雇主试点与账单对账。"),
+            ("Production setup", "Configure Supabase, Creem/Stripe, Resend, and the production domain; run a real login, payment, and reminder flow.", "Production smoke test and the payment test runbook."),
+            ("Sync quality", "Measure sync latency, conflict frequency, and offline recovery.", "Instrumentation and conflict logs; consider a CRDT only if conflicts are measurable."),
+            ("Growth validation", "Measure the path from public tools to the workbench and paid plans.", "Privacy-friendly analytics, Search Console, and key events."),
+            ("Team pilot", "Test consent, read-only snapshots, and seat-based billing with a small employer group.", "Pilot feedback and billing reconciliation."),
         ],
-        [Inches(1.2), Inches(3.25), Inches(2.35)],
+        [Inches(1.2), Inches(3.35), Inches(2.31)],
         font_size=8.8,
     )
 
@@ -741,7 +874,7 @@ def build_document():
     closing.paragraph_format.space_before = Pt(12)
     closing.paragraph_format.space_after = Pt(0)
     run = closing.add_run(
-        "结论：Voyabase 展示的不只是功能数量，而是一条可验证的个人能力链——从产品定义、领域建模、全栈实现，到测试、安全、增长与上线准备。"
+        "Voyabase is ready for a live demo and a production configuration pass. The remaining work is configuration and validation rather than new features."
     )
     set_run_font(run, size=10.5, bold=True, color=RGBColor(18, 59, 50))
 
