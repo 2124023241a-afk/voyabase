@@ -14,6 +14,7 @@ Optimization summary and next tracks: [docs/OPTIMIZATION.md](docs/OPTIMIZATION.m
 ## Development & maintenance
 
 - Local setup, quality gates, and commit guidance: [CONTRIBUTING.md](CONTRIBUTING.md)
+- Project showcase and personal PR document: [docs/Voyabase-项目展示与个人PR.docx](docs/Voyabase-项目展示与个人PR.docx) (rebuild with `python scripts/build-project-showcase.py`)
 - Environment variables: copy `.env.example` to `.env.local`, then fill in
   production values. Never commit `.env.local`.
 - Security reporting: [SECURITY.md](SECURITY.md)
